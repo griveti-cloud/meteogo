@@ -416,9 +416,13 @@ def test_v6_helpers():
     proto_topbar_match = re.search(r'<div class="topbar">.*?</div>\s*</div>', proto, re.DOTALL)
     if proto_topbar_match:
         def norm(s): return re.sub(r'\s+', ' ', s).strip()
+        # La page témoin porte le logo d'origine (BestDateWeather) : on compare
+        # la structure avec le logo de la marque actuelle (lib/sites.py).
+        from lib.sites import brand_logo_html
+        proto_topbar = proto_topbar_match.group(0).replace('Best<em>Date</em>Weather', brand_logo_html())
         gen_topbar = render_v6_topbar('chamonix', 'fr')
         check("topbar/fr: matches Chamonix proto V6 (normalized)",
-              norm(proto_topbar_match.group(0)) == norm(gen_topbar),
+              norm(proto_topbar) == norm(gen_topbar),
               "diverges from manual proto")
 
     # 6. Trend chart helper

@@ -4,7 +4,8 @@ main = "worker-assets.js"
 workers_dev = false
 preview_urls = false
 
-# Domaines : à ajouter quand meteogo.fr sera une zone Cloudflare active, par exemple
+# Domaines : meteogo.fr est une zone Cloudflare active depuis le 7/12/2026 ; à
+# décommenter quand le déploiement sera configuré (génération avant publication)
 # [[routes]]
 # pattern = "meteogo.fr"
 # custom_domain = true

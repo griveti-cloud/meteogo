@@ -4,42 +4,46 @@ Règle d'architecture (docs du projet, 7/12/2026) : le domaine de publication n'
 jamais une dépendance du contenu ni de la logique métier. Aucun générateur ne doit
 écrire un domaine en dur ; il passe par les fonctions ci-dessous.
 
-Étape actuelle : valeurs de bestdateweather.com, pour vérifier que la centralisation
-ne change aucune page générée. La bascule vers MeteoGo se fera en modifiant
-uniquement ce fichier.
+Bascule vers MeteoGo et meteogo.fr le 7/12/2026 (avant : BestDateWeather sur
+bestdateweather.com), faite en ne modifiant que ce fichier.
 """
 
 import re
 from urllib.parse import urlparse
 
-BRAND_NAME = "BestDateWeather"
+BRAND_NAME = "MeteoGo"
 
 # Nom court (écran d'accueil du téléphone) et nom de l'application installable
-BRAND_SHORT_NAME = "BestDate"
-BRAND_APP_NAME = "BestDate Weather"
+BRAND_SHORT_NAME = "MeteoGo"
+BRAND_APP_NAME = "MeteoGo"
 
 # Logo texte : (début, partie mise en valeur, fin), rendu « Début<em>Partie</em>Fin »
-BRAND_LOGO = ("Best", "Date", "Weather")
+BRAND_LOGO = ("Meteo", "Go", "")
 
 # Adresse de contact publique (pages légales, courriel mensuel, données ouvertes)
-CONTACT_EMAIL = "contact@bestdateweather.com"
+CONTACT_EMAIL = "contact@meteogo.fr"
 
 # Anciens domaines du site : ne doivent plus apparaître dans le code
 # (contrôle scripts/check_hardcoded_domains.py). À compléter à chaque bascule.
-FORMER_HOSTS = []
+FORMER_HOSTS = ["bestdateweather.com"]
 
 # Une entrée par langue générée.
+# Provisoire : l'anglais, l'anglais américain, l'espagnol et l'allemand restent
+# dans la table tant que les générateurs ne savent pas limiter leurs langues à
+# celles de la table (ils appellent encore url('en', …) etc.). Décision du
+# 7/12/2026 : meteogo.fr ne publiera que le français ; ces langues seront
+# retirées dès que les générateurs liront leur liste de langues ici.
 #   html_lang : valeur de l'attribut lang et des liens entre versions linguistiques
 #   market    : marché par défaut (vacances scolaires, conseils aux voyageurs, devise)
 #   origin    : schéma + domaine, sans barre finale
 #   base_path : chemin de la page d'accueil de la langue, avec barres de début et de fin
 #   published : False = page générée mais non indexée
 SITES = {
-    "fr":    {"html_lang": "fr",    "market": "FR", "origin": "https://bestdateweather.com", "base_path": "/",    "published": True},
-    "en":    {"html_lang": "en",    "market": "GB", "origin": "https://bestdateweather.com", "base_path": "/en/", "published": True, "x_default": True},
-    "en-us": {"html_lang": "en-US", "market": "US", "origin": "https://bestdateweather.com", "base_path": "/us/", "published": True},
-    "es":    {"html_lang": "es",    "market": "ES", "origin": "https://bestdateweather.com", "base_path": "/es/", "published": True},
-    "de":    {"html_lang": "de",    "market": "DE", "origin": "https://bestdateweather.com", "base_path": "/de/", "published": True},
+    "fr":    {"html_lang": "fr",    "market": "FR", "origin": "https://meteogo.fr", "base_path": "/",    "published": True},
+    "en":    {"html_lang": "en",    "market": "GB", "origin": "https://meteogo.fr", "base_path": "/en/", "published": True, "x_default": True},
+    "en-us": {"html_lang": "en-US", "market": "US", "origin": "https://meteogo.fr", "base_path": "/us/", "published": True},
+    "es":    {"html_lang": "es",    "market": "ES", "origin": "https://meteogo.fr", "base_path": "/es/", "published": True},
+    "de":    {"html_lang": "de",    "market": "DE", "origin": "https://meteogo.fr", "base_path": "/de/", "published": True},
 }
 
 # Langue du site principal : sert pour l'organisation (données structurées),

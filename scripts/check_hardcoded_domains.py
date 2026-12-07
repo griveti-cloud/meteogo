@@ -27,6 +27,7 @@ EXCEPTIONS = {
     'data/destination_photos.csv': 'deux photos hébergées sur le site, adresse absolue '
                                    '(à remplacer par une lecture commune des photos)',
     'data/photo_choices.json': 'mêmes deux photos',
+    'wrangler.toml': 'configuration Cloudflare : la route doit nommer le domaine',
 }
 
 
