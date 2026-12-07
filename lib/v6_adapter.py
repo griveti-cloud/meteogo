@@ -12,7 +12,7 @@ Ce module ne touche pas à V5 et n'est appelé que si le flag --v6 est passé.
 from __future__ import annotations
 import json
 import os
-from lib.sites import BRAND_NAME as _S_BRAND, brand_logo_html as _s_logo
+from lib.sites import BRAND_NAME as _S_BRAND, brand_logo_html as _s_logo, is_active as _s_is_active
 from lib.sites import site_url as _s_site, url as _s_url, asset_url as _s_asset, base_url as _s_base, origin as _s_origin, home_url as _s_home, site_host as _s_host, origin_regex as _s_origin_re
 
 from lib.v6 import render_v6_full_page
@@ -1304,7 +1304,7 @@ def _build_json_ld_blocks(cfg: dict, dest: dict, slug: str, nom: str,
         home_url = _s_base()
     # Racine de langue (FR = /, EN = /en/app, etc. servies en 200)
     lang = cfg['lang']
-    home_map = {l: _s_home(l) for l in ('fr', 'en', 'en-us', 'es', 'de')}
+    home_map = {l: _s_home(l) for l in ('fr', 'en', 'en-us', 'es', 'de') if _s_is_active(l)}
     home_lbl = {'fr': 'Accueil', 'en': 'Home', 'en-us': 'Home', 'es': 'Inicio', 'de': 'Startseite'}
     breadcrumb = {
         '@context': 'https://schema.org',
@@ -1749,7 +1749,7 @@ def gen_monthly_v6(cfg, fn, dest, months, mi, all_dests=None,
     monthly_json_ld = [b for b in monthly_json_ld if '"BreadcrumbList"' not in b]
     # BreadcrumbList: Accueil > Destination (annuel) > Mois
     import json as _json_bc
-    home_map = {l: _s_home(l) for l in ('fr', 'en', 'en-us', 'es', 'de')}
+    home_map = {l: _s_home(l) for l in ('fr', 'en', 'en-us', 'es', 'de') if _s_is_active(l)}
     home_lbl = {'fr': 'Accueil', 'en': 'Home', 'en-us': 'Home', 'es': 'Inicio', 'de': 'Startseite'}
     annual_canonical = cfg['canonical_prefix'] + annual_href(cfg, slug)
     breadcrumb = {

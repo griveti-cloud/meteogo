@@ -26,12 +26,11 @@ all: pages pillar comparisons rankings static hub map sitemap
 
 # ── Destination pages (toutes langues) ───────────────
 pages:
-	@echo "🌍 Generating destination pages (×5 langues)..."
-	python3 generate_pages.py --lang fr --v6
-	python3 generate_pages.py --lang en --v6
-	python3 generate_pages.py --lang en-us --v6
-	python3 generate_pages.py --lang es --v6
-	python3 generate_pages.py --lang de --v6
+	@echo "🌍 Generating destination pages (langues de lib/sites.py)..."
+	@# Langues de la table centrale lib/sites.py
+	@for L in $$(python3 -c "from lib.sites import active_langs; print(' '.join(active_langs()))"); do \
+		echo "  --lang $$L"; python3 generate_pages.py --lang $$L --v6 || exit 1; \
+	done
 
 # ── Content pages ─────────────────────────────────────
 pillar:

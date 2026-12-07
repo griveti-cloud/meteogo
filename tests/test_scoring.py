@@ -359,7 +359,8 @@ def test_v6_helpers():
     from lib import v6 as v6_mod
     v6_mod._v6_cache.clear()
 
-    LANGS = ['fr', 'en', 'en-us', 'es', 'de']
+    from lib.sites import active_langs, is_active
+    LANGS = active_langs()  # langues de lib/sites.py
 
     # 1. v6 section presence
     for lang in LANGS:
@@ -380,22 +381,23 @@ def test_v6_helpers():
               len(out) > 500 and expected_brand_marker in out and 'data-slug="chamonix"' in out,
               f"got len={len(out)}")
 
-    # 3. Footer must include sister-language links
+    # 3. Footer : liens vers les autres langues de lib/sites.py, et seulement elles
     fr_footer = render_v6_footer('chamonix', 'fr')
-    check("footer/fr: includes English link",
-          'flags/gb.png' in fr_footer and 'best-time-to-visit-chamonix' in fr_footer,
-          "EN link missing")
-    check("footer/fr: includes Spanish link",
-          'flags/es.png' in fr_footer and 'mejor-epoca-chamonix' in fr_footer,
-          "ES link missing")
-    check("footer/fr: includes German link",
-          'flags/de.png' in fr_footer and 'beste-reisezeit-chamonix' in fr_footer,
-          "DE link missing")
+    for code, flag, slug_marker, name in (('en', 'gb', 'best-time-to-visit-chamonix', 'English'),
+                                          ('es', 'es', 'mejor-epoca-chamonix', 'Spanish'),
+                                          ('de', 'de', 'beste-reisezeit-chamonix', 'German')):
+        present = f'flags/{flag}.png' in fr_footer and slug_marker in fr_footer
+        if is_active(code):
+            check(f"footer/fr: includes {name} link", present, f"{code.upper()} link missing")
+        else:
+            check(f"footer/fr: no {name} link ({code} absent from lib/sites.py)", not present,
+                  f"{code.upper()} link present although {code} is not in the table")
 
-    en_footer = render_v6_footer('chamonix', 'en')
-    check("footer/en: does NOT include current-lang in language switcher",
-          'flags/gb.png' not in en_footer,
-          "EN link should be absent in EN footer")
+    if is_active('en'):
+        en_footer = render_v6_footer('chamonix', 'en')
+        check("footer/en: does NOT include current-lang in language switcher",
+              'flags/gb.png' not in en_footer,
+              "EN link should be absent in EN footer")
 
     # 4. Methodology mountain vs standard
     method_mtn = render_v6_methodology_block('fr', is_mountain=True)
@@ -680,8 +682,9 @@ def test_v6_adapter_e2e():
               html.count('<tr class="row') == 12,
               f"got {html.count('<tr class=\"row')} rows")
 
-    # Multi-language Chamonix
-    for lang in ['fr', 'en', 'en-us', 'es', 'de']:
+    # Multi-language Chamonix (langues de lib/sites.py)
+    from lib.sites import active_langs
+    for lang in active_langs():
         cfg = build_config(lang)
         try:
             html = gen_annual_v6(cfg, None, dests['chamonix'], climate['chamonix'])

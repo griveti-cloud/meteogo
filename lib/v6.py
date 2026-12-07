@@ -21,7 +21,7 @@ import json
 import os
 import re
 from html import escape as h
-from lib.sites import site_host as _s_host
+from lib.sites import site_host as _s_host, is_active as _s_is_active
 from lib.sites import BRAND_NAME as _S_BRAND, brand_logo_html as _s_logo
 
 from lib.common import c_to_f
@@ -132,8 +132,8 @@ def _other_lang_links(slug_fr: str, slug_en: str, slug_es: str, slug_de: str,
     parent = '../' if current_lang != 'fr' else ''
     out = []
     for lang in ('en', 'en-us', 'es', 'de', 'fr'):
-        if lang == current_lang:
-            continue
+        if lang == current_lang or not _s_is_active(lang):
+            continue  # langue courante, ou absente de lib/sites.py
         s = slugs.get(lang) or slug_fr
         cfg = _LANG_URL_PREFIX[lang]
         href = parent + cfg['prefix'] + cfg['tpl'].format(slug=s)

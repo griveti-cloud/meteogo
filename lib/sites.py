@@ -27,12 +27,13 @@ CONTACT_EMAIL = "contact@meteogo.fr"
 # (contrôle scripts/check_hardcoded_domains.py). À compléter à chaque bascule.
 FORMER_HOSTS = ["bestdateweather.com"]
 
-# Une entrée par langue générée.
-# Provisoire : l'anglais, l'anglais américain, l'espagnol et l'allemand restent
-# dans la table tant que les générateurs ne savent pas limiter leurs langues à
-# celles de la table (ils appellent encore url('en', …) etc.). Décision du
-# 7/12/2026 : meteogo.fr ne publiera que le français ; ces langues seront
-# retirées dès que les générateurs liront leur liste de langues ici.
+# Une entrée par langue générée et publiée. Les générateurs ne produisent et ne
+# lient que ces langues (pages, liens de pied de page, sélecteurs, hreflang).
+# Décision du 7/12/2026 : meteogo.fr en français seul. Les fichiers de langue
+# anglais, anglais américain, espagnol et allemand restent dans locales/ pour
+# un futur domaine ; exemple d'entrée à rajouter alors :
+#   "en": {"html_lang": "en", "market": "GB", "origin": "https://…",
+#          "base_path": "/", "published": True, "x_default": True},
 #   html_lang : valeur de l'attribut lang et des liens entre versions linguistiques
 #   market    : marché par défaut (vacances scolaires, conseils aux voyageurs, devise)
 #   origin    : schéma + domaine, sans barre finale
@@ -40,10 +41,6 @@ FORMER_HOSTS = ["bestdateweather.com"]
 #   published : False = page générée mais non indexée
 SITES = {
     "fr":    {"html_lang": "fr",    "market": "FR", "origin": "https://meteogo.fr", "base_path": "/",    "published": True},
-    "en":    {"html_lang": "en",    "market": "GB", "origin": "https://meteogo.fr", "base_path": "/en/", "published": True, "x_default": True},
-    "en-us": {"html_lang": "en-US", "market": "US", "origin": "https://meteogo.fr", "base_path": "/us/", "published": True},
-    "es":    {"html_lang": "es",    "market": "ES", "origin": "https://meteogo.fr", "base_path": "/es/", "published": True},
-    "de":    {"html_lang": "de",    "market": "DE", "origin": "https://meteogo.fr", "base_path": "/de/", "published": True},
 }
 
 # Langue du site principal : sert pour l'organisation (données structurées),

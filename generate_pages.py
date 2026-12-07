@@ -2943,12 +2943,18 @@ def main():
             print(f"  {e}")
     else:
         print("✅ No generation errors")
+    # Code de sortie non nul en cas d'erreur, pour que la CI et le Makefile
+    # s'arrêtent (avant : erreurs affichées mais sortie 0).
+    _exit_code = 1 if errors_gen else 0
 
     # Propager la version core.js dans index.html et */app.html
     _sync_core_version()
 
     if overrides:
         print(f"ℹ️  {len(overrides)} override(s) applied from overrides.csv")
+
+    if _exit_code:
+        sys.exit(_exit_code)
 
 
 if __name__ == '__main__':
