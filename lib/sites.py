@@ -61,6 +61,15 @@ def asset_url(path: str) -> str:
     return site_url() + "/" + path.lstrip("/")
 
 
+def home_url(lang: str = PRIMARY_LANG) -> str:
+    """Page d'accueil servie en 200 pour la langue.
+
+    Langue principale : la racine du site. Autres langues : la page « app » de
+    leur dossier (les racines /xx/ redirigent vers /xx/app).
+    """
+    return base_url(lang) if lang == PRIMARY_LANG else url(lang, "app")
+
+
 def site_host(lang: str = PRIMARY_LANG) -> str:
     """Domaine seul, tel qu'affiché aux visiteurs (ex. 'meteogo.fr')."""
     return urlparse(origin(lang)).netloc

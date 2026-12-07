@@ -147,9 +147,9 @@ def lang_of(path: str) -> str:
 
 
 def is_indexable_url(url: str) -> bool:
-    """Même test à partir d'une URL canonique (https://bestdateweather.com/...)."""
-    import re as _re
-    p = _re.sub(r'^https?://(?:www\.)?bestdateweather\.com/?', '', url or '')
+    """Même test à partir d'une URL canonique absolue (domaine de lib/sites.py)."""
+    from lib.sites import origin_regex
+    p = origin_regex().sub('', url or '')
     p = p.split('#')[0].split('?')[0]
     if p.endswith('.html'):
         p = p[:-5]

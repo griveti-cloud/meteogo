@@ -9,7 +9,7 @@ Language dicts are built from locales/{lang}.json.
 
 import json, os
 
-from lib.sites import apply_to_locale
+from lib.sites import apply_to_locale, site_host as _s_host
 
 _LOCALE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'locales')
 _locale_cache = {}
@@ -649,7 +649,7 @@ def footer_ranking_html(lang, alt_links):
     )
 
     return f"""<footer>
-<p style="color:rgba(255,255,255,.7);font-size:13px;font-weight:700;margin-bottom:8px">bestdateweather.com</p>
+<p style="color:rgba(255,255,255,.7);font-size:13px;font-weight:700;margin-bottom:8px">{_s_host()}</p>
 <p><a href="https://open-meteo.com/" rel="noopener" style="color:rgba(255,255,255,.7)">{fc['data_by']}</a> · {fc['sources']}</p>
 <p style="margin-top:8px"><a href="{fc['methodology_url']}" style="color:rgba(255,255,255,.7)">{fc['methodology_label']}</a> · <a href="{fc['about_url']}" style="color:rgba(255,255,255,.7)">{fc['about_label']}</a> · <a href="{fc['faq_url']}" style="color:rgba(255,255,255,.7)">{fc['faq_label']}</a> · <a href="{fc['app_url']}" style="color:rgba(255,255,255,.7)">{fc['app_label']}</a> · <a href="{fc['widget_url']}" style="color:rgba(255,255,255,.7)">{fc['widget_label']}</a></p>
 {f'<p style="margin-top:8px">{alt_nowrap}</p>' if alt_nowrap else ''}

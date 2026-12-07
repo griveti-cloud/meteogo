@@ -348,7 +348,7 @@ def build_hreflang_tags(dest: dict, mi: int | None = None) -> str:
         # Canonical URL: strip .html (worker serves URLs without extension)
         path = to_canonical_url(path)
 
-        # base_url déjà absolu (ex: "https://bestdateweather.com/en/")
+        # base_url déjà absolu (ex. "https://domaine/en/", cf. lib/sites.py)
         # On reconstruit proprement pour ne pas doubler le domaine
         url_base = lc['base_url']
         if url_base.startswith('http'):

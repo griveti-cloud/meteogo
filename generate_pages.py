@@ -15,6 +15,7 @@ Replaces generate_all.py and generate_all_en.py.
 """
 
 import csv, re, os, sys, json, glob, hashlib
+from lib.sites import site_url as _s_site, url as _s_url, asset_url as _s_asset, base_url as _s_base, origin as _s_origin, home_url as _s_home, site_host as _s_host, origin_regex as _s_origin_re
 import html as _htmlmod
 from scoring import effective_classe as _effective_classe
 
@@ -420,7 +421,7 @@ def footer_html(cfg, dest):
     widget_url, widget_label = fc.get('widget', ['../widgets.html', 'Widgets'])
 
     return f'''<footer>
- <p class="txt-muted-label">bestdateweather.com</p>
+ <p class="txt-muted-label">{_s_host()}</p>
  <p><a href="https://open-meteo.com/" rel="noopener" class="txt-muted">{fc['data_by']}</a> · {fc['sources']}</p>
  <p class="mt-8"><a href="{meth_url}" class="txt-muted">{meth_label}</a> · <a href="{about_url}" class="txt-muted">{about_label}</a> · <a href="{faq_url}" class="txt-muted">{faq_label}</a> · <a href="{app_url}" class="txt-muted">{app_label}</a> · <a href="{widget_url}" class="txt-muted">{widget_label}</a></p>
 {alt_link_p}
@@ -1282,9 +1283,9 @@ def gen_annual(cfg, fn, dest, months, dest_cards, all_dests, similarities, compa
     article_schema = json.dumps({
         "@context": "https://schema.org", "@type": "Article",
         "headline": headline, "description": desc,
-        "image": {"@type": "ImageObject", "url": "https://bestdateweather.com/og-image.png", "width": 1200, "height": 630},
-        "author": {"@type": "Person", "@id": "https://bestdateweather.com/#gilles", "name": "Gilles", "url": "https://bestdateweather.com/a-propos.html"},
-        "publisher": {"@type": "Organization", "@id": "https://bestdateweather.com/#organization", "name": "BestDateWeather", "url": "https://bestdateweather.com", "logo": {"@type": "ImageObject", "url": "https://bestdateweather.com/icon-192.png", "width": 192, "height": 192}},
+        "image": {"@type": "ImageObject", "url": _s_asset('og-image.png'), "width": 1200, "height": 630},
+        "author": {"@type": "Person", "@id": _s_site() + '/#gilles', "name": "Gilles", "url": _s_url('fr', 'a-propos.html')},
+        "publisher": {"@type": "Organization", "@id": _s_site() + '/#organization', "name": "BestDateWeather", "url": _s_site(), "logo": {"@type": "ImageObject", "url": _s_asset('icon-192.png'), "width": 192, "height": 192}},
         "datePublished": date_modified_for(slug_fr),
         "dateModified": date_modified_for(slug_fr),
         "inLanguage": C["html_lang"],
@@ -1309,7 +1310,7 @@ def gen_annual(cfg, fn, dest, months, dest_cards, all_dests, similarities, compa
         "name": ds_name, "description": ds_desc,
         "temporalCoverage": "2015/2024",
         "spatialCoverage": {"@type": "Place", "name": nom},
-        "creator": {"@type": "Organization", "name": "BestDateWeather", "url": "https://bestdateweather.com"},
+        "creator": {"@type": "Organization", "name": "BestDateWeather", "url": _s_site()},
         "license": "https://creativecommons.org/licenses/by-nc/4.0/",
         **_inlang,
         "variableMeasured": ["Temperature", "Precipitation", "Sunshine hours", "Wind speed"]
@@ -1377,7 +1378,7 @@ def gen_annual(cfg, fn, dest, months, dest_cards, all_dests, similarities, compa
 <meta property="og:title" content="{og_title}"/>
 <meta property="og:description" content="{desc}"/>
 <meta property="og:url" content="{canonical}"/>
-<meta property="og:image" content="{_photo_url or 'https://bestdateweather.com/og-image.png'}"/>
+<meta property="og:image" content="{_photo_url or _s_asset('og-image.png')}"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
 <script type="application/ld+json">{article_schema}</script>
@@ -2103,9 +2104,9 @@ def gen_monthly(cfg, fn, dest, months, mi, all_dests, similarities, all_climate,
         "@context": "https://schema.org", "@type": "Article",
         "headline": article_headline,
         "description": article_desc,
-        "image": {"@type": "ImageObject", "url": "https://bestdateweather.com/og-image.png", "width": 1200, "height": 630},
-        "author": {"@type": "Person", "@id": "https://bestdateweather.com/#gilles", "name": "Gilles", "url": "https://bestdateweather.com/a-propos.html"},
-        "publisher": {"@type": "Organization", "@id": "https://bestdateweather.com/#organization", "name": "BestDateWeather", "url": "https://bestdateweather.com", "logo": {"@type": "ImageObject", "url": "https://bestdateweather.com/icon-192.png", "width": 192, "height": 192}},
+        "image": {"@type": "ImageObject", "url": _s_asset('og-image.png'), "width": 1200, "height": 630},
+        "author": {"@type": "Person", "@id": _s_site() + '/#gilles', "name": "Gilles", "url": _s_url('fr', 'a-propos.html')},
+        "publisher": {"@type": "Organization", "@id": _s_site() + '/#organization', "name": "BestDateWeather", "url": _s_site(), "logo": {"@type": "ImageObject", "url": _s_asset('icon-192.png'), "width": 192, "height": 192}},
         "datePublished": date_modified_for(slug_fr, str(mi)),
         "dateModified": date_modified_for(slug_fr, str(mi)),
         "inLanguage": C["html_lang"],
@@ -2530,7 +2531,7 @@ def gen_monthly(cfg, fn, dest, months, mi, all_dests, similarities, all_climate,
 <meta property="og:title" content="{og_title}"/>
 <meta property="og:description" content="{desc}"/>
 <meta property="og:url" content="{canonical}"/>
-<meta property="og:image" content="{_m_photo_url or 'https://bestdateweather.com/og-image.png'}"/>
+<meta property="og:image" content="{_m_photo_url or _s_asset('og-image.png')}"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
 <script type="application/ld+json">{article_schema}</script>

@@ -27,10 +27,14 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
+from lib.sites import site_url as _s_site
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 OUT = os.path.join(ROOT, 'data', 'station_normals.json')
-UA = 'Mozilla/5.0 (compatible; BestDateWeather-normals/1.0; +https://bestdateweather.com)'
+UA = f'Mozilla/5.0 (compatible; BestDateWeather-normals/1.0; +{_s_site()})'
 MAX_KM = 120
 MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 

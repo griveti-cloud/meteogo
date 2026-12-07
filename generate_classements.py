@@ -8,6 +8,7 @@ import csv, html, json, re, statistics
 from pathlib import Path
 from lib.common import footer_ranking_html, shared_nav_html
 from lib.sites import apply_to_locale
+from lib.sites import site_url as _s_site, url as _s_url, asset_url as _s_asset, base_url as _s_base, origin as _s_origin, home_url as _s_home, site_host as _s_host, origin_regex as _s_origin_re
 from lib.regions import reg as _reg, NON_EUROPE_SLUGS, REGION_LABELS, MACARONESIA_SLUGS
 from lib.page_config import strip_html_from_internal_links as _strip_links
 def _ch(u):
@@ -832,16 +833,17 @@ def make_jsonld(entries, n, title, lang):
             nom = d['nom_fr']
         slug = entry['slug']
         if lang == 'fr':
-            url = f'https://bestdateweather.com/meilleure-periode-{slug}.html'
+            url = _s_url('fr', f'meilleure-periode-{slug}.html')
         elif lang == 'es':
             slug_es = d.get('slug_es', slug)
-            url = f'https://bestdateweather.com/es/mejor-epoca-{slug_es}.html'
+            url = _s_url('es', f'mejor-epoca-{slug_es}.html')
         elif lang == 'de':
             slug_de = d.get('slug_de', d.get('slug_en', slug))
-            url = f'https://bestdateweather.com/de/beste-reisezeit-{slug_de}.html'
+            url = _s_url('de', f'beste-reisezeit-{slug_de}.html')
         else:
             slug_en = d.get('slug_en', slug)
-            url = f'https://bestdateweather.com/best-time-to-visit-{slug_en}.html'
+            # À vérifier : adresse anglaise sans dossier /en/, reprise telle quelle
+            url = _s_site() + f'/best-time-to-visit-{slug_en}.html'
         items.append({"@type":"ListItem","position":i,"name":nom,"url":url})
     return json.dumps({
         "@context":"https://schema.org","@type":"ItemList",
@@ -915,7 +917,7 @@ def make_page(*, title, description, h1, hero_sub, stats_html, insights_html,
 <script type="application/ld+json">{jsonld_str}</script>
 <meta property="og:title" content="{e(title)}"/>
 <meta property="og:description" content="{e(description)}"/>
-<meta property="og:image" content="https://bestdateweather.com/og-image.png"/>
+<meta property="og:image" content="{_s_asset('og-image.png')}"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
 <meta name="twitter:card" content="summary_large_image"/>
@@ -991,14 +993,13 @@ def _sections(sections_cfg, ctx, tables):
 
 
 def _cl_layout(pc, lang):
-    BASE = 'https://bestdateweather.com'
     fr_file, en_file, es_file = pc['fr_file'], pc['en_file'], pc['es_file']
     # de_file is always stored in the DE locale — load it from there
     _page_key = next((k for k, v in load_locale('de').get('classement_pages', {}).items()
                       if v.get('en_file') == en_file), None)
     de_file = load_locale('de')['classement_pages'][_page_key]['de_file'] if _page_key else pc.get('de_file', en_file)
     if lang == 'fr':
-        canonical = f'{BASE}/{_ch(fr_file)}'
+        canonical = _s_url('fr', _ch(fr_file))
         footer = footer_ranking_html('fr', [
             {'url': f'en/{en_file}',  'flag': 'flags/gb.png',    'label': 'English'},
             {'url': f'us/{en_file}',  'flag': 'flags/us.png',    'label': 'English (US)'},
@@ -1007,7 +1008,7 @@ def _cl_layout(pc, lang):
         ])
         outfile = ROOT / fr_file
     elif lang == 'en-us':
-        canonical = f'{BASE}/us/{_ch(en_file)}'
+        canonical = _s_url('en-us', _ch(en_file))
         footer = footer_ranking_html('en', [
             {'url': f'../{fr_file}',    'flag': '../flags/fr.png', 'label': 'Français'},
             {'url': f'../en/{en_file}', 'flag': '../flags/gb.png', 'label': 'English'},
@@ -1016,7 +1017,7 @@ def _cl_layout(pc, lang):
         ])
         outfile = ROOT / 'us' / en_file
     elif lang == 'en':
-        canonical = f'{BASE}/en/{_ch(en_file)}'
+        canonical = _s_url('en', _ch(en_file))
         footer = footer_ranking_html('en', [
             {'url': f'../{fr_file}',    'flag': '../flags/fr.png', 'label': 'Français'},
             {'url': f'../us/{en_file}', 'flag': '../flags/us.png', 'label': 'English (US)'},
@@ -1025,7 +1026,7 @@ def _cl_layout(pc, lang):
         ])
         outfile = ROOT / 'en' / en_file
     elif lang == 'de':
-        canonical = f'{BASE}/de/{_ch(de_file)}'
+        canonical = _s_url('de', _ch(de_file))
         footer = footer_ranking_html('de', [
             {'url': f'../{fr_file}',    'flag': '../flags/fr.png', 'label': 'Français'},
             {'url': f'../en/{en_file}', 'flag': '../flags/gb.png', 'label': 'English'},
@@ -1034,7 +1035,7 @@ def _cl_layout(pc, lang):
         ])
         outfile = ROOT / 'de' / de_file
     else:  # es
-        canonical = f'{BASE}/es/{_ch(es_file)}'
+        canonical = _s_url('es', _ch(es_file))
         footer = footer_ranking_html('es', [
             {'url': f'../{fr_file}',    'flag': '../flags/fr.png', 'label': 'Français'},
             {'url': f'../en/{en_file}', 'flag': '../flags/gb.png', 'label': 'English'},
@@ -1070,11 +1071,11 @@ def _cl_render(pc, lang, ctx, tables, jsonld_data, jsonld_n, print_suffix='', ph
         jsonld_str=jsonld, related_html=related, meth_html=meth,
         extra_sections_html=extra_sections_html,
         footer_html=footer, lang=lang, canonical=canonical,
-        hreflang_fr=f'https://bestdateweather.com/{fr_file}',
-        hreflang_en=f'https://bestdateweather.com/en/{en_file}',
-        hreflang_es=f'https://bestdateweather.com/es/{es_file}',
-        hreflang_de=f'https://bestdateweather.com/de/{de_file}',
-        hreflang_us=f'https://bestdateweather.com/us/{en_file}',
+        hreflang_fr=_s_url('fr', fr_file),
+        hreflang_en=_s_url('en', en_file),
+        hreflang_es=_s_url('es', es_file),
+        hreflang_de=_s_url('de', de_file),
+        hreflang_us=_s_url('en-us', en_file),
         asset_prefix=pfx,
     )
     outfile.write_text(_strip_links(page), encoding='utf-8')

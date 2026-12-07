@@ -21,6 +21,7 @@ import json
 import os
 import re
 from html import escape as h
+from lib.sites import site_host as _s_host
 
 from lib.common import c_to_f
 from lib.indexation import is_indexable_url as _is_indexable_url
@@ -195,7 +196,7 @@ def render_v6_footer(slug_fr: str, lang: str = 'fr',
 
     return f'''<footer class="bdw-footer">
   <div class="container">
-    <p class="bdw-footer-brand">bestdateweather.com</p>
+    <p class="bdw-footer-brand">{_s_host()}</p>
     <p><a href="https://open-meteo.com/" rel="noopener">{h(L['data_link'])}</a> · <span class="bdw-footer-sub">{h(L['data_sources'])}</span></p>
     <p class="bdw-footer-links"><a href="{m_url}">{h(L['methodology'])}</a> · <a href="{a_url}">{h(L['about'])}</a> · <a href="{faq_url}">{h(L['faq'])}</a> · <a href="{app_url}">{h(L['app'])}</a> · <a href="{w_url}">{h(L['widgets'])}</a></p>
     <p class="bdw-footer-langs">{lang_html}</p>

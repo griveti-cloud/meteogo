@@ -16,9 +16,13 @@ import glob
 import os
 import sys
 from datetime import date
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
+from lib.sites import site_url as _s_site, url as _s_url, asset_url as _s_asset, base_url as _s_base, origin as _s_origin, home_url as _s_home, site_host as _s_host, origin_regex as _s_origin_re
 
 DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASE_URL = 'https://bestdateweather.com'
+BASE_URL = _s_site()
 TODAY = date.today().isoformat()
 
 # ── Pages statiques avec leur mapping FR↔EN ──────────────────────────────
@@ -474,23 +478,23 @@ if __name__ == '__main__':
         index_xml = f'''<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
-    <loc>https://bestdateweather.com/sitemap-fr.xml</loc>
+    <loc>{BASE_URL}/sitemap-fr.xml</loc>
     <lastmod>{TODAY}</lastmod>
   </sitemap>
   <sitemap>
-    <loc>https://bestdateweather.com/sitemap-en.xml</loc>
+    <loc>{BASE_URL}/sitemap-en.xml</loc>
     <lastmod>{TODAY}</lastmod>
   </sitemap>
   <sitemap>
-    <loc>https://bestdateweather.com/sitemap-es.xml</loc>
+    <loc>{BASE_URL}/sitemap-es.xml</loc>
     <lastmod>{TODAY}</lastmod>
   </sitemap>
   <sitemap>
-    <loc>https://bestdateweather.com/sitemap-us.xml</loc>
+    <loc>{BASE_URL}/sitemap-us.xml</loc>
     <lastmod>{TODAY}</lastmod>
   </sitemap>
   <sitemap>
-    <loc>https://bestdateweather.com/sitemap-de.xml</loc>
+    <loc>{BASE_URL}/sitemap-de.xml</loc>
     <lastmod>{TODAY}</lastmod>
   </sitemap>
 </sitemapindex>'''

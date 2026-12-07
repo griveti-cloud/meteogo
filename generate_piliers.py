@@ -16,6 +16,7 @@ from scoring import compute_ski_score, compute_hiking_score, profile_score
 
 sys.path.insert(0, str(Path(__file__).parent))
 from lib.page_config import load_locale
+from lib.sites import site_url as _s_site, url as _s_url, asset_url as _s_asset, base_url as _s_base, origin as _s_origin, home_url as _s_home, site_host as _s_host, origin_regex as _s_origin_re
 from generate_classements import COUNTRY_SLUGS, NON_EUROPE_SLUGS, dedup_country, compute_nomad
 
 ROOT = Path(__file__).parent
@@ -668,9 +669,7 @@ def generate_page(mi, lang, dests, climate, country_info=None):
     else:
         filepath = ROOT / src_sub / filename
     _canon_file = filename[:-5] if filename.endswith('.html') else filename
-    canonical = (f'https://bestdateweather.com/{_canon_file}'
-                 if src_sub == '' else
-                 f'https://bestdateweather.com/{src_sub}/{_canon_file}')
+    canonical = _s_url(lang, _canon_file)
 
     # Build cross-lang link list for all other langs
     # PILIER_LANGS is module-level, derived from locales/ at import time
@@ -699,9 +698,7 @@ def generate_page(mi, lang, dests, climate, country_info=None):
             'url':   _cross_url(dst_lang),
             'flag':  f'{loc["meta"]["asset_prefix"]}{dst_loc["meta"]["flag"]}',
             'label': dst_loc['meta']['lang_label'],
-            'abs':   (f'https://bestdateweather.com/{dst_loc["pilier"]["pillar_prefix"]}{dst_loc["month_url"][mi]}.html'
-                      if dst_loc['meta']['subdir'] == '' else
-                      f'https://bestdateweather.com/{dst_loc["meta"]["subdir"]}/{dst_loc["pilier"]["pillar_prefix"]}{dst_loc["month_url"][mi]}.html'),
+            'abs':   _s_url(dst_lang, f'{dst_loc["pilier"]["pillar_prefix"]}{dst_loc["month_url"][mi]}.html'),
         })
 
     # Build hreflang data from cross_links + self
@@ -1391,9 +1388,7 @@ def generate_annual_page(lang, dests, climate, country_info=None):
     filename = pil.get('all_year_url', 'meilleures-destinations-meteo.html')
     filepath = ROOT / filename if src_sub == '' else ROOT / src_sub / filename
     _canon_file = filename[:-5] if filename.endswith('.html') else filename
-    canonical = (f'https://bestdateweather.com/{_canon_file}'
-                 if src_sub == '' else
-                 f'https://bestdateweather.com/{src_sub}/{_canon_file}')
+    canonical = _s_url(lang, _canon_file)
 
     # Slug/name/pays via module-level helpers
     annual_href_tpl = gen['annual_href_tpl']
@@ -1681,9 +1676,7 @@ def generate_annual_page(lang, dests, climate, country_info=None):
         hl_loc  = load_locale(hl_lang)
         hl_sub  = hl_loc['meta']['subdir']
         hl_file = hl_loc['pilier'].get('all_year_url', filename)
-        hl_url  = (f'https://bestdateweather.com/{hl_file}'
-                   if hl_sub == '' else
-                   f'https://bestdateweather.com/{hl_sub}/{hl_file}')
+        hl_url  = _s_url(hl_lang, hl_file)
         hl_code = hl_loc['meta'].get('hreflang', hl_lang)
         hreflang_tags += f'<link rel="alternate" hreflang="{hl_code}" href="{hl_url}">\n'
 

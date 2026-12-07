@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT))
 
 from generate_piliers import load_destinations, load_climate, load_country_info, PILIER_LANGS, FONTS  # noqa: E402
 from lib.page_config import load_locale, strip_html_from_internal_links as strip_links  # noqa: E402
+from lib.sites import site_url as _s_site, url as _s_url, asset_url as _s_asset, base_url as _s_base, origin as _s_origin, home_url as _s_home, site_host as _s_host, origin_regex as _s_origin_re  # noqa: E402
 from lib.common import footer_ranking_html, shared_nav_html  # noqa: E402
 from lib import date_engine as E  # noqa: E402
 from lib.engine_render import render_main, client_config, CSS, R, fmt, esc  # noqa: E402
@@ -157,7 +158,7 @@ def urls(lang, loc, mi):
     sub = loc['meta']['subdir']
     base = f"{loc['pilier']['pillar_prefix']}{loc['month_url'][mi]}"
     rel = f'/{base}' if not sub else f'/{sub}/{base}'
-    return rel, f'https://bestdateweather.com{rel}', (ROOT / f'{base}.html' if not sub else ROOT / sub / f'{base}.html')
+    return rel, _s_url(lang, base), (ROOT / f'{base}.html' if not sub else ROOT / sub / f'{base}.html')
 
 
 def hreflang_tags(mi):
@@ -260,7 +261,7 @@ def generate(mi, lang, ds):
     else:
         title, dh = fmt(X['title_m'], m=m_title, y=y), ''
     desc = fmt(X['desc'], n=view['n_uc'], m=m_name, y=y, h=dh, top=top['d']['n'][r.ni], s=r.f1(top['score']), t=r.t0(top['tmax']))
-    canon_prefix = 'https://bestdateweather.com'
+    canon_prefix = _s_origin(lang)
     itemlist = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': title, 'numberOfItems': min(25, len(view['rows'])),
                 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': x['d']['n'][r.ni], 'url': canon_prefix + r.href(x)}
                                     for i, x in enumerate(view['rows'][:25])]}
@@ -381,11 +382,11 @@ ANNUAL_TEXTS['de'] = _EL.ANNUAL_TEXTS_DE
 ANNUAL_TEXTS['en-us'] = _EL.us_annual_texts(ANNUAL_TEXTS['en'])
 
 
-def annual_urls(loc):
+def annual_urls(loc, lang):
     sub = loc['meta']['subdir']
     base = loc['pilier']['all_year_url'].replace('.html', '')
     rel = f'/{base}' if not sub else f'/{sub}/{base}'
-    return rel, f'https://bestdateweather.com{rel}', (ROOT / f'{base}.html' if not sub else ROOT / sub / f'{base}.html')
+    return rel, _s_url(lang, base), (ROOT / f'{base}.html' if not sub else ROOT / sub / f'{base}.html')
 
 
 def generate_annual(lang, ds):
@@ -398,7 +399,7 @@ def generate_annual(lang, ds):
     r = AE.RA(lang, annual_tpl)
     st = AE.default_state()
     view = AE.compute_view(ds, st, lang)
-    rel, canonical, path = annual_urls(loc)
+    rel, canonical, path = annual_urls(loc, lang)
     month_links = [urls(lang, loc, i)[0] for i in range(12)]
     nomads = site_url(loc, NOMADS[lang] + '.html')
     world = site_url(loc, pil['world_ranking_url'])
@@ -406,13 +407,13 @@ def generate_annual(lang, ds):
     main = AE.render_main(view, st, lang, annual_tpl, month_links, others, X, rel)
     hl = {}
     for l2 in PILIER_LANGS:
-        hl[l2] = annual_urls(load_locale(l2))[1]
+        hl[l2] = annual_urls(load_locale(l2), l2)[1]
     hl_tags = '\n'.join([f'<link rel="alternate" hreflang="{k}" href="{v}"/>' for k, v in sorted(hl.items())]
                          + ([f'<link rel="alternate" hreflang="x-default" href="{hl["en"]}"/>'] if 'en' in hl else []))
     top = view['rows'][0]
     title = X['title']
     desc = fmt(X['desc'], n=view['n_uc'], top=top['d']['n'][r.ni], s=r.f1(top['score']), g=top['good'])
-    pre_url = 'https://bestdateweather.com'
+    pre_url = _s_origin(lang)
     itemlist = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': title, 'numberOfItems': min(25, len(view['rows'])),
                 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': x['d']['n'][r.ni], 'url': pre_url + r.href(x)} for i, x in enumerate(view['rows'][:25])]}
     crumb = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
@@ -430,7 +431,7 @@ def generate_annual(lang, ds):
         if l2 == lang:
             continue
         loc2 = load_locale(l2)
-        cross.append({'url': annual_urls(loc2)[0], 'flag': f'/{loc2["meta"]["flag"]}', 'label': loc2['meta']['lang_label']})
+        cross.append({'url': annual_urls(loc2, l2)[0], 'flag': f'/{loc2["meta"]["flag"]}', 'label': loc2['meta']['lang_label']})
     nav = shared_nav_html(gen['home_url'], gen['try_app_label'], gen['share_label'], map_href=pil.get('map_href', ''), map_label=pil.get('map_nav_label', ''))
     keep = {k: L[k] for k in ('months', 'ms', 'uc', 'uc_t', 'regions', 'secu', 'budget', 'deps', 'nf')}
     cfg = json.dumps({'lang': lang, 'state': st, 'data': DATA_URL, 'annual': annual_tpl, 'page': E.PAGE, 'i18n': keep,

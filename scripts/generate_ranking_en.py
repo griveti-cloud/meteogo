@@ -10,6 +10,10 @@ import csv
 import re
 import os
 from pathlib import Path
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
+from lib.sites import site_url as _s_site, url as _s_url, asset_url as _s_asset, base_url as _s_base, origin as _s_origin, home_url as _s_home, site_host as _s_host, origin_regex as _s_origin_re
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -233,8 +237,8 @@ def convert_links(html, slug_map):
 
 def swap_hreflang(html, fr_file, en_file):
     """Swap canonical and hreflang so EN page points to itself as canonical."""
-    fr_url = f'https://bestdateweather.com/{fr_file}'
-    en_url = f'https://bestdateweather.com/{en_file}'
+    fr_url = _s_site() + f'/{fr_file}'
+    en_url = _s_site() + f'/{en_file}'
 
     # Canonical → EN
     html = html.replace(f'<link rel="canonical" href="{fr_url}"/>',
@@ -248,8 +252,7 @@ def fix_asset_paths(html):
     """Adjust paths for en/ subdirectory."""
     html = html.replace('src="flags/', 'src="../flags/')
     html = html.replace('href="og-image.png"', 'href="../og-image.png"')
-    html = html.replace('"https://bestdateweather.com/og-image.png"',
-                        '"https://bestdateweather.com/og-image.png"')  # absolute OK
+    # L'image de partage absolue (og-image.png) reste valable telle quelle.
     return html
 
 
@@ -329,8 +332,8 @@ def process_file(fr_file, en_file, slug_map, name_map):
 
     # 8. Fix schema.org URLs
     html = re.sub(
-        r'"url":\s*"https://bestdateweather\.com/meilleure-periode-([^"]+)\.html"',
-        lambda m: f'"url": "https://bestdateweather.com/en/best-time-to-visit-{slug_map.get(m.group(1), m.group(1))}.html"',
+        r'"url":\s*"' + re.escape(_s_url('fr')) + r'meilleure-periode-([^"]+)\.html"',
+        lambda m: '"url": "' + _s_url('en', f'best-time-to-visit-{slug_map.get(m.group(1), m.group(1))}.html') + '"',
         html
     )
 

@@ -6,6 +6,7 @@ Lance après chaque modification de scoring, emoji ou logique d'affichage.
 Usage : python3 check_deploy.py
 """
 import csv, json, re, sys, os, importlib
+from lib.sites import url as _s_url, origin_regex as _s_origin_re
 sys.path.insert(0, os.path.dirname(__file__))
 
 ERRORS = []
@@ -370,12 +371,12 @@ if v5_regressions == 0:
 # ── 11. CANONICAL sans .html + cohérent (anti-redirect canonical) ────────────
 print("\n11. Canonical sans .html (anti 'canonical → redirect')")
 CANON_SAMPLE = [
-    ('meilleure-periode-paris.html', 'https://bestdateweather.com/meilleure-periode-paris'),
-    ('paris-meteo-juillet.html', 'https://bestdateweather.com/paris-meteo-juillet'),
-    ('ou-partir-en-mai.html', 'https://bestdateweather.com/ou-partir-en-mai'),
-    ('a-propos.html', 'https://bestdateweather.com/a-propos'),
-    ('en/app.html', 'https://bestdateweather.com/en/app'),
-    ('us/app.html', 'https://bestdateweather.com/us/app'),
+    ('meilleure-periode-paris.html', _s_url('fr', 'meilleure-periode-paris')),
+    ('paris-meteo-juillet.html', _s_url('fr', 'paris-meteo-juillet')),
+    ('ou-partir-en-mai.html', _s_url('fr', 'ou-partir-en-mai')),
+    ('a-propos.html', _s_url('fr', 'a-propos')),
+    ('en/app.html', _s_url('en', 'app')),
+    ('us/app.html', _s_url('en-us', 'app')),
 ]
 canon_issues = 0
 for page, expected in CANON_SAMPLE:
@@ -435,7 +436,7 @@ try:
     _locs = set()
     for sm in sitemap_files:
         for u in re.findall(r'<loc>([^<]+)</loc>', open(sm, encoding='utf-8').read()):
-            _locs.add(re.sub(r'^https://bestdateweather\.com/?', '', u).rstrip('/'))
+            _locs.add(_s_origin_re().sub('', u).rstrip('/'))
     _missing = _idx - _locs
     _extra = _locs - _idx
     if _missing or _extra:

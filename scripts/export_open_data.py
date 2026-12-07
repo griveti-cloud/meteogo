@@ -16,6 +16,10 @@ import csv
 import json
 import os
 import sys
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
+from lib.sites import site_url as _s_site, url as _s_url, site_host as _s_host, CONTACT_EMAIL
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 EXCLUS = {'reunion': 'La Réunion (point de référence à 1 615 m, au centre de l\'île)',
@@ -44,7 +48,7 @@ def main(out_dir):
             w.writerow([d['nom_fr'], d['pays'], d['lat'], d['lon'], d.get('precision', ''), r['mois_num'], r['mois'],
                         r['tmax'], r['tmin'], r['rain_pct'], r.get('rain_source', ''), r['precip_mm'], r['sun_h'],
                         r.get('sun_source', ''), r.get('sea_temp', ''), r['score'],
-                        f'https://bestdateweather.com/meilleure-periode-{s}'])
+                        _s_url('fr', f'meilleure-periode-{s}')])
     readme = f"""# Climat de voyage : 12 mois pour {len(n_dest)} destinations (BestDateWeather)
 
 Normales climatiques mensuelles et score de voyage sur 10, par destination.
@@ -81,7 +85,7 @@ Séparateur : virgule. Décimales : point. Valeur absente : champ vide.
   (`calibrated`). Jours de pluie : modèle ajusté sur 318 stations, erreur
   moyenne 5,7 points contre 12,8 pour ERA5 brut (validation croisée par ville).
 - Score : combinaison pondérée température, pluie, ensoleillement ; méthode
-  décrite sur https://bestdateweather.com/methodologie
+  décrite sur {_s_url('fr', 'methodologie')}
 - Dernière mise à jour des données : {dv.get('donnees_mises_a_jour')}.
 
 ## Limites connues
@@ -94,12 +98,12 @@ Séparateur : virgule. Décimales : point. Valeur absente : champ vide.
 
 ## Licence
 CC BY 4.0. Réutilisation libre, y compris commerciale, à condition de citer :
-« Source : BestDateWeather (bestdateweather.com), d'après ERA5 / Copernicus et Open-Meteo »
-avec un lien vers https://bestdateweather.com
+« Source : BestDateWeather ({_s_host()}), d'après ERA5 / Copernicus et Open-Meteo »
+avec un lien vers {_s_site()}
 
 Page du jeu de données : https://www.data.gouv.fr/datasets/climat-de-voyage-normales-mensuelles-et-score-pour-730-destinations-dans-le-monde
 
-Contact : contact@bestdateweather.com
+Contact : {CONTACT_EMAIL}
 """
     open(os.path.join(out_dir, 'LISEZMOI.md'), 'w', encoding='utf-8').write(readme)
     print(f'{out} : {len(n_dest)} destinations')

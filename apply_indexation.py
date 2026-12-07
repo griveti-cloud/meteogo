@@ -22,11 +22,12 @@ import re
 import sys
 
 from lib.indexation import indexable_paths, served_path
+from lib.sites import site_url, origin_regex
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SKIP_DIRS = {'.git', 'node_modules', 'templates', 'vendor', 'data', 'widget',
              '.wrangler', 'scripts', 'tests', 'docs', '.github', 'netlify', 'functions'}
-BASE_RE = re.compile(r'^https?://(?:www\.)?bestdateweather\.com/?')
+BASE_RE = origin_regex()
 ROBOTS_RE = re.compile(r'<meta\s+name=["\']robots["\'][^>]*>\s*', re.I)
 HREFLANG_RE = re.compile(r'[ \t]*<link\b[^>]*\bhreflang=["\']([^"\']+)["\'][^>]*>[ \t]*\n?', re.I)
 HREF_RE = re.compile(r'\bhref=["\']([^"\']+)["\']', re.I)
@@ -85,7 +86,7 @@ def process(html: str, path: str, indexable: set) -> str:
             else:
                 # URL canonique sans .html (sinon « Page avec redirection »)
                 t = keep_map[m.start()]
-                canon = f'https://bestdateweather.com/{t}' if t else 'https://bestdateweather.com/'
+                canon = f'{site_url()}/{t}' if t else f'{site_url()}/'
                 tag = HREF_RE.sub(f'href="{canon}"', m.group(0), count=1)
                 head = head[:m.start()] + tag + head[m.end():]
     return head + rest

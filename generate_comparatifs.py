@@ -14,6 +14,7 @@ from datetime import date
 
 sys.path.insert(0, str(Path(__file__).parent))
 from lib.page_config import load_locale
+from lib.sites import site_url as _s_site, url as _s_url, asset_url as _s_asset, base_url as _s_base, origin as _s_origin, home_url as _s_home, site_host as _s_host, origin_regex as _s_origin_re
 from lib.common import footer_ranking_html
 from lib.page_config import strip_html_from_internal_links as _strip_links
 
@@ -372,11 +373,11 @@ def generate_comparison(slug_a, slug_b, dests, climate, generated_files):
         alt_de_filename = load_locale('de')['comp']['file_tpl'].format(a=slug_de_a, b=slug_de_b)
         # URL publiques sans .html (le .html redirige en 301) : canonique,
         # hreflang et sitemap doivent désigner exactement la même adresse
-        hreflang_fr = f"https://bestdateweather.com/{alt_fr_filename.removesuffix('.html')}"
-        hreflang_en = f"https://bestdateweather.com/en/{alt_en_filename.removesuffix('.html')}"
-        hreflang_us = f"https://bestdateweather.com/us/{alt_us_filename.removesuffix('.html')}"
-        hreflang_es = f"https://bestdateweather.com/es/{alt_es_filename.removesuffix('.html')}"
-        hreflang_de = f"https://bestdateweather.com/de/{alt_de_filename.removesuffix('.html')}"
+        hreflang_fr = _s_url('fr', alt_fr_filename.removesuffix('.html'))
+        hreflang_en = _s_url('en', alt_en_filename.removesuffix('.html'))
+        hreflang_us = _s_url('en-us', alt_us_filename.removesuffix('.html'))
+        hreflang_es = _s_url('es', alt_es_filename.removesuffix('.html'))
+        hreflang_de = _s_url('de', alt_de_filename.removesuffix('.html'))
         if is_fr:
             filepath = ROOT / filename
             canonical = hreflang_fr

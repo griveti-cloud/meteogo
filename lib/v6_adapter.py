@@ -12,6 +12,7 @@ Ce module ne touche pas à V5 et n'est appelé que si le flag --v6 est passé.
 from __future__ import annotations
 import json
 import os
+from lib.sites import site_url as _s_site, url as _s_url, asset_url as _s_asset, base_url as _s_base, origin as _s_origin, home_url as _s_home, site_host as _s_host, origin_regex as _s_origin_re
 
 from lib.v6 import render_v6_full_page
 
@@ -1023,7 +1024,7 @@ def gen_annual_v6(cfg: dict, fn, dest: dict, months: list,
     )
 
     # 4. og:image (si pas de photo Unsplash, fallback sur og-image.png)
-    page_data['og_image_url'] = photo_url or 'https://bestdateweather.com/og-image.png'
+    page_data['og_image_url'] = photo_url or _s_asset('og-image.png')
 
     # 5. Related destinations (cross-links interne SEO)
     page_data['related'] = _build_related_v6(cfg, dest, similarities, all_dests)
@@ -1256,7 +1257,7 @@ def _build_json_ld_blocks(cfg: dict, dest: dict, slug: str, nom: str,
         'description': page_desc,
         'image': {
             '@type': 'ImageObject',
-            'url': 'https://bestdateweather.com/og-image.png',
+            'url': _s_asset('og-image.png'),
             'width': 1200, 'height': 630,
         },
         # Auteur : Gilles seulement s'il a réellement écrit un avis pour cette
@@ -1264,23 +1265,23 @@ def _build_json_ld_blocks(cfg: dict, dest: dict, slug: str, nom: str,
         # publié par l'organisation, et on le dit tel quel.
         'author': ({
             '@type': 'Person',
-            '@id': 'https://bestdateweather.com/#gilles',
+            '@id': _s_site() + '/#gilles',
             'name': 'Gilles',
-            'url': 'https://bestdateweather.com/a-propos',
+            'url': _s_url('fr', 'a-propos'),
         } if avis_reel_html(slug_fr, cfg['lang']) else {
             '@type': 'Organization',
-            '@id': 'https://bestdateweather.com/#organization',
+            '@id': _s_site() + '/#organization',
             'name': 'BestDateWeather',
-            'url': 'https://bestdateweather.com',
+            'url': _s_site(),
         }),
         'publisher': {
             '@type': 'Organization',
-            '@id': 'https://bestdateweather.com/#organization',
+            '@id': _s_site() + '/#organization',
             'name': 'BestDateWeather',
-            'url': 'https://bestdateweather.com',
+            'url': _s_site(),
             'logo': {
                 '@type': 'ImageObject',
-                'url': 'https://bestdateweather.com/icon-192.png',
+                'url': _s_asset('icon-192.png'),
                 'width': 192, 'height': 192,
             },
         },
@@ -1297,18 +1298,12 @@ def _build_json_ld_blocks(cfg: dict, dest: dict, slug: str, nom: str,
     blocks = [_json.dumps(article, ensure_ascii=False)]
 
     # BreadcrumbList : Accueil > Destination (signal hiérarchie pour Google)
-    home_url = cfg.get('canonical_prefix', 'https://bestdateweather.com/')
+    home_url = cfg.get('canonical_prefix', _s_base())
     if not home_url.startswith('http'):
-        home_url = 'https://bestdateweather.com/'
+        home_url = _s_base()
     # Racine de langue (FR = /, EN = /en/app, etc. servies en 200)
     lang = cfg['lang']
-    home_map = {
-        'fr': 'https://bestdateweather.com/',
-        'en': 'https://bestdateweather.com/en/app',
-        'en-us': 'https://bestdateweather.com/us/app',
-        'es': 'https://bestdateweather.com/es/app',
-        'de': 'https://bestdateweather.com/de/app',
-    }
+    home_map = {l: _s_home(l) for l in ('fr', 'en', 'en-us', 'es', 'de')}
     home_lbl = {'fr': 'Accueil', 'en': 'Home', 'en-us': 'Home', 'es': 'Inicio', 'de': 'Startseite'}
     breadcrumb = {
         '@context': 'https://schema.org',
@@ -1316,7 +1311,7 @@ def _build_json_ld_blocks(cfg: dict, dest: dict, slug: str, nom: str,
         'itemListElement': [
             {'@type': 'ListItem', 'position': 1,
              'name': home_lbl.get(lang, 'Home'),
-             'item': home_map.get(lang, 'https://bestdateweather.com/')},
+             'item': home_map.get(lang, _s_base())},
             {'@type': 'ListItem', 'position': 2, 'name': nom, 'item': canonical_url},
         ],
     }
@@ -1753,18 +1748,14 @@ def gen_monthly_v6(cfg, fn, dest, months, mi, all_dests=None,
     monthly_json_ld = [b for b in monthly_json_ld if '"BreadcrumbList"' not in b]
     # BreadcrumbList: Accueil > Destination (annuel) > Mois
     import json as _json_bc
-    home_map = {
-        'fr': 'https://bestdateweather.com/', 'en': 'https://bestdateweather.com/en/app',
-        'en-us': 'https://bestdateweather.com/us/app', 'es': 'https://bestdateweather.com/es/app',
-        'de': 'https://bestdateweather.com/de/app',
-    }
+    home_map = {l: _s_home(l) for l in ('fr', 'en', 'en-us', 'es', 'de')}
     home_lbl = {'fr': 'Accueil', 'en': 'Home', 'en-us': 'Home', 'es': 'Inicio', 'de': 'Startseite'}
     annual_canonical = cfg['canonical_prefix'] + annual_href(cfg, slug)
     breadcrumb = {
         '@context': 'https://schema.org', '@type': 'BreadcrumbList',
         'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': home_lbl.get(lang, 'Home'),
-             'item': home_map.get(lang, 'https://bestdateweather.com/')},
+             'item': home_map.get(lang, _s_base())},
             {'@type': 'ListItem', 'position': 2, 'name': nom, 'item': annual_canonical},
             {'@type': 'ListItem', 'position': 3, 'name': f'{nom} · {mois_loc}', 'item': canonical},
         ],
