@@ -4,7 +4,10 @@
 import csv, json
 from pathlib import Path
 
-SITE_URL = 'https://bestdateweather.com'
+from lib.sites import site_url, site_host
+
+SITE_URL = site_url()
+SITE_HOST = site_host()
 MOIS_ABBR = ['Jan','Fév','Mar','Avr','Mai','Jui','Jul','Aoû','Sep','Oct','Nov','Déc']
 
 def load_data():
@@ -117,7 +120,7 @@ def table_monthly(d, text='#0f172a', sub='#94a3b8', alt='#f8fafc', best='#fff8ec
 
 def footer(d, bg='#f8fafc', sub='#cbd5e1'):
     return (f'<div style="padding:8px 14px;display:flex;align-items:center;justify-content:space-between;background:{bg}">'
-            f'<span style="font-size:9px;color:{sub};font-weight:600">bestdateweather.com</span>'
+            f'<span style="font-size:9px;color:{sub};font-weight:600">{SITE_HOST}</span>'
             f'<a href="{d["fiche"]}" target="_blank" style="background:#f97316;color:white;font-size:10px;font-weight:700;padding:5px 11px;border-radius:7px;text-decoration:none">Guide →</a>'
             f'</div>')
 
@@ -180,7 +183,7 @@ def gen_compact(d):
           f'</div></div>'
           f'<div style="padding:6px 10px 0;display:flex;gap:1px;align-items:flex-end">{b}</div>'
           f'<div style="padding:3px 12px 6px;display:flex;justify-content:space-between;align-items:center">'
-          f'<span style="font-size:8px;color:#475569">bestdateweather.com</span>'
+          f'<span style="font-size:8px;color:#475569">{SITE_HOST}</span>'
           f'<a href="{d["fiche"]}" target="_blank" style="background:#f97316;color:white;font-size:9px;font-weight:700;padding:3px 9px;border-radius:6px;text-decoration:none">Guide →</a>'
           f'</div>')
     return wrap(body,320,'#0f172a','#1e293b')
@@ -258,7 +261,7 @@ def gen_wide(d):
           f'<div style="flex:1;padding:12px 12px 8px;display:flex;flex-direction:column;justify-content:space-between">'
           f'<div style="font-size:9px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.5px">📈 Score mensuel</div>'
           f'<div style="display:flex;gap:2px;align-items:flex-end;height:80px">{b}</div>'
-          f'<div style="font-size:8px;color:#cbd5e1;text-align:right">bestdateweather.com · ERA5</div>'
+          f'<div style="font-size:8px;color:#cbd5e1;text-align:right">{SITE_HOST} · ERA5</div>'
           f'</div></div>')
     return wrap(body,600)
 

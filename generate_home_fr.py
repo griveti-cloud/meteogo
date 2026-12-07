@@ -6,6 +6,9 @@ Génère: index.html (FR uniquement)
 import json, csv, re, os
 from lib.page_config import strip_html_from_internal_links as _strip_links
 from datetime import datetime
+from lib.sites import base_url
+
+HOME_URL_FR = base_url('fr')
 
 # ── Données ──────────────────────────────────────────────────────────────────
 def load_data():
@@ -156,7 +159,7 @@ def build_page(top6, month_name, pfx=''):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BestDateWeather — Quel temps pour votre voyage ?</title>
 <meta name="description" content="Score climatique /10 pour 697 destinations mondiales. Jusqu'à 1 an à l'avance. Basé sur 10 ans de données ERA5.">
-<link rel="canonical" href="https://bestdateweather.com/">
+<link rel="canonical" href="{HOME_URL_FR}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,700;1,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{pfx}css/weather-banner.css?v=5">

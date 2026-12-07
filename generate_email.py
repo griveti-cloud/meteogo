@@ -13,10 +13,13 @@ from datetime import date
 from urllib.request import urlopen, Request
 from urllib.parse import urlencode
 
+from lib.sites import site_url, site_host, CONTACT_EMAIL
+
 # ── Config ───────────────────────────────────────────────────────────────────
 BREVO_API_KEY = os.environ.get('BREVO_API_KEY', '')
-SITE_URL      = 'https://bestdateweather.com'
-FROM_EMAIL    = 'contact@bestdateweather.com'
+SITE_URL      = site_url()
+SITE_HOST     = site_host()
+FROM_EMAIL    = CONTACT_EMAIL
 FROM_NAME     = 'BestDateWeather'
 LIST_ID       = 2  # liste Brevo par défaut
 
@@ -180,7 +183,7 @@ def build_html(month, destinations):
           Vous recevez cet email car vous êtes inscrit à BestDateWeather.
         </p>
         <p style="margin:0;font-size:12px;color:#94a3b8">
-          <a href="{SITE_URL}" style="color:#d97706">bestdateweather.com</a> ·
+          <a href="{SITE_URL}" style="color:#d97706">{SITE_HOST}</a> ·
           <a href="{{{{ unsubscribe }}}}" style="color:#94a3b8">Se désabonner</a>
         </p>
       </td></tr>

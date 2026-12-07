@@ -9,7 +9,13 @@ ne change aucune page générée. La bascule vers MeteoGo se fera en modifiant
 uniquement ce fichier.
 """
 
+import re
+from urllib.parse import urlparse
+
 BRAND_NAME = "BestDateWeather"
+
+# Adresse de contact publique (pages légales, courriel mensuel, données ouvertes)
+CONTACT_EMAIL = "contact@bestdateweather.com"
 
 # Une entrée par langue générée.
 #   html_lang : valeur de l'attribut lang et des liens entre versions linguistiques
@@ -53,6 +59,30 @@ def site_url() -> str:
 def asset_url(path: str) -> str:
     """Adresse complète d'une ressource commune (image de partage, icônes)."""
     return site_url() + "/" + path.lstrip("/")
+
+
+def site_host(lang: str = PRIMARY_LANG) -> str:
+    """Domaine seul, tel qu'affiché aux visiteurs (ex. 'meteogo.fr')."""
+    return urlparse(origin(lang)).netloc
+
+
+def all_hosts() -> list:
+    """Domaines distincts de la table, dans l'ordre des langues."""
+    hosts = []
+    for lang in SITES:
+        h = site_host(lang)
+        if h not in hosts:
+            hosts.append(h)
+    return hosts
+
+
+def origin_regex() -> "re.Pattern":
+    """Motif d'une adresse absolue d'un des domaines de la table, www et http admis.
+
+    Sert à ramener une adresse absolue à son chemin : origin_regex().sub('', u).
+    """
+    hosts = "|".join(re.escape(h) for h in all_hosts())
+    return re.compile(r"^https?://(?:www\.)?(?:" + hosts + r")/?")
 
 
 def apply_to_locale(lang: str, loc: dict) -> dict:

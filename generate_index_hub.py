@@ -1073,6 +1073,7 @@ def inject(filepath, destinations, loc):
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib.page_config import load_locale, SUPPORTED_LANGS
+from lib.sites import base_url, url
 
 
 LANG_CONFIG = {
@@ -1166,24 +1167,24 @@ def generate_from_template(lang, loc):
         return open(path_fr, encoding='utf-8').read() if os.path.exists(path_fr) else ''
 
     # Canonical URL et hreflang propres par langue (sans .html, vers URL canonique servie)
-    BASE = 'https://bestdateweather.com'
     # Canonical = URL réellement servie en 200 par le worker.
     # /en/ etc. redirigent en 307 vers /en/app → canonical doit pointer vers /<lang>/app
+    # Adresses issues de la table centrale lib/sites.py.
     canonical_per_lang = {
-        'fr':    f'{BASE}/',
-        'en':    f'{BASE}/en/app',
-        'en-us': f'{BASE}/us/app',
-        'es':    f'{BASE}/es/app',
-        'de':    f'{BASE}/de/app',
+        'fr':    base_url('fr'),
+        'en':    url('en', 'app'),
+        'en-us': url('en-us', 'app'),
+        'es':    url('es', 'app'),
+        'de':    url('de', 'app'),
     }
-    canonical_url = canonical_per_lang.get(lang, f'{BASE}/')
+    canonical_url = canonical_per_lang.get(lang, base_url('fr'))
     hreflang_tags = '\n'.join([
-        f'<link rel="alternate" hreflang="fr" href="{BASE}/"/>',
-        f'<link rel="alternate" hreflang="en" href="{BASE}/en/app"/>',
-        f'<link rel="alternate" hreflang="en-US" href="{BASE}/us/app"/>',
-        f'<link rel="alternate" hreflang="es" href="{BASE}/es/app"/>',
-        f'<link rel="alternate" hreflang="de" href="{BASE}/de/app"/>',
-        f'<link rel="alternate" hreflang="x-default" href="{BASE}/en/app"/>',
+        f'<link rel="alternate" hreflang="fr" href="{canonical_per_lang["fr"]}"/>',
+        f'<link rel="alternate" hreflang="en" href="{canonical_per_lang["en"]}"/>',
+        f'<link rel="alternate" hreflang="en-US" href="{canonical_per_lang["en-us"]}"/>',
+        f'<link rel="alternate" hreflang="es" href="{canonical_per_lang["es"]}"/>',
+        f'<link rel="alternate" hreflang="de" href="{canonical_per_lang["de"]}"/>',
+        f'<link rel="alternate" hreflang="x-default" href="{canonical_per_lang["en"]}"/>',
     ])
 
     # Passe 1 : substituer les blocs (qui peuvent contenir d'autres placeholders)

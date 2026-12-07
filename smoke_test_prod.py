@@ -17,7 +17,9 @@ import re
 import urllib.request
 import urllib.error
 
-BASE = 'https://bestdateweather.com'
+from lib.sites import site_url
+
+BASE = site_url()
 
 ERRORS = []
 WARNINGS = []

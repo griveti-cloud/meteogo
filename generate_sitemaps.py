@@ -16,8 +16,9 @@ import os
 
 from lib.indexation import indexable_paths, lang_of
 from lib.page_config import DATA_UPDATED, WEEKLY_PUBLISHED, has_weekly
+from lib.sites import site_url
 
-BASE = 'https://bestdateweather.com'
+BASE = site_url()
 GROUPS = {'fr': 'sitemap-pages-fr.xml', 'en': 'sitemap-pages-en.xml', 'intl': 'sitemap-pages-intl.xml'}
 
 

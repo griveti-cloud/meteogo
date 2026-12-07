@@ -4,7 +4,7 @@
 import json
 import csv
 from pathlib import Path
-from lib.sites import apply_to_locale
+from lib.sites import apply_to_locale, url
 from scoring import compute_ski_score, compute_hiking_score, profile_score
 from generate_piliers import load_destinations, load_climate, load_country_info
 from generate_classements import compute_nomad
@@ -151,13 +151,11 @@ def build_hreflang(lang):
     lines = []
     en_url = None
     for l, cfg in LANG_CONFIG.items():
-        base = 'https://bestdateweather.com'
-        fn = public_name(cfg['filename'])
-        path = f"/{cfg['subdir']}/{fn}" if cfg['subdir'] else f"/{fn}"
+        href = url(l, public_name(cfg['filename']))
         hl = 'fr' if l=='fr' else 'en-US' if l=='en-us' else 'en-GB' if l=='en' else l
-        lines.append(f'<link rel="alternate" hreflang="{hl}" href="{base}{path}"/>')
+        lines.append(f'<link rel="alternate" hreflang="{hl}" href="{href}"/>')
         if l == 'en':
-            en_url = f'{base}{path}'
+            en_url = href
     if en_url:
         lines.append(f'<link rel="alternate" hreflang="x-default" href="{en_url}"/>')
     return '\n'.join(lines)
@@ -220,10 +218,7 @@ def generate_map_page(lang, map_data_js, world_json, clabels_json, clabels_by_la
     hub_fn = public_name(cfg['hub'])
     hub_url = (ap or './') if hub_fn == 'index' else f"{ap}{hub_fn}"
     # Canonical
-    canon_base = 'https://bestdateweather.com'
-    canon_fn = public_name(cfg['filename'])
-    canon_path = f"/{cfg['subdir']}/{canon_fn}" if cfg['subdir'] else f"/{canon_fn}"
-    canonical = canon_base + canon_path
+    canonical = url(lang, public_name(cfg['filename']))
     # map-data.js path
     mapdata_src = f"{ap}map-data.js"
 

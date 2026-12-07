@@ -20,8 +20,9 @@ import urllib.request
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 sys.path.insert(0, ROOT)
 from lib.indexation import indexable_paths, served_path  # noqa: E402
+from lib.sites import site_host  # noqa: E402
 
-HOST = 'bestdateweather.com'
+HOST = site_host()
 
 
 def key():
