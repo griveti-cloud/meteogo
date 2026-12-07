@@ -27,6 +27,10 @@ import re
 import subprocess
 import sys
 import urllib.parse
+from pathlib import Path as _Path
+
+sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
+from lib.photos import resolve_photo_url  # noqa: E402
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -112,8 +116,9 @@ def main():
         new_credit = (f'<a href="{c["page_url"]}" target="_blank" rel="noopener nofollow">{new_name}</a> via Wikimedia Commons'
                       if commons else credit_html(new_name, utm(c['user_url'])))
         new_url = c['url'] if commons else new_photo_url(c)
-        old_esc = H.escape(old['photo_url'], quote=False) if old else ''
-        new_esc = H.escape(new_url, quote=False)
+        # Adresse complète dans les pages (photo hébergée sur le site : domaine de lib/sites.py)
+        old_esc = H.escape(resolve_photo_url(old['photo_url']), quote=False) if old else ''
+        new_esc = H.escape(resolve_photo_url(new_url), quote=False)
         owned, hub_files, n_hero, n_cards = set(), set(), 0, 0
         hits = files_with(old_path) if old_path else []
         for l, loc in locs.items():

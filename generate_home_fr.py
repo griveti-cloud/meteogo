@@ -35,7 +35,8 @@ def load_data():
 
     # Photos Unsplash
     photos = {}
-    for p in csv.DictReader(open('data/destination_photos.csv')):
+    from lib.photos import read_photo_rows
+    for p in read_photo_rows():
         url = p.get('photo_url','').strip()
         if url:
             photos[p['slug_fr']] = url

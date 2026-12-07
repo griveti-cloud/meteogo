@@ -889,10 +889,8 @@ def _top_now_cards(destinations, loc, lang, n=13):
             'rain_pct':float(r.get('rain_pct') or 0),
         }
 
-    try:
-        photos = {r['slug_fr']: r for r in _csv.DictReader(open('data/destination_photos.csv'))}
-    except FileNotFoundError:
-        photos = {r['slug_fr']: r for r in _csv.DictReader(open('../data/destination_photos.csv'))}
+    from lib.photos import photo_db as _photo_db
+    photos = _photo_db()
 
     is_fr = (lang == 'fr')
     lang_k = 'en' if lang in ('en-us','en-US') else lang
@@ -1377,12 +1375,11 @@ def build_top_monthly(lang, loc):
         with open(dest_path) as f:
             for row in _csv.DictReader(f):
                 dest_info[row['slug_fr']] = row
+        from lib.photos import read_photo_rows
         photo_db = {}
-        photos_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'destination_photos.csv')
-        with open(photos_path) as f:
-            for row in _csv.DictReader(f):
-                if row.get('photo_url','').strip():
-                    photo_db[row['slug_fr']] = row['photo_url'].strip()
+        for row in read_photo_rows():
+            if row.get('photo_url','').strip():
+                photo_db[row['slug_fr']] = row['photo_url'].strip()
     except Exception as e:
         print(f'  ⚠️  build_top_monthly: {e}')
         return ''
@@ -1527,7 +1524,6 @@ def build_rankings_section(lang, loc):
     # Charger données
     climate_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'climate.csv')
     dest_path    = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'destinations.csv')
-    photos_path  = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'destination_photos.csv')
     try:
         import csv as _c2
         climate_all = {}
@@ -1539,10 +1535,10 @@ def build_rankings_section(lang, loc):
         dest_info = {}
         with open(dest_path) as f:
             for r in _c2.DictReader(f): dest_info[r['slug_fr']] = r
+        from lib.photos import read_photo_rows
         photo_db = {}
-        with open(photos_path) as f:
-            for r in _c2.DictReader(f):
-                if r.get('photo_url','').strip(): photo_db[r['slug_fr']] = r['photo_url'].strip()
+        for r in read_photo_rows():
+            if r.get('photo_url','').strip(): photo_db[r['slug_fr']] = r['photo_url'].strip()
     except Exception as e:
         return ''
 

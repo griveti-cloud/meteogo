@@ -965,7 +965,7 @@
  "darwin": {
   "source": "commons",
   "path": "photos/darwin.jpg",
-  "url": "https://bestdateweather.com/photos/darwin.jpg",
+  "url": "photos/darwin.jpg",
   "user_name": "kenhodge13 (CC BY 2.0)",
   "page_url": "https://commons.wikimedia.org/wiki/File:Darwin%27s_Waterfront_Development_Artificial_Harbour_Beach_and_Picnic_Area_February_2010.jpg",
   "user_url": "",
@@ -980,7 +980,7 @@
  "saint-pierre-et-miquelon": {
   "source": "commons",
   "path": "photos/saint-pierre-et-miquelon.jpg",
-  "url": "https://bestdateweather.com/photos/saint-pierre-et-miquelon.jpg",
+  "url": "photos/saint-pierre-et-miquelon.jpg",
   "user_name": "Quintin Soloviev (CC BY 4.0)",
   "page_url": "https://commons.wikimedia.org/wiki/File:Saint-Pierre,_Saint_Pierre_and_Miquelon,_France.jpg",
   "user_url": "",

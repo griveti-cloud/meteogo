@@ -216,7 +216,8 @@ def load_data(cfg):
     photos = {}
     photos_path = f'{DATA}/destination_photos.csv'
     if os.path.exists(photos_path):
-        for row in csv.DictReader(open(photos_path, encoding='utf-8-sig')):
+        from lib.photos import read_photo_rows
+        for row in read_photo_rows(photos_path):
             _cn = row['photo_credit_name']
             _src = 'Wikimedia Commons' if _cn.endswith(' via Wikimedia Commons') else 'Unsplash'
             photos[row['slug_fr']] = {

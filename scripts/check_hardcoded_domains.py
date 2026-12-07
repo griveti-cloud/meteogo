@@ -24,9 +24,6 @@ EXCEPTIONS = {
     'README.md': 'documentation',
     'ORIGINE.md': 'historique de la copie depuis bestdateweather',
     'meilleure-periode-chamonix-v6.html': 'page témoin des tests, donnée figée',
-    'data/destination_photos.csv': 'deux photos hébergées sur le site, adresse absolue '
-                                   '(à remplacer par une lecture commune des photos)',
-    'data/photo_choices.json': 'mêmes deux photos',
     'wrangler.toml': 'configuration Cloudflare : la route doit nommer le domaine',
 }
 

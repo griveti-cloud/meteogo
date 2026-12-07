@@ -10,6 +10,7 @@ from lib.common import footer_ranking_html, shared_nav_html
 from lib.sites import apply_to_locale, is_active as _s_is_active
 from lib.sites import site_url as _s_site, url as _s_url, asset_url as _s_asset, base_url as _s_base, origin as _s_origin, home_url as _s_home, site_host as _s_host, origin_regex as _s_origin_re
 from lib.regions import reg as _reg, NON_EUROPE_SLUGS, REGION_LABELS, MACARONESIA_SLUGS
+from lib.photos import photo_db as _photo_db
 from lib.page_config import strip_html_from_internal_links as _strip_links
 def _ch(u):
     return u[:-5] if u.endswith('.html') else u
@@ -1092,7 +1093,7 @@ def _cl_render(pc, lang, ctx, tables, jsonld_data, jsonld_n, print_suffix='', ph
 
 def gen_mondial(dests, climate, lang, country_info=None):
     import csv as _csv
-    photo_db = {r['slug_fr']: r for r in _csv.DictReader(open(ROOT / 'data/destination_photos.csv'))}
+    photo_db = _photo_db()
     annual   = dedup_country(compute_annual(climate, dests), dests)
     sunniest = dedup_country(compute_sunniest(climate, dests), dests)
     driest   = dedup_country(compute_driest(climate, dests), dests)
@@ -1117,7 +1118,7 @@ def gen_mondial(dests, climate, lang, country_info=None):
 
 def gen_europe(dests, climate, lang, country_info=None):
     import csv as _csv
-    photo_db = {r['slug_fr']: r for r in _csv.DictReader(open(ROOT / 'data/destination_photos.csv'))}
+    photo_db = _photo_db()
     annual  = dedup_country(compute_annual(climate, dests, europe_only=True), dests)
     summer  = dedup_country(compute_seasonal(climate, dests, [6,7,8], europe_only=True), dests)
     winter  = dedup_country(compute_seasonal(climate, dests, [12,1,2], europe_only=True), dests)
@@ -1140,7 +1141,7 @@ def gen_europe(dests, climate, lang, country_info=None):
 
 def gen_ete(dests, climate, lang, country_info=None):
     import csv as _csv
-    photo_db = {r['slug_fr']: r for r in _csv.DictReader(open(ROOT / 'data/destination_photos.csv'))}
+    photo_db = _photo_db()
     summer  = dedup_country(compute_seasonal(climate, dests, [6,7,8]), dests)
     top1    = summer[0]
     n_dests = len(summer)
@@ -1159,7 +1160,7 @@ def gen_ete(dests, climate, lang, country_info=None):
 
 def gen_hiver(dests, climate, lang, country_info=None):
     import csv as _csv
-    photo_db = {r['slug_fr']: r for r in _csv.DictReader(open(ROOT / 'data/destination_photos.csv'))}
+    photo_db = _photo_db()
     winter  = dedup_country(compute_seasonal(climate, dests, [12,1,2]), dests)
     top1    = winter[0]
     n_dests = len(winter)
@@ -1207,7 +1208,7 @@ def _make_photo_grid(entries, n, lang, photo_db, rank_labels=None):
 
 def gen_nomades(dests, climate, lang, country_info=None):
     import csv as _csv
-    photo_db = {r['slug_fr']: r for r in _csv.DictReader(open(ROOT / 'data/destination_photos.csv'))}
+    photo_db = _photo_db()
     nomad   = dedup_country(compute_nomad(climate, dests, country_info), dests)
     top1    = nomad[0]
     n_dests = len(nomad)
@@ -1227,7 +1228,7 @@ def gen_nomades(dests, climate, lang, country_info=None):
 
 def gen_beach(dests, climate, lang, country_info=None):
     import csv as _csv
-    photo_db = {r['slug_fr']: r for r in _csv.DictReader(open(ROOT / 'data/destination_photos.csv'))}
+    photo_db = _photo_db()
     annual  = dedup_country(compute_beach(climate, dests), dests)
     summer  = dedup_country(compute_beach_seasonal(climate, dests, [6,7,8]), dests)
     winter  = dedup_country(compute_beach_seasonal(climate, dests, [12,1,2]), dests)
@@ -1310,7 +1311,7 @@ def make_table_monthly(entries, n, lang, country_info=None):
 def gen_mensuel(dests, climate, lang, mois_num, country_info=None):
     """Génère la page classement pour le mois courant."""
     import csv as _csv
-    photo_db = {r['slug_fr']: r for r in _csv.DictReader(open(ROOT / 'data/destination_photos.csv'))}
+    photo_db = _photo_db()
     ranked   = dedup_country(compute_monthly_rank(climate, dests, mois_num), dests)
     sunniest = sorted([r for r in ranked if r['sun'] > 0], key=lambda x: -x['sun'])
     driest   = sorted(ranked, key=lambda x: x['rain_avg'])
@@ -1338,7 +1339,7 @@ def gen_mensuel(dests, climate, lang, mois_num, country_info=None):
 
 def gen_caribbean(dests, climate, lang, country_info=None):
     import csv as _csv
-    photo_db = {r['slug_fr']: r for r in _csv.DictReader(open(ROOT / 'data/destination_photos.csv'))}
+    photo_db = _photo_db()
     annual  = dedup_country(compute_annual(climate, dests, caribbean_only=True), dests)
     summer  = dedup_country(compute_seasonal(climate, dests, [12,1,2], caribbean_only=True), dests)  # "été" caribéen = hiver boréal
     winter  = dedup_country(compute_seasonal(climate, dests, [6,7,8], caribbean_only=True), dests)   # saison humide
