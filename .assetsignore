@@ -8,6 +8,7 @@ __pycache__
 *.csv
 data/
 scripts/
+design/
 locales/
 templates/
 lib/
