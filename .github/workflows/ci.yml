@@ -62,18 +62,27 @@ jobs:
           grep -q 'src="js/i18n-fr.min.js' index.html || grep -q 'src="js/i18n-fr.js' index.html || { echo "❌ i18n-fr.js not loaded"; exit 1; }
           echo "✅ index.html OK"
 
-          echo "=== en/app.html ==="
-          grep -q 'lang="en"' en/app.html || { echo "❌ Missing lang=en"; exit 1; }
-          grep -q 'meta name="description"' en/app.html || { echo "❌ Missing meta description"; exit 1; }
-          grep -q 'canonical' en/app.html || { echo "❌ Missing canonical"; exit 1; }
-          grep -q 'hreflang' en/app.html || { echo "❌ Missing hreflang"; exit 1; }
-          echo "✅ en/app.html OK"
+          # MeteoGo : les pages générées (dont en/) ne sont pas versionnées.
+          # en/app.html n'est contrôlée que si elle existe.
+          if [ -f en/app.html ]; then
+            echo "=== en/app.html ==="
+            grep -q 'lang="en"' en/app.html || { echo "❌ Missing lang=en"; exit 1; }
+            grep -q 'meta name="description"' en/app.html || { echo "❌ Missing meta description"; exit 1; }
+            grep -q 'canonical' en/app.html || { echo "❌ Missing canonical"; exit 1; }
+            grep -q 'hreflang' en/app.html || { echo "❌ Missing hreflang"; exit 1; }
+            echo "✅ en/app.html OK"
+          else
+            echo "ℹ️  en/app.html absente (page générée, non versionnée) : contrôle ignoré"
+          fi
 
       - name: Check no inline JS > 1KB in app pages
         run: |
           python3 -c "
-          import re
+          import os, re
           for fname in ['index.html', 'en/app.html']:
+              if not os.path.exists(fname):
+                  print(f'ℹ️  {fname} absente : contrôle ignoré')
+                  continue
               with open(fname) as f:
                   html = f.read()
               blocks = re.findall(r'<script(?! src)[^>]*>(.*?)</script>', html, re.DOTALL)
@@ -226,15 +235,25 @@ jobs:
         # Plan B (octobre 2026) : les sitemaps doivent contenir EXACTEMENT
         # l'ensemble indexable défini par lib/indexation.py, et chaque page
         # doit porter les balises robots/hreflang correspondantes.
+        # MeteoGo : pages et plans du site sont générés, pas versionnés. Ces
+        # contrôles portent sur le résultat de la génération ; sans plan du site
+        # dans le dépôt, ils sont ignorés ici et doivent tourner après la
+        # génération, avant le déploiement.
         run: |
+          if ! ls sitemap-pages-*.xml >/dev/null 2>&1; then
+            echo "ℹ️  Aucun plan du site versionné (fichiers générés) : contrôles de couverture et d'indexation ignorés"
+            exit 0
+          fi
           python3 - <<'PYEOF'
           import re, glob, sys
           from lib.indexation import indexable_paths
+          from lib.sites import origin
           idx = indexable_paths()
           locs = set()
+          base_re = re.compile('^' + re.escape(origin()) + '/?')
           for sm in glob.glob('sitemap-pages-*.xml'):
               for u in re.findall(r'<loc>([^<]+)</loc>', open(sm, encoding='utf-8').read()):
-                  locs.add(re.sub(r'^https://bestdateweather\.com/?', '', u).rstrip('/'))
+                  locs.add(base_re.sub('', u).rstrip('/'))
           missing, extra = idx - locs, locs - idx
           print(f'Indexables : {len(idx)} | dans les sitemaps : {len(locs)}')
           if missing or extra:
