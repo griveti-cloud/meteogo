@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /en/app?
+Disallow: /es/app?
+Disallow: /us/app?
+Disallow: /de/app?
+Disallow: /app?
+Disallow: /*?profile=
+Disallow: /data/
+Disallow: /widget/
+
+Sitemap: https://bestdateweather.com/sitemap-index.xml

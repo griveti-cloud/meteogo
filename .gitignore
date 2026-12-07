@@ -1,0 +1,21 @@
+__pycache__/
+node_modules/
+lighthouse-*.json
+lighthouse-*.html
+bestdateweather/
+
+# Fichiers de progression/log générés par les scripts
+data/*_progress.json
+data/*_log.txt
+data/*.log
+data/*.bak
+data/*_backup*.csv
+
+# Fichiers temporaires
+/tmp/
+*.pyc
+.env
+*.env
+email_preview_*.html
+data/gyg_locations_log.json
+out/

@@ -1,0 +1,5840 @@
+{
+ "Afrique du Sud": {
+  "currency": "ZAR",
+  "currency_name": "Rand sud-africain",
+  "currency_symbol": "R",
+  "drive": "left",
+  "languages": [
+   "Zulu",
+   "Xhosa",
+   "Afrikaans",
+   "Anglais",
+   "Sotho"
+  ],
+  "gpi": 2.095,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 37.1,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "South African rand",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.2
+ },
+ "Albanie": {
+  "currency": "ALL",
+  "currency_name": "Lek albanais",
+  "currency_symbol": "L",
+  "drive": "right",
+  "languages": [
+   "Albanais"
+  ],
+  "gpi": 1.784,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 45.9,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Albanian lek",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.2
+ },
+ "Algérie": {
+  "currency": "DZD",
+  "currency_name": "Dinar algérien",
+  "currency_symbol": "دج",
+  "drive": "right",
+  "languages": [
+   "Arabe",
+   "Berbère"
+  ],
+  "gpi": 1.853,
+  "gpi_year": 2024,
+  "budget_index": 1,
+  "risk_level": 2,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 28.0,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Algerian dinar",
+  "internet_tier": 3,
+  "nomad_visa_bonus": 0.0
+ },
+ "Allemagne": {
+  "currency": "EUR",
+  "currency_name": "Euro",
+  "currency_symbol": "€",
+  "drive": "right",
+  "languages": [
+   "Allemand"
+  ],
+  "gpi": 1.363,
+  "gpi_year": 2024,
+  "budget_index": 4,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 68.7,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Euro",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.4
+ },
+ "Andorre": {
+  "currency": "EUR",
+  "currency_name": "Euro",
+  "currency_symbol": "€",
+  "drive": "right",
+  "languages": [
+   "Catalan"
+  ],
+  "gpi": 1.258,
+  "gpi_year": 2024,
+  "budget_index": 3,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 55.1,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Euro",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.0
+ },
+ "Antigua-et-Barbuda": {
+  "currency": "XCD",
+  "currency_name": "Dollar des Caraïbes orientales",
+  "currency_symbol": "$",
+  "drive": "left",
+  "languages": [
+   "Anglais"
+  ],
+  "gpi": 1.548,
+  "gpi_year": 2024,
+  "budget_index": 3,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "proxy",
+  "budget_numbeo_col": 55,
+  "budget_is_proxy": true,
+  "budget_proxy_basis": "Regional proxy: Caribbean average (Barbados 54)",
+  "budget_year": 2026,
+  "budget_proxy_reason": "Proxy Barbados (similar Caribbean island economy)",
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "East Caribbean dollar",
+  "internet_tier": 3,
+  "nomad_visa_bonus": 0.4
+ },
+ "Arabie Saoudite": {
+  "currency": "SAR",
+  "currency_name": "Riyal saoudien",
+  "currency_symbol": "﷼",
+  "drive": "right",
+  "languages": [
+   "Arabe"
+  ],
+  "gpi": 2.195,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 4,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 44.0,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Saudi riyal",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.2
+ },
+ "Argentine": {
+  "currency": "ARS",
+  "currency_name": "Peso argentin",
+  "currency_symbol": "$",
+  "drive": "right",
+  "languages": [
+   "Espagnol"
+  ],
+  "gpi": 1.867,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 41.3,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Argentine peso",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.2
+ },
+ "Arménie": {
+  "currency": "AMD",
+  "currency_name": "Dram arménien",
+  "currency_symbol": "֏",
+  "drive": "right",
+  "languages": [
+   "Arménien"
+  ],
+  "gpi": 2.186,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 2,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 40.9,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Armenian dram",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.3
+ },
+ "Aruba": {
+  "currency": "AWG",
+  "currency_name": "Florin arubais",
+  "currency_symbol": "ƒ",
+  "drive": "right",
+  "languages": [
+   "Néerlandais",
+   "Papiamento"
+  ],
+  "gpi": 1.5,
+  "gpi_year": 2024,
+  "budget_index": 4,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "proxy",
+  "budget_numbeo_col": 73,
+  "budget_is_proxy": true,
+  "budget_proxy_basis": "Regional proxy: Dutch Caribbean, Netherlands COL as reference",
+  "budget_year": 2026,
+  "budget_proxy_reason": "Proxy Netherlands (Dutch territory)",
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Aruban florin",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.0
+ },
+ "Australie": {
+  "currency": "AUD",
+  "currency_name": "Dollar australien",
+  "currency_symbol": "$",
+  "drive": "left",
+  "languages": [
+   "Anglais"
+  ],
+  "gpi": 1.502,
+  "gpi_year": 2024,
+  "budget_index": 4,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 67.9,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Australian dollar",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.0
+ },
+ "Autriche": {
+  "currency": "EUR",
+  "currency_name": "Euro",
+  "currency_symbol": "€",
+  "drive": "right",
+  "languages": [
+   "Allemand"
+  ],
+  "gpi": 1.259,
+  "gpi_year": 2024,
+  "budget_index": 4,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 71.2,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Euro",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.0
+ },
+ "Azerbaïdjan": {
+  "currency": "AZN",
+  "currency_name": "Manat azerbaïdjanais",
+  "currency_symbol": "₼",
+  "drive": "right",
+  "languages": [
+   "Azerbaïdjanais"
+  ],
+  "gpi": 2.431,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 2,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 30.7,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Azerbaijani manat",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.0
+ },
+ "Bahamas": {
+  "currency": "BSD",
+  "currency_name": "Dollar des Bahamas",
+  "currency_symbol": "$",
+  "drive": "left",
+  "languages": [
+   "Anglais"
+  ],
+  "gpi": 2.161,
+  "gpi_year": 2024,
+  "budget_index": 5,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 98.8,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Bahamian dollar",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.0
+ },
+ "Bahreïn": {
+  "currency": "BHD",
+  "currency_name": "Dinar bahreïni",
+  "currency_symbol": "BD",
+  "drive": "right",
+  "languages": [
+   "Arabe"
+  ],
+  "gpi": 1.893,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 4,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 47.6,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Bahraini dinar",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.4
+ },
+ "Barbade": {
+  "currency": "BBD",
+  "currency_name": "Dollar de la Barbade",
+  "currency_symbol": "$",
+  "drive": "left",
+  "languages": [
+   "Anglais"
+  ],
+  "gpi": 1.714,
+  "gpi_year": 2024,
+  "budget_index": 3,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "proxy",
+  "budget_numbeo_col": 55,
+  "budget_is_proxy": true,
+  "budget_year": 2026,
+  "budget_proxy_reason": "Proxy Trinidad & Tobago (similar Caribbean)",
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Barbadian dollar",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.4
+ },
+ "Belgique": {
+  "currency": "EUR",
+  "currency_name": "Euro",
+  "currency_symbol": "€",
+  "drive": "right",
+  "languages": [
+   "Néerlandais",
+   "Français",
+   "Allemand"
+  ],
+  "gpi": 1.444,
+  "gpi_year": 2024,
+  "budget_index": 4,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 68.6,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Euro",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.0
+ },
+ "Belize": {
+  "currency": "BZD",
+  "currency_name": "Dollar du Belize",
+  "currency_symbol": "$",
+  "drive": "right",
+  "languages": [
+   "Anglais"
+  ],
+  "gpi": 2.374,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 46.9,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Belize dollar",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.0
+ },
+ "Bhoutan": {
+  "currency": "BTN",
+  "currency_name": "Ngultrum bhoutanais",
+  "currency_symbol": "Nu",
+  "drive": "left",
+  "languages": [
+   "Dzongkha"
+  ],
+  "gpi": 1.481,
+  "gpi_year": 2024,
+  "budget_index": 1,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "proxy",
+  "budget_numbeo_col": 23,
+  "budget_is_proxy": true,
+  "budget_proxy_basis": "Regional proxy: South Asia (Nepal 22.6)",
+  "budget_year": 2026,
+  "budget_proxy_reason": "Proxy Nepal (similar Himalayan economy)",
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Bhutanese ngultrum",
+  "internet_tier": 4,
+  "nomad_visa_bonus": 0.0
+ },
+ "Bolivie": {
+  "currency": "BOB",
+  "currency_name": "Boliviano",
+  "currency_symbol": "Bs",
+  "drive": "right",
+  "languages": [
+   "Espagnol",
+   "Quechua",
+   "Aymara"
+  ],
+  "gpi": 2.023,
+  "gpi_year": 2024,
+  "budget_index": 1,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 27.3,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Bolivian boliviano",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.0
+ },
+ "Bosnie-Herzégovine": {
+  "currency": "BAM",
+  "currency_name": "Mark convertible",
+  "currency_symbol": "KM",
+  "drive": "right",
+  "languages": [
+   "Bosnien",
+   "Serbe",
+   "Croate"
+  ],
+  "gpi": 1.685,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 38.7,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Bosnia and Herzegovina convertible mark",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.0
+ },
+ "Botswana": {
+  "currency": "BWP",
+  "currency_name": "Pula botswanais",
+  "currency_symbol": "P",
+  "drive": "left",
+  "languages": [
+   "Anglais",
+   "Setswana"
+  ],
+  "gpi": 1.804,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 32.6,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Botswana pula",
+  "internet_tier": 3,
+  "nomad_visa_bonus": 0.0
+ },
+ "Brésil": {
+  "currency": "BRL",
+  "currency_name": "Real brésilien",
+  "currency_symbol": "R$",
+  "drive": "right",
+  "languages": [
+   "Portugais"
+  ],
+  "gpi": 2.147,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 30.1,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Brazilian real",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.3
+ },
+ "Bulgarie": {
+  "currency": "BGN",
+  "currency_name": "Lev bulgare",
+  "currency_symbol": "лв",
+  "drive": "right",
+  "languages": [
+   "Bulgare"
+  ],
+  "gpi": 1.578,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 41.6,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Bulgarian lev",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.0
+ },
+ "Burkina Faso": {
+  "currency": "XOF",
+  "currency_name": "Franc CFA",
+  "currency_symbol": "CFA",
+  "drive": "right",
+  "languages": [
+   "Français"
+  ],
+  "gpi": 2.952,
+  "gpi_year": 2024,
+  "budget_index": 1,
+  "risk_level": 2,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "proxy",
+  "budget_numbeo_col": 25,
+  "budget_is_proxy": true,
+  "budget_proxy_basis": "Regional proxy: West Africa average",
+  "budget_year": 2026,
+  "budget_proxy_reason": "Regional proxy West Africa average",
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "CFA franc",
+  "internet_tier": 4,
+  "nomad_visa_bonus": 0.0
+ },
+ "Bénin": {
+  "currency": "XOF",
+  "currency_name": "Franc CFA",
+  "currency_symbol": "CFA",
+  "drive": "right",
+  "languages": [
+   "Français"
+  ],
+  "gpi": 2.046,
+  "gpi_year": 2024,
+  "budget_index": 1,
+  "risk_level": 2,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "proxy",
+  "budget_numbeo_col": 25,
+  "budget_is_proxy": true,
+  "budget_proxy_basis": "Regional proxy: West Africa average",
+  "budget_year": 2026,
+  "budget_proxy_reason": "Regional proxy West Africa average",
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "CFA franc",
+  "internet_tier": 3,
+  "nomad_visa_bonus": 0.0
+ },
+ "Cambodge": {
+  "currency": "KHR",
+  "currency_name": "Riel cambodgien",
+  "currency_symbol": "៛",
+  "drive": "right",
+  "languages": [
+   "Khmer"
+  ],
+  "gpi": 1.978,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 2,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 34.8,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Cambodian riel",
+  "internet_tier": 3,
+  "nomad_visa_bonus": 0.0
+ },
+ "Cameroun": {
+  "currency": "XAF",
+  "currency_name": "Franc CFA",
+  "currency_symbol": "CFA",
+  "drive": "right",
+  "languages": [
+   "Français",
+   "Anglais"
+  ],
+  "gpi": 2.458,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 2,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 40.7,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "CFA franc",
+  "internet_tier": 3,
+  "nomad_visa_bonus": 0.0
+ },
+ "Canada": {
+  "currency": "CAD",
+  "currency_name": "Dollar canadien",
+  "currency_symbol": "$",
+  "drive": "right",
+  "languages": [
+   "Anglais",
+   "Français"
+  ],
+  "gpi": 1.384,
+  "gpi_year": 2024,
+  "budget_index": 3,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 63.0,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Canadian dollar",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.0
+ },
+ "Cap-Vert": {
+  "currency": "CVE",
+  "currency_name": "Escudo cap-verdien",
+  "currency_symbol": "$",
+  "drive": "right",
+  "languages": [
+   "Portugais"
+  ],
+  "gpi": 1.685,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 46.3,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Cape Verdean escudo",
+  "internet_tier": 3,
+  "nomad_visa_bonus": 0.4
+ },
+ "Chili": {
+  "currency": "CLP",
+  "currency_name": "Peso chilien",
+  "currency_symbol": "$",
+  "drive": "right",
+  "languages": [
+   "Espagnol"
+  ],
+  "gpi": 1.762,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 39.0,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Chilean peso",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.0
+ },
+ "Chine": {
+  "currency": "CNY",
+  "currency_name": "Yuan renminbi",
+  "currency_symbol": "¥",
+  "drive": "right",
+  "languages": [
+   "Mandarin"
+  ],
+  "gpi": 1.684,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 30.5,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Chinese yuan",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.0
+ },
+ "Chypre": {
+  "currency": "EUR",
+  "currency_name": "Euro",
+  "currency_symbol": "€",
+  "drive": "left",
+  "languages": [
+   "Grec",
+   "Turc"
+  ],
+  "gpi": 1.836,
+  "gpi_year": 2024,
+  "budget_index": 3,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 58.8,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Euro",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.3
+ },
+ "Colombie": {
+  "currency": "COP",
+  "currency_name": "Peso colombien",
+  "currency_symbol": "$",
+  "drive": "right",
+  "languages": [
+   "Espagnol"
+  ],
+  "gpi": 2.278,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 2,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 31.7,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Colombian peso",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.3
+ },
+ "Corée du Sud": {
+  "currency": "KRW",
+  "currency_name": "Won sud-coréen",
+  "currency_symbol": "₩",
+  "drive": "right",
+  "languages": [
+   "Coréen"
+  ],
+  "gpi": 1.772,
+  "gpi_year": 2024,
+  "budget_index": 3,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 61.6,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "South Korean won",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.3
+ },
+ "Costa Rica": {
+  "currency": "CRC",
+  "currency_name": "Colón costaricain",
+  "currency_symbol": "₡",
+  "drive": "right",
+  "languages": [
+   "Espagnol"
+  ],
+  "gpi": 1.694,
+  "gpi_year": 2024,
+  "budget_index": 3,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 52.9,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Costa Rican colón",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.4
+ },
+ "Croatie": {
+  "currency": "EUR",
+  "currency_name": "Euro",
+  "currency_symbol": "€",
+  "drive": "right",
+  "languages": [
+   "Croate"
+  ],
+  "gpi": 1.576,
+  "gpi_year": 2024,
+  "budget_index": 3,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 52.4,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Euro",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.4
+ },
+ "Cuba": {
+  "currency": "CUP",
+  "currency_name": "Peso cubain",
+  "currency_symbol": "$",
+  "drive": "right",
+  "languages": [
+   "Espagnol"
+  ],
+  "gpi": 1.958,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 41.8,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Cuban peso",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.0
+ },
+ "Curaçao": {
+  "currency": "ANG",
+  "currency_name": "Florin antillais",
+  "currency_symbol": "ƒ",
+  "drive": "right",
+  "languages": [
+   "Néerlandais",
+   "Papiamento"
+  ],
+  "gpi": 1.5,
+  "gpi_year": 2024,
+  "budget_index": 4,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 73.4,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Netherlands Antillean guilder",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.0
+ },
+ "Côte d'Ivoire": {
+  "currency": "XOF",
+  "currency_name": "Franc CFA",
+  "currency_symbol": "CFA",
+  "drive": "right",
+  "languages": [
+   "Français"
+  ],
+  "gpi": 2.094,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 2,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 44.8,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "CFA franc",
+  "internet_tier": 3,
+  "nomad_visa_bonus": 0.0
+ },
+ "Danemark": {
+  "currency": "DKK",
+  "currency_name": "Couronne danoise",
+  "currency_symbol": "kr",
+  "drive": "right",
+  "languages": [
+   "Danois"
+  ],
+  "gpi": 1.296,
+  "gpi_year": 2024,
+  "budget_index": 4,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 78.9,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Danish krone",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.0
+ },
+ "Dominique": {
+  "currency": "XCD",
+  "currency_name": "Dollar des Caraïbes orientales",
+  "currency_symbol": "$",
+  "drive": "left",
+  "languages": [
+   "Anglais"
+  ],
+  "gpi": 1.65,
+  "gpi_year": 2024,
+  "budget_index": 3,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "proxy",
+  "budget_numbeo_col": 50,
+  "budget_is_proxy": true,
+  "budget_proxy_basis": "Regional proxy: Eastern Caribbean average",
+  "budget_year": 2026,
+  "budget_proxy_reason": "Regional proxy small Caribbean island",
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "East Caribbean dollar",
+  "internet_tier": 3,
+  "nomad_visa_bonus": 0.4
+ },
+ "Espagne": {
+  "currency": "EUR",
+  "currency_name": "Euro",
+  "currency_symbol": "€",
+  "drive": "right",
+  "languages": [
+   "Espagnol"
+  ],
+  "gpi": 1.441,
+  "gpi_year": 2024,
+  "budget_index": 3,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 51.6,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Euro",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.4
+ },
+ "Estonie": {
+  "currency": "EUR",
+  "currency_name": "Euro",
+  "currency_symbol": "€",
+  "drive": "right",
+  "languages": [
+   "Estonien"
+  ],
+  "gpi": 1.668,
+  "gpi_year": 2024,
+  "budget_index": 3,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 59.7,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Euro",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.4
+ },
+ "Fidji": {
+  "currency": "FJD",
+  "currency_name": "Dollar fidjien",
+  "currency_symbol": "$",
+  "drive": "left",
+  "languages": [
+   "Anglais",
+   "Fidjien"
+  ],
+  "gpi": 1.826,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 34.3,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Fijian dollar",
+  "internet_tier": 3,
+  "nomad_visa_bonus": 0.0
+ },
+ "Finlande": {
+  "currency": "EUR",
+  "currency_name": "Euro",
+  "currency_symbol": "€",
+  "drive": "right",
+  "languages": [
+   "Finnois",
+   "Suédois"
+  ],
+  "gpi": 1.296,
+  "gpi_year": 2024,
+  "budget_index": 4,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 69.0,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Euro",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.0
+ },
+ "France": {
+  "currency": "EUR",
+  "currency_name": "Euro",
+  "currency_symbol": "€",
+  "drive": "right",
+  "languages": [
+   "Français"
+  ],
+  "gpi": 1.614,
+  "gpi_year": 2024,
+  "budget_index": 4,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 67.7,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Euro",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.0
+ },
+ "Gabon": {
+  "currency": "XAF",
+  "currency_name": "Franc CFA",
+  "currency_symbol": "CFA",
+  "drive": "right",
+  "languages": [
+   "Français"
+  ],
+  "gpi": 2.102,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "proxy",
+  "budget_numbeo_col": 35,
+  "budget_is_proxy": true,
+  "budget_proxy_basis": "Regional proxy: Central Africa, oil economy",
+  "budget_year": 2026,
+  "budget_proxy_reason": "Regional proxy Central Africa",
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "CFA franc",
+  "internet_tier": 3,
+  "nomad_visa_bonus": 0.0
+ },
+ "Gambie": {
+  "currency": "GMD",
+  "currency_name": "Dalasi gambien",
+  "currency_symbol": "D",
+  "drive": "right",
+  "languages": [
+   "Anglais"
+  ],
+  "gpi": 1.899,
+  "gpi_year": 2024,
+  "budget_index": 1,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "proxy",
+  "budget_numbeo_col": 22,
+  "budget_is_proxy": true,
+  "budget_proxy_basis": "Regional proxy: West Africa low-income",
+  "budget_year": 2026,
+  "budget_proxy_reason": "Regional proxy West Africa",
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Gambian dalasi",
+  "internet_tier": 4,
+  "nomad_visa_bonus": 0.0
+ },
+ "Ghana": {
+  "currency": "GHS",
+  "currency_name": "Cedi ghanéen",
+  "currency_symbol": "₵",
+  "drive": "right",
+  "languages": [
+   "Anglais"
+  ],
+  "gpi": 1.982,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 2,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 33.9,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Ghanaian cedi",
+  "internet_tier": 3,
+  "nomad_visa_bonus": 0.0
+ },
+ "Gibraltar": {
+  "currency": "GIP",
+  "currency_name": "Livre de Gibraltar",
+  "currency_symbol": "£",
+  "drive": "right",
+  "languages": [
+   "Anglais"
+  ],
+  "gpi": 1.3,
+  "gpi_year": 2024,
+  "budget_index": 4,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 70.2,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Gibraltar pound",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.0
+ },
+ "Grèce": {
+  "currency": "EUR",
+  "currency_name": "Euro",
+  "currency_symbol": "€",
+  "drive": "right",
+  "languages": [
+   "Grec"
+  ],
+  "gpi": 1.755,
+  "gpi_year": 2024,
+  "budget_index": 3,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 54.0,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Euro",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.4
+ },
+ "Guatemala": {
+  "currency": "GTQ",
+  "currency_name": "Quetzal guatémaltèque",
+  "currency_symbol": "Q",
+  "drive": "right",
+  "languages": [
+   "Espagnol"
+  ],
+  "gpi": 2.306,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 40.4,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Guatemalan quetzal",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.0
+ },
+ "Géorgie": {
+  "currency": "GEL",
+  "currency_name": "Lari géorgien",
+  "currency_symbol": "₾",
+  "drive": "right",
+  "languages": [
+   "Géorgien"
+  ],
+  "gpi": 1.87,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 33.1,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Georgian lari",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.4
+ },
+ "Honduras": {
+  "currency": "HNL",
+  "currency_name": "Lempira hondurien",
+  "currency_symbol": "L",
+  "drive": "right",
+  "languages": [
+   "Espagnol"
+  ],
+  "gpi": 2.394,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 36.6,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Honduran lempira",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.0
+ },
+ "Hongrie": {
+  "currency": "HUF",
+  "currency_name": "Forint hongrois",
+  "currency_symbol": "Ft",
+  "drive": "right",
+  "languages": [
+   "Hongrois"
+  ],
+  "gpi": 1.676,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 46.9,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Hungarian forint",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.3
+ },
+ "Inde": {
+  "currency": "INR",
+  "currency_name": "Roupie indienne",
+  "currency_symbol": "₹",
+  "drive": "left",
+  "languages": [
+   "Hindi",
+   "Anglais"
+  ],
+  "gpi": 2.295,
+  "gpi_year": 2024,
+  "budget_index": 1,
+  "risk_level": 2,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 18.9,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Indian rupee",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.0
+ },
+ "Indonésie": {
+  "currency": "IDR",
+  "currency_name": "Roupie indonésienne",
+  "currency_symbol": "Rp",
+  "drive": "left",
+  "languages": [
+   "Indonésien"
+  ],
+  "gpi": 1.717,
+  "gpi_year": 2024,
+  "budget_index": 1,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 26.1,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Indonesian rupiah",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.4
+ },
+ "Iran": {
+  "currency": "IRR",
+  "currency_name": "Rial iranien",
+  "currency_symbol": "﷼",
+  "drive": "right",
+  "languages": [
+   "Persan"
+  ],
+  "gpi": 2.515,
+  "gpi_year": 2024,
+  "budget_index": 1,
+  "risk_level": 4,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 22.8,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Iranian rial",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.0
+ },
+ "Irlande": {
+  "currency": "EUR",
+  "currency_name": "Euro",
+  "currency_symbol": "€",
+  "drive": "left",
+  "languages": [
+   "Anglais",
+   "Irlandais"
+  ],
+  "gpi": 1.282,
+  "gpi_year": 2024,
+  "budget_index": 4,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 70.6,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Euro",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.0
+ },
+ "Islande": {
+  "currency": "ISK",
+  "currency_name": "Couronne islandaise",
+  "currency_symbol": "kr",
+  "drive": "right",
+  "languages": [
+   "Islandais"
+  ],
+  "gpi": 1.112,
+  "gpi_year": 2024,
+  "budget_index": 5,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 97.2,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Icelandic króna",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.4
+ },
+ "Israël": {
+  "currency": "ILS",
+  "currency_name": "Shekel israélien",
+  "currency_symbol": "₪",
+  "drive": "right",
+  "languages": [
+   "Hébreu",
+   "Arabe"
+  ],
+  "gpi": 2.954,
+  "gpi_year": 2024,
+  "budget_index": 4,
+  "risk_level": 4,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 79.7,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Israeli new shekel",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.0
+ },
+ "Italie": {
+  "currency": "EUR",
+  "currency_name": "Euro",
+  "currency_symbol": "€",
+  "drive": "right",
+  "languages": [
+   "Italien"
+  ],
+  "gpi": 1.674,
+  "gpi_year": 2024,
+  "budget_index": 3,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 61.4,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Euro",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.4
+ },
+ "Jamaïque": {
+  "currency": "JMD",
+  "currency_name": "Dollar jamaïcain",
+  "currency_symbol": "$",
+  "drive": "left",
+  "languages": [
+   "Anglais"
+  ],
+  "gpi": 2.374,
+  "gpi_year": 2024,
+  "budget_index": 3,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 54.5,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Jamaican dollar",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.3
+ },
+ "Japon": {
+  "currency": "JPY",
+  "currency_name": "Yen japonais",
+  "currency_symbol": "¥",
+  "drive": "left",
+  "languages": [
+   "Japonais"
+  ],
+  "gpi": 1.336,
+  "gpi_year": 2024,
+  "budget_index": 3,
+  "risk_level": 2,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "override",
+  "budget_numbeo_col": 47.5,
+  "budget_override": true,
+  "budget_override_reason": "Tourist prices (hotels Tokyo/Kyoto) significantly exceed local COL. Numbeo city-level Tokyo=73.",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Japanese yen",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.2
+ },
+ "Jordanie": {
+  "currency": "JOD",
+  "currency_name": "Dinar jordanien",
+  "currency_symbol": "JD",
+  "drive": "right",
+  "languages": [
+   "Arabe"
+  ],
+  "gpi": 1.828,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 4,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 39.4,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Jordanian dinar",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.0
+ },
+ "Kazakhstan": {
+  "currency": "KZT",
+  "currency_name": "Tenge kazakh",
+  "currency_symbol": "₸",
+  "drive": "right",
+  "languages": [
+   "Kazakh",
+   "Russe"
+  ],
+  "gpi": 1.785,
+  "gpi_year": 2024,
+  "budget_index": 1,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 29.8,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Kazakhstani tenge",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.0
+ },
+ "Kenya": {
+  "currency": "KES",
+  "currency_name": "Shilling kényan",
+  "currency_symbol": "KSh",
+  "drive": "left",
+  "languages": [
+   "Anglais",
+   "Swahili"
+  ],
+  "gpi": 2.343,
+  "gpi_year": 2024,
+  "budget_index": 1,
+  "risk_level": 2,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 28.9,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Kenyan shilling",
+  "internet_tier": 3,
+  "nomad_visa_bonus": 0.0
+ },
+ "Kirghizistan": {
+  "currency": "KGS",
+  "currency_name": "Som kirghiz",
+  "currency_symbol": "с",
+  "drive": "right",
+  "languages": [
+   "Kirghiz",
+   "Russe"
+  ],
+  "gpi": 1.952,
+  "gpi_year": 2024,
+  "budget_index": 1,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 27.2,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Kyrgyzstani som",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.0
+ },
+ "Koweït": {
+  "currency": "KWD",
+  "currency_name": "Dinar koweïtien",
+  "currency_symbol": "KD",
+  "drive": "right",
+  "languages": [
+   "Arabe"
+  ],
+  "gpi": 1.958,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 4,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 42.5,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Kuwaiti dinar",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.0
+ },
+ "Laos": {
+  "currency": "LAK",
+  "currency_name": "Kip laotien",
+  "currency_symbol": "₭",
+  "drive": "right",
+  "languages": [
+   "Laotien"
+  ],
+  "gpi": 1.908,
+  "gpi_year": 2024,
+  "budget_index": 1,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "proxy",
+  "budget_numbeo_col": 26,
+  "budget_is_proxy": true,
+  "budget_proxy_basis": "Regional proxy: Southeast Asia low-income (Cambodia 34, Vietnam 26)",
+  "budget_year": 2026,
+  "budget_proxy_reason": "Proxy Vietnam (similar SEA economy)",
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Lao kip",
+  "internet_tier": 3,
+  "nomad_visa_bonus": 0.0
+ },
+ "Lettonie": {
+  "currency": "EUR",
+  "currency_name": "Euro",
+  "currency_symbol": "€",
+  "drive": "right",
+  "languages": [
+   "Letton"
+  ],
+  "gpi": 1.706,
+  "gpi_year": 2024,
+  "budget_index": 3,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 52.3,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Euro",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.3
+ },
+ "Liban": {
+  "currency": "LBP",
+  "currency_name": "Livre libanaise",
+  "currency_symbol": "ل.ل",
+  "drive": "right",
+  "languages": [
+   "Arabe"
+  ],
+  "gpi": 2.871,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 4,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 41.7,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Lebanese pound",
+  "internet_tier": 3,
+  "nomad_visa_bonus": 0.0
+ },
+ "Lituanie": {
+  "currency": "EUR",
+  "currency_name": "Euro",
+  "currency_symbol": "€",
+  "drive": "right",
+  "languages": [
+   "Lituanien"
+  ],
+  "gpi": 1.677,
+  "gpi_year": 2024,
+  "budget_index": 3,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 51.2,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Euro",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.0
+ },
+ "Macédoine du Nord": {
+  "currency": "MKD",
+  "currency_name": "Denar macédonien",
+  "currency_symbol": "ден",
+  "drive": "right",
+  "languages": [
+   "Macédonien",
+   "Albanais"
+  ],
+  "gpi": 1.821,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 35.5,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Macedonian denar",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.0
+ },
+ "Madagascar": {
+  "currency": "MGA",
+  "currency_name": "Ariary malgache",
+  "currency_symbol": "Ar",
+  "drive": "right",
+  "languages": [
+   "Malgache",
+   "Français"
+  ],
+  "gpi": 2.254,
+  "gpi_year": 2024,
+  "budget_index": 1,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 22.5,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Malagasy ariary",
+  "internet_tier": 3,
+  "nomad_visa_bonus": 0.0
+ },
+ "Malaisie": {
+  "currency": "MYR",
+  "currency_name": "Ringgit malaisien",
+  "currency_symbol": "RM",
+  "drive": "left",
+  "languages": [
+   "Malais"
+  ],
+  "gpi": 1.539,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 34.0,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Malaysian ringgit",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.4
+ },
+ "Malawi": {
+  "currency": "MWK",
+  "currency_name": "Kwacha malawite",
+  "currency_symbol": "MK",
+  "drive": "left",
+  "languages": [
+   "Anglais",
+   "Chichewa"
+  ],
+  "gpi": 1.944,
+  "gpi_year": 2024,
+  "budget_index": 1,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "proxy",
+  "budget_numbeo_col": 22,
+  "budget_is_proxy": true,
+  "budget_proxy_basis": "Regional proxy: Southern Africa low-income",
+  "budget_year": 2026,
+  "budget_proxy_reason": "Regional proxy Sub-Saharan Africa",
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Malawian kwacha",
+  "internet_tier": 4,
+  "nomad_visa_bonus": 0.0
+ },
+ "Maldives": {
+  "currency": "MVR",
+  "currency_name": "Rufiyaa maldivienne",
+  "currency_symbol": "Rf",
+  "drive": "left",
+  "languages": [
+   "Dhivehi"
+  ],
+  "gpi": 1.662,
+  "gpi_year": 2024,
+  "budget_index": 5,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "override",
+  "budget_numbeo_col": 48.9,
+  "budget_override": true,
+  "budget_override_reason": "Resort-only destination. No Numbeo data. Tourist cost systematically level 5.",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Maldivian rufiyaa",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.0
+ },
+ "Malte": {
+  "currency": "EUR",
+  "currency_name": "Euro",
+  "currency_symbol": "€",
+  "drive": "left",
+  "languages": [
+   "Maltais",
+   "Anglais"
+  ],
+  "gpi": 1.549,
+  "gpi_year": 2024,
+  "budget_index": 3,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 56.8,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Euro",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.4
+ },
+ "Maroc": {
+  "currency": "MAD",
+  "currency_name": "Dirham marocain",
+  "currency_symbol": "MAD",
+  "drive": "right",
+  "languages": [
+   "Arabe",
+   "Berbère"
+  ],
+  "gpi": 1.837,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 31.4,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Moroccan dirham",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.0
+ },
+ "Maurice": {
+  "currency": "MUR",
+  "currency_name": "Roupie mauricienne",
+  "currency_symbol": "Rs",
+  "drive": "left",
+  "languages": [
+   "Anglais",
+   "Français"
+  ],
+  "gpi": 1.718,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 38.3,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Mauritian rupee",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.4
+ },
+ "Mexique": {
+  "currency": "MXN",
+  "currency_name": "Peso mexicain",
+  "currency_symbol": "$",
+  "drive": "right",
+  "languages": [
+   "Espagnol"
+  ],
+  "gpi": 2.486,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 42.6,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Mexican peso",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.3
+ },
+ "Monaco": {
+  "currency": "EUR",
+  "currency_name": "Euro",
+  "currency_symbol": "€",
+  "drive": "right",
+  "languages": [
+   "Français"
+  ],
+  "gpi": 1.2,
+  "gpi_year": 2024,
+  "budget_index": 5,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "proxy",
+  "budget_numbeo_col": 88.0,
+  "budget_is_proxy": true,
+  "budget_proxy_basis": "Regional proxy: France COL × 1.4 — ultra-premium enclave",
+  "budget_year": 2026,
+  "budget_proxy_reason": "Proxy France x1.3 (premium micro-state)",
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Euro",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.0
+ },
+ "Mongolie": {
+  "currency": "MNT",
+  "currency_name": "Tögrög mongol",
+  "currency_symbol": "₮",
+  "drive": "right",
+  "languages": [
+   "Mongol"
+  ],
+  "gpi": 1.607,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 31.4,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Mongolian tögrög",
+  "internet_tier": 3,
+  "nomad_visa_bonus": 0.0
+ },
+ "Monténégro": {
+  "currency": "EUR",
+  "currency_name": "Euro",
+  "currency_symbol": "€",
+  "drive": "right",
+  "languages": [
+   "Monténégrin"
+  ],
+  "gpi": 1.699,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 42.7,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Euro",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.2
+ },
+ "Mozambique": {
+  "currency": "MZN",
+  "currency_name": "Metical mozambicain",
+  "currency_symbol": "MT",
+  "drive": "left",
+  "languages": [
+   "Portugais"
+  ],
+  "gpi": 2.265,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 2,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 36.9,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Mozambican metical",
+  "internet_tier": 3,
+  "nomad_visa_bonus": 0.0
+ },
+ "Myanmar": {
+  "currency": "MMK",
+  "currency_name": "Kyat birman",
+  "currency_symbol": "K",
+  "drive": "right",
+  "languages": [
+   "Birman"
+  ],
+  "gpi": 2.806,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 4,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 38.0,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Burmese kyat",
+  "internet_tier": 4,
+  "nomad_visa_bonus": 0.0
+ },
+ "Namibie": {
+  "currency": "NAD",
+  "currency_name": "Dollar namibien",
+  "currency_symbol": "$",
+  "drive": "left",
+  "languages": [
+   "Anglais"
+  ],
+  "gpi": 1.858,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 36.3,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Namibian dollar",
+  "internet_tier": 3,
+  "nomad_visa_bonus": 0.2
+ },
+ "Nicaragua": {
+  "currency": "NIO",
+  "currency_name": "Córdoba nicaraguayen",
+  "currency_symbol": "C$",
+  "drive": "right",
+  "languages": [
+   "Espagnol"
+  ],
+  "gpi": 2.078,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 34.2,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Nicaraguan córdoba",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.0
+ },
+ "Nigeria": {
+  "currency": "NGN",
+  "currency_name": "Naira nigérian",
+  "currency_symbol": "₦",
+  "drive": "right",
+  "languages": [
+   "Anglais"
+  ],
+  "gpi": 2.852,
+  "gpi_year": 2024,
+  "budget_index": 1,
+  "risk_level": 2,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 27.7,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Nigerian naira",
+  "internet_tier": 3,
+  "nomad_visa_bonus": 0.0
+ },
+ "Norvège": {
+  "currency": "NOK",
+  "currency_name": "Couronne norvégienne",
+  "currency_symbol": "kr",
+  "drive": "right",
+  "languages": [
+   "Norvégien"
+  ],
+  "gpi": 1.343,
+  "gpi_year": 2024,
+  "budget_index": 5,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 83.7,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Norwegian krone",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.3
+ },
+ "Nouvelle-Calédonie": {
+  "currency": "XPF",
+  "currency_name": "Franc CFP",
+  "currency_symbol": "F",
+  "drive": "right",
+  "languages": [
+   "Français"
+  ],
+  "gpi": 1.6,
+  "gpi_year": 2024,
+  "budget_index": 5,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "override",
+  "budget_numbeo_col": 67.7,
+  "budget_override": true,
+  "budget_override_reason": "Proxy France but high local costs. Tourist cost level 5.",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "CFP franc",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.0
+ },
+ "Nouvelle-Zélande": {
+  "currency": "NZD",
+  "currency_name": "Dollar néo-zélandais",
+  "currency_symbol": "$",
+  "drive": "left",
+  "languages": [
+   "Anglais",
+   "Maori"
+  ],
+  "gpi": 1.44,
+  "gpi_year": 2024,
+  "budget_index": 3,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 60.2,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "New Zealand dollar",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.0
+ },
+ "Népal": {
+  "currency": "NPR",
+  "currency_name": "Roupie népalaise",
+  "currency_symbol": "Rs",
+  "drive": "left",
+  "languages": [
+   "Népalais"
+  ],
+  "gpi": 1.887,
+  "gpi_year": 2024,
+  "budget_index": 1,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 22.6,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Nepalese rupee",
+  "internet_tier": 3,
+  "nomad_visa_bonus": 0.0
+ },
+ "Oman": {
+  "currency": "OMR",
+  "currency_name": "Rial omanais",
+  "currency_symbol": "ر.ع.",
+  "drive": "right",
+  "languages": [
+   "Arabe"
+  ],
+  "gpi": 1.578,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 4,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 43.6,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Omani rial",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.3
+ },
+ "Ouganda": {
+  "currency": "UGX",
+  "currency_name": "Shilling ougandais",
+  "currency_symbol": "USh",
+  "drive": "left",
+  "languages": [
+   "Anglais",
+   "Swahili"
+  ],
+  "gpi": 2.201,
+  "gpi_year": 2024,
+  "budget_index": 1,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 27.0,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Ugandan shilling",
+  "internet_tier": 3,
+  "nomad_visa_bonus": 0.0
+ },
+ "Ouzbékistan": {
+  "currency": "UZS",
+  "currency_name": "Sum ouzbek",
+  "currency_symbol": "so'm",
+  "drive": "right",
+  "languages": [
+   "Ouzbek"
+  ],
+  "gpi": 1.757,
+  "gpi_year": 2024,
+  "budget_index": 1,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 27.3,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Uzbekistani sum",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.0
+ },
+ "Palaos": {
+  "currency": "USD",
+  "currency_name": "Dollar américain",
+  "currency_symbol": "$",
+  "drive": "right",
+  "languages": [
+   "Palauan",
+   "Anglais"
+  ],
+  "gpi": 1.4,
+  "gpi_year": 2024,
+  "budget_index": 3,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "proxy",
+  "budget_numbeo_col": 60,
+  "budget_is_proxy": true,
+  "budget_proxy_basis": "Regional proxy: Pacific island, no Numbeo data",
+  "budget_year": 2026,
+  "budget_proxy_reason": "Regional proxy Pacific island",
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "United States dollar",
+  "internet_tier": 3,
+  "nomad_visa_bonus": 0.0
+ },
+ "Panama": {
+  "currency": "PAB",
+  "currency_name": "Balboa panaméen",
+  "currency_symbol": "B/.",
+  "drive": "right",
+  "languages": [
+   "Espagnol"
+  ],
+  "gpi": 1.954,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 45.5,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Panamanian balboa",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.4
+ },
+ "Papouasie-Nouvelle-Guinée": {
+  "currency": "PGK",
+  "currency_name": "Kina papouan",
+  "currency_symbol": "K",
+  "drive": "left",
+  "languages": [
+   "Anglais",
+   "Tok Pisin"
+  ],
+  "gpi": 2.459,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 47.5,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Papua New Guinean kina",
+  "internet_tier": 4,
+  "nomad_visa_bonus": 0.0
+ },
+ "Paraguay": {
+  "currency": "PYG",
+  "currency_name": "Guaraní paraguayen",
+  "currency_symbol": "₲",
+  "drive": "right",
+  "languages": [
+   "Espagnol",
+   "Guaraní"
+  ],
+  "gpi": 1.868,
+  "gpi_year": 2024,
+  "budget_index": 1,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 28.4,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Paraguayan guaraní",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.0
+ },
+ "Pays-Bas": {
+  "currency": "EUR",
+  "currency_name": "Euro",
+  "currency_symbol": "€",
+  "drive": "right",
+  "languages": [
+   "Néerlandais"
+  ],
+  "gpi": 1.521,
+  "gpi_year": 2024,
+  "budget_index": 4,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 73.4,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Euro",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.4
+ },
+ "Pays-Bas caribéens": {
+  "currency": "USD",
+  "currency_name": "Dollar américain",
+  "currency_symbol": "$",
+  "drive": "right",
+  "languages": [
+   "Néerlandais",
+   "Papiamento"
+  ],
+  "gpi": 1.5,
+  "gpi_year": 2024,
+  "budget_index": 4,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 73.4,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "United States dollar",
+  "internet_tier": 2,
+  "internet_tier_estimated": true,
+  "nomad_visa_bonus": 0.0
+ },
+ "Philippines": {
+  "currency": "PHP",
+  "currency_name": "Peso philippin",
+  "currency_symbol": "₱",
+  "drive": "right",
+  "languages": [
+   "Filipino",
+   "Anglais"
+  ],
+  "gpi": 2.022,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 2,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 30.1,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Philippine peso",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.0
+ },
+ "Pologne": {
+  "currency": "PLN",
+  "currency_name": "Zloty polonais",
+  "currency_symbol": "zł",
+  "drive": "right",
+  "languages": [
+   "Polonais"
+  ],
+  "gpi": 1.777,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 47.3,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Polish złoty",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.0
+ },
+ "Polynésie française": {
+  "currency": "XPF",
+  "currency_name": "Franc CFP",
+  "currency_symbol": "F",
+  "drive": "right",
+  "languages": [
+   "Français",
+   "Tahitien"
+  ],
+  "gpi": 1.6,
+  "gpi_year": 2024,
+  "budget_index": 5,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "override",
+  "budget_numbeo_col": 67.7,
+  "budget_override": true,
+  "budget_override_reason": "Proxy France but very high local costs + long-haul flights. Tourist cost level 5.",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "CFP franc",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.0
+ },
+ "Porto Rico": {
+  "currency": "USD",
+  "currency_name": "Dollar américain",
+  "currency_symbol": "$",
+  "drive": "right",
+  "languages": [
+   "Espagnol",
+   "Anglais"
+  ],
+  "gpi": 2.0,
+  "gpi_year": 2024,
+  "budget_index": 4,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 68.8,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "United States dollar",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.0
+ },
+ "Portugal": {
+  "currency": "EUR",
+  "currency_name": "Euro",
+  "currency_symbol": "€",
+  "drive": "right",
+  "languages": [
+   "Portugais"
+  ],
+  "gpi": 1.268,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "override",
+  "budget_numbeo_col": 48.8,
+  "budget_override": true,
+  "budget_override_reason": "Borderline 2/3 (COL=48.8). Algarve/Lisbon comparable to Spain but slightly more affordable.",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Euro",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.4
+ },
+ "Pérou": {
+  "currency": "PEN",
+  "currency_name": "Sol péruvien",
+  "currency_symbol": "S/",
+  "drive": "right",
+  "languages": [
+   "Espagnol",
+   "Quechua"
+  ],
+  "gpi": 2.006,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 33.5,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Peruvian sol",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.0
+ },
+ "Qatar": {
+  "currency": "QAR",
+  "currency_name": "Riyal qatarien",
+  "currency_symbol": "﷼",
+  "drive": "right",
+  "languages": [
+   "Arabe"
+  ],
+  "gpi": 1.657,
+  "gpi_year": 2024,
+  "budget_index": 4,
+  "risk_level": 4,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "override",
+  "budget_numbeo_col": 50.4,
+  "budget_override": true,
+  "budget_override_reason": "Numbeo reflects expat local cost. Tourist hotels (Doha) are level 4.",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Qatari riyal",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.0
+ },
+ "Roumanie": {
+  "currency": "RON",
+  "currency_name": "Leu roumain",
+  "currency_symbol": "lei",
+  "drive": "right",
+  "languages": [
+   "Roumain"
+  ],
+  "gpi": 1.748,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 40.6,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Romanian leu",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.3
+ },
+ "Royaume-Uni": {
+  "currency": "GBP",
+  "currency_name": "Livre sterling",
+  "currency_symbol": "£",
+  "drive": "left",
+  "languages": [
+   "Anglais"
+  ],
+  "gpi": 1.701,
+  "gpi_year": 2024,
+  "budget_index": 4,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 67.8,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Pound sterling",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.0
+ },
+ "Russie": {
+  "currency": "RUB",
+  "currency_name": "Rouble russe",
+  "currency_symbol": "₽",
+  "drive": "right",
+  "languages": [
+   "Russe"
+  ],
+  "gpi": 3.338,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 4,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 36.5,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Russian ruble",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.0
+ },
+ "Rwanda": {
+  "currency": "RWF",
+  "currency_name": "Franc rwandais",
+  "currency_symbol": "Fr",
+  "drive": "right",
+  "languages": [
+   "Kinyarwanda",
+   "Anglais",
+   "Français"
+  ],
+  "gpi": 2.049,
+  "gpi_year": 2024,
+  "budget_index": 1,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 25.0,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Rwandan franc",
+  "internet_tier": 3,
+  "nomad_visa_bonus": 0.3
+ },
+ "République Dominicaine": {
+  "currency": "DOP",
+  "currency_name": "Peso dominicain",
+  "currency_symbol": "$",
+  "drive": "right",
+  "languages": [
+   "Espagnol"
+  ],
+  "gpi": 2.136,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 38.2,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Dominican peso",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.0
+ },
+ "Saint-Vincent-et-les-Grenadines": {
+  "currency": "XCD",
+  "currency_name": "Dollar des Caraïbes orientales",
+  "currency_symbol": "$",
+  "drive": "left",
+  "languages": [
+   "Anglais"
+  ],
+  "gpi": 1.8,
+  "gpi_year": 2024,
+  "budget_index": 3,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "proxy",
+  "budget_numbeo_col": 48,
+  "budget_is_proxy": true,
+  "budget_proxy_basis": "Regional proxy: Eastern Caribbean average",
+  "budget_year": 2026,
+  "budget_proxy_reason": "Regional proxy Eastern Caribbean",
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "East Caribbean dollar",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.0
+ },
+ "Sainte-Lucie": {
+  "currency": "XCD",
+  "currency_name": "Dollar des Caraïbes orientales",
+  "currency_symbol": "$",
+  "drive": "left",
+  "languages": [
+   "Anglais"
+  ],
+  "gpi": 1.9,
+  "gpi_year": 2024,
+  "budget_index": 3,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "proxy",
+  "budget_numbeo_col": 52,
+  "budget_is_proxy": true,
+  "budget_proxy_basis": "Numbeo available",
+  "budget_year": 2026,
+  "budget_proxy_reason": "Regional proxy Eastern Caribbean",
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "East Caribbean dollar",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.4
+ },
+ "Samoa": {
+  "currency": "WST",
+  "currency_name": "Tālā samoan",
+  "currency_symbol": "T",
+  "drive": "left",
+  "languages": [
+   "Samoan",
+   "Anglais"
+  ],
+  "gpi": 1.6,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "proxy",
+  "budget_numbeo_col": 45,
+  "budget_is_proxy": true,
+  "budget_proxy_basis": "Regional proxy: Polynesia mid-range",
+  "budget_year": 2026,
+  "budget_proxy_reason": "Regional proxy Pacific island",
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Samoan tālā",
+  "internet_tier": 3,
+  "nomad_visa_bonus": 0.0
+ },
+ "Serbie": {
+  "currency": "RSD",
+  "currency_name": "Dinar serbe",
+  "currency_symbol": "din",
+  "drive": "right",
+  "languages": [
+   "Serbe"
+  ],
+  "gpi": 1.863,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 42.6,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Serbian dinar",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.2
+ },
+ "Seychelles": {
+  "currency": "SCR",
+  "currency_name": "Roupie seychelloise",
+  "currency_symbol": "Rs",
+  "drive": "left",
+  "languages": [
+   "Anglais",
+   "Français",
+   "Créole"
+  ],
+  "gpi": 1.754,
+  "gpi_year": 2024,
+  "budget_index": 3,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 64.5,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Seychellois rupee",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.3
+ },
+ "Sierra Leone": {
+  "currency": "SLL",
+  "currency_name": "Leone sierra-léonais",
+  "currency_symbol": "Le",
+  "drive": "right",
+  "languages": [
+   "Anglais"
+  ],
+  "gpi": 2.067,
+  "gpi_year": 2024,
+  "budget_index": 1,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "proxy",
+  "budget_numbeo_col": 22,
+  "budget_is_proxy": true,
+  "budget_proxy_basis": "Regional proxy: West Africa low-income",
+  "budget_year": 2026,
+  "budget_proxy_reason": "Regional proxy West Africa",
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Sierra Leonean leone",
+  "internet_tier": 4,
+  "nomad_visa_bonus": 0.0
+ },
+ "Singapour": {
+  "currency": "SGD",
+  "currency_name": "Dollar de Singapour",
+  "currency_symbol": "$",
+  "drive": "left",
+  "languages": [
+   "Anglais",
+   "Mandarin",
+   "Malais",
+   "Tamoul"
+  ],
+  "gpi": 1.302,
+  "gpi_year": 2024,
+  "budget_index": 5,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 87.7,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Singapore dollar",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.3
+ },
+ "Slovaquie": {
+  "currency": "EUR",
+  "currency_name": "Euro",
+  "currency_symbol": "€",
+  "drive": "right",
+  "languages": [
+   "Slovaque"
+  ],
+  "gpi": 1.644,
+  "gpi_year": 2024,
+  "budget_index": 3,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 49.6,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Euro",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.0
+ },
+ "Slovénie": {
+  "currency": "EUR",
+  "currency_name": "Euro",
+  "currency_symbol": "€",
+  "drive": "right",
+  "languages": [
+   "Slovène"
+  ],
+  "gpi": 1.397,
+  "gpi_year": 2024,
+  "budget_index": 3,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 54.1,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Euro",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.0
+ },
+ "Sri Lanka": {
+  "currency": "LKR",
+  "currency_name": "Roupie sri-lankaise",
+  "currency_symbol": "Rs",
+  "drive": "left",
+  "languages": [
+   "Cingalais",
+   "Tamoul"
+  ],
+  "gpi": 1.956,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 33.9,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Sri Lankan rupee",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.0
+ },
+ "Suisse": {
+  "currency": "CHF",
+  "currency_name": "Franc suisse",
+  "currency_symbol": "Fr",
+  "drive": "right",
+  "languages": [
+   "Allemand",
+   "Français",
+   "Italien"
+  ],
+  "gpi": 1.337,
+  "gpi_year": 2024,
+  "budget_index": 5,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 110.7,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Swiss franc",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.0
+ },
+ "Suède": {
+  "currency": "SEK",
+  "currency_name": "Couronne suédoise",
+  "currency_symbol": "kr",
+  "drive": "right",
+  "languages": [
+   "Suédois"
+  ],
+  "gpi": 1.411,
+  "gpi_year": 2024,
+  "budget_index": 4,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 68.0,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Swedish krona",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.0
+ },
+ "Sénégal": {
+  "currency": "XOF",
+  "currency_name": "Franc CFA",
+  "currency_symbol": "CFA",
+  "drive": "right",
+  "languages": [
+   "Français",
+   "Wolof"
+  ],
+  "gpi": 1.93,
+  "gpi_year": 2024,
+  "budget_index": 3,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 48.5,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "CFA franc",
+  "internet_tier": 3,
+  "nomad_visa_bonus": 0.0
+ },
+ "Tadjikistan": {
+  "currency": "TJS",
+  "currency_name": "Somoni tadjik",
+  "currency_symbol": "SM",
+  "drive": "right",
+  "languages": [
+   "Tadjik"
+  ],
+  "gpi": 1.817,
+  "gpi_year": 2024,
+  "budget_index": 1,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 27.9,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Tajikistani somoni",
+  "internet_tier": 3,
+  "nomad_visa_bonus": 0.0
+ },
+ "Tanzanie": {
+  "currency": "TZS",
+  "currency_name": "Shilling tanzanien",
+  "currency_symbol": "TSh",
+  "drive": "left",
+  "languages": [
+   "Swahili",
+   "Anglais"
+  ],
+  "gpi": 2.05,
+  "gpi_year": 2024,
+  "budget_index": 1,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 26.6,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Tanzanian shilling",
+  "internet_tier": 3,
+  "nomad_visa_bonus": 0.0
+ },
+ "Taïwan": {
+  "currency": "TWD",
+  "currency_name": "Dollar de Taïwan",
+  "currency_symbol": "NT$",
+  "drive": "right",
+  "languages": [
+   "Mandarin"
+  ],
+  "gpi": 1.585,
+  "gpi_year": 2024,
+  "budget_index": 3,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 49.7,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "New Taiwan dollar",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.3
+ },
+ "Tchéquie": {
+  "currency": "CZK",
+  "currency_name": "Couronne tchèque",
+  "currency_symbol": "Kč",
+  "drive": "right",
+  "languages": [
+   "Tchèque"
+  ],
+  "gpi": 1.479,
+  "gpi_year": 2024,
+  "budget_index": 3,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 53.0,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Czech koruna",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.3
+ },
+ "Thaïlande": {
+  "currency": "THB",
+  "currency_name": "Baht thaïlandais",
+  "currency_symbol": "฿",
+  "drive": "left",
+  "languages": [
+   "Thaï"
+  ],
+  "gpi": 2.001,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 2,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 38.0,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Thai baht",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.4
+ },
+ "Togo": {
+  "currency": "XOF",
+  "currency_name": "Franc CFA",
+  "currency_symbol": "CFA",
+  "drive": "right",
+  "languages": [
+   "Français"
+  ],
+  "gpi": 2.082,
+  "gpi_year": 2024,
+  "budget_index": 1,
+  "risk_level": 2,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "proxy",
+  "budget_numbeo_col": 24,
+  "budget_is_proxy": true,
+  "budget_proxy_basis": "Regional proxy: West Africa low-income",
+  "budget_year": 2026,
+  "budget_proxy_reason": "Regional proxy West Africa",
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "CFA franc",
+  "internet_tier": 3,
+  "nomad_visa_bonus": 0.0
+ },
+ "Tonga": {
+  "currency": "TOP",
+  "currency_name": "Paʻanga tongan",
+  "currency_symbol": "T$",
+  "drive": "left",
+  "languages": [
+   "Tongan",
+   "Anglais"
+  ],
+  "gpi": 1.6,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "proxy",
+  "budget_numbeo_col": 45,
+  "budget_is_proxy": true,
+  "budget_proxy_basis": "Regional proxy: Pacific island average",
+  "budget_year": 2026,
+  "budget_proxy_reason": "Regional proxy Pacific island",
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Tongan paʻanga",
+  "internet_tier": 3,
+  "nomad_visa_bonus": 0.0
+ },
+ "Trinité-et-Tobago": {
+  "currency": "TTD",
+  "currency_name": "Dollar de Trinité-et-Tobago",
+  "currency_symbol": "$",
+  "drive": "left",
+  "languages": [
+   "Anglais"
+  ],
+  "gpi": 2.183,
+  "gpi_year": 2024,
+  "budget_index": 3,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 52.0,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Trinidad and Tobago dollar",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.0
+ },
+ "Tunisie": {
+  "currency": "TND",
+  "currency_name": "Dinar tunisien",
+  "currency_symbol": "DT",
+  "drive": "right",
+  "languages": [
+   "Arabe"
+  ],
+  "gpi": 1.862,
+  "gpi_year": 2024,
+  "budget_index": 1,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 29.1,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Tunisian dinar",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.0
+ },
+ "Turks-et-Caïcos": {
+  "currency": "USD",
+  "currency_name": "Dollar américain",
+  "currency_symbol": "$",
+  "drive": "left",
+  "languages": [
+   "Anglais"
+  ],
+  "gpi": 1.5,
+  "gpi_year": 2024,
+  "budget_index": 4,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 67.8,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "United States dollar",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.0
+ },
+ "Turquie": {
+  "currency": "TRY",
+  "currency_name": "Livre turque",
+  "currency_symbol": "₺",
+  "drive": "right",
+  "languages": [
+   "Turc"
+  ],
+  "gpi": 2.245,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 39.2,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Turkish lira",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.0
+ },
+ "Ukraine": {
+  "currency": "UAH",
+  "currency_name": "Hryvnia ukrainienne",
+  "currency_symbol": "₴",
+  "drive": "right",
+  "languages": [
+   "Ukrainien"
+  ],
+  "gpi": 3.317,
+  "gpi_year": 2024,
+  "budget_index": 1,
+  "risk_level": 4,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 28.2,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Ukrainian hryvnia",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.0
+ },
+ "Uruguay": {
+  "currency": "UYU",
+  "currency_name": "Peso uruguayen",
+  "currency_symbol": "$",
+  "drive": "right",
+  "languages": [
+   "Espagnol"
+  ],
+  "gpi": 1.714,
+  "gpi_year": 2024,
+  "budget_index": 3,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 55.6,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Uruguayan peso",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.3
+ },
+ "Vanuatu": {
+  "currency": "VUV",
+  "currency_name": "Vatu vanuatuan",
+  "currency_symbol": "Vt",
+  "drive": "right",
+  "languages": [
+   "Bislama",
+   "Anglais",
+   "Français"
+  ],
+  "gpi": 1.7,
+  "gpi_year": 2024,
+  "budget_index": 3,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "proxy",
+  "budget_numbeo_col": 48,
+  "budget_is_proxy": true,
+  "budget_proxy_basis": "Regional proxy: Melanesia average",
+  "budget_year": 2026,
+  "budget_proxy_reason": "Regional proxy Pacific island",
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Vanuatu vatu",
+  "internet_tier": 3,
+  "nomad_visa_bonus": 0.0
+ },
+ "Viêt Nam": {
+  "currency": "VND",
+  "currency_name": "Dong vietnamien",
+  "currency_symbol": "₫",
+  "drive": "right",
+  "languages": [
+   "Vietnamien"
+  ],
+  "gpi": 1.786,
+  "gpi_year": 2024,
+  "budget_index": 1,
+  "risk_level": 2,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 26.4,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Vietnamese dong",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.2
+ },
+ "Vietnam": {
+  "currency": "VND",
+  "currency_name": "Dong vietnamien",
+  "currency_symbol": "₫",
+  "drive": "right",
+  "languages": [
+   "Vietnamien"
+  ],
+  "gpi": 1.786,
+  "gpi_year": 2024,
+  "budget_index": 1,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 26.4,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Vietnamese dong",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.2
+ },
+ "Yémen": {
+  "currency": "YER",
+  "currency_name": "Rial yéménite",
+  "currency_symbol": "﷼",
+  "drive": "right",
+  "languages": [
+   "Arabe"
+  ],
+  "gpi": 3.392,
+  "gpi_year": 2024,
+  "budget_index": 3,
+  "risk_level": 4,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 53.1,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Yemeni rial",
+  "internet_tier": 4,
+  "nomad_visa_bonus": 0.0
+ },
+ "Zambie": {
+  "currency": "ZMW",
+  "currency_name": "Kwacha zambien",
+  "currency_symbol": "ZK",
+  "drive": "left",
+  "languages": [
+   "Anglais"
+  ],
+  "gpi": 1.877,
+  "gpi_year": 2024,
+  "budget_index": 1,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 29.9,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Zambian kwacha",
+  "internet_tier": 3,
+  "nomad_visa_bonus": 0.0
+ },
+ "Zimbabwe": {
+  "currency": "ZWL",
+  "currency_name": "Dollar zimbabwéen",
+  "currency_symbol": "$",
+  "drive": "left",
+  "languages": [
+   "Anglais",
+   "Shona",
+   "Ndebele"
+  ],
+  "gpi": 2.191,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 35.9,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Zimbabwean dollar",
+  "internet_tier": 3,
+  "nomad_visa_bonus": 0.0
+ },
+ "Écosse": {
+  "currency": "GBP",
+  "currency_name": "Livre sterling",
+  "currency_symbol": "£",
+  "drive": "left",
+  "languages": [
+   "Anglais",
+   "Gaélique"
+  ],
+  "gpi": 1.701,
+  "gpi_year": 2024,
+  "budget_index": 4,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 67.8,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Pound sterling",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.0
+ },
+ "Égypte": {
+  "currency": "EGP",
+  "currency_name": "Livre égyptienne",
+  "currency_symbol": "£",
+  "drive": "right",
+  "languages": [
+   "Arabe"
+  ],
+  "gpi": 1.869,
+  "gpi_year": 2024,
+  "budget_index": 1,
+  "risk_level": 2,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 21.6,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Egyptian pound",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.0
+ },
+ "Émirats Arabes Unis": {
+  "currency": "AED",
+  "currency_name": "Dirham des Émirats",
+  "currency_symbol": "د.إ",
+  "drive": "right",
+  "languages": [
+   "Arabe"
+  ],
+  "gpi": 1.655,
+  "gpi_year": 2024,
+  "budget_index": 4,
+  "risk_level": 4,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "override",
+  "budget_numbeo_col": 55.2,
+  "budget_override": true,
+  "budget_override_reason": "Numbeo reflects expat local cost. Dubai/Abu Dhabi tourist hotels are level 4.",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "UAE dirham",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.4
+ },
+ "Émirats arabes unis": {
+  "currency": "AED",
+  "currency_name": "Dirham des Émirats",
+  "currency_symbol": "د.إ",
+  "drive": "right",
+  "languages": [
+   "Arabe"
+  ],
+  "gpi": 1.655,
+  "gpi_year": 2024,
+  "budget_index": 4,
+  "risk_level": 4,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "override",
+  "budget_numbeo_col": 55.2,
+  "budget_override": true,
+  "budget_override_reason": "Numbeo reflects expat local cost. Dubai/Abu Dhabi tourist hotels are level 4.",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "UAE dirham",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.4
+ },
+ "Équateur": {
+  "currency": "USD",
+  "currency_name": "Dollar américain",
+  "currency_symbol": "$",
+  "drive": "right",
+  "languages": [
+   "Espagnol"
+  ],
+  "gpi": 2.354,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 30.9,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "United States dollar",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.3
+ },
+ "États-Unis": {
+  "currency": "USD",
+  "currency_name": "Dollar américain",
+  "currency_symbol": "$",
+  "drive": "right",
+  "languages": [
+   "Anglais"
+  ],
+  "gpi": 2.277,
+  "gpi_year": 2024,
+  "budget_index": 4,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 68.8,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "United States dollar",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.0
+ },
+ "Éthiopie": {
+  "currency": "ETB",
+  "currency_name": "Birr éthiopien",
+  "currency_symbol": "Br",
+  "drive": "right",
+  "languages": [
+   "Amharique"
+  ],
+  "gpi": 2.739,
+  "gpi_year": 2024,
+  "budget_index": 2,
+  "risk_level": 2,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 41.8,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Ethiopian birr",
+  "internet_tier": 4,
+  "nomad_visa_bonus": 0.0
+ },
+ "Îles Caïmans": {
+  "currency": "KYD",
+  "currency_name": "Dollar des Caïmans",
+  "currency_symbol": "$",
+  "drive": "left",
+  "languages": [
+   "Anglais"
+  ],
+  "gpi": 1.4,
+  "gpi_year": 2024,
+  "budget_index": 5,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 115.6,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "Cayman Islands dollar",
+  "internet_tier": 2,
+  "nomad_visa_bonus": 0.3
+ },
+ "Îles Cook": {
+  "currency": "NZD",
+  "currency_name": "Dollar néo-zélandais",
+  "currency_symbol": "$",
+  "drive": "left",
+  "languages": [
+   "Anglais",
+   "Cook Islands Maori"
+  ],
+  "gpi": 1.5,
+  "gpi_year": 2024,
+  "budget_index": 3,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "proxy",
+  "budget_numbeo_col": 60,
+  "budget_is_proxy": true,
+  "budget_proxy_basis": "Regional proxy: South Pacific island",
+  "budget_year": 2026,
+  "budget_proxy_reason": "Regional proxy Pacific island",
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "New Zealand dollar",
+  "internet_tier": 3,
+  "nomad_visa_bonus": 0.0
+ },
+ "Îles Vierges américaines": {
+  "currency": "USD",
+  "currency_name": "Dollar américain",
+  "currency_symbol": "$",
+  "drive": "right",
+  "languages": [
+   "Anglais"
+  ],
+  "gpi": 2.0,
+  "gpi_year": 2024,
+  "budget_index": 5,
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_method": "numbeo",
+  "budget_numbeo_col": 111.3,
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "currency_name_en": "United States dollar",
+  "internet_tier": 1,
+  "nomad_visa_bonus": 0.0
+ },
+ "Angola": {
+  "currency": "AOA",
+  "currency_name": "Kwanza",
+  "currency_symbol": "Kz",
+  "currency_name_en": "Kwanza",
+  "drive": "right",
+  "languages": [
+   "Portugais"
+  ],
+  "budget_index": 2,
+  "budget_numbeo_col": 42.3,
+  "budget_method": "numbeo",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "risk_level": 1,
+  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-08-03"
+ },
+ "Bangladesh": {
+  "currency": "BDT",
+  "currency_name": "Taka",
+  "currency_symbol": "৳",
+  "currency_name_en": "Taka",
+  "drive": "left",
+  "languages": [
+   "Bengali"
+  ],
+  "risk_level": 3,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_index": 1,
+  "budget_numbeo_col": 22.82,
+  "budget_method": "numbeo",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ]
+ },
+ "Biélorussie": {
+  "currency": "BYN",
+  "currency_name": "Rouble biélorusse",
+  "currency_symbol": "Br",
+  "currency_name_en": "Belarusian Ruble",
+  "drive": "right",
+  "languages": [
+   "Biélorusse",
+   "Russe"
+  ],
+  "risk_level": 4,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_index": 2,
+  "budget_numbeo_col": 30.55,
+  "budget_method": "numbeo",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ]
+ },
+ "Brunéi": {
+  "currency": "BND",
+  "currency_name": "Dollar de Brunéi",
+  "currency_symbol": "$",
+  "currency_name_en": "Brunei Dollar",
+  "drive": "left",
+  "languages": [
+   "Malais"
+  ],
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_index": 3,
+  "budget_numbeo_col": 48.16,
+  "budget_method": "numbeo",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ]
+ },
+ "Burundi": {
+  "currency": "BIF",
+  "currency_name": "Franc burundais",
+  "currency_symbol": "FBu",
+  "currency_name_en": "Burundian Franc",
+  "drive": "right",
+  "languages": [
+   "Kirundi",
+   "Français"
+  ],
+  "budget_index": 1,
+  "budget_numbeo_col": 26.5,
+  "budget_method": "proxy",
+  "budget_is_proxy": true,
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_proxy_basis": "Regional proxy: Rwanda 25.0 + Tanzanie 26.7",
+  "budget_proxy_reason": "Proxy Afrique de l'Est des Grands Lacs (Rwanda/Tanzanie)",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "risk_level": 1,
+  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-08-03"
+ },
+ "Centrafrique": {
+  "currency": "XAF",
+  "currency_name": "Franc CFA (BEAC)",
+  "currency_symbol": "FCFA",
+  "currency_name_en": "Central African CFA Franc",
+  "drive": "right",
+  "languages": [
+   "Français",
+   "Sango"
+  ],
+  "risk_level": 4,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_index": 2,
+  "budget_numbeo_col": 40.0,
+  "budget_method": "proxy",
+  "budget_is_proxy": true,
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_proxy_basis": "Regional proxy: Cameroun 40.7",
+  "budget_proxy_reason": "Proxy Cameroun (voisin CEMAC, franc CFA BEAC)",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ]
+ },
+ "Comores": {
+  "currency": "KMF",
+  "currency_name": "Franc comorien",
+  "currency_symbol": "CF",
+  "currency_name_en": "Comorian Franc",
+  "drive": "right",
+  "languages": [
+   "Comorien",
+   "Français",
+   "Arabe"
+  ],
+  "budget_index": 2,
+  "budget_numbeo_col": 35.0,
+  "budget_method": "proxy",
+  "budget_is_proxy": true,
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_proxy_basis": "Regional proxy: Mozambique 36.9",
+  "budget_proxy_reason": "Proxy océan Indien occidental (Mozambique)",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "risk_level": 1,
+  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-08-03"
+ },
+ "Congo": {
+  "currency": "XAF",
+  "currency_name": "Franc CFA (BEAC)",
+  "currency_symbol": "FCFA",
+  "currency_name_en": "Central African CFA Franc",
+  "drive": "right",
+  "languages": [
+   "Français"
+  ],
+  "budget_index": 2,
+  "budget_numbeo_col": 41.0,
+  "budget_method": "proxy",
+  "budget_is_proxy": true,
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_proxy_basis": "Regional proxy: Cameroun 40.7",
+  "budget_proxy_reason": "Proxy Cameroun (voisin CEMAC, économie pétrolière comparable)",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "risk_level": 1,
+  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-08-03"
+ },
+ "Djibouti": {
+  "currency": "DJF",
+  "currency_name": "Franc djiboutien",
+  "currency_symbol": "Fdj",
+  "currency_name_en": "Djiboutian Franc",
+  "drive": "right",
+  "languages": [
+   "Français",
+   "Arabe"
+  ],
+  "budget_index": 2,
+  "budget_numbeo_col": 42.0,
+  "budget_method": "proxy",
+  "budget_is_proxy": true,
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_proxy_basis": "Regional proxy: Éthiopie 41.8",
+  "budget_proxy_reason": "Proxy Éthiopie (Corne de l'Afrique)",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "risk_level": 1,
+  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-08-03"
+ },
+ "Eswatini": {
+  "currency": "SZL",
+  "currency_name": "Lilangeni",
+  "currency_symbol": "L",
+  "currency_name_en": "Lilangeni",
+  "drive": "left",
+  "languages": [
+   "Swati",
+   "Anglais"
+  ],
+  "risk_level": 2,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_index": 2,
+  "budget_numbeo_col": 37.0,
+  "budget_method": "proxy",
+  "budget_is_proxy": true,
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_proxy_basis": "Regional proxy: Afrique du Sud 37.1",
+  "budget_proxy_reason": "Proxy Afrique du Sud (zone monétaire commune ZAR)",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ]
+ },
+ "Grenade": {
+  "currency": "XCD",
+  "currency_name": "Dollar des Caraïbes orientales",
+  "currency_symbol": "$",
+  "currency_name_en": "East Caribbean Dollar",
+  "drive": "left",
+  "languages": [
+   "Anglais"
+  ],
+  "risk_level": 2,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_index": 4,
+  "budget_numbeo_col": 76.44,
+  "budget_method": "numbeo",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ]
+ },
+ "Guinée": {
+  "currency": "GNF",
+  "currency_name": "Franc guinéen",
+  "currency_symbol": "FG",
+  "currency_name_en": "Guinean Franc",
+  "drive": "right",
+  "languages": [
+   "Français"
+  ],
+  "budget_index": 2,
+  "budget_numbeo_col": 34.0,
+  "budget_method": "proxy",
+  "budget_is_proxy": true,
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_proxy_basis": "Regional proxy: Ghana 33.9 + Côte d'Ivoire 44.8",
+  "budget_proxy_reason": "Proxy Afrique de l'Ouest côtière (Ghana)",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "risk_level": 1,
+  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-08-03"
+ },
+ "Guinée équatoriale": {
+  "currency": "XAF",
+  "currency_name": "Franc CFA (BEAC)",
+  "currency_symbol": "FCFA",
+  "currency_name_en": "Central African CFA Franc",
+  "drive": "right",
+  "languages": [
+   "Espagnol",
+   "Français",
+   "Portugais"
+  ],
+  "budget_index": 2,
+  "budget_numbeo_col": 41.0,
+  "budget_method": "proxy",
+  "budget_is_proxy": true,
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_proxy_basis": "Regional proxy: Cameroun 40.7",
+  "budget_proxy_reason": "Proxy Cameroun (voisin CEMAC, franc CFA BEAC)",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "risk_level": 1,
+  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-08-03"
+ },
+ "Guinée-Bissau": {
+  "currency": "XOF",
+  "currency_name": "Franc CFA (BCEAO)",
+  "currency_symbol": "FCFA",
+  "currency_name_en": "West African CFA Franc",
+  "drive": "right",
+  "languages": [
+   "Portugais"
+  ],
+  "budget_index": 2,
+  "budget_numbeo_col": 44.0,
+  "budget_method": "proxy",
+  "budget_is_proxy": true,
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_proxy_basis": "Regional proxy: Sénégal 48.5",
+  "budget_proxy_reason": "Proxy Sénégal (voisin UEMOA, franc CFA BCEAO)",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "risk_level": 1,
+  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-08-03"
+ },
+ "Guyana": {
+  "currency": "GYD",
+  "currency_name": "Dollar du Guyana",
+  "currency_symbol": "$",
+  "currency_name_en": "Guyanese Dollar",
+  "drive": "left",
+  "languages": [
+   "Anglais"
+  ],
+  "budget_index": 3,
+  "budget_numbeo_col": 50.42,
+  "budget_method": "numbeo",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "risk_level": 1,
+  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-08-03"
+ },
+ "Haïti": {
+  "currency": "HTG",
+  "currency_name": "Gourde",
+  "currency_symbol": "G",
+  "currency_name_en": "Gourde",
+  "drive": "right",
+  "languages": [
+   "Français",
+   "Créole haïtien"
+  ],
+  "risk_level": 4,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_index": 2,
+  "budget_numbeo_col": 38.0,
+  "budget_method": "proxy",
+  "budget_is_proxy": true,
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_proxy_basis": "Regional proxy: Rép. dominicaine 38.2",
+  "budget_proxy_reason": "Proxy Hispaniola (voisin partageant l'île)",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ]
+ },
+ "Irak": {
+  "currency": "IQD",
+  "currency_name": "Dinar irakien",
+  "currency_symbol": "ع.د",
+  "currency_name_en": "Iraqi Dinar",
+  "drive": "right",
+  "languages": [
+   "Arabe",
+   "Kurde"
+  ],
+  "budget_index": 1,
+  "budget_numbeo_col": 28.39,
+  "budget_method": "numbeo",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "risk_level": 4,
+  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-08-03"
+ },
+ "Kiribati": {
+  "currency": "AUD",
+  "currency_name": "Dollar australien",
+  "currency_symbol": "$",
+  "currency_name_en": "Australian Dollar",
+  "drive": "left",
+  "languages": [
+   "Anglais",
+   "Gilbertin"
+  ],
+  "budget_index": 2,
+  "budget_numbeo_col": 47.5,
+  "budget_method": "proxy",
+  "budget_is_proxy": true,
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_proxy_basis": "Regional proxy: Papouasie-N.-G. 47.5 + Fidji 34.3",
+  "budget_proxy_reason": "Proxy Pacifique insulaire (Fidji/PNG, import élevé)",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "risk_level": 1,
+  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-08-03"
+ },
+ "Kosovo": {
+  "currency": "EUR",
+  "currency_name": "Euro",
+  "currency_symbol": "€",
+  "currency_name_en": "Euro",
+  "drive": "right",
+  "languages": [
+   "Albanais",
+   "Serbe"
+  ],
+  "budget_index": 2,
+  "budget_numbeo_col": 43.0,
+  "budget_method": "proxy",
+  "budget_is_proxy": true,
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_proxy_basis": "Regional proxy: Albanie 45.9 + Macédoine N. 35.5 + Serbie 42.6",
+  "budget_proxy_reason": "Proxy Balkans occidentaux (moyenne régionale)",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "risk_level": 1,
+  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-08-03"
+ },
+ "Lesotho": {
+  "currency": "LSL",
+  "currency_name": "Loti",
+  "currency_symbol": "L",
+  "currency_name_en": "Loti",
+  "drive": "left",
+  "languages": [
+   "Sesotho",
+   "Anglais"
+  ],
+  "risk_level": 2,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_index": 2,
+  "budget_numbeo_col": 37.0,
+  "budget_method": "proxy",
+  "budget_is_proxy": true,
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_proxy_basis": "Regional proxy: Afrique du Sud 37.1",
+  "budget_proxy_reason": "Proxy Afrique du Sud (enclave, zone monétaire commune ZAR)",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ]
+ },
+ "Liberia": {
+  "currency": "LRD",
+  "currency_name": "Dollar libérien",
+  "currency_symbol": "$",
+  "currency_name_en": "Liberian Dollar",
+  "drive": "right",
+  "languages": [
+   "Anglais"
+  ],
+  "budget_index": 2,
+  "budget_numbeo_col": 33.0,
+  "budget_method": "proxy",
+  "budget_is_proxy": true,
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_proxy_basis": "Regional proxy: Ghana 33.9",
+  "budget_proxy_reason": "Proxy Ghana (Afrique de l'Ouest anglophone/côtière)",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "risk_level": 1,
+  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-08-03"
+ },
+ "Libye": {
+  "currency": "LYD",
+  "currency_name": "Dinar libyen",
+  "currency_symbol": "ل.د",
+  "currency_name_en": "Libyan Dinar",
+  "drive": "right",
+  "languages": [
+   "Arabe"
+  ],
+  "risk_level": 4,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_index": 1,
+  "budget_numbeo_col": 18.35,
+  "budget_method": "numbeo",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ]
+ },
+ "Liechtenstein": {
+  "currency": "CHF",
+  "currency_name": "Franc suisse",
+  "currency_symbol": "CHF",
+  "currency_name_en": "Swiss Franc",
+  "drive": "right",
+  "languages": [
+   "Allemand"
+  ],
+  "budget_index": 5,
+  "budget_numbeo_col": 110.0,
+  "budget_method": "proxy",
+  "budget_is_proxy": true,
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_proxy_basis": "Regional proxy: Suisse 110.7",
+  "budget_proxy_reason": "Proxy Suisse (enclave, franc suisse, niveau de prix identique)",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "risk_level": 1,
+  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-08-03"
+ },
+ "Luxembourg": {
+  "currency": "EUR",
+  "currency_name": "Euro",
+  "currency_symbol": "€",
+  "currency_name_en": "Euro",
+  "drive": "right",
+  "languages": [
+   "Luxembourgeois",
+   "Français",
+   "Allemand"
+  ],
+  "risk_level": 1,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_index": 4,
+  "budget_numbeo_col": 78.02,
+  "budget_method": "numbeo",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ]
+ },
+ "Mali": {
+  "currency": "XOF",
+  "currency_name": "Franc CFA (BCEAO)",
+  "currency_symbol": "FCFA",
+  "currency_name_en": "West African CFA Franc",
+  "drive": "right",
+  "languages": [
+   "Français",
+   "Bambara"
+  ],
+  "risk_level": 4,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_index": 2,
+  "budget_numbeo_col": 44.0,
+  "budget_method": "proxy",
+  "budget_is_proxy": true,
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_proxy_basis": "Regional proxy: Sénégal 48.5",
+  "budget_proxy_reason": "Proxy Sénégal (voisin UEMOA, franc CFA BCEAO)",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ]
+ },
+ "Mauritanie": {
+  "currency": "MRU",
+  "currency_name": "Ouguiya",
+  "currency_symbol": "UM",
+  "currency_name_en": "Ouguiya",
+  "drive": "right",
+  "languages": [
+   "Arabe"
+  ],
+  "budget_index": 2,
+  "budget_numbeo_col": 31.0,
+  "budget_method": "proxy",
+  "budget_is_proxy": true,
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_proxy_basis": "Regional proxy: Maroc 31.4",
+  "budget_proxy_reason": "Proxy Maroc (Maghreb/Sahel atlantique)",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "risk_level": 2,
+  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-08-03"
+ },
+ "Micronésie": {
+  "currency": "USD",
+  "currency_name": "Dollar américain",
+  "currency_symbol": "$",
+  "currency_name_en": "US Dollar",
+  "drive": "right",
+  "languages": [
+   "Anglais"
+  ],
+  "budget_index": 2,
+  "budget_numbeo_col": 47.5,
+  "budget_method": "proxy",
+  "budget_is_proxy": true,
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_proxy_basis": "Regional proxy: Papouasie-N.-G. 47.5",
+  "budget_proxy_reason": "Proxy Pacifique insulaire (économie dollarisée)",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "risk_level": 1,
+  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-08-03"
+ },
+ "Moldavie": {
+  "currency": "MDL",
+  "currency_name": "Leu moldave",
+  "currency_symbol": "L",
+  "currency_name_en": "Moldovan Leu",
+  "drive": "right",
+  "languages": [
+   "Roumain"
+  ],
+  "budget_index": 2,
+  "budget_numbeo_col": 35.78,
+  "budget_method": "numbeo",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "risk_level": 1,
+  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-08-03"
+ },
+ "Niger": {
+  "currency": "XOF",
+  "currency_name": "Franc CFA (BCEAO)",
+  "currency_symbol": "FCFA",
+  "currency_name_en": "West African CFA Franc",
+  "drive": "right",
+  "languages": [
+   "Français"
+  ],
+  "risk_level": 4,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_index": 2,
+  "budget_numbeo_col": 44.0,
+  "budget_method": "proxy",
+  "budget_is_proxy": true,
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_proxy_basis": "Regional proxy: Sénégal 48.5",
+  "budget_proxy_reason": "Proxy Sénégal (voisin UEMOA, franc CFA BCEAO)",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ]
+ },
+ "Pakistan": {
+  "currency": "PKR",
+  "currency_name": "Roupie pakistanaise",
+  "currency_symbol": "₨",
+  "currency_name_en": "Pakistani Rupee",
+  "drive": "left",
+  "languages": [
+   "Ourdou",
+   "Anglais"
+  ],
+  "budget_index": 1,
+  "budget_numbeo_col": 19.58,
+  "budget_method": "numbeo",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "risk_level": 2,
+  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-08-03"
+ },
+ "RD Congo": {
+  "currency": "CDF",
+  "currency_name": "Franc congolais",
+  "currency_symbol": "FC",
+  "currency_name_en": "Congolese Franc",
+  "drive": "right",
+  "languages": [
+   "Français"
+  ],
+  "budget_index": 2,
+  "budget_numbeo_col": 37.0,
+  "budget_method": "proxy",
+  "budget_is_proxy": true,
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_proxy_basis": "Regional proxy: Cameroun 40.7 + Tanzanie 26.7",
+  "budget_proxy_reason": "Proxy Afrique centrale (Kinshasa, économie franc congolais)",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "risk_level": 2,
+  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-08-03"
+ },
+ "Saint-Kitts-et-Nevis": {
+  "currency": "XCD",
+  "currency_name": "Dollar des Caraïbes orientales",
+  "currency_symbol": "$",
+  "currency_name_en": "East Caribbean Dollar",
+  "drive": "left",
+  "languages": [
+   "Anglais"
+  ],
+  "budget_index": 3,
+  "budget_numbeo_col": 54.0,
+  "budget_method": "proxy",
+  "budget_is_proxy": true,
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_proxy_basis": "Regional proxy: Jamaïque 54.5 + Trinité 52.0",
+  "budget_proxy_reason": "Proxy Caraïbes anglophones (dollar EC, import élevé)",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "risk_level": 1,
+  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-08-03"
+ },
+ "Saint-Marin": {
+  "currency": "EUR",
+  "currency_name": "Euro",
+  "currency_symbol": "€",
+  "currency_name_en": "Euro",
+  "drive": "right",
+  "languages": [
+   "Italien"
+  ],
+  "budget_index": 3,
+  "budget_numbeo_col": 61.0,
+  "budget_method": "proxy",
+  "budget_is_proxy": true,
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_proxy_basis": "Regional proxy: Italie 61.4",
+  "budget_proxy_reason": "Proxy Italie (enclave, euro, niveau de prix identique)",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "risk_level": 1,
+  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-08-03"
+ },
+ "Salvador": {
+  "currency": "USD",
+  "currency_name": "Dollar américain",
+  "currency_symbol": "$",
+  "currency_name_en": "US Dollar",
+  "drive": "right",
+  "languages": [
+   "Espagnol"
+  ],
+  "risk_level": 2,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_index": 2,
+  "budget_numbeo_col": 39.65,
+  "budget_method": "numbeo",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ]
+ },
+ "Somalie": {
+  "currency": "SOS",
+  "currency_name": "Shilling somalien",
+  "currency_symbol": "Sh",
+  "currency_name_en": "Somali Shilling",
+  "drive": "right",
+  "languages": [
+   "Somali",
+   "Arabe"
+  ],
+  "budget_index": 2,
+  "budget_numbeo_col": 42.0,
+  "budget_method": "proxy",
+  "budget_is_proxy": true,
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_proxy_basis": "Regional proxy: Éthiopie 41.8",
+  "budget_proxy_reason": "Proxy Éthiopie (Corne de l'Afrique)",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "risk_level": 4,
+  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-08-03"
+ },
+ "Soudan": {
+  "currency": "SDG",
+  "currency_name": "Livre soudanaise",
+  "currency_symbol": "ج.س",
+  "currency_name_en": "Sudanese Pound",
+  "drive": "right",
+  "languages": [
+   "Arabe",
+   "Anglais"
+  ],
+  "risk_level": 4,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_index": 1,
+  "budget_numbeo_col": 28.0,
+  "budget_method": "proxy",
+  "budget_is_proxy": true,
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_proxy_basis": "Regional proxy: Égypte 21.6 + Éthiopie 41.8",
+  "budget_proxy_reason": "Proxy vallée du Nil / Corne (Égypte-Éthiopie)",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ]
+ },
+ "Soudan du Sud": {
+  "currency": "SSP",
+  "currency_name": "Livre sud-soudanaise",
+  "currency_symbol": "£",
+  "currency_name_en": "South Sudanese Pound",
+  "drive": "right",
+  "languages": [
+   "Anglais"
+  ],
+  "risk_level": 4,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_index": 2,
+  "budget_numbeo_col": 42.0,
+  "budget_method": "proxy",
+  "budget_is_proxy": true,
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_proxy_basis": "Regional proxy: Éthiopie 41.8",
+  "budget_proxy_reason": "Proxy Éthiopie (Afrique de l'Est enclavée)",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ]
+ },
+ "Suriname": {
+  "currency": "SRD",
+  "currency_name": "Dollar surinamais",
+  "currency_symbol": "$",
+  "currency_name_en": "Surinamese Dollar",
+  "drive": "left",
+  "languages": [
+   "Néerlandais"
+  ],
+  "risk_level": 2,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_index": 2,
+  "budget_numbeo_col": 42.27,
+  "budget_method": "numbeo",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ]
+ },
+ "Syrie": {
+  "currency": "SYP",
+  "currency_name": "Livre syrienne",
+  "currency_symbol": "£",
+  "currency_name_en": "Syrian Pound",
+  "drive": "right",
+  "languages": [
+   "Arabe"
+  ],
+  "risk_level": 4,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_index": 1,
+  "budget_numbeo_col": 25.05,
+  "budget_method": "numbeo",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ]
+ },
+ "São Tomé-et-Príncipe": {
+  "currency": "STN",
+  "currency_name": "Dobra",
+  "currency_symbol": "Db",
+  "currency_name_en": "Dobra",
+  "drive": "right",
+  "languages": [
+   "Portugais"
+  ],
+  "budget_index": 2,
+  "budget_numbeo_col": 41.0,
+  "budget_method": "proxy",
+  "budget_is_proxy": true,
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_proxy_basis": "Regional proxy: Cameroun 40.7",
+  "budget_proxy_reason": "Proxy golfe de Guinée (Cameroun)",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "risk_level": 1,
+  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-08-03"
+ },
+ "Tchad": {
+  "currency": "XAF",
+  "currency_name": "Franc CFA (BEAC)",
+  "currency_symbol": "FCFA",
+  "currency_name_en": "Central African CFA Franc",
+  "drive": "right",
+  "languages": [
+   "Français",
+   "Arabe"
+  ],
+  "risk_level": 4,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_index": 2,
+  "budget_numbeo_col": 40.0,
+  "budget_method": "proxy",
+  "budget_is_proxy": true,
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_proxy_basis": "Regional proxy: Cameroun 40.7",
+  "budget_proxy_reason": "Proxy Cameroun (voisin CEMAC, franc CFA BEAC)",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ]
+ },
+ "Timor oriental": {
+  "currency": "USD",
+  "currency_name": "Dollar américain",
+  "currency_symbol": "$",
+  "currency_name_en": "US Dollar",
+  "drive": "left",
+  "languages": [
+   "Portugais",
+   "Tétoum"
+  ],
+  "risk_level": 2,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_index": 2,
+  "budget_numbeo_col": 32.0,
+  "budget_method": "proxy",
+  "budget_is_proxy": true,
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_proxy_basis": "Regional proxy: Indonésie 26.1 + PNG 47.5",
+  "budget_proxy_reason": "Proxy Asie du Sud-Est insulaire (Indonésie voisine, surcoût insulaire)",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ]
+ },
+ "Turkménistan": {
+  "currency": "TMT",
+  "currency_name": "Manat turkmène",
+  "currency_symbol": "m",
+  "currency_name_en": "Turkmen Manat",
+  "drive": "right",
+  "languages": [
+   "Turkmène"
+  ],
+  "risk_level": 2,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_index": 1,
+  "budget_numbeo_col": 28.0,
+  "budget_method": "proxy",
+  "budget_is_proxy": true,
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_proxy_basis": "Regional proxy: Ouzbékistan 27.3 + Kazakhstan 29.8",
+  "budget_proxy_reason": "Proxy Asie centrale post-soviétique",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ]
+ },
+ "Tuvalu": {
+  "currency": "AUD",
+  "currency_name": "Dollar australien",
+  "currency_symbol": "$",
+  "currency_name_en": "Australian Dollar",
+  "drive": "left",
+  "languages": [
+   "Tuvaluan",
+   "Anglais"
+  ],
+  "budget_index": 2,
+  "budget_numbeo_col": 47.5,
+  "budget_method": "proxy",
+  "budget_is_proxy": true,
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_proxy_basis": "Regional proxy: Papouasie-N.-G. 47.5",
+  "budget_proxy_reason": "Proxy Pacifique insulaire isolé (import élevé)",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "risk_level": 1,
+  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-08-03"
+ },
+ "Venezuela": {
+  "currency": "VES",
+  "currency_name": "Bolívar",
+  "currency_symbol": "Bs",
+  "currency_name_en": "Bolívar",
+  "drive": "right",
+  "languages": [
+   "Espagnol"
+  ],
+  "budget_index": 2,
+  "budget_numbeo_col": 37.69,
+  "budget_method": "numbeo",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "risk_level": 2,
+  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-08-03"
+ },
+ "Érythrée": {
+  "currency": "ERN",
+  "currency_name": "Nakfa",
+  "currency_symbol": "Nfk",
+  "currency_name_en": "Nakfa",
+  "drive": "right",
+  "languages": [
+   "Tigrigna",
+   "Arabe",
+   "Anglais"
+  ],
+  "budget_index": 2,
+  "budget_numbeo_col": 42.0,
+  "budget_method": "proxy",
+  "budget_is_proxy": true,
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_proxy_basis": "Regional proxy: Éthiopie 41.8",
+  "budget_proxy_reason": "Proxy Éthiopie (Corne de l'Afrique)",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "risk_level": 2,
+  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-08-03"
+ },
+ "Îles Marshall": {
+  "currency": "USD",
+  "currency_name": "Dollar américain",
+  "currency_symbol": "$",
+  "currency_name_en": "US Dollar",
+  "drive": "right",
+  "languages": [
+   "Anglais",
+   "Marshallais"
+  ],
+  "budget_index": 2,
+  "budget_numbeo_col": 47.5,
+  "budget_method": "proxy",
+  "budget_is_proxy": true,
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_proxy_basis": "Regional proxy: Papouasie-N.-G. 47.5",
+  "budget_proxy_reason": "Proxy Pacifique insulaire (économie dollarisée)",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ],
+  "risk_level": 1,
+  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-08-03"
+ },
+ "Îles Salomon": {
+  "currency": "SBD",
+  "currency_name": "Dollar des Îles Salomon",
+  "currency_symbol": "$",
+  "currency_name_en": "Solomon Islands Dollar",
+  "drive": "left",
+  "languages": [
+   "Anglais"
+  ],
+  "risk_level": 2,
+  "risk_updated": "2026-08-03",
+  "risk_source": "MAE France + Auswärtiges Amt (max)",
+  "budget_index": 5,
+  "budget_numbeo_col": 102.34,
+  "budget_method": "numbeo",
+  "budget_source": "Numbeo Cost of Living Index 2026",
+  "budget_year": 2026,
+  "budget_thresholds": [
+   30,
+   48,
+   65,
+   82
+  ]
+ }
+}

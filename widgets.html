@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="robots" content="noindex,follow"/>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(reg){reg.unregister();});});}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Widgets météo voyage gratuits — BestDateWeather</title>
+<meta name="description" content="Ajoutez des widgets météo à votre blog voyage. 746 destinations, données ERA5 10 ans, 100% gratuit. Aucune inscription requise."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,700;0,900;1,900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #0a0f1e;
+  --card: #111827;
+  --card2: #1a2236;
+  --border: #1e293b;
+  --orange: #f97316;
+  --orange2: #ea6900;
+  --gold: #d97706;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --green: #22c55e;
+  --radius: 12px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+
+/* Hero */
+.hero{padding:64px 24px 48px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%, rgba(249,115,22,.12) 0%, transparent 70%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(249,115,22,.15);border:1px solid rgba(249,115,22,.3);border-radius:20px;padding:5px 14px;font-size:12px;font-weight:700;color:var(--orange);margin-bottom:20px;text-transform:uppercase;letter-spacing:.5px}
+.hero h1{font-family:'Fraunces',serif;font-size:clamp(32px,5vw,56px);font-weight:900;line-height:1.05;margin-bottom:16px}
+.hero h1 em{font-style:italic;color:var(--orange)}
+.hero-sub{font-size:16px;color:var(--muted);max-width:520px;margin:0 auto 32px;line-height:1.6}
+.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.pill{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:6px 14px;font-size:12px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:5px}
+.pill::before{content:'✓';color:var(--green);font-weight:800}
+
+/* Builder */
+.builder{max-width:1100px;margin:0 auto;padding:0 24px 80px;display:grid;grid-template-columns:360px 1fr;gap:24px;align-items:start}
+@media(max-width:800px){.builder{grid-template-columns:1fr}}
+
+/* Panel */
+.panel{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.panel-title{padding:16px 20px;border-bottom:1px solid var(--border);font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;display:flex;align-items:center;gap:8px}
+
+/* Search */
+.search-wrap{padding:16px 20px;border-bottom:1px solid var(--border)}
+#search{width:100%;background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--text);font-size:14px;font-family:'DM Sans',sans-serif;outline:none;transition:.15s}
+#search:focus{border-color:var(--orange)}
+#search::placeholder{color:var(--muted)}
+.dest-list{max-height:240px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.dest-item{padding:10px 20px;cursor:pointer;font-size:13px;color:var(--muted);transition:.1s;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(30,41,59,.5)}
+.dest-item:hover,.dest-item.active{background:rgba(249,115,22,.1);color:var(--text)}
+.dest-item.active{border-left:2px solid var(--orange)}
+.dest-flag{width:20px;height:14px;border-radius:2px;flex-shrink:0}
+.dest-name{font-weight:600;color:var(--text)}
+.dest-country{font-size:11px;color:var(--muted);margin-top:1px}
+
+/* Options */
+.options{padding:20px}
+.opt-label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px}
+.btn-group{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.opt-btn{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;transition:.15s;font-family:'DM Sans',sans-serif}
+.opt-btn.active,.opt-btn:hover{background:var(--orange);border-color:var(--orange);color:white}
+
+/* Preview */
+.preview-panel{position:sticky;top:24px}
+.preview-label{padding:16px 20px;border-bottom:1px solid var(--border);font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;display:flex;align-items:center;gap:8px}
+.preview-box{padding:24px;display:flex;justify-content:center;min-height:300px;align-items:center}
+#widget-frame{border-radius:14px;border:none;display:block;transition:.2s}
+
+/* Code */
+.code-section{padding:20px;border-top:1px solid var(--border)}
+.code-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.code-header span{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.copy-btn{background:var(--orange);color:white;border:none;border-radius:8px;padding:7px 16px;font-size:12px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.15s}
+.copy-btn:hover{background:var(--orange2)}
+.copy-btn.copied{background:var(--green)}
+pre{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px;font-size:11px;line-height:1.7;overflow-x:auto;color:#7dd3fc;white-space:pre-wrap;word-break:break-all}
+
+/* Widget inline preview (rendu dans la page) */
+.widget-preview{width:100%;font-family:'DM Sans',Arial,sans-serif;background:#fff;border:1px solid #e2e8f0;border-radius:14px;overflow:hidden}
+.wp-header{padding:14px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f1f5f9}
+.wp-dest{display:flex;align-items:center;gap:10px}
+.wp-dest img{border-radius:3px}
+.wp-name{font-size:16px;font-weight:800;color:#0f172a}
+.wp-country{font-size:11px;color:#94a3b8;margin-top:1px}
+.wp-badge{background:#f1f5f9;color:#64748b;font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px}
+.wp-section{padding:12px 16px;border-bottom:1px solid #f1f5f9}
+.wp-slabel{font-size:10px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px}
+.wp-months{display:flex;gap:6px;flex-wrap:wrap}
+.wp-month-badge{background:#f97316;color:white;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.wp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.wp-stat{background:#f8fafc;border-radius:10px;padding:10px;text-align:center}
+.wp-stat-icon{font-size:18px;margin-bottom:4px}
+.wp-stat-lbl{font-size:9px;color:#94a3b8;text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px}
+.wp-stat-val{font-size:15px;font-weight:800;color:#0f172a}
+.wp-stat-mo{font-size:10px;color:#94a3b8;margin-top:1px}
+.wp-chart{padding:12px 16px 8px}
+.wp-bars{display:flex;gap:2px;align-items:flex-end;height:72px}
+.wp-bar-wrap{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1}
+.wp-bar{width:100%;border-radius:3px 3px 0 0;min-height:4px}
+.wp-bar-lbl{font-size:9px;color:#94a3b8}
+.wp-footer{padding:10px 16px;display:flex;align-items:center;justify-content:space-between;background:#f8fafc}
+.wp-brand{font-size:10px;color:#cbd5e1;font-weight:600}
+.wp-cta{background:#f97316;color:white;font-size:12px;font-weight:700;padding:6px 14px;border-radius:8px;text-decoration:none}
+
+/* Tabs */
+.tabs{display:flex;gap:0;max-width:1100px;margin:0 auto 0;padding:0 24px}
+.tab-btn{padding:12px 24px;font-size:13px;font-weight:700;cursor:pointer;border:none;background:none;color:var(--muted);font-family:'DM Sans',sans-serif;border-bottom:2px solid transparent;transition:.15s}
+.tab-btn.active{color:var(--orange);border-bottom-color:var(--orange)}
+.tab-btn:hover{color:var(--text)}
+.tab-content{display:none}
+.tab-content.active{display:block}
+
+/* Map section */
+.map-panel{max-width:1100px;margin:0 auto;padding:0 24px 80px;display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:start}
+@media(max-width:800px){.map-panel{grid-template-columns:1fr}}
+.map-preview-box{background:var(--card2);border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+.map-frame-wrap{padding:20px;display:flex;justify-content:center}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">🛠️ Widgets gratuits</div>
+  <h1>Données météo voyage<br>pour votre <em>site</em></h1>
+  <p class="hero-sub">Ajoutez des données climatiques scientifiques à vos pages en une ligne de code. 746 destinations, 10 ans de données ERA5. 100% gratuit, aucune inscription.</p>
+  <div class="badges">
+    <span class="pill">100% Gratuit</span>
+    <span class="pill">Sans inscription</span>
+    <span class="pill">746 destinations</span>
+    <span class="pill">Mobile responsive</span>
+  </div>
+</div>
+
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('widget',this)">🔲 Widgets destination</button>
+  <button class="tab-btn" onclick="switchTab('map',this)">🗺️ Carte interactive</button>
+</div>
+
+<div id="tab-widget" class="tab-content active">
+<div class="builder">
+  <!-- Panel gauche -->
+  <div>
+    <div class="panel">
+      <div class="panel-title">🌍 Choisir une destination</div>
+      <div class="search-wrap">
+        <input type="text" id="search" placeholder="Barcelone, Bali, Tokyo...">
+      </div>
+      <div class="dest-list" id="dest-list"></div>
+    </div>
+
+    <div class="panel" style="margin-top:16px">
+      <div class="panel-title">⚙️ Options</div>
+      <div class="options">
+        <div class="opt-label">Format</div>
+        <div class="btn-group">
+          <button class="opt-btn active" data-size="compact">Compact<br><span style="font-size:10px;opacity:.7">320×165</span></button>
+          <button class="opt-btn" data-size="small">Small<br><span style="font-size:10px;opacity:.7">350×240</span></button>
+          <button class="opt-btn" data-size="medium">Medium<br><span style="font-size:10px;opacity:.7">400×340</span></button>
+          <button class="opt-btn" data-size="large">Large<br><span style="font-size:10px;opacity:.7">400×460</span></button>
+          <button class="opt-btn" data-size="wide">Wide<br><span style="font-size:10px;opacity:.7">600×200</span></button>
+        </div>
+        <div class="opt-label">Thème</div>
+        <div class="btn-group">
+          <button class="opt-btn active" data-theme="light">☀️ Clair</button>
+          <button class="opt-btn" data-theme="dark">🌙 Sombre</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel droit : preview + code -->
+  <div class="preview-panel">
+    <div class="panel">
+      <div class="preview-label">👁️ Aperçu en direct</div>
+      <div class="preview-box" id="preview-box">
+        <div id="widget-preview-container" style="display:flex;justify-content:center;align-items:center;width:100%"></div>
+      </div>
+      <div class="code-section">
+        <div class="code-header">
+          <span>Code à copier</span>
+          <button class="copy-btn" id="copy-btn" onclick="copyCode()">Copier le code</button>
+        </div>
+        <pre id="code-output">&lt;!-- Sélectionnez une destination --&gt;</pre>
+        <p style="font-size:11px;color:#6b7280;margin:6px 0 0">La ligne de crédit est facultative : vous pouvez la retirer, le widget fonctionne sans.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/widget-data.js"></script>
+<script>
+var currentSlug = 'barcelone';
+var currentSize = 'compact';
+var currentTheme = 'light';
+var SITE = 'https://bestdateweather.com';
+
+var MOIS = ['Jan','Fév','Mar','Avr','Mai','Jui','Jul','Aoû','Sep','Oct','Nov','Déc'];
+
+function scoreColor(s) {
+  if (s >= 8.5) return '#22c55e';
+  if (s >= 7.0) return '#f97316';
+  return '#ef4444';
+}
+
+function renderWidget(slug, size, theme) {
+  var d = BDW_WIDGET_DATA[slug];
+  if (!d) return '<p style="color:#94a3b8;padding:20px">Destination non trouvée</p>';
+
+  var flagUrl = d.flag ? SITE + '/flags/' + d.flag + '.png' : '';
+  var ficheUrl = SITE + '/meilleure-periode-' + slug + '.html';
+  var isDark = theme === 'dark';
+  var bg      = isDark ? '#0f172a' : '#ffffff';
+  var card    = isDark ? '#1a1f2e' : '#ffffff';
+  var bgStat  = isDark ? '#1a2236' : '#f8fafc';
+  var bgFoot  = isDark ? '#0f172a' : '#f8fafc';
+  var textMain= isDark ? '#f1f5f9' : '#0f172a';
+  var textSub = '#94a3b8';
+  var border  = isDark ? '#1e293b' : '#f1f5f9';
+  var borderOut=isDark ? '#1e293b' : '#e2e8f0';
+
+  function sc(s) { return s>=8.5?'#22c55e':(s>=7?'#f97316':'#ef4444'); }
+  function flagImg(w,h) { return flagUrl ? '<img src="'+flagUrl+'" width="'+w+'" height="'+h+'" style="border-radius:2px;flex-shrink:0" alt="">' : ''; }
+
+  var MOIS_IDX = ['Jan','Fév','Mar','Avr','Mai','Jui','Jul','Aoû','Sep','Oct','Nov','Déc'];
+  var monthScore = {};
+  MOIS_IDX.forEach(function(m,i){ if(d.scores&&d.scores[i]!=null) monthScore[m]=d.scores[i]; });
+  var badges = d.top3.map(function(m){ var col=sc(monthScore[m]||7); return '<span style="background:'+col+';color:white;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700">'+m+'</span>'; }).join('');
+  var badgesSm = d.top3.map(function(m){ var col=sc(monthScore[m]||7); return '<span style="background:'+col+';color:white;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700">'+m+'</span>'; }).join('');
+
+  var bars60 = d.scores.map(function(s,i){ var h=Math.max(4,Math.round(s/10*60)); var c=sc(s); return '<div style="display:flex;flex-direction:column;align-items:center;gap:2px;flex:1"><div style="width:100%;background:'+c+';border-radius:2px 2px 0 0;height:'+h+'px"></div><span style="font-size:8px;color:'+textSub+'">'+MOIS[i]+'</span></div>'; }).join('');
+  var bars50 = d.scores.map(function(s,i){ var h=Math.max(4,Math.round(s/10*50)); var c=sc(s); return '<div style="display:flex;flex-direction:column;align-items:center;gap:2px;flex:1"><div style="width:100%;background:'+c+';border-radius:2px 2px 0 0;height:'+h+'px"></div><span style="font-size:8px;color:'+textSub+'">'+MOIS[i]+'</span></div>'; }).join('');
+
+  function hdr(w) { return '<div style="padding:12px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid '+border+'">'+
+    '<div style="display:flex;align-items:center;gap:8px">'+flagImg(20,14)+'<div><div style="font-size:14px;font-weight:800;color:'+textMain+'">'+d.nom+'</div><div style="font-size:10px;color:'+textSub+'">'+d.pays+'</div></div></div>'+
+    '<span style="background:'+(isDark?'#1e293b':'#f1f5f9')+';color:#64748b;font-size:9px;font-weight:700;padding:2px 7px;border-radius:20px">10 ans ERA5</span></div>'; }
+  function bestSection() { return '<div style="padding:10px 14px;border-bottom:1px solid '+border+'"><div style="font-size:9px;font-weight:700;color:'+textSub+';text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px">☀️ Meilleure période</div><div style="display:flex;gap:5px;flex-wrap:wrap">'+badges+'</div></div>'; }
+  function statsGrid() {
+    function stat(ico,lbl,val,mo){ return '<div style="background:'+bgStat+';border-radius:8px;padding:8px;text-align:center"><div style="font-size:15px;margin-bottom:2px">'+ico+'</div><div style="font-size:8px;color:'+textSub+';text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px">'+lbl+'</div><div style="font-size:13px;font-weight:800;color:'+textMain+'">'+val+'</div><div style="font-size:9px;color:'+textSub+';margin-top:1px">'+mo+'</div></div>'; }
+    return '<div style="padding:10px 14px;border-bottom:1px solid '+border+'"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">'+stat('🌡️','Chaud',d.hottest.t+'°C',d.hottest.m)+stat('❄️','Froid',d.coldest.t+'°C',d.coldest.m)+stat('🌤️','Sec',d.driest.p+'%',d.driest.m)+'</div></div>';
+  }
+  function chartSection(brs,h) { return '<div style="padding:10px 14px 6px;border-bottom:1px solid '+border+'"><div style="font-size:9px;font-weight:700;color:'+textSub+';text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px">📈 Score mensuel</div><div style="display:flex;gap:2px;align-items:flex-end;height:'+h+'px">'+brs+'</div></div>'; }
+  function foot() { return '<div style="padding:8px 14px;display:flex;align-items:center;justify-content:space-between;background:'+bgFoot+'"><span style="font-size:9px;color:'+textSub+';font-weight:600">bestdateweather.com</span><a href="'+ficheUrl+'" target="_blank" style="background:#f97316;color:white;font-size:10px;font-weight:700;padding:5px 11px;border-radius:7px;text-decoration:none">Guide →</a></div>'; }
+  function wrap(body, w) { return '<div style="font-family:DM Sans,Arial,sans-serif;background:'+bg+';border:1px solid '+borderOut+';border-radius:12px;overflow:hidden;width:'+w+'px">'+body+'</div>'; }
+
+  if (size === 'compact') {
+    var barsC = d.scores.map(function(s,i){ var h=Math.max(3,Math.round(s/10*44)); var c=sc(s); return '<div style="display:flex;flex-direction:column;align-items:center;flex:1;justify-content:flex-end;gap:1px"><span style="font-size:7px;color:'+c+';font-weight:700;line-height:1">'+s.toFixed(0)+'</span><div style="width:100%;background:'+c+';border-radius:2px 2px 0 0;height:'+h+'px"></div><span style="font-size:7px;color:#64748b">'+MOIS[i]+'</span></div>'; }).join('');
+    var top1 = d.scores.reduce(function(a,b,i){ return b>a.s?{s:b,i:i}:a; },{s:0,i:0});
+    var top1c = sc(top1.s);
+    var body = '<div style="background:'+(isDark?'#1a1f2e':'#1a1f2e')+';padding:10px 12px 8px">'
+      +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">'
+      +'<div style="display:flex;align-items:center;gap:7px">'+flagImg(18,13)+'<div style="font-size:13px;font-weight:800;color:#f1f5f9">'+d.nom+'</div></div>'
+      +'<div style="display:flex;align-items:center;gap:6px"><span style="font-size:10px;color:#94a3b8">'+d.hottest.t+'°C</span><span style="font-size:9px;color:#475569">·</span><span style="font-size:10px;color:#94a3b8">'+d.driest.p+'% pluie</span></div></div>'
+      +'<div style="display:flex;align-items:center;gap:8px">'
+      +'<span style="font-size:8px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.4px">Meilleur&nbsp;:</span>'
+      +'<span style="background:#f97316;color:white;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700">'+d.top3[0]+'</span>'
+      +'<span style="font-size:14px;font-weight:800;color:'+top1c+';margin-left:2px">'+top1.s.toFixed(1)+'<span style="font-size:10px;font-weight:500;color:#64748b">/10</span></span>'
+      +'</div></div>'
+      +'<div style="padding:6px 10px 0;display:flex;gap:1px;align-items:flex-end">'+barsC+'</div>'
+      +'<div style="padding:3px 12px 6px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:8px;color:#475569">bestdateweather.com</span><a href="'+ficheUrl+'" target="_blank" style="background:#f97316;color:white;font-size:9px;font-weight:700;padding:3px 9px;border-radius:6px;text-decoration:none">Guide →</a></div>';
+    return '<div style="font-family:DM Sans,Arial,sans-serif;background:#0f172a;border:1px solid #1e293b;border-radius:12px;overflow:hidden;width:320px">'+body+'</div>';
+  }
+  if (size === 'small')  return wrap(hdr(350)+bestSection()+statsGrid()+foot(), 350);
+  if (size === 'medium') return wrap(hdr(400)+bestSection()+statsGrid()+chartSection(bars60,72)+foot(), 400);
+  if (size === 'large')  {
+    var tbl = '<table style="width:100%;border-collapse:collapse">';
+    tbl += '<thead><tr style="background:'+(isDark?'#1e293b':'#f8fafc')+'"><th style="padding:4px 10px;font-size:8px;font-weight:700;color:'+textSub+';text-align:left">Mois</th><th style="padding:4px 6px;font-size:8px;font-weight:700;color:'+textSub+'">Score</th><th style="padding:4px 6px;font-size:8px;font-weight:700;color:'+textSub+'">T°max</th><th style="padding:4px 10px;font-size:8px;font-weight:700;color:'+textSub+'">Météo</th></tr></thead><tbody>';
+    var bestI = d.scores.indexOf(Math.max.apply(null,d.scores));
+    d.scores.forEach(function(s,i){
+      var c=sc(s); var ib=i===bestI;
+      var rbg=ib?(isDark?'#1a2236':'#fff8ec'):(i%2===0?(isDark?'#111827':'#f8fafc'):(isDark?'#0f172a':'#fff'));
+      tbl+='<tr style="background:'+rbg+'"><td style="padding:3px 10px;font-size:10px;'+(ib?'font-weight:700;':'')+'color:'+textMain+'">'+(ib?'⭐':'')+MOIS[i]+'</td><td style="padding:3px 6px;text-align:center;font-size:10px;'+(ib?'font-weight:700;':'')+'color:'+c+'">'+s.toFixed(1)+'</td><td style="padding:3px 6px;text-align:center;font-size:10px;color:'+textSub+'">?°C</td><td style="padding:3px 10px"><div style="height:6px;background:'+c+';border-radius:3px;width:'+Math.max(6,Math.round(s/10*80))+'%"></div></td></tr>';
+    });
+    tbl += '</tbody></table>';
+    return wrap(hdr(400)+bestSection()+statsGrid()+chartSection(bars50,62)+'<div style="border-top:1px solid '+border+'">'+tbl+'</div>'+foot(), 400);
+  }
+  if (size === 'wide') {
+    var barsW = d.scores.map(function(s,i){ var h=Math.max(4,Math.round(s/10*64)); var c=sc(s); return '<div style="display:flex;flex-direction:column;align-items:center;gap:2px;flex:1"><div style="width:100%;background:'+c+';border-radius:2px 2px 0 0;height:'+h+'px"></div><span style="font-size:8px;color:'+textSub+'">'+MOIS[i]+'</span></div>'; }).join('');
+    var body2 = '<div style="display:flex;height:200px">'
+      +'<div style="width:220px;flex-shrink:0;padding:14px;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid '+borderOut+'">'
+      +'<div><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">'+flagImg(22,16)+'<div><div style="font-size:14px;font-weight:800;color:'+textMain+'">'+d.nom+'</div><div style="font-size:10px;color:'+textSub+'">'+d.pays+'</div></div></div>'
+      +'<div style="font-size:8px;font-weight:700;color:'+textSub+';text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px">☀️ Meilleure période</div>'
+      +'<div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px">'+badgesSm+'</div>'
+      +'<div style="display:flex;align-items:center;gap:5px;margin-bottom:4px"><span style="font-size:14px">🌡️</span><div><div style="font-size:12px;font-weight:700;color:'+textMain+'">'+d.hottest.t+'°C</div><div style="font-size:9px;color:'+textSub+'">'+d.hottest.m+'</div></div></div>'
+      +'<div style="display:flex;align-items:center;gap:5px"><span style="font-size:14px">❄️</span><div><div style="font-size:12px;font-weight:700;color:'+textMain+'">'+d.coldest.t+'°C</div><div style="font-size:9px;color:'+textSub+'">'+d.coldest.m+'</div></div></div>'
+      +'</div>'
+      +'<a href="'+ficheUrl+'" target="_blank" style="background:#f97316;color:white;font-size:11px;font-weight:700;padding:6px 0;border-radius:7px;text-decoration:none;text-align:center;display:block">Guide complet →</a>'
+      +'</div>'
+      +'<div style="flex:1;padding:12px 12px 8px;display:flex;flex-direction:column;justify-content:space-between">'
+      +'<div style="font-size:9px;font-weight:700;color:'+textSub+';text-transform:uppercase;letter-spacing:.5px">📈 Score mensuel</div>'
+      +'<div style="display:flex;gap:2px;align-items:flex-end;height:80px">'+barsW+'</div>'
+      +'<div style="font-size:8px;color:#cbd5e1;text-align:right">bestdateweather.com · ERA5</div>'
+      +'</div></div>';
+    return wrap(body2, 600);
+  }
+  return '<p>Format inconnu</p>';
+}
+
+
+var FORMAT_SIZES = {compact:[320,165], small:[350,240], medium:[400,340], large:[400,460], wide:[600,200]};
+function updatePreview() {
+  var container = document.getElementById('widget-preview-container');
+  container.innerHTML = renderWidget(currentSlug, currentSize, currentTheme);
+  updateCode();
+}
+
+var FORMAT_SIZES = {compact:[320,165], small:[350,240], medium:[400,340], large:[400,460], wide:[600,200]};
+function updateCode() {
+  var sz = FORMAT_SIZES[currentSize] || [400,340];
+  var url = 'https://bestdateweather.com/widget/' + currentSlug + '-' + currentSize + '.html';
+  var nom = BDW_WIDGET_DATA[currentSlug] ? BDW_WIDGET_DATA[currentSlug].nom : currentSlug;
+  var code = '<iframe\n  src="' + url + '"\n  width="' + sz[0] + '"\n  height="' + sz[1] + '"\n  frameborder="0"\n  style="border-radius:12px;border:1px solid #e2e8f0;"\n  loading="lazy"\n  title="Météo ' + nom + '"\n></iframe>'
+    // Crédit visible, au nom de la marque, FACULTATIF (règles Google sur les liens de widgets)
+    + '\n<p style="font-size:11px;margin:4px 0 0">Données climat : <a href="https://bestdateweather.com/meilleure-periode-' + currentSlug + '">BestDateWeather</a></p>';
+  document.getElementById('code-output').textContent = code;
+}
+
+function copyCode() {
+  var code = document.getElementById('code-output').textContent;
+  navigator.clipboard.writeText(code).then(function() {
+    var btn = document.getElementById('copy-btn');
+    btn.textContent = '✓ Copié !';
+    btn.classList.add('copied');
+    setTimeout(function() {
+      btn.textContent = 'Copier le code';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+
+// Recherche destinations
+var allDests = Object.entries(BDW_WIDGET_DATA).map(function(e) {
+  return {slug: e[0], nom: e[1].nom, pays: e[1].pays, flag: e[1].flag};
+}).sort(function(a,b) { return a.nom.localeCompare(b.nom, 'fr'); });
+
+function renderList(filter) {
+  var list = document.getElementById('dest-list');
+  var items = filter
+    ? allDests.filter(function(d) {
+        return d.nom.toLowerCase().includes(filter.toLowerCase())
+            || d.pays.toLowerCase().includes(filter.toLowerCase());
+      })
+    : allDests;
+
+  list.innerHTML = items.slice(0, 50).map(function(d) {
+    var flagHtml = d.flag
+      ? '<img src="https://bestdateweather.com/flags/' + d.flag + '.png" width="20" height="14" style="border-radius:2px;flex-shrink:0" alt="">'
+      : '';
+    var active = d.slug === currentSlug ? ' active' : '';
+    return '<div class="dest-item' + active + '" onclick="selectDest(\'' + d.slug + '\')">'
+      + flagHtml
+      + '<div><div class="dest-name">' + d.nom + '</div><div class="dest-country">' + d.pays + '</div></div>'
+      + '</div>';
+  }).join('');
+}
+
+function selectDest(slug) {
+  currentSlug = slug;
+  renderList(document.getElementById('search').value);
+  updatePreview();
+}
+
+document.getElementById('search').addEventListener('input', function() {
+  renderList(this.value);
+});
+
+document.querySelectorAll('[data-size]').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('[data-size]').forEach(function(b) { b.classList.remove('active'); });
+    this.classList.add('active');
+    currentSize = this.dataset.size;
+    updatePreview();
+  });
+});
+
+document.querySelectorAll('[data-theme]').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('[data-theme]').forEach(function(b) { b.classList.remove('active'); });
+    this.classList.add('active');
+    currentTheme = this.dataset.theme;
+    updatePreview();
+  });
+});
+
+// Init
+renderList('');
+updatePreview();
+</script>
+
+</div><!-- /#tab-widget -->
+
+<div id="tab-map" class="tab-content">
+<div class="map-panel">
+  <!-- Panel gauche options carte -->
+  <div>
+    <div class="panel">
+      <div class="panel-title">⚙️ Options</div>
+      <div class="options">
+        <div class="opt-label">Langue</div>
+        <div class="btn-group">
+          <button class="map-opt active" data-lang="fr" data-url="https://bestdateweather.com/carte.html">🇫🇷 Français</button>
+          <button class="map-opt" data-lang="en" data-url="https://bestdateweather.com/en/map.html">🇬🇧 English</button>
+          <button class="map-opt" data-lang="es" data-url="https://bestdateweather.com/es/mapa.html">🇪🇸 Español</button>
+          <button class="map-opt" data-lang="de" data-url="https://bestdateweather.com/de/karte.html">🇩🇪 Deutsch</button>
+        </div>
+        <div class="opt-label">Hauteur</div>
+        <div class="btn-group">
+          <button class="map-height active" data-h="500">500px</button>
+          <button class="map-height" data-h="600">600px</button>
+          <button class="map-height" data-h="700">700px</button>
+          <button class="map-height" data-h="800">800px</button>
+        </div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:16px;padding:20px">
+      <p style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:12px">La carte affiche les scores météo ERA5 pour 746 destinations mondiales. Vos lecteurs peuvent filtrer par mois, type de voyage et score.</p>
+      <p style="font-size:13px;color:var(--muted);line-height:1.6">Responsive — s'adapte automatiquement à la largeur de votre contenu.</p>
+    </div>
+  </div>
+
+  <!-- Panel droit preview + code -->
+  <div class="preview-panel">
+    <div class="panel">
+      <div class="preview-label">👁️ Aperçu</div>
+      <div style="padding:16px">
+        <div style="background:var(--bg);border-radius:8px;overflow:hidden;border:1px solid var(--border)">
+          <iframe id="map-frame" src="https://bestdateweather.com/carte.html" width="100%" height="500" frameborder="0" style="display:block" loading="lazy" title="Carte météo mondiale — BestDateWeather"></iframe>
+        </div>
+      </div>
+      <div class="code-section">
+        <div class="code-header">
+          <span>Code à copier</span>
+          <button class="copy-btn" id="copy-map-btn" onclick="copyMapCode()">Copier le code</button>
+        </div>
+        <pre id="map-code-output"></pre>
+        <p style="font-size:11px;color:#6b7280;margin:6px 0 0">La ligne de crédit est facultative : vous pouvez la retirer, le widget fonctionne sans.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</div><!-- /#tab-map -->
+
+<script>
+var mapUrl = 'https://bestdateweather.com/carte.html';
+var mapHeight = 500;
+
+function switchTab(tab, btn) {
+  document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
+  btn.classList.add('active');
+  document.getElementById('tab-' + tab).classList.add('active');
+}
+
+function updateMapCode() {
+  var code = '<iframe\n  src="' + mapUrl + '"\n  width="100%"\n  height="' + mapHeight + '"\n  frameborder="0"\n  style="border-radius:12px;border:1px solid #e2e8f0;display:block"\n  loading="lazy"\n  title="Carte météo mondiale — BestDateWeather"\n></iframe>'
+    + '\n<p style="font-size:11px;margin:4px 0 0">Carte : <a href="https://bestdateweather.com/">BestDateWeather</a></p>';
+  document.getElementById('map-code-output').textContent = code;
+}
+
+document.querySelectorAll('.map-opt').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.map-opt').forEach(function(b){ b.classList.remove('active'); });
+    this.classList.add('active');
+    mapUrl = this.dataset.url;
+    document.getElementById('map-frame').src = mapUrl;
+    updateMapCode();
+  });
+});
+
+document.querySelectorAll('.map-height').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.map-height').forEach(function(b){ b.classList.remove('active'); });
+    this.classList.add('active');
+    mapHeight = parseInt(this.dataset.h);
+    document.getElementById('map-frame').height = mapHeight;
+    updateMapCode();
+  });
+});
+
+function copyMapCode() {
+  var code = document.getElementById('map-code-output').textContent;
+  navigator.clipboard.writeText(code).then(function() {
+    var btn = document.getElementById('copy-map-btn');
+    btn.textContent = '✓ Copié !';
+    btn.classList.add('copied');
+    setTimeout(function() { btn.textContent = 'Copier le code'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+
+updateMapCode();
+</script>
+</body>
+</html>

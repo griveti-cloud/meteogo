@@ -1,0 +1,1747 @@
+{
+  "_comment": "BestDateWeather — German locale (de)",
+  "meta": {
+    "html_lang": "de",
+    "booking_lang": "de",
+    "booking_domain": "de",
+    "asset_prefix": "../",
+    "base_url": "https://bestdateweather.com/de/",
+    "canonical_prefix": "https://bestdateweather.com/de/",
+    "schema_home_url": "https://bestdateweather.com/de/app.html",
+    "gyg_domain": "getyourguide.de",
+    "out_subdir": "de",
+    "lowercase_months": false,
+    "in_language": "de",
+    "gyg_lang": "de",
+    "cross_lang": "en",
+    "cross_links": [
+      {
+        "lang": "fr",
+        "flag": "fr",
+        "label": "Français",
+        "asset_prefix": "../"
+      },
+      {
+        "lang": "en",
+        "flag": "gb",
+        "label": "English",
+        "asset_prefix": "../en/"
+      },
+      {
+        "lang": "es",
+        "flag": "es",
+        "label": "Español",
+        "asset_prefix": "../es/"
+      },
+      {
+        "lang": "en-us",
+        "flag": "us",
+        "label": "🇺🇸 US",
+        "asset_prefix": "../us/"
+      }
+    ],
+    "subdir": "de",
+    "flag": "flags/de.png",
+    "lang_label": "DE",
+    "page_title": "BestDateWeather — Lohnt es sich? Klimabewertung für dein Reiseziel",
+    "meta_desc": "Finde heraus, ob deine Reisedaten gut sind. Klimabewertung /10 für jede Stadt weltweit, Monat für Monat, plus 754 ausführliche Guides. Basierend auf 10 Jahren ERA5-Daten.",
+    "app_sub": "Den besten Reisemonat finden",
+    "app_sub_seo": "Jede Stadt weltweit · 754 ausführliche Guides · 10 Jahre ERA5-Daten",
+    "ui_mode_date": "Datum",
+    "ui_mode_date_sub": "Reise, Hochzeit…",
+    "ui_mode_annual": "12-Monats-Ansicht",
+    "ui_mode_annual_sub": "Bester Monat",
+    "ui_cta": "Wetter anzeigen →",
+    "ui_date_placeholder": "📅  Datum",
+    "ui_footer_era5": "ERA5 · 10 Jahre",
+    "ui_footer_guides": "754 Reiseziel-Guides",
+    "ui_guides_tag": "Reiseziel-Guides",
+    "ui_guides_title": "Wann reisen? Wetter Monat für Monat",
+    "ui_guides_sub": "Klimatabellen · beste Reisezeit · Wetter Monat für Monat",
+    "ui_guides_desc": "Unsere Guides analysieren Temperaturen, Niederschlag, Sonnenschein und Saisonalität, um die besten Reisemonate für Ihr Vorhaben objektiv zu bestimmen — Reise, Hochzeit, Festival oder Veranstaltung.",
+    "ui_card_sub": "Beste Reisezeit",
+    "UI_DETAILS_TOGGLE": "Details — stündlich, Szenarien, Astro",
+    "UI_RAIN_PROB": "💧 Regenwahrscheinlichkeit",
+    "UI_AVG_WIND": "💨 Durchschnittlicher Wind",
+    "UI_SKY": "☁️ Himmel",
+    "UI_MOON_PHASE": "Mondphase",
+    "UI_SUNRISE": "Sonnenaufgang",
+    "UI_SUNSET": "Sonnenuntergang",
+    "UI_HOURLY": "Stündliche Vorhersage",
+    "UI_SCENARIOS": "Extremszenarien",
+    "UI_HIST_TEMPS": "Historische Temperaturen",
+    "UI_SC_PESS_DEFAULT": "Kühl · häufiger Regen",
+    "UI_UC_LABEL": "Score verfeinern für:",
+    "UI_UC_GENERAL": "🌤️ Nur das Wetter",
+    "UI_UC_BEACH": "🏖️ Strand",
+    "UI_UC_SKI": "⛷️ Ski",
+    "UI_SC_PESS_LABEL": "Ungünstiges Szenario",
+    "UI_SC_OPT_LABEL": "Günstiges Szenario",
+    "UI_SC_PESS_TTL": "Schwieriger Tag",
+    "UI_SC_OPT_TTL": "Idealer Tag",
+    "UI_SC_OPT_DEFAULT": "Warm · wenig Regen",
+    "UI_HINT_SCENARIOS": "Statistische Hüllkurven P10–P90",
+    "UI_HINT_HOURLY": "Temperaturen & Wetter",
+    "UI_HINT_HIST": "10-Jahres-Trend",
+    "UI_ANN_BTN": "Jahr anzeigen",
+    "UI_ANN_SUBTITLE": "Monatliches Klimaprofil · 10-Jahres-Durchschnitt",
+    "HERO_KICKER": "Wetter für Ihre Projekte",
+    "HERO_H1": "Welches Wetter <em>für Ihre Reise?</em>",
+    "HERO_SUB": "Klimabewertung /10 · Jede Stadt weltweit · bis zu 1 Jahr im Voraus · 10 Jahre ERA5-Daten",
+    "USP_HORIZON": "1 Jahr im Voraus",
+    "UI_GUIDES_SUB": "Klimatabellen · beste Reisezeit · Wetter Monat für Monat",
+    "UI_WIDGET_LINK": "Widget für Ihre Website",
+    "UI_PREV_DAY": "Vorheriger Tag",
+    "UI_NEXT_DAY": "Nächster Tag"
+  },
+  "months": [
+    "Januar",
+    "Februar",
+    "März",
+    "April",
+    "Mai",
+    "Juni",
+    "Juli",
+    "August",
+    "September",
+    "Oktober",
+    "November",
+    "Dezember"
+  ],
+  "month_url": [
+    "januar",
+    "februar",
+    "maerz",
+    "april",
+    "mai",
+    "juni",
+    "juli",
+    "august",
+    "september",
+    "oktober",
+    "november",
+    "dezember"
+  ],
+  "month_abbr": [
+    "Jan",
+    "Feb",
+    "Mär",
+    "Apr",
+    "Mai",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Okt",
+    "Nov",
+    "Dez"
+  ],
+  "seasons_map": {
+    "0": "Winter",
+    "1": "Winter",
+    "2": "Frühling",
+    "3": "Frühling",
+    "4": "Frühling",
+    "5": "Sommer",
+    "6": "Sommer",
+    "7": "Sommer",
+    "8": "Herbst",
+    "9": "Herbst",
+    "10": "Herbst",
+    "11": "Winter"
+  },
+  "season_order": [
+    "Frühling",
+    "Sommer",
+    "Herbst",
+    "Winter"
+  ],
+  "season_range": {
+    "Frühling": "Mär–Mai",
+    "Sommer": "Jun–Aug",
+    "Herbst": "Sep–Nov",
+    "Winter": "Dez–Feb"
+  },
+  "season_months": {
+    "Frühling": [
+      2,
+      3,
+      4
+    ],
+    "Sommer": [
+      5,
+      6,
+      7
+    ],
+    "Herbst": [
+      8,
+      9,
+      10
+    ],
+    "Winter": [
+      11,
+      0,
+      1
+    ]
+  },
+  "url": {
+    "annual_prefix": "beste-reisezeit-",
+    "annual_suffix": ".html",
+    "monthly_sep": "-wetter-",
+    "pillar_prefix": "wohin-im-",
+    "cross_annual_prefix": "best-time-to-visit-",
+    "cross_monthly_sep": "-weather-"
+  },
+  "cards": {
+    "file": "cards_de.csv",
+    "title_key": "title",
+    "text_key": "text"
+  },
+  "footer": {
+    "data_by": "Wetterdaten von Open-Meteo.com",
+    "sources": "Quellen: ECMWF, DWD, NOAA · CC BY 4.0",
+    "methodology": [
+      "methodik.html",
+      "Methodik"
+    ],
+    "app": [
+      "app.html",
+      "Wetter-App"
+    ],
+    "about": [
+      "ueber-uns.html",
+      "Über uns"
+    ],
+    "faq": [
+      "faq.html",
+      "FAQ"
+    ],
+    "legal": [
+      "impressum.html",
+      "Impressum"
+    ],
+    "privacy": [
+      "datenschutz.html",
+      "Datenschutz"
+    ],
+    "contact": [
+      "kontakt.html",
+      "Kontakt"
+    ],
+    "alt_lang_flag": "gb",
+    "alt_lang_label": "English",
+    "widget": [
+      "../widgets.html",
+      "Reise-Widgets"
+    ]
+  },
+  "rankings": [
+    [
+      "beste-reiseziele-wetter-2026.html",
+      "🌍 Weltranking 2026"
+    ],
+    [
+      "beste-europa-wetter-2026.html",
+      "🌍 Beste in Europa"
+    ],
+    [
+      "beste-reiseziele-winter-wetter-2026.html",
+      "🌴 Sonnenziele im Winter"
+    ]
+  ],
+  "badges": {
+    "excellent": "✅ Ausgezeichnet",
+    "good": "✅ Gut",
+    "fair": "⚠️ Gute Periode",
+    "poor": "❌ Schlecht",
+    "tropical_good": "✅ Angenehm",
+    "tropical_fair": "🌴 Tropisch"
+  },
+  "tiers": {
+    "peak": "💸 Hauptsaison",
+    "low": "✅ Nebensaison",
+    "shoulder": "🌿 Zwischensaison"
+  },
+  "verdicts": {
+    "excellent": "Ausgezeichnete Zeit",
+    "good": "Gute Zeit",
+    "fair": "Gute Periode",
+    "poor": "Anspruchsvolles Klima"
+  },
+  "table": {
+    "aria": "Monatliche Klimatabelle {nom}",
+    "headers": "<th>Monat</th><th>Min °C</th><th>Max °C</th><th>Regentage (%)</th><th>Niederschl. mm/T</th><th>Sonne h/T</th><th>Score</th>",
+    "ski_header": "<th>Ski-Score 🎿</th>",
+    "legend_ideal": "Beste Periode",
+    "legend_fair": "Gute Periode",
+    "legend_off": "Anspruchsvolle Bedingungen",
+    "legend_source": "Quelle: Open-Meteo · 10 Jahre",
+    "legend_ideal_mtn": "Beste Periode (Ski oder Sommer)",
+    "legend_off_mtn": "Nebensaison"
+  },
+  "nav": {
+    "cta_label": "Live-Wetter →",
+    "cta_href": "app.html"
+  },
+  "labels": {
+    "quick_section": "Schnelle Entscheidung",
+    "quick_title_tpl": "Wann nach {name} reisen?",
+    "best_overall": "🌞 Beste Reisezeit",
+    "optimal_temp": "🌡️ Optimale Temperatur",
+    "least_rain": "🌧 Wenigste Regentage",
+    "wettest": "🌧 Regenreichster Monat",
+    "best_score": "📅 Bester Score",
+    "rainy_days_in": "Regentage im",
+    "in": "im",
+    "cards_section": "Nach Reiseart",
+    "cards_title": "Beste Reisezeit nach Reiseart",
+    "table_section": "Monatliche Klimadaten",
+    "table_title_tpl": "{name} Wetter Monat für Monat",
+    "season_section": "Jahreszeiten",
+    "season_title": "Was jede Jahreszeit zu erwarten hat",
+    "season_temp_tpl": "Durchschnittlich {tmax}°C, {rain}% Regentage, {sun}h Sonnenschein/Tag. Score: {score}/10.",
+    "booking_section": "Unterkunft",
+    "booking_title_tpl": "Unterkunft in {name} finden",
+    "booking_cta": "Verfügbarkeit im empfohlenen Zeitraum prüfen",
+    "booking_btn": "Auf Expedia suchen",
+    "monthly_section": "Monatliches Wetter",
+    "monthly_title": "Detailliertes Wetter nach Monat",
+    "faq_section": "FAQ",
+    "faq_title": "Häufig gestellte Fragen",
+    "similar_section": "Auch erkunden",
+    "similar_title": "Reiseziele mit ähnlichem Klima",
+    "similar_very": "Sehr ähnliches Klima",
+    "similar_mid": "Ähnliches Klima",
+    "similar_low": "Etwas ähnliches Klima",
+    "ranking_section": "Wetter-Rankings",
+    "ranking_title": "Reiseziele nach Wetter vergleichen",
+    "guides_section": "Reiseführer & Vergleiche",
+    "guides_title": "Nach Monat erkunden oder vergleichen",
+    "pillar_tpl": "📅 Wohin im {month} — Top 25",
+    "vs_tpl": "⚖️ {a} vs {b}",
+    "breadcrumb_home": "Startseite",
+    "updated_tpl": "Aktualisiert: {date} · Open-Meteo · 10 Jahre · 12 Monate verglichen · {coords}",
+    "best_months": "Beste{s} Monat{s}",
+    "optimal_temp_stat": "Optimale Temperatur",
+    "rainy_days_stat": "Regentage",
+    "hero_sub_default_tpl": "{name}, ein Reiseziel, das es anhand von Wetterdaten zu entdecken gilt.",
+    "tip_prefix": "Tipp",
+    "tip_good_tpl": "{months} {verb} ein gutes Wetter-Preis-Verhältnis — guter Score mit weniger Touristen.",
+    "tip_offpeak_tpl": "Nebensaison ({m1}, {m2}) ist am günstigsten, aber das Wetter ist deutlich schlechter.",
+    "offer_sg": "bietet",
+    "offer_pl": "bieten",
+    "activities_section": "Aktivitäten & Touren",
+    "activities_title_tpl": "Aktivitäten und Touren in {name}",
+    "activities_cta": "Geführte Touren, Skip-the-line-Tickets und lokale Erlebnisse.",
+    "activities_btn": "Aktivitäten auf GetYourGuide",
+    "flights_section": "Flüge",
+    "flights_title_tpl": "Flug nach {name} finden",
+    "flights_cta": "Flüge aller Airlines vergleichen.",
+    "flights_btn": "Flüge suchen",
+    "chip_hotel": "Unterkünfte",
+    "chip_activ": "Aktivitäten",
+    "chip_flight": "Flüge",
+    "rain_word": "Regen",
+    "tropical_note_html": "<p class=\"tropical-note\">🌴 Tropisches Klima: Ganzjährig hohe Hitze und Luftfeuchtigkeit. Unterschiede zwischen den Monaten spiegeln hauptsächlich die Regenhäufigkeit wider.</p>",
+    "headline_tpl": "Beste Reisezeit für {nom}",
+    "og_title_tpl": "Beste Reisezeit {nom} {year} — Klimabewertung {best_score}/10",
+    "dataset_name_tpl": "Klimadaten für {nom} — monatliche Durchschnittswerte über 10 Jahre",
+    "dataset_desc_tpl": "Monatliche Temperaturen, Niederschlag, Sonnenschein und Wind für {nom}. Durchschnittswerte aus 10 Jahren ERA5-Daten (Open-Meteo).",
+    "best_months_lbl_tpl": "Beste{s} Monat{s}",
+    "or_word": "oder",
+    "share_label": "Teilen",
+    "colon_sep": ": ",
+    "best_ski_months_lbl_tpl": "Beste Ski-Saison",
+    "best_rando_months_lbl_tpl": "Beste Wandersaison",
+    "plan_bar": "Reise planen",
+    "plan_hotel": "🏨 Unterkunft",
+    "plan_activ": "🎟️ Aktivitäten",
+    "plan_flight": "✈️ Flüge",
+    "hist_tmax": "Tageshöchst",
+    "hist_tmean": "Tagesdurchschn.",
+    "hist_tmin": "Tagestiefst",
+    "hist_title": "Historische Temperaturen",
+    "hist_hint": "10-Jahres-Trend",
+    "annual_view_link": "Alle Monate anzeigen →",
+    "cards_gyg_btn": "🎟️ Aktivitäten ansehen",
+    "best_overall_short": "Beste Zeit",
+    "best_score_short": "Score",
+    "optimal_temp_short": "Temperatur",
+    "least_rain_short": "Wenig Regen",
+    "wettest_short": "Regenreichster",
+    "lbl_nearby_section": "In der Nähe",
+    "lbl_nearby_title_annual": "Reiseziele nahe {nom}",
+    "lbl_nearby_title_monthly": "Nahe gelegene Ziele im {month}",
+    "heat_alert_severe": "🌡️ Extreme Hitze",
+    "heat_alert_hot": "🌡️ Hohe Hitze",
+    "heat_alert_warm": "🌡️ Merkliche Hitze",
+    "nearby_section": "In der Nähe",
+    "nearby_title_annual": "Nahe Reiseziele",
+    "nearby_title_monthly": "Nahe Reiseziele im {month}",
+    "dec_row_meteo": "☀️ Wetter in der besten Zeit",
+    "dec_row_pratique": "🧳 Praktische Informationen",
+    "dec_row_mer": "🌊 Meerestemperatur",
+    "dec_row_ski": "⛷️ Monatlicher Ski-Score",
+    "dec_lbl_soleil": "Sonne",
+    "dec_lbl_temp": "Temp. / Gefühlt",
+    "dec_lbl_pluie": "Regen",
+    "dec_lbl_secu": "Sicherheit",
+    "dec_lbl_budget": "Budget",
+    "dec_lbl_monnaie": "Währung",
+    "dec_lbl_langue": "Sprache",
+    "dec_lbl_conduite": "Fahrseite",
+    "dec_lbl_wettest": "Regenreichster Monat",
+    "dec_lbl_drive_left": "Linksverkehr",
+    "dec_lbl_drive_right": "Rechtsverkehr",
+    "dec_lbl_mer_hiver": "Winter",
+    "dec_lbl_mer_print": "Frühling",
+    "dec_lbl_mer_ete": "Sommer · Max.",
+    "dec_lbl_mer_auto": "Herbst",
+    "dec_lbl_ski_best": "Bester",
+    "dec_lbl_ski_saison": "Saison",
+    "dec_lbl_randonnee": "Wandern",
+    "dec_best_score_lbl": "Bester Score",
+    "dec_ideal_lbl": "Ideal",
+    "dec_eviter_lbl": "Weniger günstig",
+    "dec_jours_pluie": "Regentage",
+    "dec_jours_prec": "Niederschlagstage",
+    "budget_sublabel": "Kosten am Reiseziel",
+    "dec_budget_1": "Günstig",
+    "dec_budget_2": "Erschwinglich",
+    "dec_budget_3": "Mittelklasse",
+    "dec_budget_4": "Teuer",
+    "dec_budget_5": "Sehr teuer",
+    "dec_lbl_mer_seche": "Trockenzeit",
+    "dec_lbl_mer_humide": "Regenzeit",
+    "dec_best_ski_badge": "⛷️ Bestes Ski",
+    "dec_best_rando_badge": "🥾 Beste Wanderung",
+    "dec_also_top_ski_tpl": "Auch top Ski: {month} {score}/10",
+    "dec_also_top_rando_tpl": "Auch top Wandern: {month} {score}/10",
+    "dec_bm_ski": "⛷️ Ski",
+    "dec_bm_rando": "🥾 Wandern"
+  },
+  "monthly": {
+    "hero_tpl": "{name} Wetter im {month}",
+    "score_label": "Wetter-Score",
+    "overview_section": "Monatsübersicht",
+    "overview_title_tpl": "{name} im {month}: Was erwartet mich?",
+    "cta_title": "📅 Live-Vorhersage — nächste 12 Monate",
+    "cta_text": "Echtzeitdaten mit ECMWF-Saisonanpassung · täglich aktualisiert",
+    "cta_btn": "Wetter-App testen",
+    "cta_link": "app.html",
+    "act_city_good": "✅ Gut",
+    "act_city_ok": "⚠️ Möglich",
+    "act_ext_good": "✅ Gut",
+    "act_ext_ok": "⚠️ Möglich",
+    "act_ext_bad": "❌ Nicht empfohlen",
+    "act_beach_good": "✅ Gut",
+    "act_beach_ok": "⚠️ Möglich",
+    "act_beach_bad": "❌ Nicht empfohlen",
+    "act_budget_low": "✅ Nebensaison",
+    "lbl_city": "🏙️ Städtereise / Kultur",
+    "lbl_ext": "🚶 Outdoor-Aktivitäten",
+    "lbl_beach": "🏖️ Strand / Baden",
+    "lbl_budget": "💰 Budget",
+    "rain_unit": "der Tage",
+    "sun_unit": "pro Tag im Durchschnitt",
+    "qf_tminmax": "Temperatur min / max",
+    "qf_rain": "Regentage",
+    "qf_sun": "Sonnenschein",
+    "qf_season": "🌊 Jahreszeit",
+    "qf_score": "⭐ Wetter-Score",
+    "qf_best_month": "📅 Bester Monat",
+    "hstat_tmax": "Höchsttemperatur",
+    "hstat_rain": "Regentage",
+    "hstat_sun": "Sonnenschein / Tag",
+    "sec_decision": "Schnelle Entscheidung",
+    "sec_decision_title_tpl": "Sollte man {name} im {month} besuchen?",
+    "yes_if": "✅ Ja, wenn:",
+    "no_if": "❌ Nein, wenn:",
+    "our_opinion": "Unser Fazit:",
+    "opinion_tpl": "{verdict_word} Bedingungen im {month} ({score}/10). Bei flexiblen Daten lieber {best_month} in Betracht ziehen.",
+    "sec_activities": "Nach Reiseart",
+    "sec_activities_title_tpl": "{name} im {month} nach Reiseart",
+    "sec_context": "Lokaler Kontext",
+    "sec_context_title": "Was im {month} zu erwarten ist",
+    "sec_table": "Jahrestabelle",
+    "sec_table_title": "Monatsvergleich",
+    "src_label": "📊 Datenquelle",
+    "src_link_text": "Methodik ansehen →",
+    "sec_compare": "Vergleich",
+    "sec_compare_title_tpl": "{month} vs {best_month} (bester Monat)",
+    "compare_intro_tpl": "Der beste Monat ist <strong><a href=\"{annual_link}\" class=\"txt-inherit\">{best_month}</a></strong> (Score {best_score}/10). Unterschied:",
+    "cmp_tmax": "Höchsttemperatur",
+    "cmp_rain": "Regentage",
+    "cmp_sun": "Sonnenschein",
+    "sec_faq": "FAQ",
+    "sec_faq_title_tpl": "FAQ — {name} im {month}",
+    "prev_label": "← Vorheriger Monat",
+    "next_label": "Nächster Monat →",
+    "annual_label": "📅 Jahresübersicht",
+    "annual_text": "Alle Monate",
+    "annual_best_tpl": "Bester Monat: {best_month}",
+    "sec_similar": "Auch erkunden",
+    "sec_similar_title_tpl": "Ähnliche Reiseziele im {month}",
+    "sec_rankings": "Wetter-Rankings",
+    "sec_rankings_title": "Reiseziele nach Wetter vergleichen",
+    "sec_guides": "Reiseführer & Vergleiche",
+    "sec_guides_title": "Erkunden oder vergleichen",
+    "context_excellent": "Dies ist der beste Monat des Jahres für {name}.",
+    "context_good": "Dies ist eine gute Reisezeit für {name}.",
+    "context_fair": "Die Bedingungen in {name} sind akzeptabel.",
+    "context_poor": "Dies ist nicht die beste Zeit für {name}.",
+    "better_month_tpl": "{month} ({score}/10) für bessere Bedingungen in Betracht ziehen.",
+    "tropical_note": "In tropischen Regionen fällt Regen oft als kurze, intensive Schauer statt als graue Dauertage.",
+    "src_text_tpl": "Daten basieren auf <strong>10 Jahren ERA5-Aufzeichnungen</strong> via Open-Meteo, mit ECMWF-Saisonanpassung. Im {month} hat {name} durchschnittlich <strong>{tmax}°C</strong>, {rain}% Regentage und {sun}h Sonnenschein pro Tag. Wetter-Gesamtscore: <strong>{score}/10</strong>. Diese Seite wird automatisch aus Klimadaten generiert. <a href=\"/ueber-uns.html\" class=\"txt-muted\">Mehr erfahren →</a>",
+    "temp_range": "Temperaturen",
+    "rain_label": "Regen",
+    "sun_label": "Sonne",
+    "temp_section_label": "Temperaturen",
+    "rain_section_label": "Niederschlag",
+    "sun_section_label": "Sonnenschein",
+    "sec_summary": "Monatsübersicht",
+    "sec_summary_title_tpl": "{nom} Wetter im {month}",
+    "bar_rain": "Regen",
+    "bar_temp": "Temperatur",
+    "bar_sun": "Sonne",
+    "sec_nav": "Nach Monat stöbern",
+    "sec_nav_title_tpl": "Alle Monate für {nom}",
+    "th_month": "Monat",
+    "th_tmin": "Min °C",
+    "th_tmax": "Max °C",
+    "th_rain": "Regen %",
+    "th_precip": "Niederschl. mm",
+    "th_sun": "Sonne h/T",
+    "th_score": "Score",
+    "th_ski": "Ski-Score 🎿",
+    "legend_note": "◀ Aktueller Monat · Quelle Open-Meteo · 10 Jahre",
+    "src_link": "methodik.html",
+    "kicker_tpl": "Open-Meteo · 10 Jahre · 12 Monate verglichen · {lat}°N {lon}°{dir}",
+    "og_title_tpl": "{nom} im {month} {year} — {tmax}°C & {sun}h Sonne",
+    "bk_cta_tpl": "Unterkunft in {nom} im {month} finden",
+    "sim_label": "Auch erkunden",
+    "verdict_period_rec": "Beste Periode",
+    "verdict_period_avg": "Gute Periode",
+    "verdict_period_bad": "Schwierig",
+    "act_beach_na": "— Kein Meereszugang",
+    "back_annual_tpl": "← Beste Reisezeit für {name}",
+    "compare_section": "Vergleich",
+    "compare_title": "Reiseführer & Vergleiche",
+    "detail_section": "Klimadetails",
+    "detail_title": "Detaillierte Daten",
+    "max": "Max",
+    "min": "Min",
+    "month_nav_tpl": "Wetter im {month_lc}",
+    "other_months": "Andere Monate",
+    "other_title_tpl": "{name} Wetter in anderen Monaten",
+    "precip_day": "Niederschlag/Tag",
+    "rain_section": "Niederschlag",
+    "rainy_days": "Regentage",
+    "sun_day": "Sonnenschein/Tag",
+    "sun_section": "Sonnenschein",
+    "temp_section": "Temperaturen",
+    "crosslink_label": "🌍 Top-Reiseziele",
+    "crosslink_title_tpl": "Andere Top-Reiseziele im {month}",
+    "editorial_highlights_label": "✍️ Unser Fazit",
+    "editorial_highlights_title": "Beste Monate in {nom}",
+    "sec_similar_ski_tpl": "Ähnliche Skigebiete im {month_lc}",
+    "sim_label_ski": "⛷️ Vergleichbare Skigebiete",
+    "rain_pct_label": "{pct}% Regentage",
+    "tension_peak": "Hochsaison — Massen & hohe Preise?",
+    "tension_great": "Toller Monat — was du wissen solltest",
+    "tension_decent": "Gute Periode — aber es gibt bessere Monate",
+    "tension_off": "Nebensaison — lohnt sich die Reise?",
+    "tension_tough": "Schwieriger Monat — wichtige Infos",
+    "hstat_score": "Klimascore",
+    "search_dest_label": "Mit einem anderen Ziel vergleichen",
+    "search_dest_placeholder": "🌍  Paris, Bali, Tokio…",
+    "search_dest_btn": "Vergleichen →",
+    "src_era5_short": "ERA5-Daten · Open-Meteo · 10 Jahre · Numbeo 2026",
+    "sec_see_annual_tpl": "Um alle 12 Monate zu vergleichen, siehe den <a href=\"{url}\">Jahresleitfaden für {name}</a>.",
+    "sec_seasonal_label": "Saisonalität",
+    "sec_seasonal_title_tpl": "Saisonale Besonderheiten im {month}"
+  },
+  "narratives": {
+    "tropical_rainy": "Im {month} befindet sich {name} mitten in der Regenzeit ({rain}% Regentage). Tropenschauer sind meist kurz, aber intensiv — einen leichten Regenmantel einpacken.",
+    "tropical_dry": "Der {month} fällt in die Trockenzeit in {name}. Mit nur {rain}% Regentagen und {sun}h Sonnenschein ist es eine optimale Reisezeit.",
+    "tropical_transition": "Der {month} ist eine Übergangszeit in {name}. Das Wetter bleibt bei {tmax}°C angenehm mit gelegentlichen Schauern ({rain}% der Tage).",
+    "hot_dry": "Im {month} erreichen die Temperaturen in {name} {tmax}°C. Mit {sun}h Sonnenschein und wenig Regen ({rain}%) ist es ideal für Strandaktivitäten.",
+    "hot_humid": "Das Thermometer klettert im {month} in {name} auf {tmax}°C, mit spürbarer Luftfeuchtigkeit ({rain}% Regentage). Aktivitäten besser früh morgens oder spät abends planen.",
+    "warm_dry": "Der {month} bietet angenehme Bedingungen in {name}: {tmax}°C, {sun}h Sonnenschein und wenig Regen ({rain}%). Perfekt für Outdoor-Aktivitäten.",
+    "warm_mixed": "Im {month} hat {name} {tmax}°C mit ausreichend Sonnenschein ({sun}h). Der Regen bleibt moderat ({rain}% der Tage) — einen Plan B für graue Tage haben.",
+    "mild_dry": "Der {month} ist eine Nebensaison in {name}. Bei {tmax}°C und wenig Regen ({rain}%) angenehm für Städtereisen und Sightseeing.",
+    "mild_mixed": "Im {month} zeigt sich {name} von wechselhafter Seite: {tmax}°C, {rain}% Regen und {sun}h Sonnenschein. Eine wasserdichte Jacke ist nützlich.",
+    "cold_dry": "Der {month} ist in {name} kalt ({tmax}°C max), aber relativ trocken ({rain}% Regen). Wenig Sonnenschein ({sun}h) macht diesen Zeitraum für Outdoor-Aktivitäten weniger attraktiv.",
+    "cold_wet": "Im {month} kombiniert {name} Kälte ({tmax}°C) und Regen ({rain}% der Tage). Mit {sun}h Sonnenschein ist es die ungünstigste Jahreszeit.",
+    "shoulder_good": "Die Nebensaison ist in {name} im {month} ein guter Kompromiss. Weniger Touristen, niedrigere Preise und anständiges Wetter ({tmax}°C, {rain}% Regen).",
+    "winter_good": "Der Winter in {name} im {month} kann mit {tmax}°C und {sun}h Sonnenschein angenehm überraschen. Preise auf ihrem Tiefststand — perfekt für einen Kulturtrip.",
+    "extreme_heat": "Achtung: Im {month} übersteigen die Temperaturen in {name} {tmax}°C. Die Hitze kann besonders mittags belastend sein. Gut hydratisieren und körperliche Anstrengung begrenzen.",
+    "monsoon": "Der {month} ist volle Monsunzeit in {name}. Starkregen ist zu erwarten ({rain}% Regentage). Einige touristische Einrichtungen können geschlossen sein.",
+    "perfect": "Der {month} ist der ideale Monat für einen Besuch in {name}. Mit {tmax}°C, {sun}h Sonnenschein und nur {rain}% Regen sind alle Bedingungen perfekt.",
+    "ski_good": "Gute Skibedingungen in {name} im {month}: Tagestemperaturen von {tmax}°C begünstigen eine gute Schneedecke. {sun}h Sonnenschein auf den Pisten.",
+    "ski_fair": "Skifahren ist in {name} im {month} möglich, aber die Bedingungen sind nicht optimal. Pistenberichte vor der Abfahrt prüfen.",
+    "ski_bad": "Skifahren im {month} in {name} wird nicht empfohlen. Temperaturen ({tmax}°C) schränken die Schneedecke ein."
+  },
+  "faq_templates": {
+    "good_period_q": "Ist der {month} eine gute Reisezeit für {name}?",
+    "good_period_a_rec": "Der {month} ist eine ausgezeichnete Reisezeit für {name} (Score {score}/10). Mit {tmax}°C, {sun}h Sonnenschein und {rain}% Regen sind die Bedingungen sehr günstig.",
+    "good_period_a_mid": "Der {month} ist eine akzeptable Reisezeit für {name} (Score {score}/10). Die Bedingungen sind ordentlich, aber nicht optimal — wenn möglich {best_month} ({best_score}/10) in Betracht ziehen.",
+    "good_period_a_avoid": "Der {month} wird für {name} nicht empfohlen (Score {score}/10). Bei {rain}% Regentagen und {sun}h Sonnenschein lieber {best_month} ({best_score}/10) wählen.",
+    "weather_q_hot": "Ist es in {name} im {month} zu heiß?",
+    "weather_a_hot_intense": "Temperaturen erreichen {tmax}°C. Die Hitze ist extrem — Aktivitäten auf kühlere Stunden beschränken. Sonnenschein: {sun}h/Tag.",
+    "weather_a_hot_ok": "Temperaturen erreichen {tmax}°C. Es ist intensiv, aber mit Sonnencreme und ausreichend Wasser handhabbar. Sonnenschein: {sun}h/Tag.",
+    "weather_q_rain": "Regnet es in {name} im {month} viel?",
+    "weather_a_rain_tropical": "Ja, {rain}% der Tage haben Regen im {month}. In tropischen Regionen sind das meist kurze, aber intensive Schauer.",
+    "weather_a_rain_normal": "Ja, {rain}% der Tage haben Regen im {month}. Besser einige Indoor-Alternativen als Reserve einplanen.",
+    "weather_q_cold": "Wie ist das Wetter in {name} im {month}?",
+    "weather_a_cold": "Es ist kühl mit {tmax}°C tagsüber und {tmin}°C nachts. {sun}h Sonnenschein pro Tag. Warme Kleidung einpacken und Innenbesuche bevorzugen.",
+    "weather_q_default": "Wie ist das Wetter in {name} im {month}?",
+    "weather_a_default": "Im {month} hat {name} {tmax}°C tagsüber, {sun}h Sonnenschein und {rain}% Regentage.",
+    "ski_q": "Kann man in {name} im {month} Ski fahren?",
+    "ski_a_good": "Ja, der {month} ist eine ausgezeichnete Zeit zum Skifahren (Score {ski}/10). Mit {tmax}°C max und {rain}% Niederschlag sind die Schneeverhältnisse gut.",
+    "ski_a_fair": "Die Bedingungen sind ordentlich (Ski-Score {ski}/10), aber nicht optimal. Pistenberichte vor der Abfahrt prüfen.",
+    "ski_a_bad": "Skifahren wird im {month} nicht empfohlen (Ski-Score {ski}/10). Temperaturen ({tmax}°C) schränken die Schneelage ein.",
+    "ski_q_cold": "Kann man in {name} im {month} Ski fahren?",
+    "ski_a_good_mountain": "Ja, der {month} ist ausgezeichnet zum Skifahren (Score {ski}/10). Mit {tmax}°C max und {rain}% Niederschlag sind die Schneebedingungen gut.",
+    "ski_a_fair_mountain": "Die Bedingungen sind ordentlich (Ski-Score {ski}/10), aber nicht optimal. Pistenzustand vor der Fahrt prüfen.",
+    "ski_a_bad_mountain": "Skifahren wird im {month} nicht empfohlen (Ski-Score {ski}/10). Temperaturen ({tmax}°C) schränken die Schneelage ein.",
+    "mountain_summer_q": "Was kann man in {name} im {month} unternehmen?",
+    "mountain_summer_a_good": "Ja, der {month} ist eine der besten Reisezeiten für {name} (Score {score}/10). {tmax}°C, {sun}h Sonnenschein — perfekt zum Wandern.",
+    "mountain_summer_a_mid": "Ja, der {month} ist eine gute Reisezeit ({score}/10). Beste Periode für Outdoor-Aktivitäten und Wanderungen.",
+    "mountain_summer_a_transition": "Übergangszeit mit einem Sommer-Score von {score}/10 und Ski-Score von {ski}/10. Weder die beste Ski- noch Sommersaison.",
+    "activity_q": "Was kann man in {name} im {month} unternehmen?",
+    "activity_a_outdoor": "Mit {tmax}°C und {sun}h Sonnenschein sind alle Outdoor-Aktivitäten möglich: Wandern, Sightseeing und Terrassen.",
+    "activity_a_outdoor_tropical": "Mit {tmax}°C und {sun}h Sonnenschein sind alle Outdoor-Aktivitäten möglich: Strand, Schnorcheln und Bootsausflüge.",
+    "activity_a_indoor": "Mit {tmax}°C max und {sun}h Sonnenschein lieber Indoor-Aktivitäten bevorzugen — Museen, Spas, Gastronomie.",
+    "activity_a_cultural": "Mit {tmax}°C max und {sun}h Sonnenschein auf Kulturstätten, Museen und lokale Gastronomie konzentrieren.",
+    "weather_q_hot2": "Ist es in {name} im {month} zu heiß?",
+    "share_label": "Teilen",
+    "colon_sep": ": ",
+    "pack_q": "Was sollte ich für {name} im {month} einpacken?",
+    "pack_a_hot_dry": "Leichte Sommerkleidung, Sonnencreme (LSF 50+), Sonnenbrille und Hut. {tmax}°C bei niedriger Luftfeuchtigkeit — gut hydratisiert bleiben.",
+    "pack_a_hot_rain": "Leichte Kleidung und ein kompakter Regenschirm oder leichte Regenjacke. {tmax}°C aber {rain}% Regenwahrscheinlichkeit — plötzliche Schauer möglich.",
+    "pack_a_mild": "Zwiebelschichten einpacken — eine leichte Jacke für die Abende ({tmin}°C), bequeme Tageskleidung für {tmax}°C. Regenschirm sinnvoll ({rain}% Regen).",
+    "pack_a_cold": "Warme Schichtkleidung, wasserdichte Jacke, Mütze und Handschuhe. Temperaturen fallen auf {tmin}°C. Wasserfestes Schuhwerk empfohlen.",
+    "compare_q": "Ist {month} ein guter Monat für {name}?",
+    "compare_a_best": "{month} ist einer der besten Monate in {name} (Score {score}/10). Die Bedingungen sind im Jahresvergleich ausgezeichnet.",
+    "compare_a_good": "{month} erzielt {score}/10 — über dem Jahresdurchschnitt. Der beste Monat ist {best_month} ({best_score}/10), aber {month} ist eine gute Wahl.",
+    "compare_a_below": "{month} erzielt {score}/10 — unter dem besten Reisezeitraum von {name}. Erwägen Sie {best_month} ({best_score}/10) für optimale Bedingungen."
+  },
+  "decision": {
+    "yes_hot_beach": "Sonne und Strand genießen.",
+    "yes_warm_outdoor": "die Natur bei angenehmen Temperaturen erkunden.",
+    "yes_mild_culture": "Städtereisen und Kulturbesuche zu günstigeren Preisen genießen.",
+    "yes_cold_ambiance": "Winteratmosphäre und die günstigsten Jahrespreise erleben.",
+    "yes_shoulder_budget": "die Nebensaison mit gutem Preis-Leistungs-Verhältnis genießen.",
+    "no_rain": "garantierten Sonnenschein suchen — {rain}% Regenrisiko.",
+    "no_cold": "Wärme suchen — nur {tmax}°C.",
+    "no_heat": "intensive Hitze vermeiden — {tmax}°C im Durchschnitt.",
+    "no_outdoor": "Sonnenschein oder Outdoor-Aktivitäten suchen."
+  },
+  "verdict_words": {
+    "rec": "Günstig",
+    "mid": "Gute Periode",
+    "avoid": "Anspruchsvoll"
+  },
+  "console": {
+    "title": "BestDateWeather — generate_pages.py",
+    "target_all": "alle Reiseziele",
+    "validation_ok": "✅ Validierung OK\n",
+    "skip_unknown": "[SKIP] {slug}: unbekanntes Reiseziel",
+    "skip_incomplete": "[SKIP] {slug}: unvollständige Klimadaten",
+    "monthly_done": "12 Monatsseiten",
+    "monthly_skip": "monatlich übersprungen (monthly=False)",
+    "no_errors": "✅ Keine Generierungsfehler"
+  },
+  "validation": {
+    "missing_months": "[P0] {slug}: fehlende Monate: {missing}",
+    "score_range": "[P0] {slug}/{month}: Score außerhalb des Bereichs ({score})",
+    "class_invalid": "[P0] {slug}/{month}: ungültige Klasse ({cls})",
+    "score_class": "[P1] {slug}/{month}: Score {score} inkonsistent mit Klasse {cls}",
+    "no_climate": "[P1] {slug}: in destinations.csv, aber keine Klimadaten",
+    "card_missing": "[P2] {slug}: keine Projektkarte"
+  },
+  "dest_fields": {
+    "name_key": "nom_de",
+    "slug_key": "slug_de",
+    "country_key": "country_de",
+    "hero_sub_key": "hero_sub_de"
+  },
+  "annual_titles": ["Beste Reisezeit {nom}: Wetter und Klima Monat für Monat"],
+  "annual_h1s": [
+    "Wann ist die beste Reisezeit<br/><em>für {nom}?</em>",
+    "Beste Reisezeit für<br/><em>{nom} — {best_score}/10</em>",
+    "{nom}: beste und schlechteste<br/><em>Reisemonate</em>"
+  ],
+  "annual_descs": [
+    "Wann ist die beste Reisezeit für {nom}? Bewertungen für alle 12 Monate, Wetterdetails und Monatsranking. Basierend auf 10 Jahren Daten.",
+    "Beste Reisezeit für {nom}. Vollständiger 12-Monats-Klimascore, Temperatur, Sonne und Regen. Guide {year}.",
+    "{nom}: Klimabewertung {best_score}/10. Welche Monate sind ideal, welche zu meiden. Vollständiges Ranking mit ERA5-Daten.",
+    "Lohnt sich {nom}? Entdecken Sie die Monats-Klimabewertung und die beste Reisezeit. Klimaführer {year}."
+  ],
+  "annual_faq_mountain": [
+    {
+      "q": "Wann ist die beste Reisezeit für {nom}?",
+      "a": "Das hängt von der Aktivität ab. Für Skifahren: {best_ski_month} (Ski-Score {best_ski_score}/10). Für Wandern/Sommer: {best_month} ({best_score}/10, {best_tmax}°C)."
+    },
+    {
+      "q": "Kann man in {nom} im Winter Ski fahren?",
+      "a": "Ja, das ist die Ski-Hochsaison. Durchschnittlicher Ski-Score Dezember–Februar: {winter_ski_avg}/10. Niedrige Temperaturen ({jan_tmax}°C max im Januar) und häufiger Schneefall."
+    },
+    {
+      "q": "Ist es in {nom} im Sommer warm?",
+      "a": "Im {best_month} betragen die Temperaturen durchschnittlich {best_tmax}°C. Beste Periode zum Wandern und für Outdoor-Aktivitäten."
+    },
+    {
+      "q": "Was ist der regenreichste Monat in {nom}?",
+      "a": "Der {wettest_month} ist der regenreichste Monat mit {wettest_rain}% Regentagen."
+    }
+  ],
+  "annual_faq_standard": [
+    {
+      "q": "Was ist die beste Reisezeit für {nom}?",
+      "a": "{best_month} ist der beste Monat mit {best_tmax}{temp_unit} tagsüber, {best_tmin}{temp_unit} nachts, {best_sun}h Sonnenschein und {best_rain}% Regentagen. {bests_suffix}"
+    },
+    {
+      "q": "Wie viele Sonnenstunden hat {nom} im {best_month_lc}?",
+      "a": "Im {best_month_lc} scheint die Sonne in {nom} durchschnittlich {best_sun}h pro Tag. Der Klimascore liegt bei {best_score}/10."
+    },
+    {
+      "q": "Was ist der regenreichste Monat in {nom}?",
+      "a": "{worst_month} ist der ungünstigste Monat mit {worst_rain}% Regentagen und dem niedrigsten Klimascore des Jahres."
+    },
+    {
+      "q": "Wie kalt ist es nachts in {nom} im {best_month_lc}?",
+      "a": "Im {best_month_lc} liegt die Tiefsttemperatur bei {best_tmin}{temp_unit} nachts, bei {best_tmax}{temp_unit} am Nachmittag."
+    },
+    {
+      "q": "Ist {nom} im Winter angenehm?",
+      "a": "Im Winter (Dezember-Februar) erreicht {nom} einen Durchschnittswert von {winter_score}/10 — {winter_verdict}. Der beste Monat bleibt {best_month_lc} mit einer Wertung von {best_score}/10."
+    },
+    {
+      "q": "Wann sollte man {nom} meiden?",
+      "a": "{worst_month} ist der schwierigste Monat für einen Besuch in {nom}, mit {worst_rain}% Regentagen. Die Klimabedingungen sind in diesem Zeitraum am schlechtesten des Jahres."
+    }
+  ],
+  "annual_faq_winter_verdicts": {
+    "ok": "Akzeptable Bedingungen für Kulturbesuche.",
+    "bad": "Schwierige Zeit — lieber die Hauptsaison bevorzugen."
+  },
+  "annual_faq_bests_suffix": "Die Monate {bests_str} bieten vergleichbare Bedingungen.",
+  "monthly_hero_subs": {
+    "excellent": [
+      "Der {month} ist eine der besten Reisezeiten für {nom}.",
+      "{nom} im {month}: nahezu perfekte Bedingungen.",
+      "{nom} im {month} besuchen? Ausgezeichnete Wahl."
+    ],
+    "good": [
+      "Der {month} ist eine gute Reisezeit für {nom} — alle Details ansehen.",
+      "Gute Bedingungen im {month} für {nom}. Erfahre, was dich erwartet.",
+      "{nom} im {month}: lohnt sich — lies die vollständige Analyse."
+    ],
+    "poor": [
+      "Der {month} kann in {nom} herausfordernd sein — prüfe, ob es passt.",
+      "Nicht der einfachste Monat in {nom}. Erfahre, was dich erwartet.",
+      "{nom} im {month}: Bedingungen vor der Buchung prüfen."
+    ]
+  },
+  "monthly_verdicts": {
+    "excellent": [
+      "Der {month} ist eine ausgezeichnete Reisezeit für {nom}. {tmax}°C, {sun}h Sonnenschein — optimale Bedingungen.",
+      "{nom} im {month} zu besuchen ist eine sichere Wette: tolles Wetter, nur {rain}% Regenwahrscheinlichkeit.",
+      "{nom} im {month} erfüllt alle Kriterien: Wärme, Sonne, kaum Regen."
+    ],
+    "good": [
+      "Der {month} ist eine gute Reisezeit für {nom}. Der {best_month} bleibt etwas besser (+{diff} Pkt).",
+      "Günstige Bedingungen im {month} ({score}/10). Der {best_month} erzielt einen höheren Score, aber der Abstand ist gering.",
+      "{nom} im {month}: {tmax}°C und {sun}h Sonnenschein. Ordentlich, aber nicht die Spitze."
+    ],
+    "fair": [
+      "Der {month} ist eine durchschnittliche Zeit für {nom}. Der {best_month} ({best_score}/10) ist klar besser.",
+      "Nicht das beste Fenster: {rain}% Regenrisiko und {sun}h Sonnenschein. Der {best_month} ist viel sicherer.",
+      "{nom} im {month} ist möglich, aber der {best_month} erzielt einen Score von {best_score}/10 vs {score}."
+    ],
+    "poor": [
+      "Der {month} ist eine schwierige Zeit für {nom}. Der {best_month} ({best_score}/10) ist viel günstiger.",
+      "Der {month} bringt ein anspruchsvolles Klima ({score}/10). Der {best_month} bietet mildere Bedingungen, wenn die Termine flexibel sind.",
+      "{nom} im {month}: {rain}% Regen, {sun}h Sonnenschein. Besser auf den {best_month} warten."
+    ]
+  },
+  "monthly_oui_si": {
+    "high_tropical_dry_yes": "die Trockenzeit genießen — ideal für Strand und Ausflüge.",
+    "high_tropical_dry_no": "man ein knappes Budget hat — es ist Hauptsaison mit den höchsten Preisen.",
+    "high_hot_sunny_yes": "maximalen Sonnenschein suchen — durchschnittlich {sun}h pro Tag.",
+    "high_hot_sunny_no": "man Hitze nicht verträgt — Temperaturen überschreiten regelmäßig 30°C.",
+    "high_warm_dry_yes": "Strand, Sightseeing und Wandern kombinieren — vielseitiges Wetter ({tmax}°C, wenig Regen).",
+    "high_warm_dry_no": "Touristenmassen vermeiden — das ist die belebteste Zeit.",
+    "high_summer_yes": "lange Sonnentage und Outdoor-Aktivitäten genießen.",
+    "high_summer_no": "Sommertrubel vermeiden — das ist die Touristen-Hauptsaison.",
+    "high_shoulder_yes": "gutes Wetter zu günstigeren Preisen als in der Hauptsaison genießen.",
+    "high_shoulder_no": "garantiert perfektes Wetter brauchen — einzelne Mischtage sind möglich.",
+    "high_default_yes": "tolles Wetter für alle Aktivitäten genießen.",
+    "high_default_no": "ein knappes Budget hat — Preise sind in der Hauptsaison höher.",
+    "mid_rainy_yes": "Schauer gegen niedrigere Preise und weniger Touristen in Kauf nehmen.",
+    "mid_rainy_no": "100% Outdoor-Aktivitäten plant — Regen ist häufig.",
+    "mid_cold_yes": "Museen und Gastronomie bevorzugt — es ist kühl bei {tmax}°C.",
+    "mid_cold_no": "Strandwetter sucht — die Saison ist nicht dafür geeignet.",
+    "mid_mild_yes": "die Stadt zu Fuß erkunden, ohne unter Hitze zu leiden.",
+    "mid_mild_no": "ein Strandreiseziel sucht — Wasser und Luft sind noch kühl.",
+    "mid_shoulder_yes": "den Wert der Nebensaison schätzt — weniger Touristen, {tmax}°C.",
+    "mid_shoulder_no": "maximalen Sonnenschein für Fotos oder Outdoor-Aktivitäten braucht.",
+    "mid_default_yes": "Kulturstätten und lokale Küche erkunden.",
+    "mid_default_no": "garantierten Sonnenschein für Fotos oder Outdoor-Aktivitäten braucht.",
+    "low_tropical_rainy_yes": "ein Abseits-Erlebnis zu Schnäppchenpreisen sucht.",
+    "low_tropical_rainy_no": "sich über Regen Sorgen macht — es ist Monsunzeit mit täglichen Schauern.",
+    "low_cold_winter_yes": "Winteratmosphäre und die niedrigsten Jahrespreise liebt.",
+    "low_cold_winter_no": "Sonnenschein oder Outdoor-Aktivitäten sucht.",
+    "low_rainy_yes": "Nebensaison-Reisen mit stark reduzierten Preisen und kaum Touristen bevorzugt.",
+    "low_rainy_no": "Regen vermeiden — mehr als die Hälfte der Tage ist regnerisch.",
+    "low_default_yes": "die niedrigsten Preise und minimale Menschenmassen sucht.",
+    "low_default_no": "Sommerwetter sucht — die Bedingungen lassen das nicht zu."
+  },
+  "context_paragraphs": {
+    "tropical_wet": "Der {month} fällt in die Regenzeit in {nom}. Schauer sind oft kurz, aber intensiv.",
+    "tropical_dry": "Der {month} ist die Hochsaison der Trockenzeit in {nom}. Die Luft ist warm und die Luftfeuchtigkeit erträglicher als in der Regenzeit.",
+    "summer_hot": "Im Hochsommer hat {nom} hohe Temperaturen ({tmax}°C). Hitze ist bei Outdoor-Aktivitäten ein Faktor.",
+    "summer_warm": "Der Sommer in {nom} bringt angenehme Temperaturen ({tmax}°C) und lange Sonnentage ({sun}h Sonnenschein).",
+    "winter_cold": "Der Winter in {nom} ist kühl ({tmax}°C tagsüber). Die Tage sind kurz ({sun}h Sonnenschein), aber die Stadt zeigt eine andere Seite.",
+    "winter_warm": "Selbst im Winter genießt {nom} {tmax}°C. Ein echter Vorteil, um der europäischen Kälte zu entfliehen.",
+    "spring": "Der Frühling markiert den Beginn der schönen Jahreszeit in {nom}. Die Temperaturen steigen ({tmax}°C) und die Touristen sind noch nicht in Massen da.",
+    "autumn_good": "Der Herbst in {nom} wird oft unterschätzt: {tmax}°C, goldenes Licht und abnehmende Menschenmassen. Ein interessantes Fenster.",
+    "autumn_bad": "Der Herbst markiert das Ende der Hochsaison in {nom}. Temperaturen sinken ({tmax}°C) und Regen kehrt zurück ({rain}% der Tage).",
+    "default": "Im {month} hat {nom} {tmax}°C tagsüber mit {sun}h Sonnenschein pro Tag.",
+    "rain_none": "Regen ist praktisch abwesend ({rain}% der Tage) — ideal zum Planen ohne Ausweichplan.",
+    "rain_low": "Das Regenrisiko bleibt gering ({rain}% der Tage), mit viel Spielraum für Outdoor-Aktivitäten.",
+    "rain_mid": "An {rain}% der Tage ist Regen zu erwarten — einen leichten Regenmantel empfehlen.",
+    "rain_high": "Bei {rain}% Regentagen immer Indoor-Alternativen einplanen.",
+    "score_top": "Dies ist eine der besten Reisezeiten für {nom}.",
+    "score_good": "Eine gute Balance zwischen Wetter und Menschenmassen, auch wenn der {best_month} ({best_score}/10) theoretisch besser bleibt.",
+    "score_fair": "Kein optimales Fenster, aber akzeptabel bei festen Terminen. Der {best_month} ({best_score}/10) ist deutlich besser, wenn möglich."
+  },
+  "monthly_titles": [
+    "{nom} Wetter im {month}: {score}/10 — {tension}",
+    "{nom} Wetter im {month} {year}: {score}/10 — {verdict}",
+    "{nom} {month} {year} — {score}/10: Reiseführer & Wetter",
+    "{nom} im {month}: Wetter, {score}/10 — lohnt sich?"
+  ],
+  "monthly_descs": [
+    "Lohnt sich {nom} im {month}? Score {score}/10 — {tmin}–{tmax}°C, {sun}h Sonne. Vollständige Analyse und beste Reisezeit.",
+    "Reise nach {nom} im {month}? Score {score}/10. Temperatur, Sonne, Regen und Vergleich aller 12 Monate.",
+    "{nom} im {month} {year}: Score {score}/10 ({verdict}). Klimadaten und beste Reisezeit. Basierend auf 10 Jahren ERA5-Daten.",
+    "Wann ist die beste Zeit für {nom}? Im {month}: {score}/10 — {tmin}–{tmax}°C, {sun}h Sonne."
+  ],
+  "monthly_h1s": [
+    "Ist {month} eine gute Zeit<br/><em>{nom} zu besuchen?</em>",
+    "{nom} im {month}:<br/><em>die Reise wert?</em>",
+    "{nom} {month} Wetter:<br/><em>gute oder schlechte Idee?</em>"
+  ],
+  "monthly_article_headline_tpl": "{nom} Wetter im {month} — Temperatur, Regen und Tipps",
+  "monthly_article_desc_tpl": "{nom} Wetter im {month}: {tmax}°C, {rain}% Regentage. Score {score}/10.",
+  "gen": {
+    "asset_prefix": "../",
+    "home_url": "app.html",
+    "home_label": "Wetter-App",
+    "data_credit": "Daten von Open-Meteo",
+    "legal_url": "../impressum.html",
+    "legal_label": "Impressum",
+    "share_label": "Teilen",
+    "try_app_label": "App testen",
+    "annual_href_tpl": "beste-reisezeit-{slug}.html",
+    "monthly_href_tpl": "{slug}-wetter-{month_slug}.html",
+    "guide_label": "Vollständiger Reiseführer",
+    "explore_label": "Erkunden",
+    "best_period_tpl": "Beste Reisezeit für {nom}",
+    "guides_title": "Detaillierte Reiseführer",
+    "cta_choose": "🎯 Genaues Reisedatum wählen →",
+    "alt_langs": [
+      {
+        "prefix": "../",
+        "flag": "../flags/fr.png",
+        "label": "Français"
+      },
+      {
+        "prefix": "../en/",
+        "flag": "../flags/gb.png",
+        "label": "English"
+      },
+      {
+        "prefix": "../es/",
+        "flag": "../flags/es.png",
+        "label": "Español"
+      }
+    ]
+  },
+  "hub": {
+    "search_placeholder": "Reiseziel suchen…",
+    "no_results": "Keine Reiseziele gefunden.",
+    "card_sub": "Wann reisen",
+    "title": "Beste Reisezeit nach Reiseziel",
+    "count_plural": "Reiseziele gefunden",
+    "count_singular": "Reiseziel gefunden",
+    "mountain_group": "⛷️ Bergstationen",
+    "city_group": "🌆 Städte & Reiseziele",
+    "methodo_general": "🌡️ Wetter-Score: Temperatur, Sonnenstunden und Regentage aus 10 Jahren ERA5-Daten.",
+    "methodo_beach": "🏖️ Strand-Score: warmes Meer, wenig Regen, viel Sonne. Nur Küstenziele.",
+    "methodo_ski": "⛷️ Ski-Score: Schnee, Kälte und Sonne. Nur Bergresorts.",
+    "tropical_note_html": "<p class=\"tropical-note\">🌴 Tropisches Klima: Ganzjährig hohe Hitze und Luftfeuchtigkeit. Unterschiede zwischen den Monaten spiegeln hauptsächlich die Regenhäufigkeit wider.</p>",
+    "tropical_note": "🌴 Tropisches Klima: Ganzjährig hohe Hitze und Luftfeuchtigkeit. Unterschiede zwischen den Monaten spiegeln hauptsächlich die Regenhäufigkeit wider.",
+    "methodo_mountain_max": "🏔️ Berg-Score: Maximum aus Ski und Wandern im Monat. Nur Bergziele.",
+    "methodo_mountain_rando": "🥾 Wander-Score: milde Temperaturen (10–22°C), wenig Regen, Sonne. Nur Bergziele."
+  },
+  "comp": {
+    "th_month": "Monat",
+    "th_better": "Besser",
+    "sep": "vs",
+    "best_month_label": "Bester Monat",
+    "max_temp_label": "Höchsttemp.",
+    "verdict_title": "🏆 Gesamturteil",
+    "season_title": "📅 Nach Jahreszeit",
+    "month_by_month": "Monat für Monat",
+    "detailed_title": "Detaillierter Klimavergleich",
+    "detailed_intro": "Wetter-Score von 10, basierend auf Temperatur, Regen und Sonnenschein. 10 Jahre Open-Meteo-Daten.",
+    "hero_eyebrow_prefix": "Klimavergleich · 10 Jahre Daten · ",
+    "file_tpl": "{a}-vs-{b}-wetter.html",
+    "sun_per_day": "h/Tag",
+    "sun_per_day_short": "h/T"
+  },
+  "pilier": {
+    "th": [
+      "#",
+      "Reiseziel",
+      "Score",
+      "Temp.",
+      "Regen",
+      "Sonne/Tag"
+    ],
+    "ranking_label": "Ranking",
+    "months_label": "Monate",
+    "pillar_prefix": "wohin-im-",
+    "where_to_go_tpl": "Wohin im {month}",
+    "top_n_label": "Reiseziele",
+    "world_ranking_label": "🌍 Weltranking 2026",
+    "world_ranking_sub": "Alle Reiseziele",
+    "world_ranking_url": "beste-reiseziele-wetter-2026.html",
+    "also_explore": "Auch erkunden",
+    "other_rankings": "Weitere Rankings",
+    "hero_eyebrow_prefix": "Klimastudie · 10 Jahre Daten · ",
+    "score_n1": "#1 Score",
+    "top10_avg": "Top 10 Ø",
+    "all_year_nav": "Jährlich",
+    "all_year_url": "beste-reiseziele-klima.html",
+    "all_year_h1": "Wohin reisen nach <em>Wetter</em>?",
+    "all_year_sub": "Die 25 Reiseziele mit dem besten Klima das ganze Jahr über, nach Jahresdurchschnittswert gerankt.",
+    "all_year_eyebrow": "Wohin reisen nach Wetter?",
+    "all_year_sec": "Top 25 Reiseziele — Jahresbewertung",
+    "all_year_intro": "Durchschnittliche Bewertung über alle 12 Monate des Jahres berechnet.",
+    "sec_title_meteo": "Top {n} Reiseziele im {month}",
+    "sec_title_beach": "Top {n} Strandziele im {month}",
+    "sec_title_ski": "Top {n} Skigebiete im {month}",
+    "tab_meteo": "☀️ Allgemeines Wetter",
+    "tab_beach": "🏖️ Strand",
+    "tab_ski": "🏔️ Berge",
+    "th_score_gen": "Score",
+    "th_score_beach": "Strand-Score",
+    "th_score_ski": "Ski-Score",
+    "no_beach_msg": "Keine Küstenziele in diesem Ranking für diesen Monat.",
+    "no_ski_msg": "Keine Ski-Ziele in diesem Ranking für diesen Monat.",
+    "no_meteo_msg": "Keine Ziele in dieser Region für diesen Monat.",
+    "tab_meteo_annual": "☀️ Allgemeines Wetter",
+    "tab_beach_annual": "🏖️ Strand",
+    "tab_ski_annual": "🏔️ Berge",
+    "th_score_gen_annual": "Jahreswertung",
+    "th_score_beach_annual": "Strandwertung",
+    "th_score_ski_annual": "Skiwertung",
+    "no_beach_annual": "Keine Strandziele in diesem Ranking.",
+    "no_ski_annual": "Keine Skigebiete in diesem Ranking.",
+    "no_meteo_annual": "Keine Ziele in dieser Region.",
+    "fp_secu": "SICHER.",
+    "fp_budget": "BUDGET",
+    "secu_labels": {
+      "1": "🟢 Normal",
+      "2": "🟡 Erhöht",
+      "3": "🟠 Nicht empfohlen",
+      "4": "🔴 Dringend abgeraten"
+    },
+    "budget_labels": {
+      "1": "💚 Günstig",
+      "2": "💛 Erschwinglich",
+      "3": "🟡 Moderat",
+      "4": "🟠 Teuer",
+      "5": "🔴 Sehr teuer"
+    },
+    "period_annual": "Jährlich",
+    "region_world": "Weltweit",
+    "secu_all": "Alle Ziele",
+    "budget_all": "Alle Budgets",
+    "tab_nomad": "💻 Digitale Nomaden",
+    "map_href": "../de/karte.html",
+    "map_nav_label": "🗺️ Karte",
+    "tab_mountain_sub_max": "Max",
+    "tab_mountain_sub_ski": "⛷️ Ski",
+    "tab_mountain_sub_rando": "🥾 Wandern",
+    "th_score_mountain_max": "Berg-Score",
+    "th_score_mountain_rando": "Wander-Score",
+    "sec_title_mountain_max": "Top {n} Bergziele im {month}",
+    "sec_title_mountain_rando": "Top {n} Wanderziele im {month}"
+  },
+  "ranking_footer": {
+    "data_by": "Wetterdaten von Open-Meteo.com",
+    "sources": "Quellen ECMWF, DWD, NOAA, Météo-France · CC BY 4.0",
+    "methodology_url": "methodik.html",
+    "methodology_label": "Methodik",
+    "app_url": "app.html",
+    "app_label": "Wetter-App",
+    "legal_url": "impressum.html",
+    "legal_label": "Impressum",
+    "about_url": "ueber-uns.html",
+    "about_label": "Über uns",
+    "faq_url": "faq.html",
+    "faq_label": "FAQ",
+    "privacy_url": "datenschutz.html",
+    "privacy_label": "Datenschutz",
+    "contact_url": "kontakt.html",
+    "contact_label": "Kontakt",
+    "widget_label": "Reise-Widgets",
+    "widget_url": "../widgets.html"
+  },
+  "classements": {
+    "share_label": "Teilen",
+    "nav_cta_label": "Wetter-App testen",
+    "hero_eyebrow": "Unabhängige Klimastudie · 2026",
+    "share_js": "../js/share.js",
+    "methodology": "<div class=\"meth\"><strong>Methodik</strong><p>Scores berechnet aus 10 Jahren Open-Meteo-Archiven (ERA5). Jeder Monat bewertet nach Sonnenschein (40%), Niederschlag (30%), thermischem Komfort (30%). Jahresscore = Durchschnitt der 12 Monate. 318 analysierte Reiseziele.</p></div>",
+    "related": [
+      [
+        "beste-reiseziele-wetter-2026.html",
+        "🏆 Weltranking 2026",
+        "318 Reiseziele"
+      ],
+      [
+        "beste-europa-wetter-2026.html",
+        "🌍 Europa Wetter-Ranking",
+        "Europäischer Vergleich"
+      ],
+      [
+        "beste-reiseziele-sommer-wetter-2026.html",
+        "☀️ Beste Sommerziele",
+        "Juni–Juli–August"
+      ],
+      [
+        "beste-reiseziele-winter-wetter-2026.html",
+        "❄️ Beste Winterziele",
+        "Dez–Jan–Feb"
+      ],
+      [
+        "beste-reiseziele-digital-nomaden-wetter-2026.html",
+        "💻 Beste Nomaden-Ziele",
+        "Konstanz & Komfort"
+      ],
+      [
+        "beste-strand-reiseziele-wetter-2026.html",
+        "🏖️ Beste Strandreiseziele",
+        "Strand-Score & Meerestemperatur"
+      ],
+      [
+        "beste-karibik-wetter-2026.html",
+        "🌴 Beste Karibik-Ziele",
+        "Trocken- & Regenzeit"
+      ]
+    ]
+  },
+  "classement_pages": {
+    "mondial": {
+      "title_tpl": "Beste Reiseziele nach Wetter 2026 — 10-Jahres-Klimaranking",
+      "desc_tpl": "{n} Reiseziele nach 10 Jahren Wetterdaten gerankt. Weltweites Top, sonnigste, trockenste.",
+      "h1": "Beste Reiseziele<br/><em>nach Wetter 2026</em>",
+      "hero_sub_tpl": "{n} analysierte Reiseziele über 10 Jahre. {top1} führt mit {top1_avg}/10.",
+      "stats": [
+        [
+          "{n}",
+          "Reiseziele"
+        ],
+        [
+          "10 Jahre",
+          "Daten"
+        ],
+        [
+          "{days}.000+",
+          "Gemessene Tage"
+        ]
+      ],
+      "insights_label": "Wichtigste Erkenntnisse",
+      "insights": [
+        [
+          "#1 weltweit",
+          "{top1} — {top1_avg}/10 jährlich."
+        ],
+        [
+          "Sonnigste",
+          "{sun1} — {sun1_h}h/Jahr."
+        ],
+        [
+          "Trockenste",
+          "{dry1} — {dry1_r}% Regen."
+        ],
+        [
+          "Europa",
+          "{eu1} führt mit {eu1_avg}/10."
+        ]
+      ],
+      "sections": [
+        {
+          "eyebrow": "Weltranking",
+          "h2": "🏆 Top 20 weltweit — Jahres-Klimascore",
+          "intro_tpl": "Jahresscore = Durchschnitt der 12 Monats-Scores (0–10). {n} analysierte Reiseziele."
+        },
+        {
+          "eyebrow": "Sonnenschein",
+          "h2": "☀️ Top 10 sonnigste",
+          "intro": "Kumulierte Sonnenstunden pro Jahr."
+        },
+        {
+          "eyebrow": "Niederschlag",
+          "h2": "🌂 Top 10 trockenste",
+          "intro": "Durchschnittlicher Anteil der Regentage pro Jahr."
+        }
+      ],
+      "jsonld_title_tpl": "Top {n} Reiseziele nach Wetter 2026",
+      "fr_file": "classement-destinations-meteo-2026.html",
+      "en_file": "best-destinations-weather-ranking-2026.html",
+      "es_file": "mejores-destinos-clima-2026.html",
+      "de_file": "beste-reiseziele-wetter-2026.html"
+    },
+    "europe": {
+      "title_tpl": "Europa Wetter-Ranking 2026 — Top europäische Reiseziele",
+      "desc_tpl": "{n} europäische Reiseziele gerankt. Jahres-, Sommer- und Winter-Top.",
+      "h1": "Top europäische<br/><em>Reiseziele nach Wetter 2026</em>",
+      "hero_sub_tpl": "{n} europäische Reiseziele. {top1} führt mit {top1_avg}/10.",
+      "stats": [
+        [
+          "{n}",
+          "Reiseziele"
+        ],
+        [
+          "10 Jahre",
+          "Daten"
+        ]
+      ],
+      "insights_label": "Wichtigste Erkenntnisse",
+      "insights": [
+        [
+          "#1 Europa",
+          "{top1} — {top1_avg}/10."
+        ],
+        [
+          "Sommer",
+          "{summer1} führt ({summer1_avg}/10)."
+        ],
+        [
+          "Winter",
+          "{winter1} führt ({winter1_avg}/10)."
+        ]
+      ],
+      "sections": [
+        {
+          "eyebrow": "Europa",
+          "h2": "🏆 Top 20 Europa — Jahresscore",
+          "intro_tpl": "{n} europäische Reiseziele nach Jahresscore gerankt."
+        },
+        {
+          "eyebrow": "Sommer",
+          "h2": "☀️ Top 10 Europa Sommer (Jun–Aug)",
+          "intro": "Durchschnittsscore Juni, Juli, August."
+        },
+        {
+          "eyebrow": "Winter",
+          "h2": "❄️ Top 10 Europa Winter (Dez–Feb)",
+          "intro": "Durchschnittsscore Dezember, Januar, Februar."
+        }
+      ],
+      "jsonld_title_tpl": "Top europäische Reiseziele nach Wetter 2026",
+      "fr_file": "classement-destinations-europe-meteo-2026.html",
+      "en_file": "best-europe-weather-ranking-2026.html",
+      "es_file": "mejor-clima-europa-2026.html",
+      "de_file": "beste-europa-wetter-2026.html"
+    },
+    "ete": {
+      "title_tpl": "Beste Sommerziele 2026 — Wetter-Ranking Juni–August",
+      "desc_tpl": "Top {n} Reiseziele für den Sommer 2026. Gerankt nach 10 Jahren Juni–August-Wetterdaten.",
+      "h1": "Beste Sommerziele<br/><em>2026</em>",
+      "hero_sub_tpl": "{top1} führt mit {top1_avg}/10 für Juni–August.",
+      "stats": [
+        [
+          "{n}",
+          "Reiseziele"
+        ],
+        [
+          "Jun–Aug",
+          "Zeitraum"
+        ]
+      ],
+      "insights_label": "Wichtigste Erkenntnisse",
+      "insights": [
+        [
+          "#1 Sommer",
+          "{top1} — {top1_avg}/10."
+        ],
+        [
+          "#2",
+          "{top2} — {top2_avg}/10."
+        ],
+        [
+          "#3",
+          "{top3} — {top3_avg}/10."
+        ]
+      ],
+      "sections": [
+        {
+          "eyebrow": "Sommer 2026",
+          "h2": "☀️ Top 20 weltweit — Sommer 2026 (Jun–Aug)",
+          "intro_tpl": "Durchschnittsscore über 3 Sommermonate. {n} Reiseziele."
+        }
+      ],
+      "jsonld_title_tpl": "Beste Sommerziele 2026",
+      "fr_file": "classement-destinations-meteo-ete-2026.html",
+      "en_file": "best-destinations-summer-weather-2026.html",
+      "es_file": "mejores-destinos-verano-2026.html",
+      "de_file": "beste-reiseziele-sommer-wetter-2026.html"
+    },
+    "hiver": {
+      "title_tpl": "Beste Winterziele 2026 — Garantierte Sonne & Wärme",
+      "desc_tpl": "Top {n} Reiseziele für den Winter 2026. Gerankt nach 10 Jahren Dez–Feb-Wetterdaten.",
+      "h1": "Beste Winterziele<br/><em>2026</em>",
+      "hero_sub_tpl": "{top1} führt mit {top1_avg}/10 für Dez–Feb.",
+      "stats": [
+        [
+          "{n}",
+          "Reiseziele"
+        ],
+        [
+          "Dez–Feb",
+          "Zeitraum"
+        ]
+      ],
+      "insights_label": "Wichtigste Erkenntnisse",
+      "insights": [
+        [
+          "#1 Winter",
+          "{top1} — {top1_avg}/10."
+        ],
+        [
+          "#2",
+          "{top2} — {top2_avg}/10."
+        ],
+        [
+          "#3",
+          "{top3} — {top3_avg}/10."
+        ]
+      ],
+      "sections": [
+        {
+          "eyebrow": "Winter 2026",
+          "h2": "❄️ Top 20 weltweit — Winter 2026 (Dez–Feb)",
+          "intro_tpl": "Durchschnittsscore über 3 Wintermonate. {n} Reiseziele."
+        }
+      ],
+      "jsonld_title_tpl": "Beste Winterziele 2026",
+      "fr_file": "classement-destinations-meteo-hiver-2026.html",
+      "en_file": "best-destinations-winter-weather-2026.html",
+      "es_file": "mejores-destinos-invierno-2026.html",
+      "de_file": "beste-reiseziele-winter-wetter-2026.html"
+    },
+    "nomades": {
+      "title_tpl": "Beste Digital-Nomaden-Ziele 2026 — Wetter-Konsistenz-Ranking",
+      "desc_tpl": "{n} Reiseziele nach Wetter-Konsistenz gerankt. Beste Periode für digitale Nomaden.",
+      "h1": "Beste Digital-Nomaden-<br/><em>Ziele 2026</em>",
+      "hero_sub_tpl": "{top1} führt: {top1_avg}/10 Ø, Stdabw. {top1_stdev}.",
+      "stats": [
+        [
+          "{n}",
+          "Reiseziele"
+        ],
+        [
+          "12 Monate",
+          "Konsistenz"
+        ]
+      ],
+      "insights_label": "Wichtigste Erkenntnisse",
+      "insights": [
+        [
+          "#1 Nomaden",
+          "{top1} — maximale Konsistenz."
+        ],
+        [
+          "#2",
+          "{top2} — {top2_avg}/10."
+        ],
+        [
+          "Kriterium",
+          "Durchschnittsscore gewichtet nach Varianz."
+        ]
+      ],
+      "sections": [
+        {
+          "eyebrow": "Digitale Nomaden",
+          "h2": "💻 Top 20 — Digital-Nomaden-Score 2026",
+          "intro": "Zusammengesetzter Score: Wetterstabilität (12-Monats-Konstanz) + Sicherheit + Lebenshaltungskosten + Internet-Infrastruktur (Ookla) + Luftqualität + Digital-Nomaden-Visum. Höherer Score = besser für langfristiges Remote-Arbeiten."
+        }
+      ],
+      "jsonld_title_tpl": "Beste Digital-Nomaden-Ziele 2026",
+      "fr_file": "classement-destinations-meteo-nomades-2026.html",
+      "en_file": "best-destinations-digital-nomads-weather-2026.html",
+      "es_file": "mejores-destinos-nomadas-digitales-2026.html",
+      "de_file": "beste-reiseziele-digital-nomaden-wetter-2026.html",
+      "meth": "<div class=\"meth\"><strong>Methodik</strong><p>Nomaden-Score = Wetterstabilität + Sicherheit (Auswärtiges Amt) + Budget (Numbeo 2026) + Internet (Ookla Speedtest 2024-2025) + Luftqualität (AQI Open-Meteo) + Digital Nomad Visum (offizielle Programme 2024-2025). Reiseziele mit Risikolevel 4 ausgeschlossen. {n} Reiseziele analysiert.</p></div>"
+    },
+    "beach": {
+      "title_tpl": "Beste Strandreiseziele 2026 — Wetter & Meer-Ranking",
+      "desc_tpl": "Top {n} Strandreiseziele 2026. Gerankt nach Luft- und Meerestemperatur, Sonnenschein und Regen. #1: {top1} ({top1_avg}/10).",
+      "h1": "Beste Strandreiseziele<br/><em>2026</em>",
+      "hero_sub_tpl": "{top1} führt mit {top1_avg}/10 · {top1_months} Strandmonate.",
+      "stats": [
+        [
+          "{n}",
+          "Küstenreiseziele"
+        ],
+        [
+          "🏖️",
+          "Dedizierter Strand-Score"
+        ]
+      ],
+      "insights_label": "Wichtigste Erkenntnisse",
+      "insights": [
+        [
+          "#1 jährlich",
+          "{top1} — {top1_avg}/10, Meer {top1_sea}°C."
+        ],
+        [
+          "#1 Sommer",
+          "{summer1} — {summer1_avg}/10."
+        ],
+        [
+          "#1 Winter",
+          "{winter1} — {winter1_avg}/10."
+        ]
+      ],
+      "sections": [
+        {
+          "eyebrow": "Jährlich",
+          "h2": "🏖️ Top 25 Strände — Jahresranking",
+          "intro_tpl": "Durchschnittlicher Strand-Score über 12 Monate. Kombiniert Luft- + Meerestemperatur, Regen und Sonnenschein. {n} Küstenreiseziele."
+        },
+        {
+          "eyebrow": "Sommer 2026",
+          "h2": "☀️ Top 20 Strände — Sommer (Jun–Aug)",
+          "intro": "Beste Strände für den Sommer. Durchschnittlicher Strand-Score Juni–August."
+        },
+        {
+          "eyebrow": "Winter 2026",
+          "h2": "❄️ Top 20 Strände — Winter (Dez–Feb)",
+          "intro": "Wo im Winter schwimmen? Durchschnittlicher Strand-Score Dezember–Februar."
+        }
+      ],
+      "jsonld_title_tpl": "Beste Strandreiseziele 2026",
+      "meth": "<div class=\"meth\"><strong>Strand-Score-Methodik</strong><p>Strand-Score kombiniert Lufttemperatur (25%), Meerestemperatur (25%), Niederschlag (30%) und Sonnenschein (20%). Meerestemperatur von Open-Meteo Marine API (2024-Daten). Nur Küstenreiseziele mit Meeresdaten sind enthalten.</p></div>",
+      "fr_file": "classement-destinations-plage-2026.html",
+      "en_file": "best-beach-destinations-weather-2026.html",
+      "es_file": "mejores-destinos-playa-2026.html",
+      "de_file": "beste-strand-reiseziele-wetter-2026.html"
+    },
+    "caraibes": {
+      "title_tpl": "Bestes Karibik-Wetter 2026 — Top Karibik-Ziele gerankt",
+      "desc_tpl": "{n} Karibik-Ziele mit 10 Jahren Wetterdaten gerankt. Trocken- und Regenzeit.",
+      "h1": "Bestes Karibik-<br/><em>Wetter 2026</em>",
+      "hero_sub_tpl": "{n} Karibik-Ziele. {top1} führt mit {top1_avg}/10.",
+      "stats": [
+        [
+          "{n}",
+          "Reiseziele"
+        ],
+        [
+          "10 Jahre",
+          "Daten"
+        ]
+      ],
+      "insights_label": "Wichtigste Erkenntnisse",
+      "insights": [
+        [
+          "#1 Karibik",
+          "{top1} — {top1_avg}/10."
+        ],
+        [
+          "Trockenzeit",
+          "{dry1} führt (Dez–Feb, {dry1_avg}/10)."
+        ],
+        [
+          "Regenzeit",
+          "{wet1} hält stand (Jun–Aug, {wet1_avg}/10)."
+        ]
+      ],
+      "sections": [
+        {
+          "eyebrow": "Karibik",
+          "h2": "🌴 Top Karibik — Jahresscore",
+          "intro_tpl": "{n} Karibik-Ziele nach Jahresscore gerankt."
+        },
+        {
+          "eyebrow": "Trockenzeit",
+          "h2": "☀️ Top Karibik Trockenzeit (Dez–Feb)",
+          "intro": "Durchschnittsscore Dezember, Januar, Februar."
+        },
+        {
+          "eyebrow": "Regenzeit",
+          "h2": "🌧️ Top Karibik Regenzeit (Jun–Aug)",
+          "intro": "Durchschnittsscore Juni, Juli, August."
+        }
+      ],
+      "jsonld_title_tpl": "Beste Karibik-Wetter-Ziele 2026",
+      "fr_file": "classement-destinations-caraibes-meteo-2026.html",
+      "en_file": "best-caribbean-weather-2026.html",
+      "es_file": "mejor-clima-caribe-2026.html",
+      "de_file": "beste-karibik-wetter-2026.html"
+    },
+    "mensuel": {
+      "fr_file": "classement-destinations-meteo-avril-2026.html",
+      "en_file": "best-weather-destinations-april-2026.html",
+      "es_file": "mejores-destinos-clima-abril-2026.html",
+      "de_file": "beste-reiseziele-wetter-april-2026.html",
+      "title_tpl": "Beste Reiseziele im April 2026 — Klimaranking",
+      "h1": "Wohin im <em>april</em>?",
+      "desc_tpl": "Die {n} besten Reiseziele für April 2026 nach Klimascore.",
+      "hero_sub_tpl": "{n} Ziele · {top1} führt mit {top1_avg}/10 im April.",
+      "insights_label": "Highlights",
+      "insights": [
+        [
+          "Nr. 1 April",
+          "{top1} — {top1_avg}/10."
+        ],
+        [
+          "Sonnigste",
+          "{sun1} — {sun1_h}h."
+        ],
+        [
+          "Trockenste",
+          "{dry1} — {dry1_r}% Regen."
+        ],
+        [
+          "Ø Max-Temp.",
+          "Top 10: {tmax_avg}°C."
+        ]
+      ],
+      "stats": [
+        [
+          "{n}",
+          "Reiseziele"
+        ],
+        [
+          "April",
+          "Monat"
+        ],
+        [
+          "10 J.",
+          "ERA5"
+        ]
+      ],
+      "sections": [
+        {
+          "eyebrow": "RANKING APRIL 2026",
+          "h2": "🏆 Top 25 Reiseziele im April",
+          "intro_tpl": "Klimascore 0–10 · {n} Ziele · ERA5 10 Jahre."
+        }
+      ],
+      "jsonld_title_tpl": "Top 25 Reiseziele im April 2026"
+    }
+  },
+  "monthly_hero_subs_ski": {
+    "ski_excellent": [
+      "Beste Periodee Skibedingungen in {nom_bare} im {month_lc} — Schnee und Kälte garantiert.",
+      "{month}: Hochsaison in {nom_bare}. Optimale Bedingungen.",
+      "Das Beste der Skisaison in {nom_bare} — {month_lc} enttäuscht nicht."
+    ],
+    "ski_good": [
+      "Gute Skibedingungen in {nom_bare} im {month_lc} — Schneedecke zuverlässig.",
+      "{month} bietet solide Skibedingungen in {nom_bare}.",
+      "Zuverlässige Skisaison in {nom_bare} im {month_lc} — Winterbedingungen gut etabliert."
+    ],
+    "ski_poor": [
+      "Nebensaison für Skifahren in {nom_bare} im {month_lc} — lieber {best_ski_month_lc}.",
+      "{month} ist keine Skisaison in {nom_bare}. Ziel: {best_ski_month_lc}.",
+      "Wenig Schnee in {nom_bare} im {month_lc} — {best_ski_month_lc} ist die Skispitze."
+    ]
+  },
+  "legend_ideal_mtn": "Beste Periode (Ski oder Sommer)",
+  "legend_off_mtn": "Nebensaison",
+  "fp_period": "ZEITRAUM",
+  "fp_region": "REGION",
+  "fp_type": "TYP",
+  "annual_hero_subs_ski": [
+    "Beste Skizeit in {nom_bare}: {best_ski_month_lc} bietet optimale Schneebedingungen.",
+    "{best_ski_month} ist die Hauptskisaison in {nom_bare}.",
+    "Ski in {nom_bare}: {best_ski_month_lc} bietet die besten Bedingungen.",
+    "{nom_bare} — Skigebiet. Beste Periodee Saison: {best_ski_month_lc}."
+  ],
+  "context_paragraphs_ski": {
+    "ski_peak": "Hochsaison Ski {nom_f}: optimale Schneelage und vollständig geöffnetes Skigebiet. Die beste Zeit für die Pisten.",
+    "ski_good": "Gute Skibedingungen {nom_f} mit generell zuverlässiger Schneelage ({tmax}°C im Tal). Lifte in vollem Betrieb.",
+    "ski_shoulder": "Nebensaison Ski {nom_f}: je nach Höhenlage unterschiedliche Schneebedingungen. Untere Pisten können bei {tmax}°C im Tal Schneemangel aufweisen.",
+    "ski_poor": "Schwierige Skibedingungen {nom_f} diesen Monat ({tmax}°C im Tal). Schneelage unzuverlässig, teilweise Schließungen oder Saisonende.",
+    "ski_offseason": "Ski-Nebensaison {nom_f} — Lifte geschlossen. Empfehlenswert für Wandern, Mountainbike oder sommerliche Aktivitäten in der Höhe."
+  },
+  "temp_unit": "°C",
+  "tropical_showers": "kurze tropische Schauer",
+  "tropical_rainy_season": "Regenzeit",
+  "sea_temp_label": "Meer {sea_temp}°C",
+  "tropical_seasons": {
+    "names": [
+      "Trockenzeit",
+      "Regenzeit"
+    ],
+    "section_title": "Was nach Jahreszeit zu erwarten ist",
+    "section_label": "KLIMAMUSTER"
+  },
+  "map": {
+    "tab_nomad": "💻 Digitale Nomaden",
+    "map_title": "Weltklimatische Karte · BestDateWeather",
+    "map_desc": "Interaktive Weltkarte: beste Reisezeit für 754 Reiseziele. ERA5 10-Jahres-Klimadaten.",
+    "map_showing": "Anzeigen von",
+    "map_destinations": "Reiseziele",
+    "map_best": "Bester",
+    "map_back": "← Rankings",
+    "map_annual": "Jährlich",
+    "map_min_score": "★ Min. Score",
+    "map_all_scores": "Alle Scores",
+    "map_filename": "de/karte.html",
+    "legend": {
+      "excellent": "Ausgezeichnet",
+      "great": "Sehr gut",
+      "good": "Gut",
+      "fair": "Mäßig",
+      "poor": "Schlecht",
+      "avoid": "Meiden"
+    },
+    "cta": "Wetter sehen →",
+    "nav_label": "🗺️ Karte",
+    "map_href": "../de/karte.html",
+    "cta_pilier": "🗺️ Alle Ziele auf der Klimakarte entdecken"
+  },
+  "yes_lbl": "✅ Ja wenn",
+  "no_lbl": "⚠️ Vorsicht wenn",
+  "verdict_intro": "Fazit:",
+  "lbl_m_src_era5_short": "ERA5 · Open-Meteo · 10 Jahre",
+  "lbl_m_src_numbeo": "Numbeo 2026",
+  "hero_summary_sun": "Sonne",
+  "hero_summary_rain": "Regen",
+  "lbl_affiliate_note_expedia": "Affiliate-Link · Expedia",
+  "lbl_affiliate_note_kiwi": "Affiliate-Link · Kiwi.com",
+  "v6": {
+    "topbar": {
+      "fav_aria": "Zu Favoriten hinzufügen",
+      "share_aria": "Teilen",
+      "cta_long": "Reise planen",
+      "cta_short": "Planen"
+    },
+    "footer": {
+      "data_link": "Wetterdaten von Open-Meteo.com",
+      "data_sources": "Quellen: ECMWF, DWD, NOAA, Météo-France · CC BY 4.0",
+      "methodology": "Methodik",
+      "about": "Über uns",
+      "faq": "FAQ",
+      "app": "Wetter-App",
+      "widgets": "Reise-Widgets",
+      "legal": "Impressum",
+      "privacy": "Datenschutz",
+      "contact": "Kontakt"
+    },
+    "method": {
+      "title": "Wie wir den Score berechnen",
+      "intro_std": "Der Score kombiniert <strong>4 gewichtete Kriterien</strong> aus 10 Jahren echter Klimadaten (ERA5).",
+      "intro_mtn": "Für Bergziele berechnen wir <strong>zwei Scores</strong> pro Monat — Skifahren und Wandern — und zeigen den besseren der beiden.",
+      "ski_title": "Ski-Score",
+      "ski_period": "DEZ → MAI",
+      "ski_c1": "<strong>40%</strong> Schnee (Pisten-T° korrigiert mit Lapse Rate -6.5°C/1000m)",
+      "ski_c2": "<strong>40%</strong> Winter-Komfort (-5 bis 5°C optimal)",
+      "ski_c3": "<strong>20%</strong> Sonne",
+      "ski_c4": "Saisonpenalty: ×0.70 Randmonate · ×0.35 außerhalb der Saison",
+      "rando_title": "Wander-Score",
+      "rando_period": "JUN → SEP",
+      "rando_c1": "<strong>40%</strong> Temperatur (10–22°C optimal)",
+      "rando_c2": "<strong>40%</strong> Regen (Häufigkeit + tägliche Intensität)",
+      "rando_c3": "<strong>20%</strong> Sonne",
+      "std_c1": "<strong>40%</strong> Temperatur (idealer Bereich 22–28°C, Hitzepenalty)",
+      "std_c2": "<strong>35%</strong> Regen (Häufigkeit + tägliche Intensität)",
+      "std_c3": "<strong>25%</strong> Sonne (Stunden pro Tag)",
+      "std_c4": "Feuchte-Penalty (Taupunkt ≥ 16°C + Tmax ≥ 26°C)",
+      "criteria_title": "Bewertungskriterien",
+      "source": "Quelle",
+      "source_text": "ERA5 · Open-Meteo · 10 Jahre (2016–2025)",
+      "full_link": "Vollständige Methodik →"
+    },
+    "trend": {
+      "kicker": "10-Jahres-Trend",
+      "title_tpl": "Jahrestemperaturen — {nom}",
+      "lead": "Min/Max-Temperaturkurven der letzten 10 Jahre (ERA5). Zeigt Stabilität und Trend.",
+      "no_data": "Jahresdaten für dieses Ziel nicht verfügbar.",
+      "legend_tmax": "T° max",
+      "legend_tmoy": "T° Mittel",
+      "legend_tmin": "T° min",
+      "annot_pic_tpl": "{val}° — Spitze des Jahrzehnts ({year})",
+      "annot_slope_tpl": "+{val}°C / Jahrzehnt"
+    },
+    "infos_pratiques": {
+      "kicker": "Praktische Infos",
+      "title": "Was Sie vor der Reise wissen sollten",
+      "lead_mountain": "Drei Perspektiven: das Land (Sprache, Währung, Sicherheit, Budget), das Jahresklima und die Besonderheiten eines Bergaufenthalts.",
+      "lead_coastal": "Drei Perspektiven: das Land (Sprache, Währung, Sicherheit, Budget), das Jahresklima und die Besonderheiten eines Strandurlaubs.",
+      "lead_tropical": "Drei Perspektiven: das Land (Sprache, Währung, Sicherheit, Budget), das Jahresklima und die Besonderheiten eines Tropenaufenthalts.",
+      "lead_polar": "Drei Perspektiven: das Land (Sprache, Währung, Sicherheit, Budget), das Jahresklima und die Besonderheiten eines subarktischen Aufenthalts.",
+      "lead_city": "Drei Perspektiven: das Land (Sprache, Währung, Sicherheit, Budget), das Jahresklima und die Besonderheiten einer Städtereise.",
+      "box1_title_tpl": "Land · {country}",
+      "box2_title": "Klima",
+      "box3_mountain": "Bergaufenthalt",
+      "box3_coastal": "Strandurlaub",
+      "box3_tropical": "Tropenaufenthalt",
+      "box3_polar": "Subarktischer Aufenthalt",
+      "box3_city": "Städtereise",
+      "lbl_lang": "Sprache",
+      "lbl_currency": "Währung",
+      "lbl_drive": "Verkehr",
+      "drive_left": "Linksverkehr",
+      "drive_right": "Rechtsverkehr",
+      "lbl_security": "Sicherheit",
+      "lbl_cost": "Lebenshaltungskosten",
+      "tier_safe_1": "Sehr sicher · 1/5",
+      "tier_safe_2": "Sicher · 2/5",
+      "tier_safe_3": "Mittel · 3/5",
+      "tier_safe_4": "Risikobehaftet · 4/5",
+      "tier_safe_5": "Risikoreich · 5/5",
+      "tier_cost_1": "Sehr günstig · 1/5",
+      "tier_cost_2": "Günstig · 2/5",
+      "tier_cost_3": "Mittel · 3/5",
+      "tier_cost_4": "Teuer · 4/5",
+      "tier_cost_5": "Sehr teuer · 5/5",
+      "lbl_climate": "Klimatyp",
+      "lbl_trend": "Klimatrend",
+      "lbl_hottest": "Wärmster Monat",
+      "lbl_coldest": "Kühlster Monat",
+      "lbl_rainiest": "Regenreichster Monat",
+      "trend_unavailable": "Daten nicht verfügbar",
+      "trend_stable": "Stabil",
+      "trend_tpl": "+{val}°C/Jahrzehnt",
+      "mtn_alt_village": "Höhe des Orts",
+      "mtn_ski_domain": "Skigebiet",
+      "mtn_season_ski": "Skisaison",
+      "mtn_season_hiking": "Wandersaison",
+      "mtn_high_alt": "Hochgebirge",
+      "mtn_high_alt_value": "Bergführer empfohlen",
+      "coa_sea_summer": "Meer Sommer (Jun–Aug)",
+      "coa_sea_winter": "Meer Winter (Dez–Feb)",
+      "coa_high_season": "Hauptsaison",
+      "coa_waves": "Wellengang (Sept–März)",
+      "tro_dry_season": "Trockenzeit",
+      "tro_wet_season": "Regenzeit",
+      "tro_sea_summer": "Meer Sommer",
+      "tro_sea_winter": "Meer Winter",
+      "tro_cyclones": "Zyklone",
+      "tro_no_cyclones": "Keine (Äquator)",
+      "pol_aurora": "Polarlichter",
+      "pol_polar_day": "Mitternachtssonne",
+      "pol_geothermal": "Geothermie",
+      "pol_wind": "Wind",
+      "pol_wind_value": "Sehr häufig",
+      "city_high_season": "Touristen-Hauptsaison",
+      "city_indoor_visits": "Indoor-Sehenswürdigkeiten",
+      "city_indoor_value": "Ganzjährig",
+      "city_unesco": "UNESCO-Welterbe",
+      "city_transport": "Öffentlicher Verkehr",
+      "city_visa": "Visum",
+      "city_visa_schengen": "Schengen · 90 Tage"
+    },
+    "decision": {
+      "kicker_std": "Entscheiden",
+      "kicker_mtn": "Entscheiden",
+      "h1_std_tpl": "{nom}: beste Reisemonate",
+      "h1_mtn_tpl": "{nom}: beste Monate <em>zum Skifahren oder Wandern</em>",
+      "lead_std_tpl": "<strong>{best}</strong> liegt vorne ({best_score}/10), <strong>{worst}</strong> ist am härtesten ({worst_score}/10). {gap} Punkte Abstand zwischen den beiden.",
+      "lead_mtn_tpl": "Im Gebirge zwei Welten: Winter zum Skifahren, Sommer zum Wandern. <strong>{best}</strong> liegt vorne ({best_score}/10), <strong>{worst}</strong> ist am härtesten ({worst_score}/10). {gap} Punkte Abstand zwischen den beiden.",
+      "tag_update": "Daten aktualisiert: {month}",
+      "tag_data": "ERA5 · 10 Jahre",
+      "tag_coords_tpl": "{lat}°{ns} · {lon}°{ew}",
+      "quick_label": "Schnellantwort",
+      "quick_sub_std": "Hängt vom Vorhaben ab",
+      "quick_sub_mtn": "Hängt vom Vorhaben ab",
+      "all_months_label": "Alle Monate"
+    },
+    "comprendre": {
+      "kicker": "Verstehen",
+      "title": "Alle 12 Monate vergleichen",
+      "lead": "Detaillierte Monatsangaben: Temperatur, Regen, Sonne, Score und Lesart.",
+      "comfort_tpl": "{n} angenehme Monate",
+      "comfort_list_tpl": "({months})",
+      "th_month": "Monat",
+      "th_tmin": "T° min",
+      "th_tmax": "T° max",
+      "th_rain": "Regen %",
+      "th_mm": "mm/Tag",
+      "th_sun": "Sonne",
+      "th_score": "Score",
+      "th_reading": "Lesart",
+      "mood_good": "Beste Zeit",
+      "mood_mid": "Anständige Zeit",
+      "mood_bad": "Harte Bedingungen"
+    },
+    "contexte": {
+      "kicker": "Kontext",
+      "title": "Unser Fazit"
+    },
+    "adapter": {
+      "kicker": "Anpassen",
+      "title": "Für Ihre Reise",
+      "lead": "Ein paar Aspekte je nach geplantem Reisetyp."
+    },
+    "questions": {
+      "kicker": "Fragen",
+      "title": "Häufig gestellte Fragen"
+    },
+    "localisation": {
+      "kicker": "Lage",
+      "title_tpl": "Wo {nom} liegt",
+      "lead": "Geographische Lage und Zugang."
+    },
+    "explorer": {
+      "kicker": "Entdecken",
+      "title": "Siehe auch",
+      "lead": "Ähnliche Reiseziele nach Klima oder geografischer Nähe."
+    },
+    "reserver": {
+      "kicker": "Buchen",
+      "title": "Reise planen",
+      "lead": "Unterkunft, Aktivitäten und Flüge für Ihren Aufenthalt.",
+      "cta_hotel": "Hotels",
+      "cta_activity": "Aktivitäten",
+      "cta_flight": "Flüge"
+    },
+    "monthly": {
+      "kicker": "Diesen Monat",
+      "h1_tpl": "{nom} im {mois}: <em>hin oder nicht?</em>",
+      "lead_verdict_excellent": "Ausgezeichnete Zeit. {nom} im {mois} erreicht {score}/10.",
+      "lead_verdict_good": "Gute Zeit. {nom} im {mois} erhält {score}/10.",
+      "lead_verdict_mixed": "Gemischte Zeit. {nom} im {mois}: {score}/10.",
+      "lead_verdict_poor": "Schwierige Zeit. {nom} im {mois} erreicht nur {score}/10.",
+      "quick_label": "Das Urteil des Monats",
+      "quick_verdict_go": "Auf geht's",
+      "quick_verdict_maybe": "Warum nicht",
+      "quick_verdict_avoid": "Vermeiden",
+      "mini_temp": "Temperatur",
+      "mini_rain": "Regen",
+      "mini_sun": "Sonne",
+      "tag_update": "Daten aktualisiert: {month}",
+      "tag_data": "ERA5 · 10 Jahre",
+      "vs_kicker": "Vergleichen",
+      "vs_title_tpl": "Ist {mois} der richtige Monat?",
+      "vs_same_best": "{mois} ist tatsächlich der beste Monat des Jahres in {nom}. Gutes Timing.",
+      "vs_better_exists": "Der beste Monat in {nom} ist <strong>{best_month}</strong> ({best_score}/10), {delta} mehr als {mois}.",
+      "vs_see_best": "{best_month} ansehen",
+      "vs_see_annual": "Alle 12 Monate ansehen"
+    }
+  }
+}

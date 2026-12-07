@@ -1,0 +1,34 @@
+{
+  "env": {
+    "browser": true,
+    "es2017": true
+  },
+  "globals": {
+    "FICHE_SCORES": "readonly",
+    "flatpickr": "readonly",
+    "gtag": "readonly",
+    "dataLayer": "readonly",
+    "wbCloseCityModal": "readonly",
+    "switchMode": "readonly",
+    "runAnnual": "readonly",
+    "run": "readonly",
+    "BDW_FICHE_SLUGS": "readonly",
+    "FICHE_AQI": "readonly"
+  },
+  "rules": {
+    "no-undef": "error",
+    "no-unused-vars": "off",
+    "no-dupe-keys": "error",
+    "no-duplicate-case": "error",
+    "no-unreachable": "error",
+    "no-constant-condition": "warn",
+    "no-irregular-whitespace": "error",
+    "no-unexpected-multiline": "error",
+    "valid-typeof": "error",
+    "no-redeclare": "off",
+    "eqeqeq": "off",
+    "semi": "off",
+    "quotes": "off",
+    "no-extra-semi": "warn"
+  }
+}

@@ -1,0 +1,10 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.bestdateweather.app",
+    "sha256_cert_fingerprints": [
+      "16:A9:DE:E6:D9:11:2A:3D:2E:14:17:1E:FD:49:6F:2E:FA:88:D0:C8:00:0D:F9:ED:F0:3B:E8:C5:4A:6A:79:E7"
+    ]
+  }
+}]

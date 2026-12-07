@@ -1,0 +1,81 @@
+name: Refresh monthly hub
+
+# Le bandeau « Meilleurs scores · <mois> » des pages d'accueil est calculé au
+# BUILD (generate_index_hub.py lit date.today().month). La logique est donc
+# correcte, mais sans régénération le HTML statique reste figé sur le mois du
+# dernier déploiement : le 11 septembre, l'accueil affichait encore « Août ».
+#
+# Ce workflow régénère les hubs le 1er de chaque mois. Il ne touche QUE les
+# 5 fichiers de hub, pas les 45 000 pages destinations.
+
+on:
+  workflow_dispatch:  # MeteoGo : manuel seulement tant que le déploiement n'est pas configuré
+
+# Le job commite la régénération : il lui faut le droit d'écriture sur le
+# dépôt. Par défaut GITHUB_TOKEN est en lecture seule et le push échoue en
+# 403 (« Permission to github-actions[bot] denied »).
+permissions:
+  contents: write
+  actions: write   # pour déclencher deploy.yml après le commit
+
+jobs:
+  refresh-hub:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Régénérer les hubs (5 langues)
+        run: |
+          python3 generate_index_hub.py
+          # Plan B : balises robots/hreflang alignées sur lib/indexation.py
+          # (sinon check_deploy.py bloque le déploiement)
+          python3 apply_indexation.py
+
+      - name: Vérifier que le mois affiché est bien le mois courant
+        run: |
+          python3 - << 'PYEOF'
+          import datetime, re, sys, json
+          mi = datetime.date.today().month
+          loc = json.load(open('locales/fr.json', encoding='utf-8'))
+          expected = loc['months'][mi - 1]
+          html = open('index.html', encoding='utf-8').read()
+          m = re.search(r'home-section-title">Meilleurs scores · ([^<]+)<', html)
+          if not m:
+              print('::error::bandeau "Meilleurs scores" introuvable dans index.html')
+              sys.exit(1)
+          if m.group(1).strip().lower() != expected.strip().lower():
+              print(f'::error::mois affiché "{m.group(1)}" != mois courant "{expected}"')
+              sys.exit(1)
+          print(f'OK — bandeau sur "{m.group(1)}"')
+          PYEOF
+
+      - name: Commit si changement
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- index.html en/app.html us/app.html es/app.html de/app.html; then
+            echo "Aucun changement — mois déjà à jour."
+            exit 0
+          fi
+          git add index.html en/app.html us/app.html es/app.html de/app.html
+          git commit -m "Auto: bandeau classement du mois régénéré ($(date -u +'%B %Y'))"
+          git push
+          echo "changed=1" >> "$GITHUB_OUTPUT"
+        id: commit
+
+      # Un push fait avec GITHUB_TOKEN ne déclenche PAS deploy.yml : le 8 octobre,
+      # la production affichait encore « Septembre » alors que le dépôt était à
+      # « Octobre ». workflow_dispatch fait exception à cette règle.
+      - name: Déployer
+        if: steps.commit.outputs.changed == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
