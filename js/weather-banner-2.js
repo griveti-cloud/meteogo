@@ -804,7 +804,7 @@
     d.cityModalOpen = !0, A()
   }, window.wbShare = function() {
     var e = window.location.href,
-      t = document.title || "BestDateWeather";
+      t = document.title || ((document.querySelector(".nav-brand,.brand") || {}).textContent || location.hostname).trim();
     navigator.share ? navigator.share({
       title: t,
       url: e

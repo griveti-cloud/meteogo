@@ -3643,9 +3643,12 @@ var tom=new Date(), maxD=new Date();tom.setHours(0,0,0,0);maxD.setFullYear(maxD.
   document.querySelectorAll('.top-cards').forEach(initDragScroll);
 })();
 function bdwShare() {
-  var title = document.title || 'BestDateWeather';
+  // Nom de la marque : texte du logo affiché sur la page (rendu depuis lib/sites.py)
+  var brandEl = document.querySelector('.bdw-topbar-brand,.nav-brand,.brand');
+  var brand = (brandEl && brandEl.textContent.trim()) || window.location.hostname;
+  var title = document.title || brand;
   var url = window.location.href;
-  var text = 'Découvrez BestDateWeather — scores météo /10 pour 697 destinations';
+  var text = 'Découvrez ' + brand + ' — scores météo /10 pour 697 destinations';
   if (navigator.share) {
     navigator.share({ title: title, text: text, url: url }).catch(function(){});
   } else {
