@@ -4,8 +4,8 @@
 <meta charset="UTF-8"/>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(reg){reg.unregister();});});}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>À propos de BestDateWeather — Qui sommes-nous ?</title>
-<meta name="description" content="Découvrez BestDateWeather : un projet indépendant français qui aide les voyageurs à choisir la meilleure période pour partir, grâce aux données climatiques de 700 destinations."/>
+<title>À propos de {{BRAND_NAME}} — Qui sommes-nous ?</title>
+<meta name="description" content="Découvrez {{BRAND_NAME}} : un projet indépendant français qui aide les voyageurs à choisir la meilleure période pour partir, grâce aux données climatiques de 700 destinations."/>
 <meta name="robots" content="index,follow"/>
 <link rel="canonical" href="{{SITE_URL}}/a-propos"/>
 <link rel="alternate" hreflang="fr" href="{{SITE_URL}}/a-propos"/>
@@ -76,9 +76,9 @@ footer a{color:var(--gold2);text-decoration:none;font-weight:600}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NTCJTDPSJL"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-NTCJTDPSJL");</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"{{SITE_URL}}/#gilles","name":"Gilles","jobTitle":"Fondateur et développeur","worksFor":{"@id":"{{SITE_URL}}/#organization"},"url":"{{SITE_URL}}/a-propos.html","image":"{{SITE_URL}}/portrait.png","address":{"@type":"PostalAddress","addressLocality":"Chatou","addressRegion":"Île-de-France","addressCountry":"FR"},"knowsAbout":["climatology","travel planning","data analysis","ERA5 climate data"],"description":"Fondateur et développeur de BestDateWeather. Entrepreneur indépendant basé à Chatou, Île-de-France."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"{{SITE_URL}}/#organization","name":"BestDateWeather","url":"{{SITE_URL}}","logo":"{{SITE_URL}}/og-image.png","description":"Outil d'aide à la décision pour les voyageurs : scores climatiques sur 700+ destinations, basés sur 10 ans de données ERA5/ECMWF.","foundingDate":"2024","founder":{"@id":"{{SITE_URL}}/#gilles"},"areaServed":"Worldwide","knowsAbout":["travel weather","climatology","ERA5 data","ECMWF","trip planning"],"address":{"@type":"PostalAddress","addressLocality":"Chatou","addressRegion":"Île-de-France","addressCountry":"FR"},"contactPoint":{"@type":"ContactPoint","email":"{{CONTACT_EMAIL}}","contactType":"customer service"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"{{SITE_URL}}/#website","name":"BestDateWeather","url":"{{SITE_URL}}","description":"Outil d'aide à la décision pour les voyageurs : scores climatiques sur 700+ destinations, basés sur 10 ans de données ERA5/ECMWF.","inLanguage":["fr","en","es","de"],"publisher":{"@id":"{{SITE_URL}}/#organization"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"{{SITE_URL}}/#gilles","name":"Gilles","jobTitle":"Fondateur et développeur","worksFor":{"@id":"{{SITE_URL}}/#organization"},"url":"{{SITE_URL}}/a-propos.html","image":"{{SITE_URL}}/portrait.png","address":{"@type":"PostalAddress","addressLocality":"Chatou","addressRegion":"Île-de-France","addressCountry":"FR"},"knowsAbout":["climatology","travel planning","data analysis","ERA5 climate data"],"description":"Fondateur et développeur de {{BRAND_NAME}}. Entrepreneur indépendant basé à Chatou, Île-de-France."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"{{SITE_URL}}/#organization","name":"{{BRAND_NAME}}","url":"{{SITE_URL}}","logo":"{{SITE_URL}}/og-image.png","description":"Outil d'aide à la décision pour les voyageurs : scores climatiques sur 700+ destinations, basés sur 10 ans de données ERA5/ECMWF.","foundingDate":"2024","founder":{"@id":"{{SITE_URL}}/#gilles"},"areaServed":"Worldwide","knowsAbout":["travel weather","climatology","ERA5 data","ECMWF","trip planning"],"address":{"@type":"PostalAddress","addressLocality":"Chatou","addressRegion":"Île-de-France","addressCountry":"FR"},"contactPoint":{"@type":"ContactPoint","email":"{{CONTACT_EMAIL}}","contactType":"customer service"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"{{SITE_URL}}/#website","name":"{{BRAND_NAME}}","url":"{{SITE_URL}}","description":"Outil d'aide à la décision pour les voyageurs : scores climatiques sur 700+ destinations, basés sur 10 ans de données ERA5/ECMWF.","inLanguage":["fr","en","es","de"],"publisher":{"@id":"{{SITE_URL}}/#organization"}}</script>
 </head>
 <body>
 <div class="page">
@@ -88,7 +88,7 @@ footer a{color:var(--gold2);text-decoration:none;font-weight:600}
  <header class="hero">
   <div class="hero-tag">À propos</div>
   <h1>Quelle est la meilleure période pour partir ?</h1>
-  <p>BestDateWeather aide les voyageurs à répondre à cette question avec des données climatiques fiables, pas des suppositions.</p>
+  <p>{{BRAND_NAME}} aide les voyageurs à répondre à cette question avec des données climatiques fiables, pas des suppositions.</p>
  </header>
 
  <main>
@@ -96,7 +96,7 @@ footer a{color:var(--gold2);text-decoration:none;font-weight:600}
   <section class="section">
    <span class="section-num">01</span>
    <h2>Le projet</h2>
-   <p>BestDateWeather est un outil gratuit d'aide à la décision pour les voyageurs. L'idée est simple : croiser 10 ans de données météo (température, pluie, ensoleillement, vent, humidité) pour attribuer un <strong>score de 0 à 10</strong> à chaque mois de chaque destination.</p>
+   <p>{{BRAND_NAME}} est un outil gratuit d'aide à la décision pour les voyageurs. L'idée est simple : croiser 10 ans de données météo (température, pluie, ensoleillement, vent, humidité) pour attribuer un <strong>score de 0 à 10</strong> à chaque mois de chaque destination.</p>
    <p>Le résultat : une réponse claire et chiffrée à « quand partir ? » — pour plus de <strong>700 destinations</strong> dans le monde.</p>
 
    <div class="card-grid">
@@ -139,7 +139,7 @@ footer a{color:var(--gold2);text-decoration:none;font-weight:600}
   <section class="section">
    <span class="section-num">03</span>
    <h2>Ce que nous ne sommes pas</h2>
-   <p>BestDateWeather n'est <strong>pas un service de prévision météo</strong>. Nous ne prédisons pas s'il pleuvra le 15 juillet à Lisbonne. Nous indiquons qu'historiquement, juillet à Lisbonne affiche en moyenne 0,5 jour de pluie, 29°C et 11h de soleil — ce qui donne un excellent score.</p>
+   <p>{{BRAND_NAME}} n'est <strong>pas un service de prévision météo</strong>. Nous ne prédisons pas s'il pleuvra le 15 juillet à Lisbonne. Nous indiquons qu'historiquement, juillet à Lisbonne affiche en moyenne 0,5 jour de pluie, 29°C et 11h de soleil — ce qui donne un excellent score.</p>
    <p>Nous ne sommes pas non plus une agence de voyage. Nous fournissons l'information climatique ; les décisions de réservation, budget et logistique restent les vôtres.</p>
   </section>
 
@@ -156,13 +156,13 @@ footer a{color:var(--gold2);text-decoration:none;font-weight:600}
    <span class="section-num">05</span>
    <h2>L'entreprise</h2>
    <div class="author-block">
-    <img class="author-avatar" src="portrait.png" alt="Portrait de l'auteur de BestDateWeather"/>
+    <img class="author-avatar" src="portrait.png" alt="Portrait de l'auteur de {{BRAND_NAME}}"/>
     <div class="author-meta">
      <div class="author-name">Gilles</div>
-     <div class="author-role">Fondateur · BestDateWeather</div>
+     <div class="author-role">Fondateur · {{BRAND_NAME}}</div>
     </div>
    </div>
-   <p>BestDateWeather est édité par <strong>BestDateWeather EI micro</strong>, entreprise individuelle enregistrée en France.</p>
+   <p>{{BRAND_NAME}} est édité par <strong>{{BRAND_NAME}} EI micro</strong>, entreprise individuelle enregistrée en France.</p>
    <p>C'est un projet indépendant, autofinancé, sans investisseur extérieur ni publicité ciblée. Le site est hébergé sur Cloudflare Workers (CDN mondial, 300+ points de présence) et les données météo sont fournies par <a href="https://open-meteo.com/" rel="noopener" style="color:var(--gold);font-weight:600">Open-Meteo.com</a> sous licence CC BY 4.0.</p>
 
    <div class="callout green">

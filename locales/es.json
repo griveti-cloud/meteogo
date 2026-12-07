@@ -40,7 +40,7 @@
     "subdir": "es",
     "flag": "flags/es.png",
     "lang_label": "ES",
-    "page_title": "BestDateWeather — ¿Vale la pena ir? Puntuación climática de tu destino",
+    "page_title": "{{BRAND_NAME}} — ¿Vale la pena ir? Puntuación climática de tu destino",
     "meta_desc": "Descubre si tus fechas de viaje son buenas. Puntuación climática /10 para cualquier ciudad del mundo, mes a mes, y 754 guías detalladas. Basado en 10 años de datos ERA5.",
     "app_sub": "Encuentra el mejor mes para tu viaje",
     "app_sub_seo": "Cualquier ciudad del mundo · 754 guías detalladas · 10 años de datos ERA5",
@@ -641,7 +641,7 @@
     "avoid": "Marcadas"
   },
   "console": {
-    "title": "BestDateWeather — generate_pages.py",
+    "title": "{{BRAND_NAME}} — generate_pages.py",
     "target_all": "todos los destinos",
     "validation_ok": "✅ Validación OK\n",
     "skip_unknown": "[SKIP] {slug}: destino desconocido",
@@ -1507,7 +1507,7 @@
   },
   "map": {
     "tab_nomad": "💻 Nómadas digitales",
-    "map_title": "Mapa climático mundial · BestDateWeather",
+    "map_title": "Mapa climático mundial · {{BRAND_NAME}}",
     "map_desc": "Mapa interactivo: mejor época para visitar 754 destinos. Datos climáticos ERA5 10 años.",
     "map_showing": "Mostrando",
     "map_destinations": "destinos",

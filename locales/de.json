@@ -40,7 +40,7 @@
     "subdir": "de",
     "flag": "flags/de.png",
     "lang_label": "DE",
-    "page_title": "BestDateWeather — Lohnt es sich? Klimabewertung für dein Reiseziel",
+    "page_title": "{{BRAND_NAME}} — Lohnt es sich? Klimabewertung für dein Reiseziel",
     "meta_desc": "Finde heraus, ob deine Reisedaten gut sind. Klimabewertung /10 für jede Stadt weltweit, Monat für Monat, plus 754 ausführliche Guides. Basierend auf 10 Jahren ERA5-Daten.",
     "app_sub": "Den besten Reisemonat finden",
     "app_sub_seo": "Jede Stadt weltweit · 754 ausführliche Guides · 10 Jahre ERA5-Daten",
@@ -641,7 +641,7 @@
     "avoid": "Anspruchsvoll"
   },
   "console": {
-    "title": "BestDateWeather — generate_pages.py",
+    "title": "{{BRAND_NAME}} — generate_pages.py",
     "target_all": "alle Reiseziele",
     "validation_ok": "✅ Validierung OK\n",
     "skip_unknown": "[SKIP] {slug}: unbekanntes Reiseziel",
@@ -1498,7 +1498,7 @@
   },
   "map": {
     "tab_nomad": "💻 Digitale Nomaden",
-    "map_title": "Weltklimatische Karte · BestDateWeather",
+    "map_title": "Weltklimatische Karte · {{BRAND_NAME}}",
     "map_desc": "Interaktive Weltkarte: beste Reisezeit für 754 Reiseziele. ERA5 10-Jahres-Klimadaten.",
     "map_showing": "Anzeigen von",
     "map_destinations": "Reiseziele",

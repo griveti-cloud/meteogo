@@ -14,6 +14,10 @@ from urllib.parse import urlparse
 
 BRAND_NAME = "BestDateWeather"
 
+# Nom court (écran d'accueil du téléphone) et nom de l'application installable
+BRAND_SHORT_NAME = "BestDate"
+BRAND_APP_NAME = "BestDate Weather"
+
 # Logo texte : (début, partie mise en valeur, fin), rendu « Début<em>Partie</em>Fin »
 BRAND_LOGO = ("Best", "Date", "Weather")
 
@@ -103,12 +107,30 @@ def origin_regex() -> "re.Pattern":
     return re.compile(r"^https?://(?:www\.)?(?:" + hosts + r")/?")
 
 
+BRAND_MARKER = "{{BRAND_NAME}}"
+
+
+def _fill_markers(obj):
+    """Remplace le marqueur de marque dans toutes les chaînes d'un fichier de langue."""
+    if isinstance(obj, str):
+        return obj.replace(BRAND_MARKER, BRAND_NAME) if BRAND_MARKER in obj else obj
+    if isinstance(obj, dict):
+        for key in obj:
+            obj[key] = _fill_markers(obj[key])
+        return obj
+    if isinstance(obj, list):
+        return [_fill_markers(x) for x in obj]
+    return obj
+
+
 def apply_to_locale(lang: str, loc: dict) -> dict:
     """Injecte dans un fichier de langue chargé les adresses de la table.
 
-    Les fichiers locales/*.json ne contiennent plus de domaine : tout chargeur
-    de fichier de langue doit appeler cette fonction.
+    Les fichiers locales/*.json ne contiennent ni domaine ni nom de marque
+    (marqueur {{BRAND_NAME}}) : tout chargeur de fichier de langue doit
+    appeler cette fonction.
     """
+    _fill_markers(loc)
     meta = loc.setdefault("meta", {})
     if lang in SITES:
         meta["base_url"] = base_url(lang)

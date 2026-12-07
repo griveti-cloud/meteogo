@@ -41,7 +41,7 @@
     "flag": "flags/gb.png",
     "lang_label": "EN",
     "x_default": true,
-    "page_title": "BestDateWeather — Should you go? Climate score for your destination",
+    "page_title": "{{BRAND_NAME}} — Should you go? Climate score for your destination",
     "meta_desc": "Find out if your travel dates are worth it. Climate score /10 for any city worldwide, month by month, plus 754 in-depth guides. Based on 10 years of ERA5 data.",
     "app_sub": "Find the best month for your trip",
     "app_sub_seo": "Any city worldwide · 754 in-depth guides · 10 years of ERA5 data",
@@ -642,7 +642,7 @@
     "avoid": "Challenging"
   },
   "console": {
-    "title": "BestDateWeather — generate_pages.py",
+    "title": "{{BRAND_NAME}} — generate_pages.py",
     "target_all": "all destinations",
     "validation_ok": "✅ Validation OK\n",
     "skip_unknown": "[SKIP] {slug}: unknown destination",
@@ -1487,7 +1487,7 @@
   },
   "map": {
     "tab_nomad": "💻 Digital Nomad",
-    "map_title": "World Climate Map · BestDateWeather",
+    "map_title": "World Climate Map · {{BRAND_NAME}}",
     "map_desc": "Interactive world map: best time to visit 754 destinations. ERA5 10-year climate data.",
     "map_showing": "Showing",
     "map_destinations": "destinations",

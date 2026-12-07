@@ -30,6 +30,8 @@ out/
 /confidentialite.html
 /widgets.html
 /integrer-widget.html
+/404.html
+/manifest.json
 # Application (generate_index_hub.py) et carte (generate_map.py)
 /index.html
 /carte.html

@@ -1073,7 +1073,7 @@ def inject(filepath, destinations, loc):
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib.page_config import load_locale, SUPPORTED_LANGS
-from lib.sites import base_url, url, site_url, site_host, CONTACT_EMAIL, BRAND_NAME, brand_logo_html
+from lib.sites import base_url, url, site_url, site_host, CONTACT_EMAIL, BRAND_NAME, BRAND_SHORT_NAME, brand_logo_html
 
 
 LANG_CONFIG = {
@@ -1203,6 +1203,9 @@ def generate_from_template(lang, loc):
         '{{SITE_URL}}':            site_url(),
         '{{SITE_HOST}}':           site_host(),
         '{{CONTACT_EMAIL}}':       CONTACT_EMAIL,
+        '{{BRAND_NAME}}':          BRAND_NAME,
+        '{{BRAND_LOGO}}':          brand_logo_html(),
+        '{{BRAND_SHORT_NAME}}':    BRAND_SHORT_NAME,
         '{{ASSET_PREFIX}}':        asset_prefix,
         '{{CANONICAL_URL}}':       canonical_url,
         '{{HREFLANG_TAGS}}':       hreflang_tags,

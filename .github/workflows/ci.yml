@@ -70,8 +70,8 @@ jobs:
         run: |
           python3 generate_index_hub.py
           python3 generate_static_pages.py
-          if grep -l -E '\{\{(SITE_URL|SITE_HOST|CONTACT_EMAIL)\}\}' index.html *.html >/dev/null 2>&1; then
-            echo "❌ Marqueur d'adresse non rempli"; grep -l -E '\{\{(SITE_URL|SITE_HOST|CONTACT_EMAIL)\}\}' *.html; exit 1
+          if grep -l -E '\{\{[A-Z_]+\}\}' *.html */app.html manifest.json >/dev/null 2>&1; then
+            echo "❌ Marqueur non rempli (adresse ou marque)"; grep -l -E '\{\{[A-Z_]+\}\}' *.html */app.html manifest.json; exit 1
           fi
 
       - name: Check critical HTML elements

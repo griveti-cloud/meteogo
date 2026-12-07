@@ -1,7 +1,7 @@
 {
   "id": "com.bestdateweather.app",
-  "name": "BestDate Weather",
-  "short_name": "BestDate",
+  "name": "{{BRAND_APP_NAME}}",
+  "short_name": "{{BRAND_SHORT_NAME}}",
   "description": "Planifiez voyages et événements avec 10 ans de données météo. Mariages, vacances, festivals.",
   "start_url": "/?source=pwa",
   "scope": "/",

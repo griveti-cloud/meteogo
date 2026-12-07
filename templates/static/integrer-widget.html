@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Widget météo voyage gratuit — Intégrez BestDateWeather sur votre site</title>
+<title>Widget météo voyage gratuit — Intégrez {{BRAND_NAME}} sur votre site</title>
 <meta name="description" content="Ajoutez gratuitement un widget météo scientifique sur votre blog voyage ou office de tourisme. Données ERA5 10 ans, 746 destinations, aucune inscription."/>
-<meta property="og:title" content="Widget météo voyage gratuit — BestDateWeather"/>
+<meta property="og:title" content="Widget météo voyage gratuit — {{BRAND_NAME}}"/>
 <meta property="og:description" content="Données ERA5 sur 10 ans, 746 destinations mondiales. Intégration en 30 secondes."/>
 <link rel="canonical" href="{{SITE_URL}}/integrer-widget"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -115,7 +115,7 @@ footer span{color:rgba(255,255,255,.3);font-size:13px;margin:0 8px}
 <body>
 
 <nav>
-  <a class="nav-brand" href="index.html">Best<em>Date</em>Weather</a>
+  <a class="nav-brand" href="index.html">{{BRAND_LOGO}}</a>
   <a class="nav-cta" href="#contact">Nous contacter</a>
 </nav>
 
@@ -158,7 +158,7 @@ footer span{color:rgba(255,255,255,.3);font-size:13px;margin:0 8px}
 
 <!-- WHY -->
 <div class="section">
-  <div class="section-label">Pourquoi intégrer BestDateWeather</div>
+  <div class="section-label">Pourquoi intégrer {{BRAND_NAME}}</div>
   <div class="section-title">Un contenu de valeur,<br>zéro effort de maintenance</div>
   <div class="cards">
     <div class="card">
@@ -246,9 +246,9 @@ footer span{color:rgba(255,255,255,.3);font-size:13px;margin:0 8px}
   width="320" height="165"
   scrolling="no" frameborder="0"
   style="border-radius:12px;border:none"
-  title="Météo Agadir — BestDateWeather"&gt;
+  title="Météo Agadir — {{BRAND_NAME}}"&gt;
 &lt;/iframe&gt;
-&lt;p style="font-size:11px;margin:4px 0 0"&gt;Données climat : &lt;a href="{{SITE_URL}}/meilleure-periode-agadir"&gt;BestDateWeather&lt;/a&gt;&lt;/p&gt;</pre>
+&lt;p style="font-size:11px;margin:4px 0 0"&gt;Données climat : &lt;a href="{{SITE_URL}}/meilleure-periode-agadir"&gt;{{BRAND_NAME}}&lt;/a&gt;&lt;/p&gt;</pre>
       <p style="font-size:11px;color:var(--muted);margin:6px 0 0">La ligne de crédit est facultative : vous pouvez la retirer, le widget fonctionne sans.</p>
     </div>
     <p style="font-size:12px;color:var(--muted);text-align:center">Exemple avec Agadir — <a href="widgets.html" style="color:var(--gold);font-weight:600">choisissez votre destination →</a></p>
@@ -263,7 +263,7 @@ footer span{color:rgba(255,255,255,.3);font-size:13px;margin:0 8px}
     <a class="contact-email" href="mailto:{{CONTACT_EMAIL}}">
       ✉️ {{CONTACT_EMAIL}}
     </a>
-    <p class="contact-note">BestDateWeather est un projet indépendant basé à Chatou, France.<br>Micro-entreprise — données open-source ERA5 / Open-Meteo.</p>
+    <p class="contact-note">{{BRAND_NAME}} est un projet indépendant basé à Chatou, France.<br>Micro-entreprise — données open-source ERA5 / Open-Meteo.</p>
   </div>
 </div>
 
@@ -343,7 +343,7 @@ function getCode() {
   const f = FORMATS[curFormat];
   const suf = getSuffix();
   // Crédit visible, au nom de la marque, FACULTATIF (règles Google sur les liens de widgets)
-  return `<iframe src="{{SITE_URL}}/widget/${DEST}-${f.label}${suf}.html"\n  width="${f.w}" height="${f.h}"\n  scrolling="no" frameborder="0"\n  style="border-radius:12px;border:none"\n  title="Météo ${DEST_LABEL} — BestDateWeather">\n</iframe>\n<p style="font-size:11px;margin:4px 0 0">Données climat : <a href="{{SITE_URL}}/meilleure-periode-${DEST}">BestDateWeather</a></p>`;
+  return `<iframe src="{{SITE_URL}}/widget/${DEST}-${f.label}${suf}.html"\n  width="${f.w}" height="${f.h}"\n  scrolling="no" frameborder="0"\n  style="border-radius:12px;border:none"\n  title="Météo ${DEST_LABEL} — {{BRAND_NAME}}">\n</iframe>\n<p style="font-size:11px;margin:4px 0 0">Données climat : <a href="{{SITE_URL}}/meilleure-periode-${DEST}">{{BRAND_NAME}}</a></p>`;
 }
 
 function setTheme(theme) {

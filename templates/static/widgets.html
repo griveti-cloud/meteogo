@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,follow"/>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(reg){reg.unregister();});});}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Widgets météo voyage gratuits — BestDateWeather</title>
+<title>Widgets météo voyage gratuits — {{BRAND_NAME}}</title>
 <meta name="description" content="Ajoutez des widgets météo à votre blog voyage. 746 destinations, données ERA5 10 ans, 100% gratuit. Aucune inscription requise."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,700;0,900;1,900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
@@ -316,7 +316,7 @@ function updateCode() {
   var nom = BDW_WIDGET_DATA[currentSlug] ? BDW_WIDGET_DATA[currentSlug].nom : currentSlug;
   var code = '<iframe\n  src="' + url + '"\n  width="' + sz[0] + '"\n  height="' + sz[1] + '"\n  frameborder="0"\n  style="border-radius:12px;border:1px solid #e2e8f0;"\n  loading="lazy"\n  title="Météo ' + nom + '"\n></iframe>'
     // Crédit visible, au nom de la marque, FACULTATIF (règles Google sur les liens de widgets)
-    + '\n<p style="font-size:11px;margin:4px 0 0">Données climat : <a href="{{SITE_URL}}/meilleure-periode-' + currentSlug + '">BestDateWeather</a></p>';
+    + '\n<p style="font-size:11px;margin:4px 0 0">Données climat : <a href="{{SITE_URL}}/meilleure-periode-' + currentSlug + '">{{BRAND_NAME}}</a></p>';
   document.getElementById('code-output').textContent = code;
 }
 
@@ -429,7 +429,7 @@ updatePreview();
       <div class="preview-label">👁️ Aperçu</div>
       <div style="padding:16px">
         <div style="background:var(--bg);border-radius:8px;overflow:hidden;border:1px solid var(--border)">
-          <iframe id="map-frame" src="{{SITE_URL}}/carte.html" width="100%" height="500" frameborder="0" style="display:block" loading="lazy" title="Carte météo mondiale — BestDateWeather"></iframe>
+          <iframe id="map-frame" src="{{SITE_URL}}/carte.html" width="100%" height="500" frameborder="0" style="display:block" loading="lazy" title="Carte météo mondiale — {{BRAND_NAME}}"></iframe>
         </div>
       </div>
       <div class="code-section">
@@ -457,8 +457,8 @@ function switchTab(tab, btn) {
 }
 
 function updateMapCode() {
-  var code = '<iframe\n  src="' + mapUrl + '"\n  width="100%"\n  height="' + mapHeight + '"\n  frameborder="0"\n  style="border-radius:12px;border:1px solid #e2e8f0;display:block"\n  loading="lazy"\n  title="Carte météo mondiale — BestDateWeather"\n></iframe>'
-    + '\n<p style="font-size:11px;margin:4px 0 0">Carte : <a href="{{SITE_URL}}/">BestDateWeather</a></p>';
+  var code = '<iframe\n  src="' + mapUrl + '"\n  width="100%"\n  height="' + mapHeight + '"\n  frameborder="0"\n  style="border-radius:12px;border:1px solid #e2e8f0;display:block"\n  loading="lazy"\n  title="Carte météo mondiale — {{BRAND_NAME}}"\n></iframe>'
+    + '\n<p style="font-size:11px;margin:4px 0 0">Carte : <a href="{{SITE_URL}}/">{{BRAND_NAME}}</a></p>';
   document.getElementById('map-code-output').textContent = code;
 }
 

@@ -40,7 +40,7 @@
     "subdir": "",
     "flag": "flags/fr.png",
     "lang_label": "FR",
-    "page_title": "BestDateWeather — Partir ou pas ? Score climatique de votre destination",
+    "page_title": "{{BRAND_NAME}} — Partir ou pas ? Score climatique de votre destination",
     "meta_desc": "Découvrez si vos dates de voyage en valent la peine. Score climatique /10 pour n'importe quelle ville au monde, mois par mois, et 754 guides détaillés. Basé sur 10 ans de données ERA5.",
     "app_sub": "Choisissez le meilleur mois pour votre voyage",
     "app_sub_seo": "Toutes les villes du monde · 754 guides détaillés · 10 ans de données ERA5",
@@ -641,7 +641,7 @@
     "avoid": "prononcés"
   },
   "console": {
-    "title": "BestDateWeather — generate_pages.py",
+    "title": "{{BRAND_NAME}} — generate_pages.py",
     "target_all": "toutes les destinations",
     "validation_ok": "✅ Validation OK\n",
     "skip_unknown": "[SKIP] {slug}: destination inconnue",
@@ -1486,7 +1486,7 @@
   },
   "map": {
     "tab_nomad": "💻 Nomades",
-    "map_title": "Carte climatique mondiale · BestDateWeather",
+    "map_title": "Carte climatique mondiale · {{BRAND_NAME}}",
     "map_desc": "Carte interactive : meilleure période pour visiter 754 destinations. Données ERA5 10 ans.",
     "map_showing": "Affichage de",
     "map_destinations": "destinations",
