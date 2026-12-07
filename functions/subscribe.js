@@ -7,8 +7,9 @@
 export async function onRequestPost(context) {
   const { request, env } = context;
 
+  const siteOrigin = new URL(request.url).origin;
   const headers = {
-    'Access-Control-Allow-Origin': 'https://bestdateweather.com',
+    'Access-Control-Allow-Origin': siteOrigin,
     'Content-Type': 'application/json'
   };
 
@@ -57,11 +58,11 @@ export async function onRequestPost(context) {
   }
 }
 
-export async function onRequestOptions() {
+export async function onRequestOptions(context) {
   return new Response(null, {
     status: 200,
     headers: {
-      'Access-Control-Allow-Origin': 'https://bestdateweather.com',
+      'Access-Control-Allow-Origin': new URL(context.request.url).origin,
       'Access-Control-Allow-Methods': 'POST, OPTIONS',
       'Access-Control-Allow-Headers': 'Content-Type'
     }

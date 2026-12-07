@@ -1,10 +1,8 @@
 # _headers — Cloudflare Workers Assets
 
-# robots.txt : sans cette règle, servi avec max-age=0 et redemandé par
-# Googlebot environ 42 fois par jour (12,6 % de son exploration, journaux
-# Cloudflare 28/10-27/11/2026). Google ajuste son cache selon max-age.
-/robots.txt
-  Cache-Control: public, max-age=86400
+# robots.txt : servi par le Worker (worker-assets.js), avec max-age=86400.
+# Sans ce délai, Googlebot le redemandait environ 42 fois par jour (12,6 % de
+# son exploration, journaux Cloudflare 28/10-27/11/2026).
 
 /widget/*
   X-Frame-Options: ALLOWALL
@@ -77,4 +75,4 @@
   Cross-Origin-Opener-Policy: same-origin-allow-popups
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://cdnjs.cloudflare.com https://widget.getyourguide.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://tp.media https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://bestdateweather.com https://www.google.com https://googleads.g.doubleclick.net https://www.googletagmanager.com https://cdn.getyourguide.com https://widget.getyourguide.com https://tp.media https://images.unsplash.com https://*.tile.openstreetmap.org; connect-src 'self' https://*.open-meteo.com https://nominatim.openstreetmap.org https://*.google-analytics.com https://www.google.com https://sentry.avs.io https://widget.getyourguide.com https://tp.media https://*.travelpayouts.com https://cloudflareinsights.com; frame-src 'self' https://widget.getyourguide.com https://tp.media; frame-ancestors 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://cdnjs.cloudflare.com https://widget.getyourguide.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://tp.media https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googletagmanager.com https://cdn.getyourguide.com https://widget.getyourguide.com https://tp.media https://images.unsplash.com https://*.tile.openstreetmap.org; connect-src 'self' https://*.open-meteo.com https://nominatim.openstreetmap.org https://*.google-analytics.com https://www.google.com https://sentry.avs.io https://widget.getyourguide.com https://tp.media https://*.travelpayouts.com https://cloudflareinsights.com; frame-src 'self' https://widget.getyourguide.com https://tp.media; frame-ancestors 'self'

@@ -11,13 +11,15 @@ const PATTERN_FR_EN_MONTH = new RegExp(`^/([a-z0-9-]+)-meteo-(january|february|m
 const PATTERN_US = new RegExp(`^/us/best-time-to-visit-(.+)-in-(${EN_MONTHS})\\.html$`);
 
 async function handleSubscribe(request, env) {
+  // Domaine du site appelant : un même Worker sert plusieurs domaines (lib/sites.py)
+  const siteOrigin = new URL(request.url).origin;
   const headers = {
-    'Access-Control-Allow-Origin': 'https://bestdateweather.com',
+    'Access-Control-Allow-Origin': siteOrigin,
     'Content-Type': 'application/json'
   };
   if (request.method === 'OPTIONS') {
     return new Response(null, { status: 200, headers: {
-      'Access-Control-Allow-Origin': 'https://bestdateweather.com',
+      'Access-Control-Allow-Origin': siteOrigin,
       'Access-Control-Allow-Methods': 'POST, OPTIONS',
       'Access-Control-Allow-Headers': 'Content-Type'
     }});
@@ -134,6 +136,8 @@ export default {
     }
 
     // ── Servir notre robots.txt (override CF managed) ──
+    // Seule source de robots.txt : pas de fichier statique, pour que la ligne
+    // Sitemap désigne le domaine demandé (un Worker, plusieurs domaines).
     if (path === '/robots.txt') {
       const body = `User-agent: *
 Allow: /
@@ -146,7 +150,7 @@ Disallow: /*?profile=
 Disallow: /data/
 Disallow: /widget/
 
-Sitemap: https://bestdateweather.com/sitemap-index.xml`;
+Sitemap: ${url.origin}/sitemap-index.xml`;
       return new Response(body, { headers: { 'Content-Type': 'text/plain', 'Cache-Control': 'public, max-age=86400' } });
     }
 
