@@ -13,8 +13,15 @@ on:
       - 'locales/**'
       - 'tests/**'
       - 'scripts/**'
+      # MeteoGo : la table centrale (lib/sites.py), les générateurs et les
+      # gabarits déclenchent aussi les contrôles.
+      - 'lib/**'
+      - '*.py'
+      - 'templates/**'
+      - '.github/workflows/ci.yml'
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 jobs:
   js-lint:
