@@ -19,3 +19,17 @@ data/*_backup*.csv
 email_preview_*.html
 data/gyg_locations_log.json
 out/
+
+# MeteoGo : pages produites par les générateurs, non versionnées.
+# Pages rédigées à la main : sources dans templates/static/ (generate_static_pages.py)
+/a-propos.html
+/faq.html
+/methodologie.html
+/contact.html
+/mentions-legales.html
+/confidentialite.html
+/widgets.html
+/integrer-widget.html
+# Application (generate_index_hub.py) et carte (generate_map.py)
+/index.html
+/carte.html

@@ -58,6 +58,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # MeteoGo : index.html n'est plus versionnée ; elle est produite depuis
+      # templates/app.template.html, et les pages rédigées à la main depuis
+      # templates/static/ (adresses remplies par lib/sites.py).
+      - name: Generate app and hand-written pages
+        run: |
+          python3 generate_index_hub.py
+          python3 generate_static_pages.py
+          if grep -l -E '\{\{(SITE_URL|SITE_HOST|CONTACT_EMAIL)\}\}' index.html *.html >/dev/null 2>&1; then
+            echo "❌ Marqueur d'adresse non rempli"; grep -l -E '\{\{(SITE_URL|SITE_HOST|CONTACT_EMAIL)\}\}' *.html; exit 1
+          fi
+
       - name: Check critical HTML elements
         run: |
           echo "=== index.html ==="

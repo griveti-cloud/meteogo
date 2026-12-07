@@ -15,10 +15,10 @@
 #
 # Prerequisites: Python 3.8+, node (terser, eslint)
 
-.PHONY: all pages pillar comparisons rankings sitemap slugs test check-loc deploy climate scores
+.PHONY: all pages pillar comparisons rankings static hub map sitemap slugs test check-loc deploy climate scores
 
 # ── Full rebuild ──────────────────────────────────────
-all: pages pillar comparisons rankings sitemap
+all: pages pillar comparisons rankings static hub map sitemap
 	@echo ""
 	@echo "✅ Full build complete"
 	@echo "   Run 'make test' to validate scoring consistency"
@@ -45,6 +45,20 @@ comparisons:
 rankings:
 	@echo "🏆 Generating ranking pages..."
 	python3 generate_classements.py
+
+# ── Pages rédigées à la main, application, carte ─────
+# (adresses remplies depuis lib/sites.py ; à faire avant apply_indexation)
+static:
+	@echo "📝 Generating hand-written pages (templates/static/)..."
+	python3 generate_static_pages.py
+
+hub:
+	@echo "🏠 Generating app pages (templates/app.template.html)..."
+	python3 generate_index_hub.py
+
+map:
+	@echo "🗺️  Generating climate map..."
+	python3 generate_map.py
 
 # ── Sitemaps ──────────────────────────────────────────
 sitemap:

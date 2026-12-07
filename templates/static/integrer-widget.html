@@ -7,7 +7,7 @@
 <meta name="description" content="Ajoutez gratuitement un widget météo scientifique sur votre blog voyage ou office de tourisme. Données ERA5 10 ans, 746 destinations, aucune inscription."/>
 <meta property="og:title" content="Widget météo voyage gratuit — BestDateWeather"/>
 <meta property="og:description" content="Données ERA5 sur 10 ans, 746 destinations mondiales. Intégration en 30 secondes."/>
-<link rel="canonical" href="https://bestdateweather.com/integrer-widget"/>
+<link rel="canonical" href="{{SITE_URL}}/integrer-widget"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <style>
@@ -242,13 +242,13 @@ footer span{color:rgba(255,255,255,.3);font-size:13px;margin:0 8px}
         <span class="code-label">Code à copier</span>
         <button class="copy-btn" id="copy-btn" onclick="copyCode()">Copier</button>
       </div>
-      <pre id="code-display">&lt;iframe src="https://bestdateweather.com/widget/agadir-compact.html"
+      <pre id="code-display">&lt;iframe src="{{SITE_URL}}/widget/agadir-compact.html"
   width="320" height="165"
   scrolling="no" frameborder="0"
   style="border-radius:12px;border:none"
   title="Météo Agadir — BestDateWeather"&gt;
 &lt;/iframe&gt;
-&lt;p style="font-size:11px;margin:4px 0 0"&gt;Données climat : &lt;a href="https://bestdateweather.com/meilleure-periode-agadir"&gt;BestDateWeather&lt;/a&gt;&lt;/p&gt;</pre>
+&lt;p style="font-size:11px;margin:4px 0 0"&gt;Données climat : &lt;a href="{{SITE_URL}}/meilleure-periode-agadir"&gt;BestDateWeather&lt;/a&gt;&lt;/p&gt;</pre>
       <p style="font-size:11px;color:var(--muted);margin:6px 0 0">La ligne de crédit est facultative : vous pouvez la retirer, le widget fonctionne sans.</p>
     </div>
     <p style="font-size:12px;color:var(--muted);text-align:center">Exemple avec Agadir — <a href="widgets.html" style="color:var(--gold);font-weight:600">choisissez votre destination →</a></p>
@@ -260,8 +260,8 @@ footer span{color:rgba(255,255,255,.3);font-size:13px;margin:0 8px}
   <div class="contact-inner">
     <h2>Partenariat ou question ?</h2>
     <p>Une destination manquante, un format personnalisé, ou une intégration plus avancée ? Écrivez-nous, nous répondons sous 24h.</p>
-    <a class="contact-email" href="mailto:contact@bestdateweather.com">
-      ✉️ contact@bestdateweather.com
+    <a class="contact-email" href="mailto:{{CONTACT_EMAIL}}">
+      ✉️ {{CONTACT_EMAIL}}
     </a>
     <p class="contact-note">BestDateWeather est un projet indépendant basé à Chatou, France.<br>Micro-entreprise — données open-source ERA5 / Open-Meteo.</p>
   </div>
@@ -343,7 +343,7 @@ function getCode() {
   const f = FORMATS[curFormat];
   const suf = getSuffix();
   // Crédit visible, au nom de la marque, FACULTATIF (règles Google sur les liens de widgets)
-  return `<iframe src="https://bestdateweather.com/widget/${DEST}-${f.label}${suf}.html"\n  width="${f.w}" height="${f.h}"\n  scrolling="no" frameborder="0"\n  style="border-radius:12px;border:none"\n  title="Météo ${DEST_LABEL} — BestDateWeather">\n</iframe>\n<p style="font-size:11px;margin:4px 0 0">Données climat : <a href="https://bestdateweather.com/meilleure-periode-${DEST}">BestDateWeather</a></p>`;
+  return `<iframe src="{{SITE_URL}}/widget/${DEST}-${f.label}${suf}.html"\n  width="${f.w}" height="${f.h}"\n  scrolling="no" frameborder="0"\n  style="border-radius:12px;border:none"\n  title="Météo ${DEST_LABEL} — BestDateWeather">\n</iframe>\n<p style="font-size:11px;margin:4px 0 0">Données climat : <a href="{{SITE_URL}}/meilleure-periode-${DEST}">BestDateWeather</a></p>`;
 }
 
 function setTheme(theme) {

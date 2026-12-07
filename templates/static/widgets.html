@@ -198,7 +198,7 @@ pre{background:var(--bg);border:1px solid var(--border);border-radius:8px;paddin
 var currentSlug = 'barcelone';
 var currentSize = 'compact';
 var currentTheme = 'light';
-var SITE = 'https://bestdateweather.com';
+var SITE = '{{SITE_URL}}';
 
 var MOIS = ['Jan','Fév','Mar','Avr','Mai','Jui','Jul','Aoû','Sep','Oct','Nov','Déc'];
 
@@ -245,7 +245,7 @@ function renderWidget(slug, size, theme) {
     return '<div style="padding:10px 14px;border-bottom:1px solid '+border+'"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">'+stat('🌡️','Chaud',d.hottest.t+'°C',d.hottest.m)+stat('❄️','Froid',d.coldest.t+'°C',d.coldest.m)+stat('🌤️','Sec',d.driest.p+'%',d.driest.m)+'</div></div>';
   }
   function chartSection(brs,h) { return '<div style="padding:10px 14px 6px;border-bottom:1px solid '+border+'"><div style="font-size:9px;font-weight:700;color:'+textSub+';text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px">📈 Score mensuel</div><div style="display:flex;gap:2px;align-items:flex-end;height:'+h+'px">'+brs+'</div></div>'; }
-  function foot() { return '<div style="padding:8px 14px;display:flex;align-items:center;justify-content:space-between;background:'+bgFoot+'"><span style="font-size:9px;color:'+textSub+';font-weight:600">bestdateweather.com</span><a href="'+ficheUrl+'" target="_blank" style="background:#f97316;color:white;font-size:10px;font-weight:700;padding:5px 11px;border-radius:7px;text-decoration:none">Guide →</a></div>'; }
+  function foot() { return '<div style="padding:8px 14px;display:flex;align-items:center;justify-content:space-between;background:'+bgFoot+'"><span style="font-size:9px;color:'+textSub+';font-weight:600">{{SITE_HOST}}</span><a href="'+ficheUrl+'" target="_blank" style="background:#f97316;color:white;font-size:10px;font-weight:700;padding:5px 11px;border-radius:7px;text-decoration:none">Guide →</a></div>'; }
   function wrap(body, w) { return '<div style="font-family:DM Sans,Arial,sans-serif;background:'+bg+';border:1px solid '+borderOut+';border-radius:12px;overflow:hidden;width:'+w+'px">'+body+'</div>'; }
 
   if (size === 'compact') {
@@ -262,7 +262,7 @@ function renderWidget(slug, size, theme) {
       +'<span style="font-size:14px;font-weight:800;color:'+top1c+';margin-left:2px">'+top1.s.toFixed(1)+'<span style="font-size:10px;font-weight:500;color:#64748b">/10</span></span>'
       +'</div></div>'
       +'<div style="padding:6px 10px 0;display:flex;gap:1px;align-items:flex-end">'+barsC+'</div>'
-      +'<div style="padding:3px 12px 6px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:8px;color:#475569">bestdateweather.com</span><a href="'+ficheUrl+'" target="_blank" style="background:#f97316;color:white;font-size:9px;font-weight:700;padding:3px 9px;border-radius:6px;text-decoration:none">Guide →</a></div>';
+      +'<div style="padding:3px 12px 6px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:8px;color:#475569">{{SITE_HOST}}</span><a href="'+ficheUrl+'" target="_blank" style="background:#f97316;color:white;font-size:9px;font-weight:700;padding:3px 9px;border-radius:6px;text-decoration:none">Guide →</a></div>';
     return '<div style="font-family:DM Sans,Arial,sans-serif;background:#0f172a;border:1px solid #1e293b;border-radius:12px;overflow:hidden;width:320px">'+body+'</div>';
   }
   if (size === 'small')  return wrap(hdr(350)+bestSection()+statsGrid()+foot(), 350);
@@ -294,7 +294,7 @@ function renderWidget(slug, size, theme) {
       +'<div style="flex:1;padding:12px 12px 8px;display:flex;flex-direction:column;justify-content:space-between">'
       +'<div style="font-size:9px;font-weight:700;color:'+textSub+';text-transform:uppercase;letter-spacing:.5px">📈 Score mensuel</div>'
       +'<div style="display:flex;gap:2px;align-items:flex-end;height:80px">'+barsW+'</div>'
-      +'<div style="font-size:8px;color:#cbd5e1;text-align:right">bestdateweather.com · ERA5</div>'
+      +'<div style="font-size:8px;color:#cbd5e1;text-align:right">{{SITE_HOST}} · ERA5</div>'
       +'</div></div>';
     return wrap(body2, 600);
   }
@@ -312,11 +312,11 @@ function updatePreview() {
 var FORMAT_SIZES = {compact:[320,165], small:[350,240], medium:[400,340], large:[400,460], wide:[600,200]};
 function updateCode() {
   var sz = FORMAT_SIZES[currentSize] || [400,340];
-  var url = 'https://bestdateweather.com/widget/' + currentSlug + '-' + currentSize + '.html';
+  var url = '{{SITE_URL}}/widget/' + currentSlug + '-' + currentSize + '.html';
   var nom = BDW_WIDGET_DATA[currentSlug] ? BDW_WIDGET_DATA[currentSlug].nom : currentSlug;
   var code = '<iframe\n  src="' + url + '"\n  width="' + sz[0] + '"\n  height="' + sz[1] + '"\n  frameborder="0"\n  style="border-radius:12px;border:1px solid #e2e8f0;"\n  loading="lazy"\n  title="Météo ' + nom + '"\n></iframe>'
     // Crédit visible, au nom de la marque, FACULTATIF (règles Google sur les liens de widgets)
-    + '\n<p style="font-size:11px;margin:4px 0 0">Données climat : <a href="https://bestdateweather.com/meilleure-periode-' + currentSlug + '">BestDateWeather</a></p>';
+    + '\n<p style="font-size:11px;margin:4px 0 0">Données climat : <a href="{{SITE_URL}}/meilleure-periode-' + currentSlug + '">BestDateWeather</a></p>';
   document.getElementById('code-output').textContent = code;
 }
 
@@ -349,7 +349,7 @@ function renderList(filter) {
 
   list.innerHTML = items.slice(0, 50).map(function(d) {
     var flagHtml = d.flag
-      ? '<img src="https://bestdateweather.com/flags/' + d.flag + '.png" width="20" height="14" style="border-radius:2px;flex-shrink:0" alt="">'
+      ? '<img src="{{SITE_URL}}/flags/' + d.flag + '.png" width="20" height="14" style="border-radius:2px;flex-shrink:0" alt="">'
       : '';
     var active = d.slug === currentSlug ? ' active' : '';
     return '<div class="dest-item' + active + '" onclick="selectDest(\'' + d.slug + '\')">'
@@ -403,10 +403,10 @@ updatePreview();
       <div class="options">
         <div class="opt-label">Langue</div>
         <div class="btn-group">
-          <button class="map-opt active" data-lang="fr" data-url="https://bestdateweather.com/carte.html">🇫🇷 Français</button>
-          <button class="map-opt" data-lang="en" data-url="https://bestdateweather.com/en/map.html">🇬🇧 English</button>
-          <button class="map-opt" data-lang="es" data-url="https://bestdateweather.com/es/mapa.html">🇪🇸 Español</button>
-          <button class="map-opt" data-lang="de" data-url="https://bestdateweather.com/de/karte.html">🇩🇪 Deutsch</button>
+          <button class="map-opt active" data-lang="fr" data-url="{{SITE_URL}}/carte.html">🇫🇷 Français</button>
+          <button class="map-opt" data-lang="en" data-url="{{SITE_URL}}/en/map.html">🇬🇧 English</button>
+          <button class="map-opt" data-lang="es" data-url="{{SITE_URL}}/es/mapa.html">🇪🇸 Español</button>
+          <button class="map-opt" data-lang="de" data-url="{{SITE_URL}}/de/karte.html">🇩🇪 Deutsch</button>
         </div>
         <div class="opt-label">Hauteur</div>
         <div class="btn-group">
@@ -429,7 +429,7 @@ updatePreview();
       <div class="preview-label">👁️ Aperçu</div>
       <div style="padding:16px">
         <div style="background:var(--bg);border-radius:8px;overflow:hidden;border:1px solid var(--border)">
-          <iframe id="map-frame" src="https://bestdateweather.com/carte.html" width="100%" height="500" frameborder="0" style="display:block" loading="lazy" title="Carte météo mondiale — BestDateWeather"></iframe>
+          <iframe id="map-frame" src="{{SITE_URL}}/carte.html" width="100%" height="500" frameborder="0" style="display:block" loading="lazy" title="Carte météo mondiale — BestDateWeather"></iframe>
         </div>
       </div>
       <div class="code-section">
@@ -446,7 +446,7 @@ updatePreview();
 </div><!-- /#tab-map -->
 
 <script>
-var mapUrl = 'https://bestdateweather.com/carte.html';
+var mapUrl = '{{SITE_URL}}/carte.html';
 var mapHeight = 500;
 
 function switchTab(tab, btn) {
@@ -458,7 +458,7 @@ function switchTab(tab, btn) {
 
 function updateMapCode() {
   var code = '<iframe\n  src="' + mapUrl + '"\n  width="100%"\n  height="' + mapHeight + '"\n  frameborder="0"\n  style="border-radius:12px;border:1px solid #e2e8f0;display:block"\n  loading="lazy"\n  title="Carte météo mondiale — BestDateWeather"\n></iframe>'
-    + '\n<p style="font-size:11px;margin:4px 0 0">Carte : <a href="https://bestdateweather.com/">BestDateWeather</a></p>';
+    + '\n<p style="font-size:11px;margin:4px 0 0">Carte : <a href="{{SITE_URL}}/">BestDateWeather</a></p>';
   document.getElementById('map-code-output').textContent = code;
 }
 
