@@ -10,7 +10,7 @@ Loads strings from locales/{lang}.json — no more if-is_fr-else.
 import json, os
 from datetime import date
 
-from lib.sites import apply_to_locale, site_url
+from lib.sites import apply_to_locale, site_url, active_langs, is_active
 
 YEAR = date.today().year
 TODAY = date.today().strftime('%Y-%m-%d')
@@ -100,7 +100,10 @@ def build_config(lang):
     """
     loc = _load_locale(lang)
     cross_lang = _CROSS_LANG.get(lang, 'en')
-    cross_loc = _load_locale(cross_lang)
+    if not is_active(cross_lang):
+        # Langue de correspondance absente de la table : pas de lien croisé
+        cross_lang = None
+    cross_loc = _load_locale(cross_lang) if cross_lang else None
     is_fr = (lang == 'fr')
 
     cfg = {
@@ -114,7 +117,7 @@ def build_config(lang):
         # Months
         'months': loc['months'],
         'month_url': loc['month_url'],
-        'month_url_cross': cross_loc['month_url'],
+        'month_url_cross': cross_loc['month_url'] if cross_loc else None,
         'month_abbr': loc['month_abbr'],
 
         # Seasons
@@ -137,7 +140,7 @@ def build_config(lang):
         'pillar_prefix': loc['url']['pillar_prefix'],
         'pillar_month_url': loc['url'].get('pillar_month_url', None),
         'base_url': loc['meta']['base_url'],
-        'base_url_cross': cross_loc['meta']['base_url'],
+        'base_url_cross': cross_loc['meta']['base_url'] if cross_loc else None,
         'canonical_prefix': loc['meta']['canonical_prefix'],
 
         # Cross-language URL patterns (for hreflang)
@@ -290,8 +293,9 @@ def dest_country(cfg, dest):
     return dest.get(key, dest.get('pays', ''))
 
 
-# Langues actives. Pour ajouter DE : 1) créer locales/de.json 2) ajouter 'de' ici.
-SUPPORTED_LANGS = ['fr', 'en', 'en-us', 'es', 'de']
+# Langues actives : celles de la table centrale lib/sites.py (ajouter une langue :
+# créer locales/xx.json puis ajouter l'entrée dans la table).
+SUPPORTED_LANGS = active_langs()
 
 # Cache des configs par langue pour éviter de recharger les locales à chaque page
 _lang_cfg_cache: dict = {}
@@ -301,6 +305,9 @@ def _get_lang_cfg(lang: str) -> dict | None:
     Retourne None si le fichier locale n'existe pas."""
     if lang in _lang_cfg_cache:
         return _lang_cfg_cache[lang]
+    if not is_active(lang):
+        _lang_cfg_cache[lang] = None
+        return None
     locale_path = os.path.join(os.path.dirname(__file__), '..', 'locales', f'{lang}.json')
     if not os.path.exists(locale_path):
         _lang_cfg_cache[lang] = None

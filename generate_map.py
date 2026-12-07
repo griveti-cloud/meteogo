@@ -4,7 +4,7 @@
 import json
 import csv
 from pathlib import Path
-from lib.sites import apply_to_locale, url
+from lib.sites import apply_to_locale, url, is_active
 from lib.sites import BRAND_NAME as _S_BRAND, brand_logo_html as _s_logo
 from scoring import compute_ski_score, compute_hiking_score, profile_score
 from generate_piliers import load_destinations, load_climate, load_country_info
@@ -22,6 +22,10 @@ LANG_CONFIG = {
     'es':    {'subdir': 'es', 'filename': 'mapa.html',   'hub': 'app.html',       'flag': 'es', 'label': 'ES', 'cookie': 'es'},
     'de':    {'subdir': 'de', 'filename': 'karte.html',  'hub': 'app.html',       'flag': 'de', 'label': 'DE', 'cookie': 'de'},
 }
+
+# Langues de la table centrale lib/sites.py seulement (pages, sélecteur, hreflang)
+SUPPORTED_LANGS = [l for l in SUPPORTED_LANGS if is_active(l)]
+LANG_CONFIG = {l: c for l, c in LANG_CONFIG.items() if is_active(l)}
 
 def load_locale(lang):
     with open(f'locales/{lang}.json') as f:

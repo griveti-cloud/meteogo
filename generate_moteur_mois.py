@@ -59,7 +59,8 @@ def site_url(loc, filename):
 
 def load_config():
     c = json.load(open(CONFIG, encoding='utf-8'))
-    return [m - 1 for m in c['mois']], c['langues']
+    # Langues de la configuration, limitées à celles de lib/sites.py
+    return [m - 1 for m in c['mois']], [l for l in c['langues'] if l in PILIER_LANGS]
 
 
 def annual_enabled():

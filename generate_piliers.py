@@ -26,9 +26,12 @@ YEAR = date.today().year
 
 TOP_N = 25
 
-# Derived from locale files present in locales/ — add a new locale file to expand
+# Langues des fichiers de langue présents dans locales/, limitées à celles de la
+# table centrale lib/sites.py (langues générées et liées)
+from lib.sites import is_active as _s_is_active
 PILIER_LANGS = sorted(
     p.stem for p in (Path(__file__).parent / 'locales').glob('*.json')
+    if _s_is_active(p.stem)
 )
 
 # ── Data Loading ──────────────────────────────────────────────────────────────

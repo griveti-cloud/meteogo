@@ -2838,6 +2838,11 @@ def main():
     parser.add_argument('target', nargs='*', default=None, help='One or more destination slugs (omit for all)')
     args = parser.parse_args()
 
+    from lib.sites import is_active as _s_is_active
+    if not _s_is_active(args.lang):
+        print(f"Langue {args.lang} absente de la table lib/sites.py : rien à générer.")
+        return
+
     cfg = build_config(args.lang)
     fn  = _bind_lang(cfg)
 

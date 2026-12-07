@@ -51,6 +51,16 @@ SITES = {
 PRIMARY_LANG = "fr"
 
 
+def active_langs() -> list:
+    """Langues générées et publiées : celles de la table, dans son ordre."""
+    return list(SITES)
+
+
+def is_active(lang: str) -> bool:
+    """Vrai si la langue figure dans la table (pages à générer, liens à afficher)."""
+    return lang in SITES
+
+
 def origin(lang: str = PRIMARY_LANG) -> str:
     """'https://domaine' sans barre finale."""
     return SITES[lang]["origin"]
@@ -140,6 +150,9 @@ def apply_to_locale(lang: str, loc: dict) -> dict:
     """
     _fill_markers(loc)
     meta = loc.setdefault("meta", {})
+    # Liens vers les autres versions linguistiques : langues de la table seulement
+    if isinstance(meta.get("cross_links"), list):
+        meta["cross_links"] = [c for c in meta["cross_links"] if is_active(c.get("lang"))]
     if lang in SITES:
         meta["base_url"] = base_url(lang)
         meta["canonical_prefix"] = base_url(lang)

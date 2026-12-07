@@ -12,6 +12,9 @@ marqueurs, remplis depuis la table centrale lib/sites.py :
   {{BRAND_LOGO}}     logo texte (Début<em>Partie</em>Fin)
   {{BRAND_SHORT_NAME}}, {{BRAND_APP_NAME}}  noms de l'application installable
 
+Les passages propres à une langue sont encadrés par <!--lang:xx--> et <!--/lang--> :
+ils ne sont gardés que si la langue figure dans la table.
+
 Les pages produites sont écrites à la racine (non versionnées).
 À lancer avant apply_indexation.py, qui ajuste ensuite les balises robots et
 les liens entre versions linguistiques.
@@ -21,11 +24,15 @@ Usage : python3 generate_static_pages.py
 import re
 from pathlib import Path
 
-from lib.sites import site_url, site_host, CONTACT_EMAIL, BRAND_NAME, BRAND_SHORT_NAME, BRAND_APP_NAME, brand_logo_html
+from lib.sites import (site_url, site_host, CONTACT_EMAIL, BRAND_NAME, BRAND_SHORT_NAME,
+                       BRAND_APP_NAME, brand_logo_html, is_active)
 
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / 'templates' / 'static'
 MARKER_RE = re.compile(r'\{\{[A-Z_]+\}\}')
+# Passage propre à une langue (lien, hreflang, bouton) : conservé seulement si la
+# langue figure dans lib/sites.py.  <!--lang:en-->…<!--/lang-->
+LANG_BLOCK_RE = re.compile(r'<!--lang:([a-z-]+)-->(.*?)<!--/lang-->', re.S)
 
 
 def values() -> dict:
@@ -41,6 +48,7 @@ def values() -> dict:
 
 
 def render(text: str) -> str:
+    text = LANG_BLOCK_RE.sub(lambda m: m.group(2) if is_active(m.group(1)) else '', text)
     for marker, value in values().items():
         text = text.replace(marker, value)
     unknown = sorted(set(MARKER_RE.findall(text)))

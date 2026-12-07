@@ -14,6 +14,7 @@ from datetime import date
 
 sys.path.insert(0, str(Path(__file__).parent))
 from lib.page_config import load_locale
+from lib.sites import is_active as _s_is_active
 from lib.sites import site_url as _s_site, url as _s_url, asset_url as _s_asset, base_url as _s_base, origin as _s_origin, home_url as _s_home, site_host as _s_host, origin_regex as _s_origin_re
 from lib.common import footer_ranking_html
 from lib.page_config import strip_html_from_internal_links as _strip_links
@@ -334,6 +335,8 @@ def generate_comparison(slug_a, slug_b, dests, climate, generated_files):
         return
 
     for lang in ('fr', 'en', 'en-us', 'es', 'de'):
+        if not _s_is_active(lang):
+            continue  # langue absente de lib/sites.py
         loc = load_locale(lang)
         gen = loc['gen']
         comp = loc['comp']
@@ -373,11 +376,11 @@ def generate_comparison(slug_a, slug_b, dests, climate, generated_files):
         alt_de_filename = load_locale('de')['comp']['file_tpl'].format(a=slug_de_a, b=slug_de_b)
         # URL publiques sans .html (le .html redirige en 301) : canonique,
         # hreflang et sitemap doivent désigner exactement la même adresse
-        hreflang_fr = _s_url('fr', alt_fr_filename.removesuffix('.html'))
-        hreflang_en = _s_url('en', alt_en_filename.removesuffix('.html'))
-        hreflang_us = _s_url('en-us', alt_us_filename.removesuffix('.html'))
-        hreflang_es = _s_url('es', alt_es_filename.removesuffix('.html'))
-        hreflang_de = _s_url('de', alt_de_filename.removesuffix('.html'))
+        hreflang_fr = _s_url('fr', alt_fr_filename.removesuffix('.html')) if _s_is_active('fr') else ''
+        hreflang_en = _s_url('en', alt_en_filename.removesuffix('.html')) if _s_is_active('en') else ''
+        hreflang_us = _s_url('en-us', alt_us_filename.removesuffix('.html')) if _s_is_active('en-us') else ''
+        hreflang_es = _s_url('es', alt_es_filename.removesuffix('.html')) if _s_is_active('es') else ''
+        hreflang_de = _s_url('de', alt_de_filename.removesuffix('.html')) if _s_is_active('de') else ''
         if is_fr:
             filepath = ROOT / filename
             canonical = hreflang_fr
@@ -532,13 +535,12 @@ def generate_comparison(slug_a, slug_b, dests, climate, generated_files):
                                   "mainEntity": faq_items}, ensure_ascii=False)
 
         # hreflang block (5 languages)
-        hreflang_block = (
-            f'<link rel="alternate" hreflang="fr" href="{hreflang_fr}"/>\n'
-            f'<link rel="alternate" hreflang="en" href="{hreflang_en}"/>\n'
-            f'<link rel="alternate" hreflang="en-US" href="{hreflang_us}"/>\n'
-            f'<link rel="alternate" hreflang="es" href="{hreflang_es}"/>\n'
-            f'<link rel="alternate" hreflang="de" href="{hreflang_de}"/>\n'
-            f'<link rel="alternate" hreflang="x-default" href="{hreflang_en}"/>'
+        # (langues de lib/sites.py seulement ; x-default = anglais s'il est publié)
+        hreflang_block = '\n'.join(
+            f'<link rel="alternate" hreflang="{code}" href="{href}"/>'
+            for code, href in (('fr', hreflang_fr), ('en', hreflang_en), ('en-US', hreflang_us),
+                               ('es', hreflang_es), ('de', hreflang_de), ('x-default', hreflang_en))
+            if href
         )
 
         # Related
@@ -603,6 +605,10 @@ def generate_comparison(slug_a, slug_b, dests, climate, generated_files):
                 {'url': f'../es/{_es_fn}', 'flag': '../flags/es.png', 'label': 'Español'},
                 {'url': f'../de/{_de_fn}', 'flag': '../flags/de.png', 'label': 'Deutsch'},
             ]
+        # Liens vers les autres versions : langues de lib/sites.py seulement
+        _flag_lang = {'gb': 'en', 'us': 'en-us', 'es': 'es', 'de': 'de', 'fr': 'fr'}
+        _alt_links = [a for a in _alt_links
+                      if _s_is_active(_flag_lang[a['flag'].rsplit('/', 1)[-1][:-4]])]
         footer_lang = 'en' if is_us else lang
         footer = footer_ranking_html(footer_lang, _alt_links)
 

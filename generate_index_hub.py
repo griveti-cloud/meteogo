@@ -1073,7 +1073,7 @@ def inject(filepath, destinations, loc):
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib.page_config import load_locale, SUPPORTED_LANGS
-from lib.sites import base_url, url, site_url, site_host, CONTACT_EMAIL, BRAND_NAME, BRAND_SHORT_NAME, brand_logo_html
+from lib.sites import base_url, url, site_url, site_host, CONTACT_EMAIL, BRAND_NAME, BRAND_SHORT_NAME, brand_logo_html, home_url, is_active
 
 
 LANG_CONFIG = {
@@ -1170,22 +1170,17 @@ def generate_from_template(lang, loc):
     # Canonical = URL réellement servie en 200 par le worker.
     # /en/ etc. redirigent en 307 vers /en/app → canonical doit pointer vers /<lang>/app
     # Adresses issues de la table centrale lib/sites.py.
-    canonical_per_lang = {
-        'fr':    base_url('fr'),
-        'en':    url('en', 'app'),
-        'en-us': url('en-us', 'app'),
-        'es':    url('es', 'app'),
-        'de':    url('de', 'app'),
-    }
+    # Langues de la table seulement ; x-default = anglais s'il est publié.
+    canonical_per_lang = {l: home_url(l) for l in ('fr', 'en', 'en-us', 'es', 'de') if is_active(l)}
     canonical_url = canonical_per_lang.get(lang, base_url('fr'))
-    hreflang_tags = '\n'.join([
-        f'<link rel="alternate" hreflang="fr" href="{canonical_per_lang["fr"]}"/>',
-        f'<link rel="alternate" hreflang="en" href="{canonical_per_lang["en"]}"/>',
-        f'<link rel="alternate" hreflang="en-US" href="{canonical_per_lang["en-us"]}"/>',
-        f'<link rel="alternate" hreflang="es" href="{canonical_per_lang["es"]}"/>',
-        f'<link rel="alternate" hreflang="de" href="{canonical_per_lang["de"]}"/>',
-        f'<link rel="alternate" hreflang="x-default" href="{canonical_per_lang["en"]}"/>',
-    ])
+    hreflang_tags = '\n'.join(
+        f'<link rel="alternate" hreflang="{code}" href="{canonical_per_lang[l]}"/>'
+        for code, l in (('fr', 'fr'), ('en', 'en'), ('en-US', 'en-us'), ('es', 'es'), ('de', 'de'), ('x-default', 'en'))
+        if l in canonical_per_lang
+    )
+    # Second x-default historique du gabarit (en double, à supprimer avec la refonte)
+    x_default_legacy = (f'<link rel="alternate" hreflang="x-default" href="{site_url()}/en/app.html"/>'
+                        if is_active('en') else '')
 
     # Passe 1 : substituer les blocs (qui peuvent contenir d'autres placeholders)
     blocks = {
@@ -1209,6 +1204,7 @@ def generate_from_template(lang, loc):
         '{{ASSET_PREFIX}}':        asset_prefix,
         '{{CANONICAL_URL}}':       canonical_url,
         '{{HREFLANG_TAGS}}':       hreflang_tags,
+        '{{X_DEFAULT_LEGACY}}':    x_default_legacy,
         '{{I18N_SCRIPT}}':         i18n_script,
         '{{FLATPICKR_LOCALE}}':    flatpickr_locale,
         '{{META_DESC}}':           meta.get('meta_desc', ''),
@@ -1821,7 +1817,7 @@ print(f"📦 {len(dests)} destinations")
 FLAGS = {'fr': '🇫🇷', 'en': '🇬🇧', 'en-us': '🇺🇸', 'es': '🇪🇸', 'de': '🇩🇪'}
 LINK_PATTERN = {'fr': 'meilleure-periode-', 'en': 'best-time-to-visit-', 'en-us': 'best-time-to-visit-', 'es': 'mejor-epoca-', 'de': 'beste-reisezeit-'}
 
-for lang in ['fr', 'en', 'en-us', 'es', 'de']:
+for lang in SUPPORTED_LANGS:  # langues de lib/sites.py
     cfg = LANG_CONFIG[lang]
     loc = load_locale(lang)
     output = cfg['output']
@@ -1845,7 +1841,7 @@ for lang in ['fr', 'en', 'en-us', 'es', 'de']:
 
 # Inject lang-switcher footers
 print("\n🔗 Injection footers langue...")
-for lang in ['fr', 'en', 'en-us', 'es', 'de']:
+for lang in SUPPORTED_LANGS:  # langues de lib/sites.py
     filepath = LANG_CONFIG[lang]['output']
     loc = load_locale(lang)
     if os.path.exists(filepath):

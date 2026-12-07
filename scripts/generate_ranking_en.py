@@ -345,6 +345,10 @@ def process_file(fr_file, en_file, slug_map, name_map):
 
 
 def main():
+    from lib.sites import is_active
+    if not is_active('en'):
+        print('Anglais absent de lib/sites.py : pages de classement anglaises non générées.')
+        return
     slug_map, name_map = load_slug_map()
     print(f'Generating {len(PAGES)} EN ranking pages...\n')
 

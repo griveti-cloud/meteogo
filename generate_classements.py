@@ -7,7 +7,7 @@ Usage: python3 generate_classements.py
 import csv, html, json, re, statistics
 from pathlib import Path
 from lib.common import footer_ranking_html, shared_nav_html
-from lib.sites import apply_to_locale
+from lib.sites import apply_to_locale, is_active as _s_is_active
 from lib.sites import site_url as _s_site, url as _s_url, asset_url as _s_asset, base_url as _s_base, origin as _s_origin, home_url as _s_home, site_host as _s_host, origin_regex as _s_origin_re
 from lib.regions import reg as _reg, NON_EUROPE_SLUGS, REGION_LABELS, MACARONESIA_SLUGS
 from lib.page_config import strip_html_from_internal_links as _strip_links
@@ -992,6 +992,11 @@ def _sections(sections_cfg, ctx, tables):
     ]
 
 
+def _alts(items):
+    """Liens vers les autres versions linguistiques : langues de la table seulement."""
+    return [{k: v for k, v in a.items() if k != 'lang'} for a in items if _s_is_active(a['lang'])]
+
+
 def _cl_layout(pc, lang):
     fr_file, en_file, es_file = pc['fr_file'], pc['en_file'], pc['es_file']
     # de_file is always stored in the DE locale — load it from there
@@ -1000,48 +1005,48 @@ def _cl_layout(pc, lang):
     de_file = load_locale('de')['classement_pages'][_page_key]['de_file'] if _page_key else pc.get('de_file', en_file)
     if lang == 'fr':
         canonical = _s_url('fr', _ch(fr_file))
-        footer = footer_ranking_html('fr', [
-            {'url': f'en/{en_file}',  'flag': 'flags/gb.png',    'label': 'English'},
-            {'url': f'us/{en_file}',  'flag': 'flags/us.png',    'label': 'English (US)'},
-            {'url': f'es/{es_file}',  'flag': 'flags/es.png',    'label': 'Español'},
-            {'url': f'de/{de_file}',  'flag': 'flags/de.png',    'label': 'Deutsch'},
-        ])
+        footer = footer_ranking_html('fr', _alts([
+            {'lang': 'en', 'url': f'en/{en_file}',  'flag': 'flags/gb.png',    'label': 'English'},
+            {'lang': 'en-us', 'url': f'us/{en_file}',  'flag': 'flags/us.png',    'label': 'English (US)'},
+            {'lang': 'es', 'url': f'es/{es_file}',  'flag': 'flags/es.png',    'label': 'Español'},
+            {'lang': 'de', 'url': f'de/{de_file}',  'flag': 'flags/de.png',    'label': 'Deutsch'},
+        ]))
         outfile = ROOT / fr_file
     elif lang == 'en-us':
         canonical = _s_url('en-us', _ch(en_file))
-        footer = footer_ranking_html('en', [
-            {'url': f'../{fr_file}',    'flag': '../flags/fr.png', 'label': 'Français'},
-            {'url': f'../en/{en_file}', 'flag': '../flags/gb.png', 'label': 'English'},
-            {'url': f'../es/{es_file}', 'flag': '../flags/es.png', 'label': 'Español'},
-            {'url': f'../de/{de_file}', 'flag': '../flags/de.png', 'label': 'Deutsch'},
-        ])
+        footer = footer_ranking_html('en', _alts([
+            {'lang': 'fr', 'url': f'../{fr_file}',    'flag': '../flags/fr.png', 'label': 'Français'},
+            {'lang': 'en', 'url': f'../en/{en_file}', 'flag': '../flags/gb.png', 'label': 'English'},
+            {'lang': 'es', 'url': f'../es/{es_file}', 'flag': '../flags/es.png', 'label': 'Español'},
+            {'lang': 'de', 'url': f'../de/{de_file}', 'flag': '../flags/de.png', 'label': 'Deutsch'},
+        ]))
         outfile = ROOT / 'us' / en_file
     elif lang == 'en':
         canonical = _s_url('en', _ch(en_file))
-        footer = footer_ranking_html('en', [
-            {'url': f'../{fr_file}',    'flag': '../flags/fr.png', 'label': 'Français'},
-            {'url': f'../us/{en_file}', 'flag': '../flags/us.png', 'label': 'English (US)'},
-            {'url': f'../es/{es_file}', 'flag': '../flags/es.png', 'label': 'Español'},
-            {'url': f'../de/{de_file}', 'flag': '../flags/de.png', 'label': 'Deutsch'},
-        ])
+        footer = footer_ranking_html('en', _alts([
+            {'lang': 'fr', 'url': f'../{fr_file}',    'flag': '../flags/fr.png', 'label': 'Français'},
+            {'lang': 'en-us', 'url': f'../us/{en_file}', 'flag': '../flags/us.png', 'label': 'English (US)'},
+            {'lang': 'es', 'url': f'../es/{es_file}', 'flag': '../flags/es.png', 'label': 'Español'},
+            {'lang': 'de', 'url': f'../de/{de_file}', 'flag': '../flags/de.png', 'label': 'Deutsch'},
+        ]))
         outfile = ROOT / 'en' / en_file
     elif lang == 'de':
         canonical = _s_url('de', _ch(de_file))
-        footer = footer_ranking_html('de', [
-            {'url': f'../{fr_file}',    'flag': '../flags/fr.png', 'label': 'Français'},
-            {'url': f'../en/{en_file}', 'flag': '../flags/gb.png', 'label': 'English'},
-            {'url': f'../es/{es_file}', 'flag': '../flags/es.png', 'label': 'Español'},
-            {'url': f'../us/{en_file}', 'flag': '../flags/us.png', 'label': 'US English'},
-        ])
+        footer = footer_ranking_html('de', _alts([
+            {'lang': 'fr', 'url': f'../{fr_file}',    'flag': '../flags/fr.png', 'label': 'Français'},
+            {'lang': 'en', 'url': f'../en/{en_file}', 'flag': '../flags/gb.png', 'label': 'English'},
+            {'lang': 'es', 'url': f'../es/{es_file}', 'flag': '../flags/es.png', 'label': 'Español'},
+            {'lang': 'en-us', 'url': f'../us/{en_file}', 'flag': '../flags/us.png', 'label': 'US English'},
+        ]))
         outfile = ROOT / 'de' / de_file
     else:  # es
         canonical = _s_url('es', _ch(es_file))
-        footer = footer_ranking_html('es', [
-            {'url': f'../{fr_file}',    'flag': '../flags/fr.png', 'label': 'Français'},
-            {'url': f'../en/{en_file}', 'flag': '../flags/gb.png', 'label': 'English'},
-            {'url': f'../de/{de_file}', 'flag': '../flags/de.png', 'label': 'Deutsch'},
-            {'url': f'../us/{en_file}', 'flag': '../flags/us.png', 'label': 'US English'},
-        ])
+        footer = footer_ranking_html('es', _alts([
+            {'lang': 'fr', 'url': f'../{fr_file}',    'flag': '../flags/fr.png', 'label': 'Français'},
+            {'lang': 'en', 'url': f'../en/{en_file}', 'flag': '../flags/gb.png', 'label': 'English'},
+            {'lang': 'de', 'url': f'../de/{de_file}', 'flag': '../flags/de.png', 'label': 'Deutsch'},
+            {'lang': 'en-us', 'url': f'../us/{en_file}', 'flag': '../flags/us.png', 'label': 'US English'},
+        ]))
         outfile = ROOT / 'es' / es_file
     return canonical, footer, outfile, fr_file, en_file, es_file, de_file
 
@@ -1071,11 +1076,11 @@ def _cl_render(pc, lang, ctx, tables, jsonld_data, jsonld_n, print_suffix='', ph
         jsonld_str=jsonld, related_html=related, meth_html=meth,
         extra_sections_html=extra_sections_html,
         footer_html=footer, lang=lang, canonical=canonical,
-        hreflang_fr=_s_url('fr', fr_file),
-        hreflang_en=_s_url('en', en_file),
-        hreflang_es=_s_url('es', es_file),
-        hreflang_de=_s_url('de', de_file),
-        hreflang_us=_s_url('en-us', en_file),
+        hreflang_fr=_s_url('fr', fr_file) if _s_is_active('fr') else '',
+        hreflang_en=_s_url('en', en_file) if _s_is_active('en') else '',
+        hreflang_es=_s_url('es', es_file) if _s_is_active('es') else '',
+        hreflang_de=_s_url('de', de_file) if _s_is_active('de') else '',
+        hreflang_us=_s_url('en-us', en_file) if _s_is_active('en-us') else '',
         asset_prefix=pfx,
     )
     outfile.write_text(_strip_links(page), encoding='utf-8')
@@ -1365,52 +1370,20 @@ def main():
     country_info = load_country_info()
     print(f'  {len(dests)} destinations, {len(climate)} climate entries')
 
-    print('\nGenerating FR pages...')
-    gen_mondial(dests, climate, 'fr', country_info)
-    gen_europe(dests, climate, 'fr', country_info)
-    gen_ete(dests, climate, 'fr', country_info)
-    gen_hiver(dests, climate, 'fr', country_info)
-    gen_nomades(dests, climate, 'fr', country_info)
-    gen_beach(dests, climate, 'fr', country_info)
-    gen_caribbean(dests, climate, 'fr', country_info)
+    for lang, label in (('fr', 'FR'), ('en', 'EN'), ('es', 'ES'), ('en-us', 'EN-US (°F)'), ('de', 'DE')):
+        if not _s_is_active(lang):
+            print(f'\n{label} : langue absente de lib/sites.py, ignorée')
+            continue
+        print(f'\nGenerating {label} pages...')
+        gen_mondial(dests, climate, lang, country_info)
+        gen_europe(dests, climate, lang, country_info)
+        gen_ete(dests, climate, lang, country_info)
+        gen_hiver(dests, climate, lang, country_info)
+        gen_nomades(dests, climate, lang, country_info)
+        gen_beach(dests, climate, lang, country_info)
+        gen_caribbean(dests, climate, lang, country_info)
 
-    print('\nGenerating EN pages...')
-    gen_mondial(dests, climate, 'en', country_info)
-    gen_europe(dests, climate, 'en', country_info)
-    gen_ete(dests, climate, 'en', country_info)
-    gen_hiver(dests, climate, 'en', country_info)
-    gen_nomades(dests, climate, 'en', country_info)
-    gen_beach(dests, climate, 'en', country_info)
-    gen_caribbean(dests, climate, 'en', country_info)
-
-    print('\nGenerating ES pages...')
-    gen_mondial(dests, climate, 'es', country_info)
-    gen_europe(dests, climate, 'es', country_info)
-    gen_ete(dests, climate, 'es', country_info)
-    gen_hiver(dests, climate, 'es', country_info)
-    gen_nomades(dests, climate, 'es', country_info)
-    gen_beach(dests, climate, 'es', country_info)
-    gen_caribbean(dests, climate, 'es', country_info)
-
-    print('\nGenerating EN-US pages (°F)...')
-    gen_mondial(dests, climate, 'en-us', country_info)
-    gen_europe(dests, climate, 'en-us', country_info)
-    gen_ete(dests, climate, 'en-us', country_info)
-    gen_hiver(dests, climate, 'en-us', country_info)
-    gen_nomades(dests, climate, 'en-us', country_info)
-    gen_beach(dests, climate, 'en-us', country_info)
-    gen_caribbean(dests, climate, 'en-us', country_info)
-
-    print('\nGenerating DE pages...')
-    gen_mondial(dests, climate, 'de', country_info)
-    gen_europe(dests, climate, 'de', country_info)
-    gen_ete(dests, climate, 'de', country_info)
-    gen_hiver(dests, climate, 'de', country_info)
-    gen_nomades(dests, climate, 'de', country_info)
-    gen_beach(dests, climate, 'de', country_info)
-    gen_caribbean(dests, climate, 'de', country_info)
-
-    print('\n✅ All 35 ranking pages generated (FR + EN + ES + EN-US + DE).')
+    print('\n✅ Ranking pages generated for the languages of lib/sites.py.')
 
 if __name__ == '__main__':
     main()
