@@ -9,6 +9,8 @@ Language dicts are built from locales/{lang}.json.
 
 import json, os
 
+from lib.sites import apply_to_locale
+
 _LOCALE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'locales')
 _locale_cache = {}
 
@@ -16,7 +18,7 @@ def _load_locale(lang):
     if lang not in _locale_cache:
         path = os.path.join(_LOCALE_DIR, f'{lang}.json')
         with open(path, encoding='utf-8') as f:
-            _locale_cache[lang] = json.load(f)
+            _locale_cache[lang] = apply_to_locale(lang, json.load(f))
     return _locale_cache[lang]
 
 

@@ -7,6 +7,7 @@ Usage: python3 generate_classements.py
 import csv, html, json, re, statistics
 from pathlib import Path
 from lib.common import footer_ranking_html, shared_nav_html
+from lib.sites import apply_to_locale
 from lib.regions import reg as _reg, NON_EUROPE_SLUGS, REGION_LABELS, MACARONESIA_SLUGS
 from lib.page_config import strip_html_from_internal_links as _strip_links
 def _ch(u):
@@ -19,7 +20,7 @@ def load_locale(lang):
         import os
         path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "locales", f"{lang}.json")
         with open(path, encoding="utf-8") as f:
-            _locale_cache[lang] = json.load(f)
+            _locale_cache[lang] = apply_to_locale(lang, json.load(f))
     return _locale_cache[lang]
 
 

@@ -4,6 +4,7 @@
 import json
 import csv
 from pathlib import Path
+from lib.sites import apply_to_locale
 from scoring import compute_ski_score, compute_hiking_score, profile_score
 from generate_piliers import load_destinations, load_climate, load_country_info
 from generate_classements import compute_nomad
@@ -23,7 +24,7 @@ LANG_CONFIG = {
 
 def load_locale(lang):
     with open(f'locales/{lang}.json') as f:
-        return json.load(f)
+        return apply_to_locale(lang, json.load(f))
 
 def asset_prefix(lang):
     return '../' if LANG_CONFIG[lang]['subdir'] else ''

@@ -1,0 +1,68 @@
+"""Table centrale des sites : seule source des domaines, des adresses et du nom de marque.
+
+Règle d'architecture (docs du projet, 7/12/2026) : le domaine de publication n'est
+jamais une dépendance du contenu ni de la logique métier. Aucun générateur ne doit
+écrire un domaine en dur ; il passe par les fonctions ci-dessous.
+
+Étape actuelle : valeurs de bestdateweather.com, pour vérifier que la centralisation
+ne change aucune page générée. La bascule vers MeteoGo se fera en modifiant
+uniquement ce fichier.
+"""
+
+BRAND_NAME = "BestDateWeather"
+
+# Une entrée par langue générée.
+#   html_lang : valeur de l'attribut lang et des liens entre versions linguistiques
+#   market    : marché par défaut (vacances scolaires, conseils aux voyageurs, devise)
+#   origin    : schéma + domaine, sans barre finale
+#   base_path : chemin de la page d'accueil de la langue, avec barres de début et de fin
+#   published : False = page générée mais non indexée
+SITES = {
+    "fr":    {"html_lang": "fr",    "market": "FR", "origin": "https://bestdateweather.com", "base_path": "/",    "published": True},
+    "en":    {"html_lang": "en",    "market": "GB", "origin": "https://bestdateweather.com", "base_path": "/en/", "published": True, "x_default": True},
+    "en-us": {"html_lang": "en-US", "market": "US", "origin": "https://bestdateweather.com", "base_path": "/us/", "published": True},
+    "es":    {"html_lang": "es",    "market": "ES", "origin": "https://bestdateweather.com", "base_path": "/es/", "published": True},
+    "de":    {"html_lang": "de",    "market": "DE", "origin": "https://bestdateweather.com", "base_path": "/de/", "published": True},
+}
+
+# Langue du site principal : sert pour l'organisation (données structurées),
+# les ressources communes et les adresses sans langue.
+PRIMARY_LANG = "fr"
+
+
+def origin(lang: str = PRIMARY_LANG) -> str:
+    """'https://domaine' sans barre finale."""
+    return SITES[lang]["origin"]
+
+
+def base_url(lang: str = PRIMARY_LANG) -> str:
+    """Adresse de la page d'accueil de la langue, avec barre finale."""
+    return SITES[lang]["origin"] + SITES[lang]["base_path"]
+
+
+def url(lang: str, path: str = "") -> str:
+    """Adresse complète d'une page de la langue ; path relatif à base_path."""
+    return base_url(lang) + path.lstrip("/")
+
+
+def site_url() -> str:
+    """Origine du site principal (organisation, ressources communes)."""
+    return origin(PRIMARY_LANG)
+
+
+def asset_url(path: str) -> str:
+    """Adresse complète d'une ressource commune (image de partage, icônes)."""
+    return site_url() + "/" + path.lstrip("/")
+
+
+def apply_to_locale(lang: str, loc: dict) -> dict:
+    """Injecte dans un fichier de langue chargé les adresses de la table.
+
+    Les fichiers locales/*.json ne contiennent plus de domaine : tout chargeur
+    de fichier de langue doit appeler cette fonction.
+    """
+    meta = loc.setdefault("meta", {})
+    if lang in SITES:
+        meta["base_url"] = base_url(lang)
+        meta["canonical_prefix"] = base_url(lang)
+    return loc

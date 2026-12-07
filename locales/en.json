@@ -5,8 +5,6 @@
     "booking_lang": "en-gb",
     "booking_domain": "www",
     "asset_prefix": "../",
-    "base_url": "https://bestdateweather.com/en/",
-    "canonical_prefix": "https://bestdateweather.com/en/",
     "schema_home_url": "https://bestdateweather.com/en/app.html",
     "gyg_domain": "getyourguide.com",
     "out_subdir": "en",

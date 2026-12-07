@@ -10,6 +10,8 @@ Loads strings from locales/{lang}.json — no more if-is_fr-else.
 import json, os
 from datetime import date
 
+from lib.sites import apply_to_locale, site_url
+
 YEAR = date.today().year
 TODAY = date.today().strftime('%Y-%m-%d')
 
@@ -44,7 +46,7 @@ def _load_locale(lang):
     if lang not in _locale_cache:
         path = os.path.join(_LOCALE_DIR, f'{lang}.json')
         with open(path, encoding='utf-8') as f:
-            _locale_cache[lang] = json.load(f)
+            _locale_cache[lang] = apply_to_locale(lang, json.load(f))
     return _locale_cache[lang]
 
 # Public alias for use by other generators
@@ -303,7 +305,7 @@ def _get_lang_cfg(lang: str) -> dict | None:
     if not os.path.exists(locale_path):
         _lang_cfg_cache[lang] = None
         return None
-    loc = json.load(open(locale_path, encoding='utf-8'))
+    loc = apply_to_locale(lang, json.load(open(locale_path, encoding='utf-8')))
     _lang_cfg_cache[lang] = {
         'html_lang':        loc['meta']['html_lang'],
         'base_url':         loc['meta']['base_url'].rstrip('/') + '/',
@@ -324,7 +326,7 @@ def build_hreflang_tags(dest: dict, mi: int | None = None) -> str:
 
     Retourne une chaîne HTML multiligne prête à insérer dans <head>.
     """
-    BASE = 'https://bestdateweather.com'
+    BASE = site_url()
     tags = []
     x_default_url = None
 

@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="robots" content="noindex,nofollow"/>
+<meta name="robots" content="index,follow"/>
+<title>Quand partir à Chamonix — météo &amp; meilleure période · BestDateWeather</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap"/>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.min.css">
+<link rel="stylesheet" href="css/v6.css?v=16"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Meilleure période pour partir à Chamonix", "description": "Découvrez la meilleure période à Chamonix. Score climatique complet sur 12 mois, température, soleil et pluie. Guide 2026.", "image": {"@type": "ImageObject", "url": "https://bestdateweather.com/og-image.png", "width": 1200, "height": 630}, "author": {"@type": "Organization", "name": "BestDateWeather", "url": "https://bestdateweather.com", "logo": {"@type": "ImageObject", "url": "https://bestdateweather.com/icon-192.png", "width": 192, "height": 192}}, "publisher": {"@type": "Organization", "name": "BestDateWeather", "url": "https://bestdateweather.com", "logo": {"@type": "ImageObject", "url": "https://bestdateweather.com/icon-192.png", "width": 192, "height": 192}}, "datePublished": "2026-04-20", "dateModified": "2026-04-20", "inLanguage": "fr", "url": "https://bestdateweather.com/meilleure-periode-chamonix.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://bestdateweather.com/meilleure-periode-chamonix.html"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quelle est la meilleure période pour partir à Chamonix ?", "acceptedAnswer": {"@type": "Answer", "text": "Mars est le meilleur mois avec un score de 9.1/10 : 8°C en journée, -1°C la nuit, 10.4h de soleil et 45% de jours pluvieux."}}, {"@type": "Question", "name": "Quel est le mois le plus rude à Chamonix ?", "acceptedAnswer": {"@type": "Answer", "text": "Novembre (6.1/10), avec environ 8°C en journée et 7.9h de soleil. À envisager seulement pour des activités ciblées."}}, {"@type": "Question", "name": "Quel est le mois le plus pluvieux à Chamonix ?", "acceptedAnswer": {"@type": "Answer", "text": "Mai avec environ 61% de jours de pluie. À comparer aux 45% du meilleur mois (Mars)."}}, {"@type": "Question", "name": "Combien de mois confortables compte Chamonix ?", "acceptedAnswer": {"@type": "Answer", "text": "Sur les 12 mois, 11 dépassent un score de 7/10. Top 2 : Février et Mars si l'on cherche le meilleur compromis météo."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://bestdateweather.com/"}, {"@type": "ListItem", "position": 2, "name": "Chamonix", "item": "https://bestdateweather.com/meilleure-periode-chamonix.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Données climatiques de Chamonix — moyennes mensuelles sur 10 ans", "description": "Températures, précipitations, ensoleillement et vent mensuels à Chamonix. Moyennes calculées sur 10 ans de données ERA5 (Open-Meteo).", "temporalCoverage": "2015/2024", "spatialCoverage": {"@type": "Place", "name": "Chamonix"}, "creator": {"@type": "Organization", "name": "BestDateWeather", "url": "https://bestdateweather.com"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/", "variableMeasured": ["Temperature", "Precipitation", "Sunshine hours", "Wind speed"]}</script>
+<style>
+/* Fix cartes Leaflet mobile : isolation + position pour overflow correct */
+.dest-map-card{position:relative;isolation:isolate;transform:translateZ(0)}
+.dest-map-el--world,.dest-map-el--macro{position:relative}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="/">Best<em>Date</em>Weather</a>
+    <div class="topbar-actions">
+      <button id="btn-fav" class="topbar-icon-btn btn-fav" data-slug="chamonix" onclick="bdwToggleFav(this)" aria-label="Ajouter aux favoris" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      <button class="topbar-icon-btn nav-share" onclick="shareThis()" aria-label="Partager"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg></button>
+    </div>
+    <a class="btn primary cta-plan" href="#planifier">✈️ <span class="cta-label-long">Planifier mon voyage</span><span class="cta-label-short">Planifier</span></a>
+  </div>
+</div>
+<header class="hero-wrap">
+  <div class="container">
+    <div class="hero-shell" style="background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1400&amp;q=85&amp;fm=jpg&amp;fit=crop&amp;crop=entropy')">
+      <div class="hero-grid">
+        <div class="hero-main">
+          <div class="eyebrow"><img src="flags/fr.png" alt=""/>Chamonix, France · Climat alpin de montagne</div>
+          <h1>Chamonix : meilleurs mois <span class="accent">pour skier ou randonner</span></h1>
+          <p class="hero-lead">En montagne, deux univers : hiver pour le ski, été pour la randonnée. <strong>Mars</strong> sort en tête (9.1/10), Novembre reste le plus rude (6.1/10). Écart de 3.0 points entre les deux.</p>
+          <div class="hero-meta">
+            <span>📅 Mise à jour Avril 2026</span>
+            <span>🛰️ ERA5 · 10 ans</span>
+            
+            <span>📍 45.92°N · 6.87°E</span>
+          </div>
+        </div>
+        <div class="hero-side">
+          <div class="decision-card">
+            <div class="small-label">⚡ Réponse rapide</div>
+            <div class="decision-top">
+              <div>
+                <div class="month">Mars · Août</div>
+                <div class="sub">Dépend de votre projet</div>
+              </div>
+              <div class="score">9.1<small>/10</small></div>
+            </div>
+            <div class="mini-grid">
+              <div class="mini-card"><div class="v">⛷️ Mars</div><div class="l">Top ski (9.1/10)</div></div>
+              <div class="mini-card"><div class="v">🥾 Août</div><div class="l">Top rando (8.2/10)</div></div>
+              <div class="mini-card"><div class="v">Novembre</div><div class="l">Transition</div></div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px">
+              <span style="font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:999px;background:#dbeafe;color:#1e40af;border:1px solid #bfdbfe">❄️ Climat alpin</span>
+              <span style="font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:999px;background:#fef3d0;color:#b8860b;border:1px solid #f2e6a8">☀️ UV altitude</span>
+              <span style="font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:999px;background:#ede9fe;color:#6d28d9;border:1px solid #ddd6fe">🌦️ Météo changeante</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-photo-credit">Photo par <a href="https://unsplash.com/photos/PHdLDymaV90" target="_blank" rel="noopener nofollow">Christoph Schmid</a> via Unsplash</div>
+    </div>
+  </div>
+</header>
+<main>
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Décider</div>
+        <h2>Quand partir à Chamonix ?</h2>
+        <p class="lead">La décision se joue sur plusieurs critères. Score climatique, foule touristique et activités possibles.</p>
+      </div>
+      <div class="decider-grid">
+        <div class="verdict-box">
+          <div class="verdict-note"><strong>Verdict :</strong> À Chamonix, tout dépend de votre objectif. Pour skier : Mars. Pour randonner : Août. Évitez Novembre (entre-saisons).</div>
+          <div class="avis-card">
+            <div class="avis-head">
+              <div class="avis-avatar">G</div>
+              <div class="avis-meta">
+                <div class="avis-label">L&#x27;avis de Gilles</div>
+                <div class="avis-role">Fondateur · BestDateWeather</div>
+              </div>
+            </div>
+            <p class="avis-edito">À Chamonix, la question n'est pas quand, mais <strong>pourquoi</strong>. Pour le ski, <strong>mars reste mon choix</strong> : jours déjà longs (10h de soleil), enneigement encore max sur le glacier des Grands Montets, neige transformée qui pardonne les erreurs. Février est plus froid (-2/7°C) mais bon pour la poudreuse. Pendant les vacances de Noël et de février, les tarifs grimpent x2-x3, les remontées font la queue, les restos refusent du monde. Côté randonnée, <strong>juillet-août</strong> donnent accès au Mont-Blanc et aux grandes courses (refuges Albert 1er, Couvercle), mais c'est bondé. <strong>Septembre reste mon préféré</strong> en été : temps stable, refuges encore ouverts jusqu'au 20, un tiers des foules. <strong>Octobre</strong> garde un climat clément (tmax 15°C, peu de pluie) et reste excellent pour la rando autonome — même si les remontées ferment et les refuges baissent le rideau. <strong>Novembre</strong> marque la vraie transition : tout ferme, météo souvent glauque, c'est pour ceux qui aiment les grands espaces vides.</p>
+          </div>
+          <div>
+            <div class="small-label">Tous les mois <span style="font-weight:500;color:var(--muted);margin-left:4px">(meilleur score · max ski/rando)</span></div>
+            <div class="pills">
+              <span class="pill good">🏆 Mars · 9.1 ⛷️</span>
+              <span class="pill good">Février · 8.7 ⛷️</span>
+              <span class="pill good">Avril · 8.6 ⛷️</span>
+              <span class="pill good">Décembre · 8.4 ⛷️</span>
+              <span class="pill good">Août · 8.2 🥾</span>
+              <span class="pill good">Juillet · 8.1 🥾</span>
+              <span class="pill good">Janvier · 7.9 ⛷️</span>
+              <span class="pill good">Septembre · 7.9 🥾</span>
+              <span class="pill good">Octobre · 7.8 🥾</span>
+              <span class="pill good">Juin · 7.7 🥾</span>
+              <span class="pill good">Mai · 7.3 🥾</span>
+              <span class="pill" style="background:#fef3d0;color:#b8860b;border-color:#f2e6a8">↘ Novembre · 6.1 (transition)</span>
+            </div>
+          </div>
+          <div>
+            <div class="small-label">Meilleur score possible · 12 mois <span style="font-weight:500;color:var(--muted);margin-left:4px">(max entre rando 🥾 et ski ⛷️)</span></div>
+            <div class="bars">
+              <div class="bar-wrap"><div class="bar-slot"><div class="bar good" style="height:79%"></div></div><div class="bar-score">7.9</div><div class="bar-label">Jan</div><div class="bar-src ski" title="Score ski">⛷️</div></div>
+              <div class="bar-wrap"><div class="bar-slot"><div class="bar good" style="height:87%"></div></div><div class="bar-score">8.7</div><div class="bar-label">Fév</div><div class="bar-src ski" title="Score ski">⛷️</div></div>
+              <div class="bar-wrap"><div class="bar-slot"><div class="bar best" style="height:91%"></div></div><div class="bar-score">9.1</div><div class="bar-label">Mar</div><div class="bar-src ski" title="Score ski">⛷️</div></div>
+              <div class="bar-wrap"><div class="bar-slot"><div class="bar good" style="height:86%"></div></div><div class="bar-score">8.6</div><div class="bar-label">Avr</div><div class="bar-src ski" title="Score ski">⛷️</div></div>
+              <div class="bar-wrap"><div class="bar-slot"><div class="bar good" style="height:73%"></div></div><div class="bar-score">7.3</div><div class="bar-label">Mai</div><div class="bar-src" title="Score rando">🥾</div></div>
+              <div class="bar-wrap"><div class="bar-slot"><div class="bar good" style="height:77%"></div></div><div class="bar-score">7.7</div><div class="bar-label">Juin</div><div class="bar-src" title="Score rando">🥾</div></div>
+              <div class="bar-wrap"><div class="bar-slot"><div class="bar good" style="height:81%"></div></div><div class="bar-score">8.1</div><div class="bar-label">Juil</div><div class="bar-src" title="Score rando">🥾</div></div>
+              <div class="bar-wrap"><div class="bar-slot"><div class="bar good" style="height:82%"></div></div><div class="bar-score">8.2</div><div class="bar-label">Aoû</div><div class="bar-src" title="Score rando">🥾</div></div>
+              <div class="bar-wrap"><div class="bar-slot"><div class="bar good" style="height:79%"></div></div><div class="bar-score">7.9</div><div class="bar-label">Sep</div><div class="bar-src" title="Score rando">🥾</div></div>
+              <div class="bar-wrap"><div class="bar-slot"><div class="bar good" style="height:78%"></div></div><div class="bar-score">7.8</div><div class="bar-label">Oct</div><div class="bar-src" title="Score rando">🥾</div></div>
+              <div class="bar-wrap"><div class="bar-slot"><div class="bar mid" style="height:61%"></div></div><div class="bar-score">6.1</div><div class="bar-label">Nov</div><div class="bar-src ski" title="Score ski">⛷️</div></div>
+              <div class="bar-wrap"><div class="bar-slot"><div class="bar good" style="height:84%"></div></div><div class="bar-score">8.4</div><div class="bar-label">Déc</div><div class="bar-src ski" title="Score ski">⛷️</div></div>
+            </div>
+            <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;justify-content:center;font-size:11px;color:var(--muted)">
+              <span style="display:inline-flex;align-items:center;gap:5px"><span style="width:11px;height:11px;border-radius:3px;background:linear-gradient(180deg,#2ea86a 0%,#1a7a4a 100%)"></span>Meilleure période (ski ou été) · ≥ 7</span>
+              <span style="display:inline-flex;align-items:center;gap:5px"><span style="width:11px;height:11px;border-radius:3px;background:linear-gradient(180deg,#ecc568 0%,#b8860b 100%)"></span>Période correcte · 4 – 7</span>
+              <span style="display:inline-flex;align-items:center;gap:5px"><span style="width:11px;height:11px;border-radius:3px;background:linear-gradient(180deg,#b91c1c 0%,#8b1616 100%)"></span>Hors saison · &lt; 4</span>
+            </div>
+          </div>
+        </div>
+        <div class="card pad right-stack">
+          <div class="right-item">
+            <h3>Ce qu&#x27;on comprend en 5 secondes</h3>
+            <p>Sur Chamonix, 11 mois sortent clairement du lot (janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, décembre) et 0 plombent l'expérience (—). Écart 9.1→6.1 selon le mois.</p>
+          </div>
+          <div class="right-item">
+            <h3>Ce qu&#x27;il faut vérifier ensuite</h3>
+            <p>Votre objectif précis : ski de piste, rando, alpinisme. Chaque activité a sa fenêtre. Les prix grimpent en haute saison, et les entre-saisons ferment les remontées.</p>
+          </div>
+          <div class="right-item">
+            <h3>Action suivante</h3>
+            <p>Descendre au tableau détaillé pour comparer mois à mois, puis ouvrir la fiche du mois qui vous intéresse.</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn primary" href="#tableau">Comparer les 12 mois</a>
+            <a class="btn" href="#par-projet">Selon votre projet</a>
+          </div>
+          <div class="method-mini">
+            <h3>Comment on calcule le score</h3>
+            <p class="method-mini-intro">Pour une destination montagne, on calcule <strong>deux scores</strong> par mois — ski et rando — et on affiche le meilleur des deux.</p>
+            <div class="method-mini-model">
+              <div class="method-mini-model-head"><span class="method-mini-ico">⛷️</span><strong>Score ski</strong> <span class="method-mini-season">déc → mai</span></div>
+              <ul class="method-mini-list">
+                <li><strong>40%</strong> enneigement (T° piste corrigée par lapse rate -6.5°C/1000 m)</li>
+                <li><strong>40%</strong> confort thermique hiver (-5 à 5°C optimal)</li>
+                <li><strong>20%</strong> soleil</li>
+                <li>Pénalité hors-saison : ×0.70 mois adjacents · ×0.35 hors saison</li>
+              </ul>
+            </div>
+            <div class="method-mini-model">
+              <div class="method-mini-model-head"><span class="method-mini-ico">🥾</span><strong>Score rando</strong> <span class="method-mini-season">juin → sept</span></div>
+              <ul class="method-mini-list">
+                <li><strong>40%</strong> température (10-22°C optimal)</li>
+                <li><strong>40%</strong> pluie (fréquence + intensité quotidienne)</li>
+                <li><strong>20%</strong> soleil</li>
+              </ul>
+            </div>
+            <p class="method-mini-foot"><strong>Source :</strong> ERA5 · Open-Meteo · 10 ans (2016-2025) · <a href="methodologie.html">Méthodologie complète →</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="tableau">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Comprendre</div>
+        <h2>Comparer les 12 mois</h2>
+        <p class="lead">Le détail de chaque mois : températures, pluie, soleil, score et lecture synthétique.</p>
+      </div>
+      <div class="spotlight-grid">
+        <div class="card pad">
+          <div style="display:inline-flex;align-items:center;gap:8px;padding:6px 12px;background:var(--green-soft);border:1px solid var(--green-border);border-radius:999px;margin-bottom:12px;font-size:12px;font-weight:700;color:var(--green)">
+            ✅ <span>11 mois confortables</span>
+            <span style="font-size:11px;font-weight:500;color:var(--muted)">(Jan · Fév · Mar · Avr · Mai · Juin · Juil · Aoû · Sep · Oct · Déc)</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mois</th>
+                  <th>T° min</th>
+                  <th>T° max</th>
+                  <th>Pluie %</th>
+                  <th>mm/j</th>
+                  <th>Soleil</th>
+                  <th>Score</th>
+                  <th>Lecture</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row" onclick="location.href='chamonix-meteo-janvier.html'" style="cursor:pointer" tabindex="0" role="link" onkeydown="if(event.key==='Enter')location.href='chamonix-meteo-janvier.html'"><td class="month-cell">⛅ Janvier <span style="color:var(--gold);font-weight:700;margin-left:4px">→</span></td><td>-4°C</td><td>4°C</td><td>45%</td><td>6.0mm</td><td>7.3h</td><td>7.9/10</td><td><span class="mood good">Meilleure période</span></td></tr>
+                <tr class="row" onclick="location.href='chamonix-meteo-fevrier.html'" style="cursor:pointer" tabindex="0" role="link" onkeydown="if(event.key==='Enter')location.href='chamonix-meteo-fevrier.html'"><td class="month-cell">⛅ Février <span style="color:var(--gold);font-weight:700;margin-left:4px">→</span></td><td>-2°C</td><td>7°C</td><td>41%</td><td>4.5mm</td><td>9.0h</td><td>8.7/10</td><td><span class="mood good">Meilleure période</span></td></tr>
+                <tr class="row best" onclick="location.href='chamonix-meteo-mars.html'" style="cursor:pointer" tabindex="0" role="link" onkeydown="if(event.key==='Enter')location.href='chamonix-meteo-mars.html'"><td class="month-cell">⛅ Mars <span style="color:var(--gold);font-weight:700;margin-left:4px">→</span></td><td>-1°C</td><td>8°C</td><td>45%</td><td>4.8mm</td><td>10.4h</td><td>9.1/10</td><td><span class="mood good">Meilleure période</span></td></tr>
+                <tr class="row" onclick="location.href='chamonix-meteo-avril.html'" style="cursor:pointer" tabindex="0" role="link" onkeydown="if(event.key==='Enter')location.href='chamonix-meteo-avril.html'"><td class="month-cell">☀️ Avril <span style="color:var(--gold);font-weight:700;margin-left:4px">→</span></td><td>2°C</td><td>13°C</td><td>48%</td><td>4.4mm</td><td>12.0h</td><td>8.6/10</td><td><span class="mood good">Meilleure période</span></td></tr>
+                <tr class="row" onclick="location.href='chamonix-meteo-mai.html'" style="cursor:pointer" tabindex="0" role="link" onkeydown="if(event.key==='Enter')location.href='chamonix-meteo-mai.html'"><td class="month-cell">☀️ Mai <span style="color:var(--gold);font-weight:700;margin-left:4px">→</span></td><td>6°C</td><td>16°C</td><td>61%</td><td>6.2mm</td><td>12.7h</td><td>7.3/10</td><td><span class="mood good">Meilleure période</span></td></tr>
+                <tr class="row" onclick="location.href='chamonix-meteo-juin.html'" style="cursor:pointer" tabindex="0" role="link" onkeydown="if(event.key==='Enter')location.href='chamonix-meteo-juin.html'"><td class="month-cell">☀️ Juin <span style="color:var(--gold);font-weight:700;margin-left:4px">→</span></td><td>10°C</td><td>21°C</td><td>57%</td><td>4.7mm</td><td>13.6h</td><td>7.7/10</td><td><span class="mood good">Meilleure période</span></td></tr>
+                <tr class="row" onclick="location.href='chamonix-meteo-juillet.html'" style="cursor:pointer" tabindex="0" role="link" onkeydown="if(event.key==='Enter')location.href='chamonix-meteo-juillet.html'"><td class="month-cell">☀️ Juillet <span style="color:var(--gold);font-weight:700;margin-left:4px">→</span></td><td>13°C</td><td>23°C</td><td>45%</td><td>3.9mm</td><td>14.1h</td><td>8.1/10</td><td><span class="mood good">Meilleure période</span></td></tr>
+                <tr class="row" onclick="location.href='chamonix-meteo-aout.html'" style="cursor:pointer" tabindex="0" role="link" onkeydown="if(event.key==='Enter')location.href='chamonix-meteo-aout.html'"><td class="month-cell">☀️ Août <span style="color:var(--gold);font-weight:700;margin-left:4px">→</span></td><td>13°C</td><td>24°C</td><td>39%</td><td>3.4mm</td><td>13.0h</td><td>8.2/10</td><td><span class="mood good">Meilleure période</span></td></tr>
+                <tr class="row" onclick="location.href='chamonix-meteo-septembre.html'" style="cursor:pointer" tabindex="0" role="link" onkeydown="if(event.key==='Enter')location.href='chamonix-meteo-septembre.html'"><td class="month-cell">☀️ Septembre <span style="color:var(--gold);font-weight:700;margin-left:4px">→</span></td><td>10°C</td><td>18°C</td><td>46%</td><td>4.1mm</td><td>11.0h</td><td>7.9/10</td><td><span class="mood good">Meilleure période</span></td></tr>
+                <tr class="row" onclick="location.href='chamonix-meteo-octobre.html'" style="cursor:pointer" tabindex="0" role="link" onkeydown="if(event.key==='Enter')location.href='chamonix-meteo-octobre.html'"><td class="month-cell">⛅ Octobre <span style="color:var(--gold);font-weight:700;margin-left:4px">→</span></td><td>6°C</td><td>15°C</td><td>37%</td><td>4.2mm</td><td>9.7h</td><td>7.8/10</td><td><span class="mood good">Meilleure période</span></td></tr>
+                <tr class="row" onclick="location.href='chamonix-meteo-novembre.html'" style="cursor:pointer" tabindex="0" role="link" onkeydown="if(event.key==='Enter')location.href='chamonix-meteo-novembre.html'"><td class="month-cell">⛅ Novembre <span style="color:var(--gold);font-weight:700;margin-left:4px">→</span></td><td>0°C</td><td>8°C</td><td>45%</td><td>5.4mm</td><td>7.9h</td><td>6.1/10</td><td><span class="mood mid">Période correcte</span></td></tr>
+                <tr class="row" onclick="location.href='chamonix-meteo-decembre.html'" style="cursor:pointer" tabindex="0" role="link" onkeydown="if(event.key==='Enter')location.href='chamonix-meteo-decembre.html'"><td class="month-cell">⛅ Décembre <span style="color:var(--gold);font-weight:700;margin-left:4px">→</span></td><td>-3°C</td><td>6°C</td><td>43%</td><td>6.2mm</td><td>7.4h</td><td>8.4/10</td><td><span class="mood good">Meilleure période</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Version mobile -->
+          <div class="mobile-month-cards">
+            <a href="chamonix-meteo-janvier.html" class="mobile-month-card">
+              <div class="head"><div class="name">⛅ Janvier</div><div class="score good">7.9/10</div></div>
+              <div class="rows">
+                <div class="row"><span>T°</span><strong>-4°C / 4°C</strong></div>
+                <div class="row"><span>Pluie</span><strong>45%</strong></div>
+                <div class="row"><span>Soleil</span><strong>7.3h</strong></div>
+                <div class="row row-mood"><strong class="mood-good">Meilleure période</strong></div>
+              </div>
+            </a>
+            <a href="chamonix-meteo-fevrier.html" class="mobile-month-card">
+              <div class="head"><div class="name">⛅ Février</div><div class="score good">8.7/10</div></div>
+              <div class="rows">
+                <div class="row"><span>T°</span><strong>-2°C / 7°C</strong></div>
+                <div class="row"><span>Pluie</span><strong>41%</strong></div>
+                <div class="row"><span>Soleil</span><strong>9.0h</strong></div>
+                <div class="row row-mood"><strong class="mood-good">Meilleure période</strong></div>
+              </div>
+            </a>
+            <a href="chamonix-meteo-mars.html" class="mobile-month-card best">
+              <div class="head"><div class="name">⛅ Mars</div><div class="score good">9.1/10</div></div>
+              <div class="rows">
+                <div class="row"><span>T°</span><strong>-1°C / 8°C</strong></div>
+                <div class="row"><span>Pluie</span><strong>45%</strong></div>
+                <div class="row"><span>Soleil</span><strong>10.4h</strong></div>
+                <div class="row row-mood"><strong class="mood-good">Meilleure période</strong></div>
+              </div>
+            </a>
+            <a href="chamonix-meteo-avril.html" class="mobile-month-card">
+              <div class="head"><div class="name">☀️ Avril</div><div class="score good">8.6/10</div></div>
+              <div class="rows">
+                <div class="row"><span>T°</span><strong>2°C / 13°C</strong></div>
+                <div class="row"><span>Pluie</span><strong>48%</strong></div>
+                <div class="row"><span>Soleil</span><strong>12.0h</strong></div>
+                <div class="row row-mood"><strong class="mood-good">Meilleure période</strong></div>
+              </div>
+            </a>
+            <a href="chamonix-meteo-mai.html" class="mobile-month-card">
+              <div class="head"><div class="name">☀️ Mai</div><div class="score mid">7.3/10</div></div>
+              <div class="rows">
+                <div class="row"><span>T°</span><strong>6°C / 16°C</strong></div>
+                <div class="row"><span>Pluie</span><strong>61%</strong></div>
+                <div class="row"><span>Soleil</span><strong>12.7h</strong></div>
+                <div class="row row-mood"><strong class="mood-good">Meilleure période</strong></div>
+              </div>
+            </a>
+            <a href="chamonix-meteo-juin.html" class="mobile-month-card">
+              <div class="head"><div class="name">☀️ Juin</div><div class="score good">7.7/10</div></div>
+              <div class="rows">
+                <div class="row"><span>T°</span><strong>10°C / 21°C</strong></div>
+                <div class="row"><span>Pluie</span><strong>57%</strong></div>
+                <div class="row"><span>Soleil</span><strong>13.6h</strong></div>
+                <div class="row row-mood"><strong class="mood-good">Meilleure période</strong></div>
+              </div>
+            </a>
+            <a href="chamonix-meteo-juillet.html" class="mobile-month-card">
+              <div class="head"><div class="name">☀️ Juillet</div><div class="score good">8.1/10</div></div>
+              <div class="rows">
+                <div class="row"><span>T°</span><strong>13°C / 23°C</strong></div>
+                <div class="row"><span>Pluie</span><strong>45%</strong></div>
+                <div class="row"><span>Soleil</span><strong>14.1h</strong></div>
+                <div class="row row-mood"><strong class="mood-good">Meilleure période</strong></div>
+              </div>
+            </a>
+            <a href="chamonix-meteo-aout.html" class="mobile-month-card">
+              <div class="head"><div class="name">☀️ Août</div><div class="score good">8.2/10</div></div>
+              <div class="rows">
+                <div class="row"><span>T°</span><strong>13°C / 24°C</strong></div>
+                <div class="row"><span>Pluie</span><strong>39%</strong></div>
+                <div class="row"><span>Soleil</span><strong>13.0h</strong></div>
+                <div class="row row-mood"><strong class="mood-good">Meilleure période</strong></div>
+              </div>
+            </a>
+            <a href="chamonix-meteo-septembre.html" class="mobile-month-card">
+              <div class="head"><div class="name">☀️ Septembre</div><div class="score good">7.9/10</div></div>
+              <div class="rows">
+                <div class="row"><span>T°</span><strong>10°C / 18°C</strong></div>
+                <div class="row"><span>Pluie</span><strong>46%</strong></div>
+                <div class="row"><span>Soleil</span><strong>11.0h</strong></div>
+                <div class="row row-mood"><strong class="mood-good">Meilleure période</strong></div>
+              </div>
+            </a>
+            <a href="chamonix-meteo-octobre.html" class="mobile-month-card">
+              <div class="head"><div class="name">⛅ Octobre</div><div class="score good">7.8/10</div></div>
+              <div class="rows">
+                <div class="row"><span>T°</span><strong>6°C / 15°C</strong></div>
+                <div class="row"><span>Pluie</span><strong>37%</strong></div>
+                <div class="row"><span>Soleil</span><strong>9.7h</strong></div>
+                <div class="row row-mood"><strong class="mood-good">Meilleure période</strong></div>
+              </div>
+            </a>
+            <a href="chamonix-meteo-novembre.html" class="mobile-month-card">
+              <div class="head"><div class="name">⛅ Novembre</div><div class="score mid">6.1/10</div></div>
+              <div class="rows">
+                <div class="row"><span>T°</span><strong>0°C / 8°C</strong></div>
+                <div class="row"><span>Pluie</span><strong>45%</strong></div>
+                <div class="row"><span>Soleil</span><strong>7.9h</strong></div>
+                <div class="row row-mood"><strong class="mood-mid">Période correcte</strong></div>
+              </div>
+            </a>
+            <a href="chamonix-meteo-decembre.html" class="mobile-month-card">
+              <div class="head"><div class="name">⛅ Décembre</div><div class="score good">8.4/10</div></div>
+              <div class="rows">
+                <div class="row"><span>T°</span><strong>-3°C / 6°C</strong></div>
+                <div class="row"><span>Pluie</span><strong>43%</strong></div>
+                <div class="row"><span>Soleil</span><strong>7.4h</strong></div>
+                <div class="row row-mood"><strong class="mood-good">Meilleure période</strong></div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="signal-card">
+          <div class="card pad">
+            <div class="small-label">📊 Lecture rapide</div>
+            <div class="signal-list">
+              <div class="signal-item"><div class="l">⛷️ Fenêtre ski</div><div class="r">Déc → Mai</div></div>
+              <div class="signal-item"><div class="l">🥾 Fenêtre rando</div><div class="r">Juin → Sept</div></div>
+              <div class="signal-item"><div class="l">🍂 Inter-saison</div><div class="r">Oct (trail)</div></div>
+              <div class="signal-item"><div class="l">⚠️ Transition</div><div class="r">Novembre</div></div>
+            </div>
+          </div>
+          <div class="card pad">
+            <div class="small-label">⛷️ Conditions détaillées (mars)</div>
+            <div class="signal-list">
+              <div class="signal-item"><div class="l">🌡️ Ressenti <span class="signal-hint" title="Combine T° max et humidité. Chamonix mars : 8°C + humidité faible (dew -1.8°C) → Frais sec, idéal pour ski avec neige transformée">ⓘ</span></div><div class="r">Frais sec</div></div>
+              <div class="signal-item"><div class="l">☀️ UV <span class="signal-hint" title="UV en altitude amplifié par réverbération neige : indice 4.4 en mars (vs 2.5 en janvier), risque coup de soleil élevé même par 8°C">ⓘ</span></div><div class="r">4.4 · Modéré</div></div>
+              <div class="signal-item"><div class="l">❄️ Enneigement <span class="signal-hint" title="Hauteur indicative du manteau neigeux à 1 800 m en mars : pic de saison à Chamonix, neige transformée en journée">ⓘ</span></div><div class="r">~250 cm · Optimal</div></div>
+              <div class="signal-item"><div class="l">⛰️ Altitude village</div><div class="r">1 035 m</div></div>
+              <div class="signal-item"><div class="l">🏔️ Domaine skiable</div><div class="r">1 035 → 3 842 m</div></div>
+              <div class="signal-item"><div class="l">🌫️ Qualité de l'air <span class="signal-hint" title="AQI (Air Quality Index) : indice standardisé OMS, 0-50 = bon">ⓘ</span></div><div class="r">29 · Bon</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="tendance-section"><div class="container"><div class="section-head"><div class="section-kicker">Tendance 10 ans</div><h2>Températures annuelles — Chamonix</h2><p class="lead">Courbes T° min/max observées sur les 10 dernières années (ERA5). Permet de voir la stabilité et la tendance.</p></div><div class="card pad"><div class="ct-chart-wrap"><svg viewBox="0 0 800 360" width="100%" style="display:block;overflow:visible" role="img" aria-label="Tendance temperatures Chamonix 2016-2025"><line x1="60" y1="22" x2="78" y2="22" stroke="#8b3a3a" stroke-width="2.5" stroke-linecap="round"/><text x="84" y="26" font-size="11" fill="#6b7280" font-family="Georgia, serif">T° max</text><line x1="140" y1="22" x2="158" y2="22" stroke="#9aa1ad" stroke-width="2.5" stroke-linecap="round"/><text x="164" y="26" font-size="11" fill="#6b7280" font-family="Georgia, serif">T° moyenne</text><line x1="235" y1="22" x2="253" y2="22" stroke="#2c5d80" stroke-width="2.5" stroke-linecap="round"/><text x="259" y="26" font-size="11" fill="#6b7280" font-family="Georgia, serif">T° min</text><line x1="60" y1="300.0" x2="770" y2="300.0" stroke="#e8e0d0" stroke-width="1" stroke-dasharray="2 4"/><text x="50" y="304.0" text-anchor="end" font-size="11" fill="#9aa1ad" font-family="Georgia, serif">2°</text><line x1="60" y1="264.3" x2="770" y2="264.3" stroke="#e8e0d0" stroke-width="1" stroke-dasharray="2 4"/><text x="50" y="268.3" text-anchor="end" font-size="11" fill="#9aa1ad" font-family="Georgia, serif">4°</text><line x1="60" y1="228.6" x2="770" y2="228.6" stroke="#e8e0d0" stroke-width="1" stroke-dasharray="2 4"/><text x="50" y="232.6" text-anchor="end" font-size="11" fill="#9aa1ad" font-family="Georgia, serif">6°</text><line x1="60" y1="192.9" x2="770" y2="192.9" stroke="#e8e0d0" stroke-width="1" stroke-dasharray="2 4"/><text x="50" y="196.9" text-anchor="end" font-size="11" fill="#9aa1ad" font-family="Georgia, serif">8°</text><line x1="60" y1="157.1" x2="770" y2="157.1" stroke="#e8e0d0" stroke-width="1" stroke-dasharray="2 4"/><text x="50" y="161.1" text-anchor="end" font-size="11" fill="#9aa1ad" font-family="Georgia, serif">10°</text><line x1="60" y1="121.4" x2="770" y2="121.4" stroke="#e8e0d0" stroke-width="1" stroke-dasharray="2 4"/><text x="50" y="125.4" text-anchor="end" font-size="11" fill="#9aa1ad" font-family="Georgia, serif">12°</text><line x1="60" y1="85.7" x2="770" y2="85.7" stroke="#e8e0d0" stroke-width="1" stroke-dasharray="2 4"/><text x="50" y="89.7" text-anchor="end" font-size="11" fill="#9aa1ad" font-family="Georgia, serif">14°</text><line x1="60" y1="50.0" x2="770" y2="50.0" stroke="#e8e0d0" stroke-width="1" stroke-dasharray="2 4"/><text x="50" y="54.0" text-anchor="end" font-size="11" fill="#9aa1ad" font-family="Georgia, serif">16°</text><line x1="60.0" y1="187.8" x2="770.0" y2="174.4" stroke="#c9962b" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.55"/><polyline points="60.0,275.0 138.9,275.0 217.8,253.6 296.7,260.7 375.6,251.8 454.4,278.6 533.3,257.1 612.2,269.6 691.1,267.9 770.0,275.0" fill="none" stroke="#2c5d80" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/><circle cx="60.0" cy="275.0" r="2.5" fill="#2c5d80"/><circle cx="138.9" cy="275.0" r="2.5" fill="#2c5d80"/><circle cx="217.8" cy="253.6" r="2.5" fill="#2c5d80"/><circle cx="296.7" cy="260.7" r="2.5" fill="#2c5d80"/><circle cx="375.6" cy="251.8" r="2.5" fill="#2c5d80"/><circle cx="454.4" cy="278.6" r="2.5" fill="#2c5d80"/><circle cx="533.3" cy="257.1" r="2.5" fill="#2c5d80"/><circle cx="612.2" cy="269.6" r="2.5" fill="#2c5d80"/><circle cx="691.1" cy="267.9" r="2.5" fill="#2c5d80"/><circle cx="770.0" cy="275.0" r="2.5" fill="#2c5d80"/><polyline points="60.0,198.2 138.9,191.1 217.8,173.2 296.7,178.6 375.6,171.4 454.4,196.4 533.3,164.3 612.2,180.4 691.1,178.6 770.0,178.6" fill="none" stroke="#9aa1ad" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/><circle cx="60.0" cy="198.2" r="2.5" fill="#9aa1ad"/><circle cx="138.9" cy="191.1" r="2.5" fill="#9aa1ad"/><circle cx="217.8" cy="173.2" r="2.5" fill="#9aa1ad"/><circle cx="296.7" cy="178.6" r="2.5" fill="#9aa1ad"/><circle cx="375.6" cy="171.4" r="2.5" fill="#9aa1ad"/><circle cx="454.4" cy="196.4" r="2.5" fill="#9aa1ad"/><circle cx="533.3" cy="164.3" r="2.5" fill="#9aa1ad"/><circle cx="612.2" cy="180.4" r="2.5" fill="#9aa1ad"/><circle cx="691.1" cy="178.6" r="2.5" fill="#9aa1ad"/><circle cx="770.0" cy="178.6" r="2.5" fill="#9aa1ad"/><polyline points="60.0,123.2 138.9,107.1 217.8,92.9 296.7,94.6 375.6,89.3 454.4,116.1 533.3,73.2 612.2,91.1 691.1,87.5 770.0,82.1" fill="none" stroke="#8b3a3a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="60.0" cy="123.2" r="2.5" fill="#8b3a3a"/><circle cx="138.9" cy="107.1" r="2.5" fill="#8b3a3a"/><circle cx="217.8" cy="92.9" r="2.5" fill="#8b3a3a"/><circle cx="296.7" cy="94.6" r="2.5" fill="#8b3a3a"/><circle cx="375.6" cy="89.3" r="2.5" fill="#8b3a3a"/><circle cx="454.4" cy="116.1" r="2.5" fill="#8b3a3a"/><circle cx="533.3" cy="73.2" r="2.5" fill="#8b3a3a"/><circle cx="612.2" cy="91.1" r="2.5" fill="#8b3a3a"/><circle cx="691.1" cy="87.5" r="2.5" fill="#8b3a3a"/><circle cx="770.0" cy="82.1" r="2.5" fill="#8b3a3a"/><text x="60.0" y="322" text-anchor="middle" font-size="11" fill="#9aa1ad" font-family="Georgia, serif">2016</text><text x="138.9" y="322" text-anchor="middle" font-size="11" fill="#9aa1ad" font-family="Georgia, serif">2017</text><text x="217.8" y="322" text-anchor="middle" font-size="11" fill="#9aa1ad" font-family="Georgia, serif">2018</text><text x="296.7" y="322" text-anchor="middle" font-size="11" fill="#9aa1ad" font-family="Georgia, serif">2019</text><text x="375.6" y="322" text-anchor="middle" font-size="11" fill="#9aa1ad" font-family="Georgia, serif">2020</text><text x="454.4" y="322" text-anchor="middle" font-size="11" fill="#9aa1ad" font-family="Georgia, serif">2021</text><text x="533.3" y="322" text-anchor="middle" font-size="11" fill="#9aa1ad" font-family="Georgia, serif">2022</text><text x="612.2" y="322" text-anchor="middle" font-size="11" fill="#9aa1ad" font-family="Georgia, serif">2023</text><text x="691.1" y="322" text-anchor="middle" font-size="11" fill="#9aa1ad" font-family="Georgia, serif">2024</text><text x="770.0" y="322" text-anchor="middle" font-size="11" fill="#9aa1ad" font-family="Georgia, serif">2025</text><circle cx="533.3" cy="73.2" r="4.5" fill="none" stroke="#8b3a3a" stroke-width="1.5"/><text x="525.3" y="61.2" text-anchor="end" font-size="13" fill="#8b3a3a" font-style="italic" font-family="Georgia, serif">14.7° — pic décennie (2022)</text><text x="765.0" y="166.4" text-anchor="end" font-size="13" fill="#c9962b" font-style="italic" font-family="Georgia, serif">+0.84°C / décennie</text></svg></div></div></div></section>
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Contexte</div>
+        <h2>Deux saisons montagne bien distinctes</h2>
+        <p class="lead">Ski l&#x27;hiver, randonnée l&#x27;été. Les mi-saisons ferment tout.</p>
+      </div>
+      <div class="grid-3">
+        <div class="box">
+          <div class="box-head">
+            <div><strong>⛷️ Saison ski</strong></div>
+            <span class="badge">Jan · Fév · Mar · Avr · Déc</span>
+          </div>
+          <p>Enneigement + stations ouvertes, remontées en service, neige fraîche en altitude. Fenêtre dense : vacances scolaires fréquentées, janvier-mars = pic d'affluence.</p>
+        </div>
+        <div class="box">
+          <div class="box-head">
+            <div><strong>🥾 Saison randonnée</strong></div>
+            <span class="badge">Juin → Sep</span>
+          </div>
+          <p>Sentiers secs, refuges ouverts, journées longues. Alpinisme possible quand temps stable. Juillet-août : forte affluence, refuges réservés des semaines à l'avance.</p>
+        </div>
+        <div class="box">
+          <div class="box-head">
+            <div><strong>🌸 Entre-saisons</strong></div>
+            <span class="badge">Mai · Oct · Nov</span>
+          </div>
+          <p>Remontées fermées, refuges clos, transition neige/sentiers. Peu d'activités possibles mais calme absolu et tarifs bas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="par-projet">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Adapter</div>
+        <h2>Meilleure période selon votre type de voyage</h2>
+        <p class="lead">Le meilleur mois dépend de ce que vous venez chercher.</p>
+      </div>
+      <div class="grid-4">
+        <div class="box">
+          <div class="box-head"><div><strong>⛷️ Ski &amp; snowboard</strong></div><span class="badge">Jan · Fév · Mar · Avr · Déc</span></div>
+          <p>Enneigement maximal en altitude, stations ouvertes, remontées en service. Pic d&#x27;affluence sur vacances scolaires.</p>
+        </div>
+        <div class="box">
+          <div class="box-head"><div><strong>🥾 Randonnée &amp; alpinisme</strong></div><span class="badge">Juin → Sep</span></div>
+          <p>Sentiers secs, refuges ouverts, journées longues. Juillet-août : bondé, réserver refuges à l&#x27;avance.</p>
+        </div>
+        <div class="box">
+          <div class="box-head"><div><strong>🧗 Grimpe &amp; via ferrata</strong></div><span class="badge">Juin → Sep</span></div>
+          <p>Conditions stables, rocher sec, voies accessibles. Viser juin-septembre pour la fenêtre optimale.</p>
+        </div>
+        <div class="box">
+          <div class="box-head"><div><strong>🏔️ Panorama &amp; spa</strong></div><span class="badge">Toute l&#x27;année</span></div>
+          <p>Paysages alpins visibles toute l&#x27;année. Hiver : bien-être et skis-raquettes. Été : altitude pour fraîcheur.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="planifier" style="scroll-margin-top:120px">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Réserver</div>
+        <h2>Planifier votre séjour</h2>
+        <p class="lead">Hôtels au plus bas hors saison haute, tarifs au plus haut sur les mois confortables. Mi-saisons offrent un bon compromis prix/climat.</p>
+      </div>
+      <div class="grid-3 plan-row">
+        <a href="https://www.expedia.com/Hotel-Search?destination=Chamonix&camref=1110lB57J" target="_blank" rel="sponsored noopener" class="plan-card">
+          <div class="plan-icon">🏨</div>
+          <div class="plan-body">
+            <div class="plan-title">Hébergement</div>
+            <div class="plan-sub">Hôtels &amp; locations · Chamonix</div>
+          </div>
+          <div class="plan-cta">Expedia →</div>
+        </a>
+        <a href="#activites" class="plan-card">
+          <div class="plan-icon">🎟️</div>
+          <div class="plan-body">
+            <div class="plan-title">Activités</div>
+            <div class="plan-sub">Excursions, billets, expériences</div>
+          </div>
+          <div class="plan-cta">Voir ↓</div>
+        </a>
+        <a href="https://www.kiwi.com/deep?affilid=708106&to=Chamonix&lang=fr" target="_blank" rel="sponsored noopener" class="plan-card">
+          <div class="plan-icon">✈️</div>
+          <div class="plan-body">
+            <div class="plan-title">Vols</div>
+            <div class="plan-sub">Comparateur multi-compagnies</div>
+          </div>
+          <div class="plan-cta">Kiwi →</div>
+        </a>
+      </div>
+
+      <div id="activites" class="card pad" style="margin-top:20px;scroll-margin-top:120px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap">
+          <div>
+            <h3 style="margin:0 0 4px">🎟️ Activités & excursions · Chamonix</h3>
+            <p style="margin:0;color:var(--muted);font-size:.9rem">Sélection GetYourGuide · réservation annulable gratuitement</p>
+          </div>
+          <a class="btn primary" style="padding:10px 18px" href="https://www.getyourguide.com/s/?q=Chamonix%2C+France&partner_id=2MQKL00&locale=fr-FR" target="_blank" rel="sponsored noopener">Voir tout →</a>
+        </div>
+        <div data-gyg-href="https://widget.getyourguide.com/default/activities.frame"
+             data-gyg-locale-code="fr-FR"
+             data-gyg-widget="activities"
+             data-gyg-number-of-items="3"
+             data-gyg-partner-id="2MQKL00"
+             data-gyg-q="Chamonix, France">
+        </div>
+        <span class="affil-note" style="text-align:right;display:block;margin-top:10px;font-size:11px;color:var(--muted)">Lien affilié · GetYourGuide</span>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Infos pratiques</div>
+        <h2>Ce qu&#x27;il faut savoir avant de partir</h2>
+        <p class="lead">Trois angles : le pays (langue, monnaie, sécurité, budget), le climat sur l'année et les spécificités du séjour montagne.</p>
+      </div>
+      <div class="grid-3">
+        <div class="box">
+          <h3><img src="flags/fr.png" width="20" height="14" alt="" style="vertical-align:middle;border-radius:2px;margin-right:6px">Pays · France</h3>
+          <div class="list">
+            <div class="list-item"><span><span class="list-ico">🗣️</span>Langue</span><strong>Français</strong></div>
+            <div class="list-item"><span><span class="list-ico">💶</span>Monnaie</span><strong>Euro (€)</strong></div>
+            <div class="list-item"><span><span class="list-ico">🚗</span>Conduite</span><strong>À droite</strong></div>
+            <div class="list-item"><span><span class="list-ico">🛡️</span>Sécurité <span class="signal-hint" title="Indice GPI (Global Peace Index) 2024 : 1.61/5 — niveau 1/5 (très sûr)">ⓘ</span></span><strong>Très sûr · 1/5</strong></div>
+            <div class="list-item"><span><span class="list-ico">💰</span>Coût de la vie <span class="signal-hint" title="Indice Numbeo Cost of Living 2026 : 67.7 — niveau 4/5 (cher)">ⓘ</span></span><strong>Cher · 4/5</strong></div>
+          </div>
+        </div>
+        <div class="box">
+          <h3>🌡️ Climat</h3>
+          <div class="list">
+            <div class="list-item"><span><span class="list-ico">🌍</span>Type de climat</span><strong>Montagne (alpin)</strong></div>
+            <div class="list-item"><span><span class="list-ico">📈</span>Tendance climatique <span class="signal-hint" title="Régression linéaire des températures moyennes annuelles ERA5 2016-2025 — Chamonix : +0.84°C par décennie">ⓘ</span></span><strong>+0.84°C/décennie</strong></div>
+            <div class="list-item"><span><span class="list-ico">🔥</span>Mois le plus chaud</span><strong>Août · 24°C</strong></div>
+            <div class="list-item"><span><span class="list-ico">❄️</span>Mois le plus froid</span><strong>Janvier · 4°C</strong></div>
+            <div class="list-item"><span><span class="list-ico">🌧️</span>Mois le plus pluvieux <span class="signal-hint" title="Probabilité de jour pluvieux la plus haute sur l'année — données ERA5 10 ans">ⓘ</span></span><strong>Mai · 61%</strong></div>
+          </div>
+        </div>
+        <div class="box">
+          <h3>🏔️ Séjour montagne</h3>
+          <div class="list">
+            <div class="list-item"><span><span class="list-ico">⛰️</span>Altitude village</span><strong>1 035 m</strong></div>
+            <div class="list-item"><span><span class="list-ico">🎿</span>Domaine skiable</span><strong>1 035 → 3 842 m</strong></div>
+            <div class="list-item"><span><span class="list-ico">⛷️</span>Saison ski</span><strong>Déc → Mai</strong></div>
+            <div class="list-item"><span><span class="list-ico">🥾</span>Saison rando</span><strong>Juin → Sept</strong></div>
+            <div class="list-item"><span><span class="list-ico">🧗</span>Haute montagne <span class="signal-hint" title="Au-delà de 3 000 m (Aiguille du Midi, Mont-Blanc, etc.) un guide est fortement recommandé pour la sécurité (crevasses, chutes de séracs, météo)">ⓘ</span></span><strong>Guide recommandé</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Explorer</div>
+        <h2>Destinations &amp; guides complémentaires</h2>
+        <p class="lead">Si Chamonix ne colle pas à vos dates, voici des alternatives et des guides.</p>
+      </div>
+      <div class="grid-3">
+        <div class="box">
+          <h3>Destinations au climat similaire</h3>
+          <div class="list">
+            <a href="meilleure-periode-la-clusaz.html" class="list-item"><span><img src="flags/fr.png" width="18" height="13" alt="" loading="lazy" class="list-flag">La Clusaz <span class="list-country">· France</span></span><strong>→</strong></a>
+            <a href="meilleure-periode-morzine.html" class="list-item"><span><img src="flags/fr.png" width="18" height="13" alt="" loading="lazy" class="list-flag">Morzine-Avoriaz <span class="list-country">· France</span></span><strong>→</strong></a>
+            <a href="meilleure-periode-megeve.html" class="list-item"><span><img src="flags/fr.png" width="18" height="13" alt="" loading="lazy" class="list-flag">Megève <span class="list-country">· France</span></span><strong>→</strong></a>
+            <a href="meilleure-periode-courmayeur.html" class="list-item"><span><img src="flags/it.png" width="18" height="13" alt="" loading="lazy" class="list-flag">Courmayeur <span class="list-country">· Italie</span></span><strong>→</strong></a>
+          </div>
+        </div>
+        <div class="box">
+          <h3>Destinations proches</h3>
+          <div class="list">
+            <a href="meilleure-periode-courmayeur.html" class="list-item"><span><img src="flags/it.png" width="18" height="13" alt="" loading="lazy" class="list-flag">Courmayeur <span class="list-country">· Italie</span></span><strong>16 km →</strong></a>
+            <a href="meilleure-periode-flaine.html" class="list-item"><span><img src="flags/fr.png" width="18" height="13" alt="" loading="lazy" class="list-flag">Flaine <span class="list-country">· France</span></span><strong>18 km →</strong></a>
+            <a href="meilleure-periode-megeve.html" class="list-item"><span><img src="flags/fr.png" width="18" height="13" alt="" loading="lazy" class="list-flag">Megève <span class="list-country">· France</span></span><strong>22 km →</strong></a>
+            <a href="meilleure-periode-les-gets.html" class="list-item"><span><img src="flags/fr.png" width="18" height="13" alt="" loading="lazy" class="list-flag">Les Gets <span class="list-country">· France</span></span><strong>31 km →</strong></a>
+          </div>
+        </div>
+        <div class="box">
+          <h3>Guides &amp; classements</h3>
+          <div class="list">
+            <div class="list-item"><span>Classement mondial 2026</span><strong><a href="classement-destinations-meteo-2026.html">Voir →</a></strong></div>
+            <div class="list-item"><span>Meilleures destinations été</span><strong><a href="classement-destinations-meteo-ete-2026.html">Voir →</a></strong></div>
+            <div class="list-item"><span>Soleil hiver</span><strong><a href="classement-destinations-meteo-hiver-2026.html">Voir →</a></strong></div>
+            <div class="list-item"><span>Où partir en juillet</span><strong><a href="ou-partir-en-juillet.html">Voir →</a></strong></div>
+          </div>
+          <div style="margin-top:16px">
+            <a class="btn primary" href="carte.html">🗺️ Carte climatique</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="dest-map-section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Localisation</div>
+        <h2>Où se trouve Chamonix ?</h2>
+        <p class="lead">Position mondiale + contexte géographique régional.</p>
+      </div>
+      <div class="dest-map-row" data-dest-map="1" data-lat="45.92" data-lon="6.87" data-macro-zoom="5" data-world-id="dmap-world-chamonix" data-macro-id="dmap-macro-chamonix">
+        <div class="dest-map-card">
+          <div class="dest-map-lbl">🌍 Monde</div>
+          <div id="dmap-world-chamonix" class="dest-map-el dest-map-el--world"></div>
+        </div>
+        <div class="dest-map-card">
+          <div class="dest-map-lbl">🔍 Contexte géographique</div>
+          <div id="dmap-macro-chamonix" class="dest-map-el dest-map-el--macro"></div>
+        </div>
+      </div>
+      <div class="dest-map-intro">
+        <div class="dest-map-intro-body">
+          <div class="dest-map-country"><img src="flags/fr.png" width="16" height="12" alt="" style="vertical-align:middle;border-radius:2px;margin-right:5px">France</div>
+          <div class="dest-map-hsub">Climat montagne avec un écart 9.1 → 6.1 entre meilleur et pire mois. 10 ans de données ERA5 pour choisir selon votre projet.</div>
+          <div class="dest-map-coords">45.92°N · 6.87°E</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Questions</div>
+        <h2>Questions fréquentes</h2>
+        <p class="lead">Les réponses les plus cherchées à propos de Chamonix.</p>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <strong>Quelle est la meilleure période pour partir à Chamonix ?</strong>
+          Mars est le meilleur mois avec un score de 9.1/10 : 8°C en journée, -1°C la nuit, 10.4h de soleil et 45% de jours pluvieux.
+        </div>
+        <div class="faq-item">
+          <strong>Quel est le mois le plus rude à Chamonix ?</strong>
+          Novembre (6.1/10), avec environ 8°C en journée et 7.9h de soleil. À envisager seulement pour des activités ciblées.
+        </div>
+        <div class="faq-item">
+          <strong>Quel est le mois le plus pluvieux à Chamonix ?</strong>
+          Mai avec environ 61% de jours de pluie. À comparer aux 45% du meilleur mois (Mars).
+        </div>
+        <div class="faq-item">
+          <strong>Combien de mois confortables compte Chamonix ?</strong>
+          Sur les 12 mois, 11 dépassent un score de 7/10. Top 2 : Février et Mars si l&#x27;on cherche le meilleur compromis météo.
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="bdw-footer">
+  <div class="container">
+    <p class="bdw-footer-brand">bestdateweather.com</p>
+    <p><a href="https://open-meteo.com/" rel="noopener">Données météo par Open-Meteo.com</a> · <span class="bdw-footer-sub">Sources ECMWF, DWD, NOAA, Météo-France · CC BY 4.0</span></p>
+    <p class="bdw-footer-links"><a href="methodologie.html">Méthodologie</a> · <a href="a-propos.html">À propos</a> · <a href="faq.html">FAQ</a> · <a href="index.html">Application météo</a> · <a href="widgets.html">Widgets voyage</a></p>
+    <p class="bdw-footer-langs"><a href="en/best-time-to-visit-chamonix.html"><img src="flags/gb.png" width="20" height="15" alt="" loading="lazy"> English</a><span class="sep">·</span><a href="us/best-time-to-visit-chamonix.html"><img src="flags/us.png" width="20" height="15" alt="" loading="lazy"> English (US)</a><span class="sep">·</span><a href="es/mejor-epoca-chamonix.html"><img src="flags/es.png" width="20" height="15" alt="" loading="lazy"> Español</a><span class="sep">·</span><a href="de/beste-reisezeit-chamonix.html"><img src="flags/de.png" width="20" height="15" alt="" loading="lazy"> Deutsch</a></p>
+    <p class="bdw-footer-legal"><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="contact.html">Contact</a></p>
+  </div>
+</footer>
+<script src="vendor/leaflet/leaflet.min.js"></script>
+<script async defer src="https://widget.getyourguide.com/dist/pa.umd.production.min.js" data-gyg-partner-id="2MQKL00"></script>
+<script>
+// Init Leaflet inline avec debug visible
+(function() {
+  function showError(msg) {
+    document.querySelectorAll('.dest-map-el').forEach(function(el) {
+      el.style.background = '#fee';
+      el.style.color = '#900';
+      el.style.padding = '8px';
+      el.style.fontSize = '11px';
+      el.style.fontFamily = 'monospace';
+      el.style.whiteSpace = 'pre-wrap';
+      el.textContent = msg;
+    });
+  }
+  function initOne(row) {
+    var lat = parseFloat(row.dataset.lat);
+    var lon = parseFloat(row.dataset.lon);
+    var mz = parseInt(row.dataset.macroZoom) || 5;
+    var welEl = document.getElementById(row.dataset.worldId);
+    var meEl = document.getElementById(row.dataset.macroId);
+    if (!welEl || !meEl) { showError('No el: w=' + row.dataset.worldId + ' m=' + row.dataset.macroId); return; }
+    if (welEl._map) return;
+    try {
+      var pinHtml = '<div style="width:10px;height:10px;background:#e44;border-radius:50%;border:2px solid white"></div>';
+      var pin = L.divIcon({html: pinHtml, iconSize:[10,10], iconAnchor:[5,5], className:''});
+      var tileUrl = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
+      var mw = L.map(welEl.id, {zoomControl:false,scrollWheelZoom:false,doubleClickZoom:false,dragging:false,attributionControl:false}).setView([lat, lon], 1);
+      L.tileLayer(tileUrl, {maxZoom:18}).addTo(mw);
+      L.marker([lat,lon], {icon:pin, interactive:false}).addTo(mw);
+      welEl._map = mw;
+      var mm = L.map(meEl.id, {zoomControl:false,scrollWheelZoom:false,doubleClickZoom:false,dragging:false,attributionControl:true}).setView([lat, lon], mz);
+      L.tileLayer(tileUrl, {attribution:'OSM', maxZoom:18}).addTo(mm);
+      L.marker([lat,lon], {icon:pin, interactive:false}).addTo(mm);
+      meEl._map = mm;
+      mm.attributionControl.setPrefix(false);
+      // Force invalidateSize après un tick pour que les tiles soient rendues correctement
+      setTimeout(function(){ mw.invalidateSize(); mm.invalidateSize(); }, 100);
+    } catch(e) {
+      showError('ERR: ' + e.message + '\n' + e.stack);
+    }
+  }
+  function initAll(retries) {
+    retries = retries || 0;
+    if (!window.L) {
+      if (retries > 50) { showError('Leaflet jamais chargé après 5s'); return; }
+      setTimeout(function(){ initAll(retries + 1); }, 100);
+      return;
+    }
+    var rows = document.querySelectorAll('[data-dest-map]');
+    if (rows.length === 0) { showError('Aucun element [data-dest-map] trouve'); return; }
+    rows.forEach(initOne);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function(){ initAll(0); });
+  } else {
+    initAll(0);
+  }
+})();
+</script>
+<script src="js/favs.min.js?v=1"></script>
+<script src="js/share.js"></script>
+</body>
+
+
+</html>
