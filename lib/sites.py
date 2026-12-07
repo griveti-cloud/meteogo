@@ -24,6 +24,10 @@ BRAND_LOGO = ("Best", "Date", "Weather")
 # Adresse de contact publique (pages légales, courriel mensuel, données ouvertes)
 CONTACT_EMAIL = "contact@bestdateweather.com"
 
+# Anciens domaines du site : ne doivent plus apparaître dans le code
+# (contrôle scripts/check_hardcoded_domains.py). À compléter à chaque bascule.
+FORMER_HOSTS = []
+
 # Une entrée par langue générée.
 #   html_lang : valeur de l'attribut lang et des liens entre versions linguistiques
 #   market    : marché par défaut (vacances scolaires, conseils aux voyageurs, devise)

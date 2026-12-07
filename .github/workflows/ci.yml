@@ -180,6 +180,11 @@ jobs:
         run: |
           python3 scripts/check_locale.py
 
+      # MeteoGo : domaines uniquement dans lib/sites.py
+      - name: Check no hardcoded domain
+        run: |
+          python3 scripts/check_hardcoded_domains.py
+
   scoring-tests:
     name: Scoring Consistency
     runs-on: ubuntu-latest
