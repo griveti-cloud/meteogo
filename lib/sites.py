@@ -14,6 +14,9 @@ from urllib.parse import urlparse
 
 BRAND_NAME = "BestDateWeather"
 
+# Logo texte : (début, partie mise en valeur, fin), rendu « Début<em>Partie</em>Fin »
+BRAND_LOGO = ("Best", "Date", "Weather")
+
 # Adresse de contact publique (pages légales, courriel mensuel, données ouvertes)
 CONTACT_EMAIL = "contact@bestdateweather.com"
 
@@ -59,6 +62,12 @@ def site_url() -> str:
 def asset_url(path: str) -> str:
     """Adresse complète d'une ressource commune (image de partage, icônes)."""
     return site_url() + "/" + path.lstrip("/")
+
+
+def brand_logo_html(em_attrs: str = "") -> str:
+    """Logo texte de la marque, partie centrale en <em> (em_attrs : attributs, ex. ' style="…"')."""
+    start, accent, end = BRAND_LOGO
+    return f"{start}<em{em_attrs}>{accent}</em>{end}"
 
 
 def home_url(lang: str = PRIMARY_LANG) -> str:

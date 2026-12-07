@@ -1073,7 +1073,7 @@ def inject(filepath, destinations, loc):
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib.page_config import load_locale, SUPPORTED_LANGS
-from lib.sites import base_url, url, site_url, site_host, CONTACT_EMAIL
+from lib.sites import base_url, url, site_url, site_host, CONTACT_EMAIL, BRAND_NAME, brand_logo_html
 
 
 LANG_CONFIG = {
@@ -1209,7 +1209,7 @@ def generate_from_template(lang, loc):
         '{{I18N_SCRIPT}}':         i18n_script,
         '{{FLATPICKR_LOCALE}}':    flatpickr_locale,
         '{{META_DESC}}':           meta.get('meta_desc', ''),
-        '{{PAGE_TITLE}}':          meta.get('page_title', 'BestDateWeather'),
+        '{{PAGE_TITLE}}':          meta.get('page_title', BRAND_NAME),
         '{{APP_SUB}}':             meta.get('app_sub', ''),
         '{{APP_SUB_SEO}}':         meta.get('app_sub_seo', ''),
         '{{HOME_URL}}':            meta.get('home_url', 'index.html'),

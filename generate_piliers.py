@@ -16,6 +16,7 @@ from scoring import compute_ski_score, compute_hiking_score, profile_score
 
 sys.path.insert(0, str(Path(__file__).parent))
 from lib.page_config import load_locale
+from lib.sites import BRAND_NAME as _S_BRAND, brand_logo_html as _s_logo
 from lib.sites import site_url as _s_site, url as _s_url, asset_url as _s_asset, base_url as _s_base, origin as _s_origin, home_url as _s_home, site_host as _s_host, origin_regex as _s_origin_re
 from generate_classements import COUNTRY_SLUGS, NON_EUROPE_SLUGS, dedup_country, compute_nomad
 
@@ -1686,7 +1687,7 @@ def generate_annual_page(lang, dests, climate, country_info=None):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{h1} — BestDateWeather</title>
+<title>{h1} — {_S_BRAND}</title>
 <meta name="description" content="{sub}">
 <link rel="canonical" href="{canonical}">
 {hreflang_tags}<style>{CSS}.pillar-hero{{padding-bottom:64px}}</style>

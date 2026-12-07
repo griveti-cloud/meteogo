@@ -13,14 +13,14 @@ from datetime import date
 from urllib.request import urlopen, Request
 from urllib.parse import urlencode
 
-from lib.sites import site_url, site_host, CONTACT_EMAIL
+from lib.sites import site_url, site_host, CONTACT_EMAIL, BRAND_NAME, brand_logo_html
 
 # ── Config ───────────────────────────────────────────────────────────────────
 BREVO_API_KEY = os.environ.get('BREVO_API_KEY', '')
 SITE_URL      = site_url()
 SITE_HOST     = site_host()
 FROM_EMAIL    = CONTACT_EMAIL
-FROM_NAME     = 'BestDateWeather'
+FROM_NAME     = BRAND_NAME
 LIST_ID       = 2  # liste Brevo par défaut
 
 MOIS_FR = ['','janvier','février','mars','avril','mai','juin',
@@ -137,7 +137,7 @@ def build_html(month, destinations):
       <!-- Header -->
       <tr><td style="padding-bottom:24px;text-align:center">
         <a href="{SITE_URL}" style="font-family:Georgia,serif;font-size:22px;font-weight:700;color:#1a1f2e;text-decoration:none">
-          Best<em style="color:#d97706">Date</em>Weather
+          {brand_logo_html(' style="color:#d97706"')}
         </a>
       </td></tr>
 
@@ -180,7 +180,7 @@ def build_html(month, destinations):
       <!-- Footer -->
       <tr><td style="padding:24px 0;text-align:center;border-top:1px solid #e2e8f0">
         <p style="margin:0 0 8px;font-size:12px;color:#94a3b8">
-          Vous recevez cet email car vous êtes inscrit à BestDateWeather.
+          Vous recevez cet email car vous êtes inscrit à {BRAND_NAME}.
         </p>
         <p style="margin:0;font-size:12px;color:#94a3b8">
           <a href="{SITE_URL}" style="color:#d97706">{SITE_HOST}</a> ·

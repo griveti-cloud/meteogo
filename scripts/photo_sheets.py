@@ -21,13 +21,13 @@ from pathlib import Path
 import sys as _sys
 from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
-from lib.sites import site_url as _s_site
+from lib.sites import site_url as _s_site, BRAND_NAME
 
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 TW, TH, COLS = 420, 260, 5
-UA = f'BestDateWeather-photo-audit/1.0 ({_s_site()})'
+UA = f'{BRAND_NAME}-photo-audit/1.0 ({_s_site()})'
 
 
 def font(size, bold=True):

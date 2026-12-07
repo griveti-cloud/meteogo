@@ -5,6 +5,7 @@ import json
 import csv
 from pathlib import Path
 from lib.sites import apply_to_locale, url
+from lib.sites import BRAND_NAME as _S_BRAND, brand_logo_html as _s_logo
 from scoring import compute_ski_score, compute_hiking_score, profile_score
 from generate_piliers import load_destinations, load_climate, load_country_info
 from generate_classements import compute_nomad
@@ -353,7 +354,7 @@ html,body{{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',s
 <body>
 <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap">{m['map_title']}</h1>
 <div class="topbar">
-  <a href="/" class="brand">Best<em>Date</em>Weather</a>
+  <a href="/" class="brand">{_s_logo()}</a>
   <div class="topbar-stats">{m['map_showing']} <b id="sc">—</b> {m['map_destinations']} · {m['map_best']} <b id="sb">—</b>/10</div>
   <div class="topbar-right">
     <div style="position:relative">
@@ -477,7 +478,7 @@ function getScore(d,mi){{
 
 function bdwShareMap(){{
   var url=window.location.href;
-  var title=document.title||'BestDateWeather';
+  var title=document.title||'{_S_BRAND}';
   if(navigator.share){{navigator.share({{title:title,url:url}}).catch(function(){{}});}}
   else if(navigator.clipboard){{navigator.clipboard.writeText(url).then(function(){{
     var btn=document.querySelector('.share-btn');

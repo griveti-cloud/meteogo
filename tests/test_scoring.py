@@ -372,11 +372,12 @@ def test_v6_helpers():
             check(f"locales/{lang}.json has 'v6' section", False, str(e))
 
     # 2. Topbar non-empty for all langs + key vocab present
-    expected_brand_marker = 'BestDateWeather'  # part of brand string in DOM
+    from lib.sites import BRAND_LOGO
+    expected_brand_marker = BRAND_LOGO[0]  # début du logo de la marque, présent dans la barre du haut
     for lang in LANGS:
         out = render_v6_topbar('chamonix', lang)
         check(f"topbar/{lang}: non-empty + brand present",
-              len(out) > 500 and 'Best' in out and 'data-slug="chamonix"' in out,
+              len(out) > 500 and expected_brand_marker in out and 'data-slug="chamonix"' in out,
               f"got len={len(out)}")
 
     # 3. Footer must include sister-language links

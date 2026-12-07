@@ -15,6 +15,7 @@ Replaces generate_all.py and generate_all_en.py.
 """
 
 import csv, re, os, sys, json, glob, hashlib
+from lib.sites import BRAND_NAME as _S_BRAND, brand_logo_html as _s_logo
 from lib.sites import site_url as _s_site, url as _s_url, asset_url as _s_asset, base_url as _s_base, origin as _s_origin, home_url as _s_home, site_host as _s_host, origin_regex as _s_origin_re
 import html as _htmlmod
 from scoring import effective_classe as _effective_classe
@@ -368,7 +369,7 @@ def nav_html(cfg, slug_fr=None):
     ) if slug_fr else ''
     map_link = ''
     return f'''<nav>
- <a class="nav-brand" href="{home_href}">Best<em>Date</em>Weather</a>
+ <a class="nav-brand" href="{home_href}">{_s_logo()}</a>
  <div class="nav-actions">
   {fav_btn}{map_link}<button class="nav-share" onclick="shareThis()" aria-label="{share_label}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg></button>
   <a class="nav-cta" href="{home_href}">{cta_label}</a>
@@ -1285,7 +1286,7 @@ def gen_annual(cfg, fn, dest, months, dest_cards, all_dests, similarities, compa
         "headline": headline, "description": desc,
         "image": {"@type": "ImageObject", "url": _s_asset('og-image.png'), "width": 1200, "height": 630},
         "author": {"@type": "Person", "@id": _s_site() + '/#gilles', "name": "Gilles", "url": _s_url('fr', 'a-propos.html')},
-        "publisher": {"@type": "Organization", "@id": _s_site() + '/#organization', "name": "BestDateWeather", "url": _s_site(), "logo": {"@type": "ImageObject", "url": _s_asset('icon-192.png'), "width": 192, "height": 192}},
+        "publisher": {"@type": "Organization", "@id": _s_site() + '/#organization', "name": _S_BRAND, "url": _s_site(), "logo": {"@type": "ImageObject", "url": _s_asset('icon-192.png'), "width": 192, "height": 192}},
         "datePublished": date_modified_for(slug_fr),
         "dateModified": date_modified_for(slug_fr),
         "inLanguage": C["html_lang"],
@@ -1310,7 +1311,7 @@ def gen_annual(cfg, fn, dest, months, dest_cards, all_dests, similarities, compa
         "name": ds_name, "description": ds_desc,
         "temporalCoverage": "2015/2024",
         "spatialCoverage": {"@type": "Place", "name": nom},
-        "creator": {"@type": "Organization", "name": "BestDateWeather", "url": _s_site()},
+        "creator": {"@type": "Organization", "name": _S_BRAND, "url": _s_site()},
         "license": "https://creativecommons.org/licenses/by-nc/4.0/",
         **_inlang,
         "variableMeasured": ["Temperature", "Precipitation", "Sunshine hours", "Wind speed"]
@@ -2106,7 +2107,7 @@ def gen_monthly(cfg, fn, dest, months, mi, all_dests, similarities, all_climate,
         "description": article_desc,
         "image": {"@type": "ImageObject", "url": _s_asset('og-image.png'), "width": 1200, "height": 630},
         "author": {"@type": "Person", "@id": _s_site() + '/#gilles', "name": "Gilles", "url": _s_url('fr', 'a-propos.html')},
-        "publisher": {"@type": "Organization", "@id": _s_site() + '/#organization', "name": "BestDateWeather", "url": _s_site(), "logo": {"@type": "ImageObject", "url": _s_asset('icon-192.png'), "width": 192, "height": 192}},
+        "publisher": {"@type": "Organization", "@id": _s_site() + '/#organization', "name": _S_BRAND, "url": _s_site(), "logo": {"@type": "ImageObject", "url": _s_asset('icon-192.png'), "width": 192, "height": 192}},
         "datePublished": date_modified_for(slug_fr, str(mi)),
         "dateModified": date_modified_for(slug_fr, str(mi)),
         "inLanguage": C["html_lang"],

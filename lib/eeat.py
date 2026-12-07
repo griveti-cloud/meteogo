@@ -20,6 +20,8 @@ import json
 import os
 from typing import Optional
 
+from lib.sites import BRAND_NAME as _S_BRAND, brand_logo_html as _s_logo
+
 _AVIS_CACHE: Optional[dict] = None
 
 
@@ -35,19 +37,19 @@ def _load_avis() -> dict:
 
 # Labels i18n + path vers about par langue
 _LABELS = {
-    'fr':    {'label': "L'avis de Gilles",  'role': "Fondateur · BestDateWeather",
+    'fr':    {'label': "L'avis de Gilles",  'role': "Fondateur · " + _S_BRAND,
               'section_label': "Avis du fondateur",
               'about_link': "À propos de Gilles →",  'about_path': 'a-propos.html'},
-    'en':    {'label': "Gilles' view",      'role': "Founder · BestDateWeather",
+    'en':    {'label': "Gilles' view",      'role': "Founder · " + _S_BRAND,
               'section_label': "Founder's view",
               'about_link': "About the founder →", 'about_path': 'en/about.html'},
-    'en-us': {'label': "Gilles' view",      'role': "Founder · BestDateWeather",
+    'en-us': {'label': "Gilles' view",      'role': "Founder · " + _S_BRAND,
               'section_label': "Founder's view",
               'about_link': "About the founder →", 'about_path': 'us/about.html'},
-    'es':    {'label': "La opinión de Gilles", 'role': "Fundador · BestDateWeather",
+    'es':    {'label': "La opinión de Gilles", 'role': "Fundador · " + _S_BRAND,
               'section_label': "Opinión del fundador",
               'about_link': "Sobre el fundador →",  'about_path': 'es/sobre-nosotros.html'},
-    'de':    {'label': "Gilles' Meinung",   'role': "Gründer · BestDateWeather",
+    'de':    {'label': "Gilles' Meinung",   'role': "Gründer · " + _S_BRAND,
               'section_label': "Meinung des Gründers",
               'about_link': "Über den Gründer →",  'about_path': 'de/ueber-uns.html'},
 }

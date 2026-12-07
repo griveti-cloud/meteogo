@@ -10,6 +10,7 @@ Language dicts are built from locales/{lang}.json.
 import json, os
 
 from lib.sites import apply_to_locale, site_host as _s_host
+from lib.sites import BRAND_NAME as _S_BRAND, brand_logo_html as _s_logo
 
 _LOCALE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'locales')
 _locale_cache = {}
@@ -681,7 +682,7 @@ def shared_nav_html(home_href, cta_label, share_label="Share", slug_fr=None, map
 
     return (
         f'<nav>'
-        f'<a class="nav-brand" href="{home_href}">Best<em>Date</em>Weather</a>'
+        f'<a class="nav-brand" href="{home_href}">{_s_logo()}</a>'
         f'<div class="nav-actions">'
         f'{fav_btn}'
         f'{map_link}'

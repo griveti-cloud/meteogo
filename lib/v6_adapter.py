@@ -12,6 +12,7 @@ Ce module ne touche pas à V5 et n'est appelé que si le flag --v6 est passé.
 from __future__ import annotations
 import json
 import os
+from lib.sites import BRAND_NAME as _S_BRAND, brand_logo_html as _s_logo
 from lib.sites import site_url as _s_site, url as _s_url, asset_url as _s_asset, base_url as _s_base, origin as _s_origin, home_url as _s_home, site_host as _s_host, origin_regex as _s_origin_re
 
 from lib.v6 import render_v6_full_page
@@ -1271,13 +1272,13 @@ def _build_json_ld_blocks(cfg: dict, dest: dict, slug: str, nom: str,
         } if avis_reel_html(slug_fr, cfg['lang']) else {
             '@type': 'Organization',
             '@id': _s_site() + '/#organization',
-            'name': 'BestDateWeather',
+            'name': _S_BRAND,
             'url': _s_site(),
         }),
         'publisher': {
             '@type': 'Organization',
             '@id': _s_site() + '/#organization',
-            'name': 'BestDateWeather',
+            'name': _S_BRAND,
             'url': _s_site(),
             'logo': {
                 '@type': 'ImageObject',

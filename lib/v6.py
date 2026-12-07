@@ -22,6 +22,7 @@ import os
 import re
 from html import escape as h
 from lib.sites import site_host as _s_host
+from lib.sites import BRAND_NAME as _S_BRAND, brand_logo_html as _s_logo
 
 from lib.common import c_to_f
 from lib.indexation import is_indexable_url as _is_indexable_url
@@ -85,7 +86,7 @@ def render_v6_topbar(slug: str, lang: str = 'fr') -> str:
 
     return f'''<div class="topbar">
   <div class="container topbar-inner">
-    <a class="brand" href="/">Best<em>Date</em>Weather</a>
+    <a class="brand" href="/">{_s_logo()}</a>
     <div class="topbar-actions">
       <button id="btn-fav" class="topbar-icon-btn btn-fav" data-slug="{slug_attr}" onclick="bdwToggleFav(this)" aria-label="{fav_aria}" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
       <button class="topbar-icon-btn nav-share" onclick="shareThis()" aria-label="{share_aria}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg></button>
@@ -289,7 +290,7 @@ _DECIDER_I18N = {
         'verdict_label': 'Verdict :',
         'verdict_tpl': 'À {dest}, {top1} et {top2} sortent clairement du lot. {worst} concentre les conditions les moins favorables.',
         'avis_label': "L'avis de Gilles",
-        'avis_role': 'Fondateur · BestDateWeather',
+        'avis_role': 'Fondateur · ' + _S_BRAND,
         'top_avoid': 'Top & à éviter',
         'legend_best': 'Meilleure période · ≥ 7',
         'legend_mid': 'Période correcte · 4 – 7',
@@ -314,7 +315,7 @@ _DECIDER_I18N = {
         'verdict_label': 'Verdict:',
         'verdict_tpl': 'In {dest}, {top1} and {top2} clearly stand out. {worst} concentrates the least favourable conditions.',
         'avis_label': "Gilles's view",
-        'avis_role': 'Founder · BestDateWeather',
+        'avis_role': 'Founder · ' + _S_BRAND,
         'top_avoid': 'Top & avoid',
         'legend_best': 'Best period · ≥ 7',
         'legend_mid': 'Decent period · 4 – 7',
@@ -339,7 +340,7 @@ _DECIDER_I18N = {
         'verdict_label': 'Verdict:',
         'verdict_tpl': 'In {dest}, {top1} and {top2} clearly stand out. {worst} concentrates the least favorable conditions.',
         'avis_label': "Gilles's view",
-        'avis_role': 'Founder · BestDateWeather',
+        'avis_role': 'Founder · ' + _S_BRAND,
         'top_avoid': 'Top & avoid',
         'legend_best': 'Best period · ≥ 7',
         'legend_mid': 'Decent period · 4 – 7',
@@ -364,7 +365,7 @@ _DECIDER_I18N = {
         'verdict_label': 'Veredicto:',
         'verdict_tpl': 'En {dest}, {top1} y {top2} destacan claramente. {worst} concentra las condiciones menos favorables.',
         'avis_label': 'La opinión de Gilles',
-        'avis_role': 'Fundador · BestDateWeather',
+        'avis_role': 'Fundador · ' + _S_BRAND,
         'top_avoid': 'Mejores y peores',
         'legend_best': 'Mejor periodo · ≥ 7',
         'legend_mid': 'Periodo correcto · 4 – 7',
@@ -389,7 +390,7 @@ _DECIDER_I18N = {
         'verdict_label': 'Urteil:',
         'verdict_tpl': 'In {dest} stechen {top1} und {top2} klar hervor. {worst} konzentriert die ungünstigsten Bedingungen.',
         'avis_label': 'Gilles\' Meinung',
-        'avis_role': 'Gründer · BestDateWeather',
+        'avis_role': 'Gründer · ' + _S_BRAND,
         'top_avoid': 'Beste & schlechteste',
         'legend_best': 'Beste Zeit · ≥ 7',
         'legend_mid': 'Akzeptable Zeit · 4 – 7',

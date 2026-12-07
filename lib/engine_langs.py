@@ -10,6 +10,7 @@ Dates des raccourcis : jours fériés fixes ou calculés (Pâques 2027 = 28 mars
 jamais des vacances scolaires régionales (elles varient selon la région).
 """
 import copy
+from lib.sites import BRAND_NAME as _S_BRAND, brand_logo_html as _s_logo
 
 # ── Format des nombres et des dates (aussi pour fr et en, voir date_engine) ──
 #   ni : index du nom dans les données (0 fr, 1 en, 2 es, 3 de)
@@ -65,7 +66,7 @@ I18N_ES = {
     'budget_opts': [[5, 'Todos los presupuestos'], [2, 'Hasta 💛 Asequible'], [3, 'Hasta 🟡 Moderado'], [4, 'Hasta 🟠 Caro']],
     'secu_opts': [[4, 'Todos los destinos'], [2, 'Hasta 🟡 Reforzada'], [1, 'Solo 🟢 Normal']],
     'heat_opts': [[-99, 'Da igual'], [16, '16 °C o más'], [20, '20 °C o más'], [24, '24 °C o más']],
-    'sorts': {'score': 'Puntuación BestDateWeather', 'dry': 'Las más seguras (menos lluvia)', 'hot': 'Las más cálidas',
+    'sorts': {'score': 'Puntuación ' + _S_BRAND, 'dry': 'Las más seguras (menos lluvia)', 'hot': 'Las más cálidas',
               'near': 'Las más cercanas', 'cheap': 'Las más baratas en destino'},
     'deps': [['Madrid', 40.42, -3.70], ['Barcelona', 41.39, 2.17], ['Valencia', 39.47, -0.38], ['Sevilla', 37.39, -5.98],
              ['Málaga', 36.72, -4.42], ['Bilbao', 43.26, -2.93], ['Ciudad de México', 19.43, -99.13], ['Bogotá', 4.71, -74.07],
@@ -129,7 +130,7 @@ I18N_DE = {
     'budget_opts': [[5, 'Alle Budgets'], [2, 'Bis 💛 Erschwinglich'], [3, 'Bis 🟡 Moderat'], [4, 'Bis 🟠 Teuer']],
     'secu_opts': [[4, 'Alle Reiseziele'], [2, 'Bis 🟡 Erhöht'], [1, 'Nur 🟢 Normal']],
     'heat_opts': [[-99, 'Egal'], [16, '16 °C und mehr'], [20, '20 °C und mehr'], [24, '24 °C und mehr']],
-    'sorts': {'score': 'BestDateWeather-Score', 'dry': 'Am sichersten (wenig Regen)', 'hot': 'Am wärmsten',
+    'sorts': {'score': _S_BRAND + '-Score', 'dry': 'Am sichersten (wenig Regen)', 'hot': 'Am wärmsten',
               'near': 'Am nächsten', 'cheap': 'Am günstigsten vor Ort'},
     'deps': [['Berlin', 52.52, 13.40], ['Hamburg', 53.55, 9.99], ['München', 48.14, 11.58], ['Köln', 50.94, 6.96],
              ['Frankfurt', 50.11, 8.68], ['Stuttgart', 48.78, 9.18], ['Düsseldorf', 51.23, 6.77], ['Leipzig', 51.34, 12.37],
@@ -227,7 +228,7 @@ TEXTS_ES = {
     'others_title': 'Otros rankings',
     'method_title': 'Cómo se calcula este ranking',
     'method': [
-        'Puntuación BestDateWeather (general, playa, esquí o senderismo): la de los meses del viaje, ponderada por el número de días de tu estancia en cada mes.',
+        'Puntuación ' + _S_BRAND + ' (general, playa, esquí o senderismo): la de los meses del viaje, ponderada por el número de días de tu estancia en cada mes.',
         'Lluvia: cuando existe el historial diario, tus fechas exactas se repiten en cada año de 2016 a 2025 (reanálisis ERA5, umbral ajustado con 318 estaciones meteorológicas). Si no, el cálculo parte de la proporción de días de lluvia del mes.',
         '«Casi seco»: como máximo un día de lluvia por semana de viaje, de media.',
         'Atajos de fechas: festivos nacionales de España; el calendario escolar varía según la comunidad autónoma.',
@@ -268,7 +269,7 @@ TEXTS_DE = {
     'others_title': 'Weitere Rankings',
     'method_title': 'So wird dieses Ranking berechnet',
     'method': [
-        'BestDateWeather-Score (allgemein, Strand, Ski oder Wandern): der Score der betroffenen Monate, gewichtet nach der Zahl Ihrer Reisetage in jedem Monat.',
+        _S_BRAND + '-Score (allgemein, Strand, Ski oder Wandern): der Score der betroffenen Monate, gewichtet nach der Zahl Ihrer Reisetage in jedem Monat.',
         'Regen: Wo Tagesdaten vorliegen, werden Ihre genauen Reisedaten in jedem Jahr von 2016 bis 2025 nachgerechnet (ERA5-Reanalyse, Schwelle an 318 Wetterstationen angepasst). Sonst dient der Anteil der Regentage des Monats als Grundlage.',
         '„Fast trocken“: im Schnitt höchstens ein Regentag pro Reisewoche.',
         'Schnellauswahl: gesetzliche Feiertage in Deutschland; Schulferien unterscheiden sich je nach Bundesland bzw. Kanton.',
@@ -320,7 +321,7 @@ ANNUAL_TEXTS_ES = {
     'regions_title': 'Por región', 'regions_lead': 'Las mejores puntuaciones anuales de cada región (presupuesto y seguridad incluidos, sin límite de vuelo).',
     'projects_lead': 'Los mejores destinos del año por tipo de viaje. Esquí y senderismo: puntuación del mejor mes.',
     'method': [
-        'Puntuación anual: media de las puntuaciones BestDateWeather de los 12 meses (esquí y senderismo: puntuación del mejor mes).',
+        'Puntuación anual: media de las puntuaciones ' + _S_BRAND + ' de los 12 meses (esquí y senderismo: puntuación del mejor mes).',
         'Buen mes: puntuación de 7,6 sobre 10 o más, el nivel «Muy bien» del mapa.',
         'Temperaturas: la más baja y la más alta de las máximas mensuales; lluvia: proporción media de días de lluvia en el año.',
         'Datos: reanálisis ERA5 2016-2025, días de lluvia e insolación ajustados con estaciones meteorológicas.',
@@ -348,7 +349,7 @@ ANNUAL_TEXTS_DE = {
     'regions_title': 'Nach Region', 'regions_lead': 'Die besten Jahres-Scores jeder Region (Budget und Sicherheit berücksichtigt, ohne Flugzeitgrenze).',
     'projects_lead': 'Die besten Reiseziele übers Jahr nach Reiseart. Ski und Wandern: Score des besten Monats.',
     'method': [
-        'Jahres-Score: Mittel der BestDateWeather-Scores der 12 Monate (Ski und Wandern: Score des besten Monats).',
+        'Jahres-Score: Mittel der ' + _S_BRAND + '-Scores der 12 Monate (Ski und Wandern: Score des besten Monats).',
         'Guter Monat: Score ab 7,6 von 10, die Stufe „Sehr gut“ der Karte.',
         'Temperaturen: niedrigstes und höchstes monatliches Tagesmaximum; Regen: mittlerer Anteil der Regentage im Jahr.',
         'Daten: ERA5-Reanalyse 2016-2025, Regentage und Sonnenstunden an Wetterstationen angepasst.',

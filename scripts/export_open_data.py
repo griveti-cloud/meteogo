@@ -19,7 +19,7 @@ import sys
 import sys as _sys
 from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
-from lib.sites import site_url as _s_site, url as _s_url, site_host as _s_host, CONTACT_EMAIL
+from lib.sites import site_url as _s_site, url as _s_url, site_host as _s_host, CONTACT_EMAIL, BRAND_NAME
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 EXCLUS = {'reunion': 'La Réunion (point de référence à 1 615 m, au centre de l\'île)',
@@ -49,7 +49,7 @@ def main(out_dir):
                         r['tmax'], r['tmin'], r['rain_pct'], r.get('rain_source', ''), r['precip_mm'], r['sun_h'],
                         r.get('sun_source', ''), r.get('sea_temp', ''), r['score'],
                         _s_url('fr', f'meilleure-periode-{s}')])
-    readme = f"""# Climat de voyage : 12 mois pour {len(n_dest)} destinations (BestDateWeather)
+    readme = f"""# Climat de voyage : 12 mois pour {len(n_dest)} destinations ({BRAND_NAME})
 
 Normales climatiques mensuelles et score de voyage sur 10, par destination.
 
@@ -75,7 +75,7 @@ Séparateur : virgule. Décimales : point. Valeur absente : champ vide.
 | soleil_h_jour | Ensoleillement moyen (heures par jour) |
 | source_soleil | `observed` ou `calibrated`, comme pour la pluie |
 | temp_mer_c | Température moyenne de la mer (°C) ; vide pour les destinations non côtières |
-| score_sur_10 | Score de voyage BestDateWeather (0 à 10) |
+| score_sur_10 | Score de voyage {BRAND_NAME} (0 à 10) |
 | url | Fiche détaillée de la destination |
 
 ## Sources et méthode
@@ -98,7 +98,7 @@ Séparateur : virgule. Décimales : point. Valeur absente : champ vide.
 
 ## Licence
 CC BY 4.0. Réutilisation libre, y compris commerciale, à condition de citer :
-« Source : BestDateWeather ({_s_host()}), d'après ERA5 / Copernicus et Open-Meteo »
+« Source : {BRAND_NAME} ({_s_host()}), d'après ERA5 / Copernicus et Open-Meteo »
 avec un lien vers {_s_site()}
 
 Page du jeu de données : https://www.data.gouv.fr/datasets/climat-de-voyage-normales-mensuelles-et-score-pour-730-destinations-dans-le-monde

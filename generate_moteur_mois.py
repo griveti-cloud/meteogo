@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT))
 
 from generate_piliers import load_destinations, load_climate, load_country_info, PILIER_LANGS, FONTS  # noqa: E402
 from lib.page_config import load_locale, strip_html_from_internal_links as strip_links  # noqa: E402
+from lib.sites import BRAND_NAME as _S_BRAND, brand_logo_html as _s_logo  # noqa: E402
 from lib.sites import site_url as _s_site, url as _s_url, asset_url as _s_asset, base_url as _s_base, origin as _s_origin, home_url as _s_home, site_host as _s_host, origin_regex as _s_origin_re  # noqa: E402
 from lib.common import footer_ranking_html, shared_nav_html  # noqa: E402
 from lib import date_engine as E  # noqa: E402
@@ -81,7 +82,7 @@ TEXTS = {
         'others_title': 'Autres classements',
         'method_title': 'Comment ce classement est calculé',
         'method': [
-            'Score BestDateWeather (général, plage, ski ou randonnée) : celui des mois concernés, pondéré par le nombre de jours de votre séjour dans chaque mois.',
+            'Score ' + _S_BRAND + ' (général, plage, ski ou randonnée) : celui des mois concernés, pondéré par le nombre de jours de votre séjour dans chaque mois.',
             'Pluie : quand l’historique quotidien existe, vos dates exactes sont rejouées sur chacune des années 2016 à 2025 (réanalyse ERA5, seuil recalé sur 318 stations météo). Sinon, le calcul part de la part de jours de pluie du mois.',
             '« Presque sec » : au plus un jour de pluie par semaine de séjour, en moyenne.',
             'Dates de vacances : calendrier scolaire officiel du ministère de l’Éducation nationale.',
@@ -123,7 +124,7 @@ TEXTS = {
         'others_title': 'Other rankings',
         'method_title': 'How this ranking is calculated',
         'method': [
-            'BestDateWeather score (general, beach, skiing or hiking): the score of the months concerned, weighted by the number of days of your trip in each month.',
+            _S_BRAND + ' score (general, beach, skiing or hiking): the score of the months concerned, weighted by the number of days of your trip in each month.',
             'Rain: where daily records exist, your exact dates are replayed on each year from 2016 to 2025 (ERA5 reanalysis, threshold adjusted to 318 weather stations). Otherwise, the calculation uses the share of rainy days in the month.',
             '"Nearly dry": at most one rainy day per week of travel, on average.',
         ],
@@ -332,7 +333,7 @@ ANNUAL_TEXTS = {
         'regions_title': 'Par région', 'regions_lead': 'Les meilleurs scores annuels de chaque région (budget et sécurité pris en compte, sans limite de vol).',
         'projects_lead': 'Les meilleures destinations sur l’année par type de voyage. Ski et randonnée : score du meilleur mois.',
         'method': [
-            'Score annuel : moyenne des scores BestDateWeather des 12 mois (ski et randonnée : score du meilleur mois).',
+            'Score annuel : moyenne des scores ' + _S_BRAND + ' des 12 mois (ski et randonnée : score du meilleur mois).',
             'Bon mois : score de 7,6 sur 10 et plus, le niveau « Très bien » de la carte.',
             'Températures : plus basse et plus haute des maximales mensuelles ; pluie : part moyenne des jours de pluie sur l’année.',
             'Données : réanalyse ERA5 2016-2025, jours de pluie et ensoleillement recalés sur les stations météo.',
@@ -359,7 +360,7 @@ ANNUAL_TEXTS = {
         'regions_title': 'By region', 'regions_lead': 'The best annual scores in each region (budget and safety taken into account, no flight limit).',
         'projects_lead': 'The best destinations over the year by type of trip. Skiing and hiking: score of the best month.',
         'method': [
-            'Annual score: average of the 12 monthly BestDateWeather scores (skiing and hiking: score of the best month).',
+            'Annual score: average of the 12 monthly ' + _S_BRAND + ' scores (skiing and hiking: score of the best month).',
             'Good month: score of 7.6 out of 10 or more, the "Great" level on the map.',
             'Temperatures: lowest and highest monthly highs; rain: average share of rainy days over the year.',
             'Data: ERA5 reanalysis 2016-2025, rainy days and sunshine adjusted to weather stations.',

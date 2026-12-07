@@ -6,7 +6,7 @@ Génère: index.html (FR uniquement)
 import json, csv, re, os
 from lib.page_config import strip_html_from_internal_links as _strip_links
 from datetime import datetime
-from lib.sites import base_url
+from lib.sites import base_url, BRAND_NAME, brand_logo_html
 
 HOME_URL_FR = base_url('fr')
 
@@ -157,7 +157,7 @@ def build_page(top6, month_name, pfx=''):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BestDateWeather — Quel temps pour votre voyage ?</title>
+<title>{BRAND_NAME} — Quel temps pour votre voyage ?</title>
 <meta name="description" content="Score climatique /10 pour 697 destinations mondiales. Jusqu'à 1 an à l'avance. Basé sur 10 ans de données ERA5.">
 <link rel="canonical" href="{HOME_URL_FR}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -173,7 +173,7 @@ def build_page(top6, month_name, pfx=''):
 
 <!-- TOPBAR -->
 <nav id="bdw-topbar" style="position:fixed;top:0;left:0;right:0;z-index:500;height:52px;background:#0d1117;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:space-between;padding:0 20px">
-  <a href="{pfx}index.html" style="font-family:'Fraunces',serif;font-size:17px;font-weight:700;color:#fff;text-decoration:none">Best<em style="color:#c99438;font-style:italic">Date</em>Weather</a>
+  <a href="{pfx}index.html" style="font-family:'Fraunces',serif;font-size:17px;font-weight:700;color:#fff;text-decoration:none">{brand_logo_html(' style="color:#c99438;font-style:italic"')}</a>
   <div style="display:flex;align-items:center;gap:16px">
     <a href="{pfx}meilleures-destinations-meteo.html" class="nav-link">Classements</a>
     <a href="#seo-hub" class="nav-link nav-cta">697 destinations →</a>
@@ -355,7 +355,7 @@ def build_page(top6, month_name, pfx=''):
 <!-- FOOTER -->
 <footer style="background:#080c12;border-top:1px solid rgba(255,255,255,.05);padding:16px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
   <div class="footer-langs"><!-- HUB-FOOTER-START --><!-- HUB-FOOTER-END --></div>
-  <div style="font-size:10px;color:rgba(255,255,255,.2)">© 2026 BestDateWeather · ERA5 · Open-Meteo · Numbeo</div>
+  <div style="font-size:10px;color:rgba(255,255,255,.2)">© 2026 {BRAND_NAME} · ERA5 · Open-Meteo · Numbeo</div>
 </footer>
 
 <!-- SCRIPTS -->
