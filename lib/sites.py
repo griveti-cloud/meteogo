@@ -104,4 +104,9 @@ def apply_to_locale(lang: str, loc: dict) -> dict:
     if lang in SITES:
         meta["base_url"] = base_url(lang)
         meta["canonical_prefix"] = base_url(lang)
+        # Accueil de la langue dans les fils d'Ariane structurés. Repris tel
+        # quel de l'ancien fichier de langue : '/xx/app.html' avec extension
+        # hors langue principale (à harmoniser avec home_url, sans .html).
+        meta["schema_home_url"] = (base_url(lang) if lang == PRIMARY_LANG
+                                   else url(lang, "app.html"))
     return loc

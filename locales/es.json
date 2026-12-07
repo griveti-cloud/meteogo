@@ -5,7 +5,6 @@
     "booking_lang": "es",
     "booking_domain": "es",
     "asset_prefix": "../",
-    "schema_home_url": "https://bestdateweather.com/es/app.html",
     "gyg_domain": "getyourguide.es",
     "out_subdir": "es",
     "lowercase_months": false,
