@@ -1,0 +1,96 @@
+/* Pages « Où partir en [mois] » à la charte MeteoGo : complète /css/meteogo.css.
+   Maquette du 8/12/2026 (scripts/maquette_moteur.py), à valider avant intégration. */
+.mo-titre{margin:6px 0 0;font-size:36px;line-height:1.1}
+.mo-quand{margin:8px 0 0;font-size:15px}
+.mo-mois{display:flex;gap:6px;overflow-x:auto;margin:16px -16px 0;padding:0 16px 4px}
+.mo-mois a{flex:0 0 auto;display:flex;align-items:center;min-height:40px;padding:0 14px;border:2px solid var(--marine);border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;background:#fff}
+.mo-mois a[aria-current]{background:var(--marine);color:#fff}
+.mo-outil{margin-top:16px;background:#fff;border-radius:18px;padding:14px 16px}
+.mo-phrase{margin:0;font-family:var(--titre);font-weight:800;font-size:24px;line-height:1.75}
+.mo-phrase .mg-choix select{background:var(--surface);border-radius:10px;padding:0 30px 0 10px}
+.mo-phrase .mg-choix svg{right:9px;width:16px;height:16px}
+.mo-reglages{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.mo-reglages summary{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border:2px solid var(--marine);border-radius:999px;font-weight:700;font-size:14px;list-style:none}
+.mo-reglages summary::-webkit-details-marker{display:none}
+.mo-reglages details[open] summary{background:var(--marine);color:#fff}
+.mo-panneau{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px;padding:12px;border:1px solid var(--bord);border-radius:14px}
+.mo-panneau label{font-size:12px;font-weight:700}
+.mo-panneau input,.mo-panneau select{display:block;width:100%;height:44px;margin-top:4px;padding:0 8px;border:1px solid var(--champ);border-radius:10px;background:#fff;font-size:14px;color:var(--marine)}
+
+/* À retenir */
+.mo-faits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:4px}
+.mo-fait{display:block;padding:12px 14px;border:1px solid var(--bord);border-top:4px solid var(--jaune);border-radius:12px;text-decoration:none}
+.mo-fait.alerte{border-top-color:#C2410C}
+.mo-fait-cle{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--gris)}
+.mo-fait-nom{display:block;margin-top:2px;font-family:var(--titre);font-weight:800;font-size:22px;line-height:1.15}
+.mo-fait-txt{display:block;margin-top:2px;font-size:13px;color:var(--gris)}
+.mo-fait:hover{border-color:var(--marine)}
+
+/* Classement */
+.mo-tete{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 20px}
+.mo-tete p{margin:4px 0 0;color:var(--gris);font-size:14px}
+.mo-tri{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}
+.mo-tri select{height:42px;padding:0 10px;border:2px solid var(--marine);border-radius:10px;background:#fff;font-weight:700;color:var(--marine)}
+.mo-liste{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--bord)}
+.mo-ligne{border-bottom:1px solid var(--bord)}
+.mo-lien{display:grid;grid-template-columns:22px 64px minmax(0,1fr) auto;grid-template-areas:"rang img nom note" "rang img infos infos";gap:2px 12px;align-items:center;padding:12px 4px;text-decoration:none}
+.mo-lien:hover{background:var(--surface)}
+.mo-rang{grid-area:rang;font-family:var(--titre);font-weight:800;font-size:22px;color:var(--gris);text-align:center}
+.mo-img{grid-area:img;width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--surface)}
+.mo-nom{grid-area:nom;min-width:0}
+.mo-nom strong{display:block;font-size:17px;line-height:1.2}
+.mo-nom span{display:block;font-size:13px;color:var(--gris)}
+.mo-lien .mg-note{grid-area:note;font-size:17px;padding:6px 8px 4px}
+.mo-infos{grid-area:infos;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;font-size:13px;color:var(--gris)}
+.mo-infos b{color:var(--marine)}
+.mo-annees{display:inline-flex;gap:2px;vertical-align:middle}
+.mo-annees i{width:9px;height:9px;border-radius:2px}
+.a-sec{background:#15803D}.a-moyen{background:#CA8A04}.a-humide{background:#C2410C}
+.mo-alerte{color:#92400E;font-weight:700}
+.mo-plus{margin-top:14px;min-height:46px;padding:0 20px;border:2px solid var(--marine);border-radius:999px;background:#fff;font-weight:800;color:var(--marine)}
+.mo-legende{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:12px;color:var(--gris)}
+.mo-legende span{display:inline-flex;align-items:center;gap:6px}
+.mo-legende i{width:10px;height:10px;border-radius:2px}
+
+/* Listes courtes (envies, régions, à éviter) */
+.mo-blocs{display:grid;gap:12px;margin-top:16px}
+.mo-bloc{border:1px solid var(--bord);border-radius:14px;padding:12px 14px}
+.mo-bloc-tete{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+.mo-bloc-tete h3{margin:0;font-family:var(--titre);font-weight:800;font-size:20px}
+.mo-bloc-tete a{font-size:13px;font-weight:700}
+.mo-mini{list-style:none;margin:0;padding:0}
+.mo-mini li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:6px 0;border-top:1px solid var(--bord);font-size:14px}
+.mo-mini li:first-child{border-top:0}
+.mo-mini a{font-weight:700;text-decoration:none}
+.mo-mini a:hover{text-decoration:underline}
+.mo-mini span{white-space:nowrap;color:var(--gris);font-size:13px}
+.mo-mini b{color:var(--marine)}
+.mo-sans{display:flex;align-items:center;justify-content:center;font:800 26px 'Baloo 2',sans-serif;color:var(--marine);background:#FFE58A}
+.mo-eviter{gap:0 24px;margin-top:14px}
+.mo-eviter li>span:first-child,.mo-eviter li>span:first-child span{white-space:normal}
+.mo-eviter li:first-child{border-top:1px solid var(--bord)}
+.mo-eviter b{color:#C2410C}
+.mo-autres{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.mo-autres a{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border:1px solid var(--bord);border-radius:999px;font-weight:700;font-size:14px;text-decoration:none}
+.mo-autres a:hover{border-color:var(--marine)}
+.mo-methode{display:grid;gap:20px}
+.mo-methode h3{margin:0 0 6px;font-size:16px;font-weight:800}
+.mo-methode ul{margin:0;padding-left:18px;color:var(--gris);font-size:14px}
+.mo-methode li{margin:4px 0}
+
+@media (min-width:720px){
+ .mo-titre{font-size:52px}
+ .mo-mois{margin:18px 0 0;padding:0;flex-wrap:wrap}
+ .mo-outil{padding:18px 22px;border-radius:22px}
+ .mo-phrase{font-size:30px}
+ .mo-panneau{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:16px}
+ .mo-faits{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+ .mo-lien{grid-template-columns:30px 72px minmax(180px,1.3fr) minmax(0,2fr) auto;grid-template-areas:"rang img nom infos note";padding:12px 8px}
+ .mo-img{width:72px;height:72px}
+ .mo-rang{font-size:26px}
+ .mo-lien .mg-note{font-size:20px;padding:7px 9px 5px}
+ .mo-infos{font-size:14px;display:grid;grid-template-columns:12em minmax(0,1fr) 11.5em;gap:4px 16px}
+ .mo-blocs{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+ .mo-blocs.mo-quatre{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .mo-methode{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+}
