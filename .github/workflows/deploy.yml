@@ -38,6 +38,9 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Dépendances de la génération
+        run: pip install -r requirements-build.txt
+
       - name: Générer tout le site
         run: bash scripts/build_site.sh
 
