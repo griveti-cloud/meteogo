@@ -129,14 +129,15 @@ def main(slug):
 
     def pastille(v):
         return f'<span class="mg-note {"" if v >= BON / 10 else ("fi-moyen" if v >= 5 else "fi-faible")}">{f1(v)}</span>'
+    a_mer = any(r.get('sea_temp') for r in clim)
     lignes = ''
     for m, r in enumerate(clim):
         sea = r.get('sea_temp')
         lignes += (f'<tr class="{"fi-bon" if sc[m] >= BON / 10 and not extra else ""}"><td><a href="{fiche_mois(slug, m)}">{esc(maj(MOIS[m]))}</a></td>'
-                   f'<td>{pastille(sc[m])}</td>' + ''.join(f'<td>{pastille(rec["M"][k][m])}</td>' for k, _ in extra) +
+                   f'<td class="fi-n">{pastille(sc[m])}</td>' + ''.join(f'<td class="fi-n">{pastille(rec["M"][k][m])}</td>' for k, _ in extra) +
                    f'<td>{round(float(r["tmax"]))} °C</td><td class="fi-ordi">{round(float(r["tmin"]))} °C</td>'
                    f'<td>{round(float(r["rain_pct"]))} %</td><td class="fi-ordi">{f1(float(r["sun_h"]))} h</td>'
-                   f'<td class="fi-ordi">{(str(round(float(sea))) + " °C") if sea else "–"}</td></tr>')
+                   + (f'<td class="fi-ordi">{(str(round(float(sea))) + " °C") if sea else "–"}</td>' if a_mer else '') + '</tr>')
 
     # ── Semaine par semaine ──
     wk = ROOT / 'data' / 'weekly' / f'{slug}.json'
@@ -262,7 +263,7 @@ def main(slug):
 <div class="mg-conteneur">
 <h2 class="mg-titre mg-penche" id="t-mois">Mois par mois</h2>
 <div class="fi-tableau-cadre"><table class="fi-tableau">
-<thead><tr><th>Mois</th><th>{"Météo générale" if extra else "Note"}</th>{"".join(f"<th>{lib}</th>" for _, lib in extra)}<th>Après-midi</th><th class="fi-ordi">Nuit</th><th>Jours de pluie</th><th class="fi-ordi">Soleil par jour</th><th class="fi-ordi">Mer</th></tr></thead>
+<thead><tr><th>Mois</th><th class="fi-n">{"Météo générale" if extra else "Note"}</th>{"".join(f'<th class="fi-n">{lib}</th>' for _, lib in extra)}<th>Après-midi</th><th class="fi-ordi">Nuit</th><th>Jours de pluie</th><th class="fi-ordi">Soleil par jour</th>{'<th class="fi-ordi">Mer</th>' if a_mer else ''}</tr></thead>
 <tbody>{lignes}</tbody></table></div>
 <p class="fi-note-tableau">Moyennes 2016 à 2025 (réanalyse ERA5, jours de pluie recalés sur les stations météo). Note MeteoGo sur 10 : confort, pluie et soleil du mois.</p>
 </div>
