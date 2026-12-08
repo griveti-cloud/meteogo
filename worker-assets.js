@@ -124,7 +124,7 @@ export default {
     // .html ayant une cible SPÉCIFIQUE plus bas dans ce worker (renommages,
     // équivalents localisés) : on les laisse à leurs règles dédiées.
     const HTML_SPECIAL = new Set([
-      '/destinations.html', '/en/index.html', '/impressum.html', '/index.html',
+      '/en/index.html', '/impressum.html', '/index.html',
       '/legal.html', '/methodik.html', '/methodology.html', '/note_modele.html',
       '/privacy.html', '/ueber-uns.html',
     ]);
@@ -282,7 +282,6 @@ Sitemap: ${url.origin}/sitemap-index.xml`;
     if (path === '/methodology.html') return Response.redirect(`${url.origin}/methodologie`, 301);
     if (path === '/privacy.html') return Response.redirect(`${url.origin}/confidentialite`, 301);
     if (path === '/legal.html') return Response.redirect(`${url.origin}/mentions-legales`, 301);
-    if (path === '/destinations.html') return Response.redirect(`${url.origin}/`, 301);
     if (path === '/methodik.html') return Response.redirect(`${url.origin}/de/app`, 301);
     if (path === '/ueber-uns.html') return Response.redirect(`${url.origin}/de/app`, 301);
     if (path === '/impressum.html') return Response.redirect(`${url.origin}/de/app`, 301);

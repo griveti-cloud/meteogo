@@ -39,6 +39,7 @@ jobs:
         run: |
           echo "=== Checking JS syntax ==="
           for f in js/core.js js/weather-banner-2.js js/fiche-slugs.js js/fiche-scores.js \
+                   js/accueil.js js/date-engine.js js/annual-engine.js \
                    js/i18n-fr.js js/i18n-en.js js/i18n-en-us.js js/i18n-es.js js/i18n-de.js; do
             [ -f "$f" ] && node --check "$f" && echo "  ✓ $f"
           done
@@ -63,12 +64,14 @@ jobs:
         with:
           python-version: '3.12'
 
-      # MeteoGo : index.html n'est plus versionnée ; elle est produite depuis
-      # templates/app.template.html, et les pages rédigées à la main depuis
-      # templates/static/ (adresses remplies par lib/sites.py).
+      # MeteoGo : pages générées, non versionnées. index.html (accueil) et
+      # destinations.html viennent de templates/accueil/ (generate_accueil.py),
+      # app.html (application météo) de templates/app.template.html, les pages
+      # rédigées à la main de templates/static/ (adresses remplies par lib/sites.py).
       - name: Generate app and hand-written pages
         run: |
           python3 generate_index_hub.py
+          python3 generate_accueil.py
           python3 generate_static_pages.py
           if grep -l -E '\{\{[A-Z_]+\}\}' *.html */app.html manifest.json >/dev/null 2>&1; then
             echo "❌ Marqueur non rempli (adresse ou marque)"; grep -l -E '\{\{[A-Z_]+\}\}' *.html */app.html manifest.json; exit 1
@@ -76,14 +79,25 @@ jobs:
 
       - name: Check critical HTML elements
         run: |
-          echo "=== index.html ==="
-          grep -q 'lang="fr"' index.html || { echo "❌ Missing lang=fr"; exit 1; }
-          grep -q 'meta name="description"' index.html || { echo "❌ Missing meta description"; exit 1; }
-          grep -q 'viewport' index.html || { echo "❌ Missing viewport"; exit 1; }
-          grep -q 'hreflang' index.html || { echo "❌ Missing hreflang"; exit 1; }
-          grep -q 'src="js/core.min.js' index.html || grep -q 'src="js/core.js' index.html || { echo "❌ core.js not loaded"; exit 1; }
-          grep -q 'src="js/i18n-fr.min.js' index.html || grep -q 'src="js/i18n-fr.js' index.html || { echo "❌ i18n-fr.js not loaded"; exit 1; }
-          echo "✅ index.html OK"
+          for f in index.html destinations.html; do
+            echo "=== $f ==="
+            grep -q 'lang="fr"' $f || { echo "❌ Missing lang=fr"; exit 1; }
+            grep -q 'meta name="description"' $f || { echo "❌ Missing meta description"; exit 1; }
+            grep -q 'viewport' $f || { echo "❌ Missing viewport"; exit 1; }
+            grep -q 'rel="canonical"' $f || { echo "❌ Missing canonical"; exit 1; }
+            echo "✅ $f OK"
+          done
+          grep -q 'src="/js/accueil.js' index.html || { echo "❌ accueil.js not loaded"; exit 1; }
+          grep -q 'id="mg-donnees"' index.html || { echo "❌ données de l'accueil absentes"; exit 1; }
+
+          echo "=== app.html ==="
+          grep -q 'lang="fr"' app.html || { echo "❌ Missing lang=fr"; exit 1; }
+          grep -q 'meta name="description"' app.html || { echo "❌ Missing meta description"; exit 1; }
+          grep -q 'viewport' app.html || { echo "❌ Missing viewport"; exit 1; }
+          grep -q 'hreflang' app.html || { echo "❌ Missing hreflang"; exit 1; }
+          grep -q 'src="js/core.min.js' app.html || grep -q 'src="js/core.js' app.html || { echo "❌ core.js not loaded"; exit 1; }
+          grep -q 'src="js/i18n-fr.min.js' app.html || grep -q 'src="js/i18n-fr.js' app.html || { echo "❌ i18n-fr.js not loaded"; exit 1; }
+          echo "✅ app.html OK"
 
           # MeteoGo : les pages générées (dont en/) ne sont pas versionnées.
           # en/app.html n'est contrôlée que si elle existe.
@@ -102,7 +116,7 @@ jobs:
         run: |
           python3 -c "
           import os, re
-          for fname in ['index.html', 'en/app.html']:
+          for fname in ['app.html', 'en/app.html']:
               if not os.path.exists(fname):
                   print(f'ℹ️  {fname} absente : contrôle ignoré')
                   continue
@@ -170,7 +184,7 @@ jobs:
       - name: Check Python generators syntax
         run: |
           for f in generate_pages.py generate_classements.py generate_piliers.py \
-                   generate_comparatifs.py generate_sitemaps.py scoring.py \
+                   generate_comparatifs.py generate_sitemaps.py generate_accueil.py scoring.py \
                    lib/common.py lib/page_config.py; do
             python3 -c "import py_compile; py_compile.compile('$f', doraise=True)" && echo "  ✓ $f"
           done

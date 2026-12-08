@@ -54,6 +54,8 @@ static:
 hub:
 	@echo "🏠 Generating app pages (templates/app.template.html)..."
 	python3 generate_index_hub.py
+	@echo "🏠 Accueil et page Destinations (templates/accueil/)..."
+	python3 generate_accueil.py
 
 map:
 	@echo "🗺️  Generating climate map..."

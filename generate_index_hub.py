@@ -1075,7 +1075,7 @@ from lib.sites import base_url, url, site_url, site_host, CONTACT_EMAIL, BRAND_N
 
 
 LANG_CONFIG = {
-    'fr':    {'output': 'index.html',   'i18n': 'js/i18n-fr.min.js?v=12',         'flatpickr_locale': 'fr'},
+    'fr':    {'output': 'app.html',     'i18n': 'js/i18n-fr.min.js?v=12',         'flatpickr_locale': 'fr'},
     'en':    {'output': 'en/app.html',  'i18n': '../js/i18n-en.min.js?v=12',       'flatpickr_locale': None},
     'en-us': {'output': 'us/app.html',  'i18n': '../js/i18n-en-us.min.js?v=12',    'flatpickr_locale': None},
     'es':    {'output': 'es/app.html',  'i18n': '../js/i18n-es.min.js?v=12',       'flatpickr_locale': 'es'},
@@ -1169,7 +1169,9 @@ def generate_from_template(lang, loc):
     # /en/ etc. redirigent en 307 vers /en/app → canonical doit pointer vers /<lang>/app
     # Adresses issues de la table centrale lib/sites.py.
     # Langues de la table seulement ; x-default = anglais s'il est publié.
-    canonical_per_lang = {l: home_url(l) for l in ('fr', 'en', 'en-us', 'es', 'de') if is_active(l)}
+    # MeteoGo (8/12/2026) : la racine est la page d'accueil (generate_accueil.py) ;
+    # l'application française est servie à /app, comme /en/app, /es/app…
+    canonical_per_lang = {l: url(l, 'app') for l in ('fr', 'en', 'en-us', 'es', 'de') if is_active(l)}
     canonical_url = canonical_per_lang.get(lang, base_url('fr'))
     hreflang_tags = '\n'.join(
         f'<link rel="alternate" hreflang="{code}" href="{canonical_per_lang[l]}"/>'
@@ -1804,46 +1806,51 @@ def inject_hub_footer(filepath, current_lang, current_loc):
     return True
 
 
-dests = []
-with open('data/destinations.csv', encoding='utf-8-sig') as f:
-    for r in csv.DictReader(f):
-        dests.append(r)
-print(f"📦 {len(dests)} destinations")
+def main():
+    dests = []
+    with open('data/destinations.csv', encoding='utf-8-sig') as f:
+        for r in csv.DictReader(f):
+            dests.append(r)
+    print(f"📦 {len(dests)} destinations")
 
-FLAGS = {'fr': '🇫🇷', 'en': '🇬🇧', 'en-us': '🇺🇸', 'es': '🇪🇸', 'de': '🇩🇪'}
-LINK_PATTERN = {'fr': 'meilleure-periode-', 'en': 'best-time-to-visit-', 'en-us': 'best-time-to-visit-', 'es': 'mejor-epoca-', 'de': 'beste-reisezeit-'}
+    FLAGS = {'fr': '🇫🇷', 'en': '🇬🇧', 'en-us': '🇺🇸', 'es': '🇪🇸', 'de': '🇩🇪'}
+    LINK_PATTERN = {'fr': 'meilleure-periode-', 'en': 'best-time-to-visit-', 'en-us': 'best-time-to-visit-', 'es': 'mejor-epoca-', 'de': 'beste-reisezeit-'}
 
-for lang in SUPPORTED_LANGS:  # langues de lib/sites.py
-    cfg = LANG_CONFIG[lang]
-    loc = load_locale(lang)
-    output = cfg['output']
-    flag = FLAGS.get(lang, '🌍')
-    print(f"\n{flag} {output}...")
+    for lang in SUPPORTED_LANGS:  # langues de lib/sites.py
+        cfg = LANG_CONFIG[lang]
+        loc = load_locale(lang)
+        output = cfg['output']
+        flag = FLAGS.get(lang, '🌍')
+        print(f"\n{flag} {output}...")
 
-    # 1. Générer depuis le template (structure HTML commune)
-    if generate_from_template(lang, loc):
-        print(f"  ✅ Template appliqué")
-    else:
-        print(f"  ⚠️  Erreur template — fichier existant conservé")
-
-    # 2. Injecter les SILOs (destinations)
-    if 'SILO 1' in open(output).read():
-        if inject(output, dests, loc):
-            pattern = LINK_PATTERN.get(lang, 'meilleure-periode-')
-            c = len(re.findall(pattern, open(output).read()))
-            print(f"  ✅ {c} liens destinations")
-    else:
-        print(f"  ⚠️  Marqueur SILO 1 absent")
-
-# Inject lang-switcher footers
-print("\n🔗 Injection footers langue...")
-for lang in SUPPORTED_LANGS:  # langues de lib/sites.py
-    filepath = LANG_CONFIG[lang]['output']
-    loc = load_locale(lang)
-    if os.path.exists(filepath):
-        if inject_hub_footer(filepath, lang, loc):
-            print(f"  ✅ {filepath} footer mis à jour")
+        # 1. Générer depuis le template (structure HTML commune)
+        if generate_from_template(lang, loc):
+            print(f"  ✅ Template appliqué")
         else:
-            print(f"  ⚠️  {filepath} : marqueur <!-- HUB-FOOTER --> absent")
+            print(f"  ⚠️  Erreur template — fichier existant conservé")
 
-print("\n✅ Done")
+        # 2. Injecter les SILOs (destinations)
+        if 'SILO 1' in open(output).read():
+            if inject(output, dests, loc):
+                pattern = LINK_PATTERN.get(lang, 'meilleure-periode-')
+                c = len(re.findall(pattern, open(output).read()))
+                print(f"  ✅ {c} liens destinations")
+        else:
+            print(f"  ⚠️  Marqueur SILO 1 absent")
+
+    # Inject lang-switcher footers
+    print("\n🔗 Injection footers langue...")
+    for lang in SUPPORTED_LANGS:  # langues de lib/sites.py
+        filepath = LANG_CONFIG[lang]['output']
+        loc = load_locale(lang)
+        if os.path.exists(filepath):
+            if inject_hub_footer(filepath, lang, loc):
+                print(f"  ✅ {filepath} footer mis à jour")
+            else:
+                print(f"  ⚠️  {filepath} : marqueur <!-- HUB-FOOTER --> absent")
+
+    print("\n✅ Done")
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,124 @@
+{{TETE}}
+<body>
+<div class="mg-haut">
+<div class="mg-conteneur">
+{{ENTETE}}
+<main id="contenu">
+<h1 class="mg-titre mg-penche mg-accroche">Le bon endroit, au bon moment.</h1>
+<div class="mg-onglets" role="tablist" aria-label="Type de recherche">
+<button type="button" class="mg-onglet" role="tab" id="onglet-ou" aria-controls="panneau-ou" aria-selected="true">Où partir ?</button>
+<button type="button" class="mg-onglet" role="tab" id="onglet-quand" aria-controls="panneau-quand" aria-selected="false" tabindex="-1">Quand partir ?</button>
+</div>
+
+<div class="mg-hero" id="panneau-ou" role="tabpanel" aria-labelledby="onglet-ou">
+<form class="mg-hero-texte" id="mg-form-ou" action="{{FORM_ACTION}}" method="get">
+<p class="mg-phrase mg-penche">Je pars en <span class="mg-choix"><select id="mg-mois" aria-label="Mois">{{OPT_MOIS}}</select>{{CHEVRON}}</span>, pour <span class="mg-choix"><select id="mg-envie" name="envie" aria-label="Envie">{{OPT_ENVIES}}</select>{{CHEVRON}}</span>, depuis <span class="mg-choix"><select id="mg-depart" name="depart" aria-label="Ville de départ">{{OPT_DEPARTS}}</select>{{CHEVRON}}</span>.</p>
+<details class="mg-filtres">
+<summary>+ Dates précises et filtres</summary>
+<div class="mg-filtres-grille">
+<label>Du<input type="date" name="du" id="mg-du" min="{{DATE_MIN}}" max="{{DATE_MAX}}"></label>
+<label>Au<input type="date" name="au" id="mg-au" min="{{DATE_MIN}}" max="{{DATE_MAX}}"></label>
+<label>Vacances scolaires<select name="vacances" id="mg-vacances">{{OPT_VACANCES}}</select></label>
+<label>Région<select name="region">{{OPT_REGIONS}}</select></label>
+<label>Temps de vol<select name="vol">{{OPT_VOL}}</select></label>
+<label>Température<select name="temp">{{OPT_TEMP}}</select></label>
+<label>Budget sur place<select name="budget">{{OPT_BUDGET}}</select></label>
+<label>Sécurité<select name="securite">{{OPT_SECU}}</select></label>
+<p class="mg-filtres-note">Les dates et les vacances l'emportent sur le mois choisi.</p>
+</div>
+</details>
+<button type="submit" class="mg-bouton">Voir toutes les destinations<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</form>
+<section class="mg-reponse" aria-labelledby="mg-reponse-tete">
+<h2 class="mg-reponse-tete" id="mg-reponse-tete">{{REPONSE_TETE}}</h2>
+<ol class="mg-top" id="mg-top" aria-live="polite">{{REPONSE_TOP}}</ol>
+<p class="mg-hors-saison" id="mg-hors-saison"{{HORS_SAISON_HIDDEN}}>Hors saison : aucune destination n'atteint 7,6 ce mois-ci pour cette envie.</p>
+<p class="mg-reponse-pied">MeteoScore sur 10, climat observé de 2016 à 2025, zones déconseillées exclues. Vol direct estimé depuis <span id="mg-depart-nom">{{DEPART_NOM}}</span>. Changez le mois ou l'envie : la réponse suit.</p>
+</section>
+</div>
+
+<div class="mg-hero" id="panneau-quand" role="tabpanel" aria-labelledby="onglet-quand" hidden>
+<div class="mg-hero-texte">
+<p class="mg-phrase mg-penche">Je veux aller à <span class="mg-choix"><select id="mg-dest" aria-label="Destination">{{OPT_DESTS}}</select>{{CHEVRON}}</span>, au meilleur moment.</p>
+<a class="mg-bouton" id="mg-quand-lien" href="{{QUAND_HREF}}">Voir le détail, mois par mois</a>
+<a class="mg-lien-secondaire" href="/destinations">Une autre destination ? Toutes les destinations</a>
+</div>
+<section class="mg-reponse" aria-labelledby="mg-quand-tete">
+<h2 class="mg-reponse-tete" id="mg-quand-tete">Réponse immédiate · <span id="mg-quand-nom">{{QUAND_NOM}}</span></h2>
+<p class="mg-quand-meilleur" id="mg-quand-meilleur">{{QUAND_MEILLEUR}}</p>
+<p class="mg-quand-bons" id="mg-quand-bons">{{QUAND_BONS}}</p>
+<div class="mg-bande" id="mg-quand-bande">{{QUAND_BANDE}}</div>
+<p class="mg-reponse-pied">MeteoScore général sur 10, mois par mois. Jaune : bon mois (7,6 et plus). Une date précise ? <a href="/app">La météo à une date</a>.</p>
+</section>
+</div>
+<p class="mg-preuve"><strong>{{NB_DEST}} destinations, dix ans de climat observé.</strong> 2016 à 2025, jour par jour, réanalyse ERA5 de l'ECMWF. Des statistiques, pas des prévisions.</p>
+</main>
+</div>
+</div>
+
+<section class="mg-section" aria-labelledby="titre-mois">
+<div class="mg-conteneur">
+<div class="mg-section-tete">
+<div><p class="mg-surtitre">Le mois prochain</p><h2 class="mg-titre mg-penche" id="titre-mois">Où partir en {{MOIS_VEDETTE}} ?</h2></div>
+<div class="mg-pastilles">
+<button type="button" class="mg-pastille" aria-pressed="true" aria-controls="mg-cartes-monde" data-liste="monde">Partout</button>
+<button type="button" class="mg-pastille" aria-pressed="false" aria-controls="mg-cartes-proche" data-liste="proche">À moins de 4 h de Paris</button>
+</div>
+</div>
+<ol class="mg-cartes" id="mg-cartes-monde">{{CARTES_MONDE}}</ol>
+<ol class="mg-cartes" id="mg-cartes-proche" hidden>{{CARTES_PROCHE}}</ol>
+<a class="mg-lien-secondaire" href="{{PILIER_HREF}}">Voir le classement complet de {{MOIS_VEDETTE}}</a>
+</div>
+</section>
+
+<section class="mg-section" aria-labelledby="titre-envies" style="padding-top:0">
+<div class="mg-conteneur">
+<h2 class="mg-titre mg-penche" id="titre-envies">À chacun son voyage</h2>
+<div class="mg-themes">{{THEMES}}</div>
+</div>
+</section>
+
+<section class="mg-section mg-fond-marine" id="calendrier" aria-labelledby="titre-calendrier">
+<div class="mg-conteneur">
+<div class="mg-section-tete">
+<div><p class="mg-surtitre">Vous savez où ?</p><h2 class="mg-titre mg-penche" id="titre-calendrier">Voyez quand partir</h2>
+<p>Le calendrier climatique : choisissez un mois pour classer les destinations, une ligne pour voir sa meilleure période.</p></div>
+<div class="mg-legende"><span><i class="n-bon"></i>Bon mois, 7,6 et plus</span><span><i class="n-moyen"></i>Moyen, 5 à 7,5</span><span><i class="n-faible"></i>Défavorable</span></div>
+</div>
+<div class="mg-mois-boutons" role="group" aria-label="Classer par mois">{{CAL_PUCES}}</div>
+<ol class="mg-bandes" id="mg-cal-bandes">{{CAL_BANDES}}</ol>
+<div class="mg-tableau-cadre">
+<table class="mg-tableau">
+<caption class="mg-cache">MeteoScore général de {{CAL_NB}} destinations, mois par mois, classées par mois</caption>
+<thead><tr><th scope="col">Destination</th>{{CAL_ENTETES}}</tr></thead>
+<tbody id="mg-cal-corps">{{CAL_LIGNES}}</tbody>
+</table>
+</div>
+<a class="mg-lien-secondaire" href="/destinations" style="color:#FFC400">Toutes les destinations</a>
+</div>
+</section>
+
+<section class="mg-section" aria-labelledby="titre-mois-par-mois">
+<div class="mg-conteneur">
+<h2 class="mg-titre mg-penche" id="titre-mois-par-mois">Où partir, mois par mois</h2>
+<div class="mg-mois-liens">{{MOIS_LIENS}}</div>
+</div>
+</section>
+
+<section class="mg-section mg-fond-gris" aria-labelledby="titre-confiance">
+<div class="mg-conteneur">
+<h2 class="mg-titre mg-penche" id="titre-confiance">Pourquoi se fier au MeteoScore ?</h2>
+<div class="mg-raisons">
+<div><h3>Le climat observé</h3><p>Dix ans de données, de 2016 à 2025 : réanalyse ERA5 du centre européen ECMWF, recalée en partie sur les normales des stations météo.</p></div>
+<div><h3>Une note sur 10, expliquée</h3><p>Confort thermique, pluie et soleil, avec des critères propres à la plage, à la randonnée et au ski. Un bon mois obtient 7,6 ou plus.</p></div>
+<div><h3>Pas une prévision</h3><p>Ce qui s'est réellement passé ces dix dernières années aux dates choisies, pour décider en connaissance de cause.</p></div>
+</div>
+<a class="mg-lien-secondaire" href="/methodologie">Notre méthode</a>
+</div>
+</section>
+
+{{PIED}}
+<script type="application/json" id="mg-donnees">{{DONNEES}}</script>
+<script defer src="/js/accueil.js?v={{JS_V}}"></script>
+</body>
+</html>

@@ -312,7 +312,27 @@
   window.addEventListener('hashchange', function () { if (fromHash()) { C.touched = true; render(); ensureData().then(function () { render(); goList(); }, fail); } });
   var fromStore = false;
   try { var sd = JSON.parse(localStorage.getItem('bdw_dep_' + LANG) || 'null'); if (sd) { if (sd.i != null && sd.i !== st.dep && L.deps[sd.i]) { st.dep = sd.i; fromStore = true; } else if (sd.n && typeof sd.la === 'number') { st.dep = -1; st.depName = sd.n; st.depLat = sd.la; st.depLon = sd.lo; fromStore = true; } } } catch (e) {}
-  if (fromHash() || fromStore) { C.touched = true; render(); ensureData().then(render, fail); }
+  // paramètres d'adresse envoyés par le formulaire de l'accueil (generate_accueil.py) :
+  // ?envie=plage&depart=lyon&du=2027-02-06&au=2027-02-21&region=eu&vol=4&temp=20&budget=3&securite=1&vacances=hiver-c
+  function fromQuery() {
+    var q = {}, any = false;
+    (location.search || '').slice(1).split('&').forEach(function (kv) { if (!kv) return; var p = kv.split('='); try { q[decodeURIComponent(p[0])] = decodeURIComponent((p[1] || '').replace(/\+/g, ' ')); } catch (e) {} });
+    function norm(x) { return String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]+/g, '-'); }
+    function chipVals(id) { return Array.prototype.map.call(document.querySelectorAll('#' + id + ' .me-chip'), function (b) { return b.dataset.v; }); }
+    var uc = { soleil: 'gen', gen: 'gen', plage: 'plage', rando: 'rando', randonnee: 'rando', ski: 'ski' }[q.envie];
+    if (uc) { st.uc = uc; any = true; }
+    if (q.depart) { for (var i = 0; i < L.deps.length; i++) if (norm(L.deps[i][0]) === norm(q.depart)) { st.dep = i; saveDep(); any = true; } }
+    var iso = /^\d{4}-\d{2}-\d{2}$/;
+    if (iso.test(q.du || '') && iso.test(q.au || '') && !isNaN(D(q.du)) && !isNaN(D(q.au))) { st.from = q.du; st.to = q.au < q.du ? q.du : q.au; matchDates(); any = true; }
+    if (q.region && Object.prototype.hasOwnProperty.call(L.regions, q.region)) { st.reg = q.region; any = true; }
+    var v = Number(q.vol); if (q.vol && v >= 1 && v <= 16) { st.fly = Math.round(v * 2) / 2; any = true; }
+    [['temp', 'heat', 'me-heat'], ['budget', 'budget', 'me-budget'], ['securite', 'rl', 'me-secu']].forEach(function (f) { if (q[f[0]] && chipVals(f[2]).indexOf(q[f[0]]) >= 0) { st[f[1]] = Number(q[f[0]]); any = true; } });
+    if (q.vacances) { var m = q.vacances.match(/^([a-z]+)(?:-([abc]))?$/), hs = holidays(); if (m) for (var k = 0; k < hs.length; k++) if (hs[k].id === m[1]) { st.preset = hs[k].id; if (m[2]) st.zone = m[2].toUpperCase(); var r = rangeOf(hs[k]); st.from = r[0]; st.to = r[1]; any = true; } }
+    if (any) st.shown = C.page;
+    return any;
+  }
+  var fromAddr = fromQuery();
+  if (fromHash() || fromAddr || fromStore) { C.touched = true; render(); ensureData().then(render, fail); }
   // préchargement discret pour que la première action soit instantanée
   var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 1500); };
   idle(function () { ensureData().catch(function () {}); });

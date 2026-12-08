@@ -28,7 +28,7 @@ from lib import annual_engine as AE  # noqa: E402
 from lib import engine_langs as _EL  # noqa: E402
 
 CONFIG = ROOT / 'data' / 'moteur_config.json'
-JS_VERSION = 3
+JS_VERSION = 4
 DATA_URL = f'/engine/data-{E.DATA_VERSION}.json'
 
 

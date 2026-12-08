@@ -32,6 +32,9 @@ out/
 /integrer-widget.html
 /404.html
 /manifest.json
-# Application (generate_index_hub.py) et carte (generate_map.py)
+# Accueil et page « Destinations » (generate_accueil.py), application
+# (generate_index_hub.py) et carte (generate_map.py)
 /index.html
+/destinations.html
+/app.html
 /carte.html

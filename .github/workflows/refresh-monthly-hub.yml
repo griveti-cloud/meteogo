@@ -32,9 +32,11 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Régénérer les hubs (5 langues)
+      - name: Régénérer les hubs (5 langues) et l'accueil
         run: |
           python3 generate_index_hub.py
+          # Accueil MeteoGo (index.html) : « Où partir en [mois prochain] ? »
+          python3 generate_accueil.py
           # Plan B : balises robots/hreflang alignées sur lib/indexation.py
           # (sinon check_deploy.py bloque le déploiement)
           python3 apply_indexation.py
@@ -46,26 +48,37 @@ jobs:
           mi = datetime.date.today().month
           loc = json.load(open('locales/fr.json', encoding='utf-8'))
           expected = loc['months'][mi - 1]
-          html = open('index.html', encoding='utf-8').read()
+          # Application météo (app.html) : bandeau du mois courant
+          html = open('app.html', encoding='utf-8').read()
           m = re.search(r'home-section-title">Meilleurs scores · ([^<]+)<', html)
           if not m:
-              print('::error::bandeau "Meilleurs scores" introuvable dans index.html')
+              print('::error::bandeau "Meilleurs scores" introuvable dans app.html')
               sys.exit(1)
           if m.group(1).strip().lower() != expected.strip().lower():
               print(f'::error::mois affiché "{m.group(1)}" != mois courant "{expected}"')
               sys.exit(1)
           print(f'OK — bandeau sur "{m.group(1)}"')
+          # Accueil (index.html) : le mois prochain
+          suivant = loc['months'][mi % 12].lower()
+          html = open('index.html', encoding='utf-8').read()
+          m = re.search(r'id="titre-mois">Où partir en ([^<]+) \?<', html)
+          if not m or m.group(1).strip().lower() != suivant:
+              print(f'::error::accueil : mois mis en avant "{m.group(1) if m else "?"}" != mois prochain "{suivant}"')
+              sys.exit(1)
+          print(f'OK — accueil sur "{m.group(1)}"')
           PYEOF
 
       - name: Commit si changement
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- index.html en/app.html us/app.html es/app.html de/app.html; then
+          # MeteoGo : ces pages sont générées et non versionnées ; cette étape
+          # sera revue avec la chaîne de déploiement du site.
+          if git diff --quiet -- index.html app.html en/app.html us/app.html es/app.html de/app.html; then
             echo "Aucun changement — mois déjà à jour."
             exit 0
           fi
-          git add index.html en/app.html us/app.html es/app.html de/app.html
+          git add index.html app.html en/app.html us/app.html es/app.html de/app.html
           git commit -m "Auto: bandeau classement du mois régénéré ($(date -u +'%B %Y'))"
           git push
           echo "changed=1" >> "$GITHUB_OUTPUT"

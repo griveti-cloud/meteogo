@@ -63,6 +63,13 @@
 /flags/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Polices et logos de l'accueil : adresses versionnées (?v=) par generate_accueil.py
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/img/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /photos/*
   Cache-Control: public, max-age=2592000
 

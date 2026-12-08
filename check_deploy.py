@@ -161,7 +161,7 @@ for lang, f in annual_files.items():
 print("\n6. Version core.min.js — cohérence entre index pages")
 
 index_files = {
-    'FR':    'index.html',
+    'FR':    'app.html',
     'EN app': 'en/app.html',
     'ES app': 'es/app.html',
     'DE app': 'de/app.html',
@@ -328,7 +328,7 @@ print("\n9. Liens .html internes (doit être 0 partout)")
 SEO_SAMPLE = [
     'meilleure-periode-paris.html', 'paris-meteo-juillet.html',
     'ou-partir-en-mai.html', 'meilleures-destinations-meteo.html',
-    'index.html', 'a-propos.html', 'methodologie.html',
+    'index.html', 'app.html', 'destinations.html', 'a-propos.html', 'methodologie.html',
     'en/best-time-to-visit-paris.html', 'en/app.html',
     'de/beste-reisezeit-bali.html', 'es/mejor-epoca-paris.html',
     'us/app.html',

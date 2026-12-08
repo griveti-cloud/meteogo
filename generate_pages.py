@@ -56,11 +56,11 @@ CORE_JS_VERSION = 76
 APP_CSS_VERSION  = 42   # Bumper ici force le rechargement du cache CSS (app.css?v=N)
 
 def _sync_core_version():
-    """Propage CORE_JS_VERSION + APP_CSS_VERSION dans index.html et */app.html.
+    """Propage CORE_JS_VERSION + APP_CSS_VERSION dans app.html et */app.html.
     Ajoute favs.min.js si absent.
     """
     import glob as _glob
-    targets = ['index.html'] + _glob.glob('*/app.html')
+    targets = ['app.html'] + _glob.glob('*/app.html')  # MeteoGo : index.html est l'accueil (generate_accueil.py)
     for f in targets:
         if not os.path.exists(f): continue
         content = open(f, encoding='utf-8').read()
@@ -2948,7 +2948,7 @@ def main():
     # s'arrêtent (avant : erreurs affichées mais sortie 0).
     _exit_code = 1 if errors_gen else 0
 
-    # Propager la version core.js dans index.html et */app.html
+    # Propager la version core.js dans app.html et */app.html
     _sync_core_version()
 
     if overrides:

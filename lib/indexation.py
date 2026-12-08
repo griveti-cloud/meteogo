@@ -27,7 +27,7 @@ _DUP_PATH = os.path.join(_ROOT, 'data', 'duplicate_destinations.json')
 _DEST_PATH = os.path.join(_ROOT, 'data', 'destinations.csv')
 
 # Pages pratiques indexables (chemins servis, sans .html ; '' = racine FR)
-_STATIC_FR = ['', 'carte', 'a-propos', 'methodologie', 'faq', 'contact',
+_STATIC_FR = ['', 'app', 'destinations', 'carte', 'a-propos', 'methodologie', 'faq', 'contact',
               'mentions-legales', 'confidentialite', 'meilleures-destinations-meteo',
               # Page d'intégration du widget : cible « widget météo gratuit »,
               # source naturelle de liens (crédit facultatif sous le widget)
