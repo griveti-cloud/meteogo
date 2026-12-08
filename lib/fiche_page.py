@@ -97,6 +97,67 @@ def _dataset():
     return _DS['ds']
 
 
+def reserver(dest, rec, kind):
+    """Liens partenaires (vols, hébergement, activités) et temps de vol depuis Paris."""
+    nom, prep = dest['nom_fr'], dest.get('prep_fr') or 'à'
+    dep = L['deps'][0]
+    h = E.flight_h(hav(dep[1], dep[2], rec['la'], rec['lo']))
+    kiwi, gyg = AFF.kiwi_url('fr', dest, kind), AFF.gyg('fr', dest, kind)
+    cartes = []
+    if kiwi:
+        cartes.append(f'<a href="{esc(kiwi)}" rel="sponsored nofollow noopener" target="_blank"><strong>Vols</strong><span>≈ {RR.fmt_h(h)} de vol direct depuis Paris</span><em>Comparer sur Kiwi.com →</em></a>')
+    cartes.append(f'<a href="{esc(AFF.expedia_url("fr", dest))}" rel="sponsored nofollow noopener" target="_blank"><strong>Hébergement</strong><span>Hôtels et locations {prep} {esc(nom)}</span><em>Voir sur Expedia →</em></a>')
+    if gyg:
+        cartes.append(f'<a href="{esc(gyg["url"])}" rel="sponsored nofollow noopener" target="_blank"><strong>Activités</strong><span>Visites, excursions, billets</span><em>Voir sur GetYourGuide →</em></a>')
+    return cartes, h
+
+
+def section_reserver(cartes):
+    return f"""<section id="planifier" class="mg-section" aria-labelledby="t-reserver">
+<div class="mg-conteneur">
+<h2 class="mg-titre mg-penche" id="t-reserver">Préparer le voyage</h2>
+<div class="fi-reserver">{''.join(cartes)}</div>
+<p class="fi-affilie">Liens partenaires : MeteoGo peut percevoir une commission, sans surcoût pour vous.</p>
+</div>
+</section>"""
+
+
+def bon_a_savoir(dest, clim, ci, rec, h):
+    """(type de climat, blocs « Bon à savoir »)."""
+    pays = dest['pays']
+
+    def ligne(k, v):
+        return f'<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>' if v else ''
+    mois_c = [{'tmin': r['tmin'], 'tmax': r['tmax'], 'precip_mm': r.get('precip_mm', r.get('precip'))} for r in clim]
+    climat = climate_label(mois_c, rec['la'], 'fr', bool(rec['m']))
+    climat = climat[7:] if climat.lower().startswith('climat ') else climat
+    chaud = max(range(12), key=lambda m: float(clim[m]['tmax']))
+    frais = min(range(12), key=lambda m: float(clim[m]['tmax']))
+    pluvieux = max(range(12), key=lambda m: float(clim[m]['rain_pct']))
+    seas = [(m, float(clim[m]['sea_temp'])) for m in range(12) if clim[m].get('sea_temp')]
+    langues = ', '.join(ci.get('languages', [])[:2])
+    savoir = (f'<dl><h3>{esc(pays)}</h3>{ligne("Langue", langues)}{ligne("Monnaie", ci.get("currency_name", ""))}'
+              f'{ligne("Conduite", "à droite" if ci.get("drive") == "right" else ("à gauche" if ci.get("drive") == "left" else ""))}</dl>'
+              f'<dl><h3>Sur place</h3>{ligne("Sécurité", _EMOJI.sub("", L["secu"][str(rec["rl"])]).strip())}'
+              f'{ligne("Coût de la vie", _EMOJI.sub("", L["budget"][str(rec["bi"])]).strip())}{ligne("Vol depuis Paris", "≈ " + RR.fmt_h(h) + " (direct)")}</dl>'
+              f'<dl><h3>Climat</h3>{ligne("Type", climat)}{ligne("Mois le plus chaud", f"{MOIS[chaud]} ({round(float(clim[chaud]["tmax"]))} °C)")}'
+              f'{ligne("Mois le plus frais", f"{MOIS[frais]} ({round(float(clim[frais]["tmax"]))} °C)")}'
+              f'{ligne("Mois le plus pluvieux", f"{MOIS[pluvieux]} ({round(float(clim[pluvieux]["rain_pct"]))} % de jours de pluie)")}'
+              + (ligne('Mer la plus chaude', f'{MOIS[max(seas, key=lambda s: s[1])[0]]} ({round(max(s[1] for s in seas))} °C)') if seas else '')
+              + '</dl>')
+    return climat, savoir
+
+
+def section_carte(nom, rec, fond=''):
+    return f"""<section class="mg-section{fond}" aria-labelledby="t-carte">
+<div class="mg-conteneur">
+<h2 class="mg-titre mg-penche" id="t-carte">Où se trouve {esc(nom)} ?</h2>
+<div class="fi-cartes" data-dest-map="1" data-lat="{rec['la']:.4f}" data-lon="{rec['lo']:.4f}" data-macro-zoom="5" data-world-id="carte-monde" data-macro-id="carte-region">
+<div id="carte-monde" class="fi-carte"></div><div id="carte-region" class="fi-carte"></div></div>
+</div>
+</section>"""
+
+
 def page(dest, clim, ci, head, faq_items=None):
     """Page complète. dest : ligne de destinations.csv ; clim : 12 mois (climate.csv) ;
     ci : informations du pays ; head : (titre, description, canonique, données structurées, balises en plus)."""
@@ -205,37 +266,10 @@ def page(dest, clim, ci, head, faq_items=None):
 </div>
 </section>"""
 
-    # ── Préparer le voyage ──
-    dep = L['deps'][0]
-    h = E.flight_h(hav(dep[1], dep[2], rec['la'], rec['lo']))
-    kiwi, gyg = AFF.kiwi_url('fr', dest, 'annual'), AFF.gyg('fr', dest, 'annual')
-    cartes = []
-    if kiwi:
-        cartes.append(f'<a href="{esc(kiwi)}" rel="sponsored nofollow noopener" target="_blank"><strong>Vols</strong><span>≈ {RR.fmt_h(h)} de vol direct depuis Paris</span><em>Comparer sur Kiwi.com →</em></a>')
-    cartes.append(f'<a href="{esc(AFF.expedia_url("fr", dest))}" rel="sponsored nofollow noopener" target="_blank"><strong>Hébergement</strong><span>Hôtels et locations {prep} {esc(nom)}</span><em>Voir sur Expedia →</em></a>')
-    if gyg:
-        cartes.append(f'<a href="{esc(gyg["url"])}" rel="sponsored nofollow noopener" target="_blank"><strong>Activités</strong><span>Visites, excursions, billets</span><em>Voir sur GetYourGuide →</em></a>')
-
-    # ── À savoir ──
-    def ligne(k, v):
-        return f'<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>' if v else ''
-    mois_c = [{'tmin': r['tmin'], 'tmax': r['tmax'], 'precip_mm': r.get('precip_mm', r.get('precip'))} for r in clim]
-    climat = climate_label(mois_c, rec['la'], 'fr', bool(rec['m']))
-    climat = climat[7:] if climat.lower().startswith('climat ') else climat
+    cartes, h = reserver(dest, rec, 'annual')
+    climat, savoir = bon_a_savoir(dest, clim, ci, rec, h)
     chaud = max(range(12), key=lambda m: float(clim[m]['tmax']))
-    frais = min(range(12), key=lambda m: float(clim[m]['tmax']))
     pluvieux = max(range(12), key=lambda m: float(clim[m]['rain_pct']))
-    seas = [(m, float(clim[m]['sea_temp'])) for m in range(12) if clim[m].get('sea_temp')]
-    langues = ', '.join(ci.get('languages', [])[:2])
-    savoir = (f'<dl><h3>{esc(pays)}</h3>{ligne("Langue", langues)}{ligne("Monnaie", ci.get("currency_name", ""))}'
-              f'{ligne("Conduite", "à droite" if ci.get("drive") == "right" else ("à gauche" if ci.get("drive") == "left" else ""))}</dl>'
-              f'<dl><h3>Sur place</h3>{ligne("Sécurité", _EMOJI.sub("", L["secu"][str(rec["rl"])]).strip())}'
-              f'{ligne("Coût de la vie", _EMOJI.sub("", L["budget"][str(rec["bi"])]).strip())}{ligne("Vol depuis Paris", "≈ " + RR.fmt_h(h) + " (direct)")}</dl>'
-              f'<dl><h3>Climat</h3>{ligne("Type", climat)}{ligne("Mois le plus chaud", f"{MOIS[chaud]} ({round(float(clim[chaud]["tmax"]))} °C)")}'
-              f'{ligne("Mois le plus frais", f"{MOIS[frais]} ({round(float(clim[frais]["tmax"]))} °C)")}'
-              f'{ligne("Mois le plus pluvieux", f"{MOIS[pluvieux]} ({round(float(clim[pluvieux]["rain_pct"]))} % de jours de pluie)")}'
-              + (ligne('Mer la plus chaude', f'{MOIS[max(seas, key=lambda s: s[1])[0]]} ({round(max(s[1] for s in seas))} °C)') if seas else '')
-              + '</dl>')
 
     # ── Destinations proches et au climat similaire ──
     autres = [d for d in ds if d['s'] != slug and not d.get('ch')]
@@ -306,13 +340,7 @@ def page(dest, clim, ci, head, faq_items=None):
 
 {semaines_html}
 
-<section id="planifier" class="mg-section" aria-labelledby="t-reserver">
-<div class="mg-conteneur">
-<h2 class="mg-titre mg-penche" id="t-reserver">Préparer le voyage</h2>
-<div class="fi-reserver">{''.join(cartes)}</div>
-<p class="fi-affilie">Liens partenaires : MeteoGo peut percevoir une commission, sans surcoût pour vous.</p>
-</div>
-</section>
+{section_reserver(cartes)}
 
 <section class="mg-section mg-fond-gris" aria-labelledby="t-savoir">
 <div class="mg-conteneur">
@@ -321,13 +349,7 @@ def page(dest, clim, ci, head, faq_items=None):
 </div>
 </section>
 
-<section class="mg-section" aria-labelledby="t-carte">
-<div class="mg-conteneur">
-<h2 class="mg-titre mg-penche" id="t-carte">Où se trouve {esc(nom)} ?</h2>
-<div class="fi-cartes" data-dest-map="1" data-lat="{rec['la']:.4f}" data-lon="{rec['lo']:.4f}" data-macro-zoom="5" data-world-id="carte-monde" data-macro-id="carte-region">
-<div id="carte-monde" class="fi-carte"></div><div id="carte-region" class="fi-carte"></div></div>
-</div>
-</section>
+{section_carte(nom, rec)}
 
 <section class="mg-section mg-fond-gris" aria-labelledby="t-autres">
 <div class="mg-conteneur">

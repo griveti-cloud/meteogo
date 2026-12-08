@@ -22,6 +22,10 @@ def get_score_in_page(filepath, slug=None):
     """Extrait le premier score /10 d'une page HTML."""
     try:
         content = open(filepath, encoding='utf-8').read()
+        # fiche mensuelle à la charte MeteoGo : note en tête de page, écrite à la française
+        m = re.search(r'class="mg-note fm-note">(\d+),(\d)', content)
+        if m:
+            return float(f'{m.group(1)}.{m.group(2)}')
         m = re.search(r'(\d\.\d)/10', content)
         return float(m.group(1)) if m else None
     except FileNotFoundError:

@@ -1777,6 +1777,24 @@ def gen_monthly_v6(cfg, fn, dest, months, mi, all_dests=None,
     }
     monthly_json_ld.append(_json_bc.dumps(breadcrumb, ensure_ascii=False))
 
+    if lang == 'fr':
+        # Charte MeteoGo (8/12/2026) : corps de page de lib/fiche_mois_page.py, référencement de la fiche V6
+        from lib import fiche_mois_page
+        from lib.page_config import strip_html_from_internal_links as _strip
+        from generate_piliers import load_country_info
+        extra = hreflang_tags or ''
+        if not _is_indexable_url(canonical):
+            extra += '\n<meta name="robots" content="noindex,follow"/>'
+        _ci = load_country_info().get(dest.get('pays', ''), {})
+        # même note que la page (ski ou randonnée pour la montagne), écrite à la française
+        _n = fiche_mois_page.note_principale(dest, months, mi, _ci)
+        _old, _new = f'{this_score:.1f}/10', f'{_n:.1f}'.replace('.', ',') + '/10'
+        _jl = [_json_bc.loads(b.replace(_old, _new)) for b in monthly_json_ld]
+        html = fiche_mois_page.page(dest, months, mi, _ci,
+                                    (page_title.replace(_old, _new), page_desc.replace(_old, _new), canonical, _jl, extra),
+                                    faq_items)
+        return _strip(html)
+
     head = render_v6_head(
         lang=lang, page_title=page_title, page_desc=page_desc,
         canonical_url=canonical, asset_prefix=asset_prefix,
