@@ -105,18 +105,35 @@ def main(slug):
         bande += f'{tete_b}<div class="mg-bande fi-bande" aria-label="{esc(lib)} : note de chaque mois">{ligne_bande(vals)}</div>'
         if k != 's':
             b2 = max(range(12), key=lambda m: (vals[m], -m))
-            v3 += f' {lib} : meilleur mois {MOIS[b2]} ({f1(vals[b2])}/10).'
+            ok = [m for m in range(12) if vals[m] >= BON / 10]
+            v3 += f' {lib} : {texte_plages(plages(ok)) if ok else "meilleur mois " + MOIS[b2]} ({MOIS[b2]} : {f1(vals[b2])}/10).'
+    if rec['m']:
+        # station de montagne : la réponse porte sur le ski et la randonnée, pas sur la météo générale
+        parts = []
+        for k, lib in (('k', 'Ski'), ('hk', 'Randonnée')):
+            vals = rec['M'][k]
+            ok = [m for m in range(12) if vals[m] >= BON / 10]
+            if ok:
+                parts.append(f'{lib} {texte_plages(plages(ok))}')
+        if parts:
+            v1 = '<strong>' + '. '.join(parts) + '.</strong>'
+            v2 = 'Météo générale : ' + v2[0].lower() + v2[1:]
+            v3 = ''
     ph = photo(slug, 900, 675)
     credits = [ph] if ph else []
     photo_html = (f'<figure class="fi-photo"><img src="{esc(ph[0])}" alt="{esc(nom)}" width="900" height="675" fetchpriority="high">'
                   f'<figcaption>Photo : {esc(ph[1])}</figcaption></figure>') if ph else ''
 
     # ── Mois par mois ──
+    extra = [(k, lib) for k, lib in usages if k != 's' and all(v is not None for v in rec['M'][k])]
+
+    def pastille(v):
+        return f'<span class="mg-note {"" if v >= BON / 10 else ("fi-moyen" if v >= 5 else "fi-faible")}">{f1(v)}</span>'
     lignes = ''
     for m, r in enumerate(clim):
         sea = r.get('sea_temp')
-        lignes += (f'<tr class="{"fi-bon" if sc[m] >= BON / 10 else ""}"><td><a href="{fiche_mois(slug, m)}">{esc(maj(MOIS[m]))}</a></td>'
-                   f'<td><span class="mg-note {"" if sc[m] >= BON / 10 else ("fi-moyen" if sc[m] >= 5 else "fi-faible")}">{f1(sc[m])}</span></td>'
+        lignes += (f'<tr class="{"fi-bon" if sc[m] >= BON / 10 and not extra else ""}"><td><a href="{fiche_mois(slug, m)}">{esc(maj(MOIS[m]))}</a></td>'
+                   f'<td>{pastille(sc[m])}</td>' + ''.join(f'<td>{pastille(rec["M"][k][m])}</td>' for k, _ in extra) +
                    f'<td>{round(float(r["tmax"]))} °C</td><td class="fi-ordi">{round(float(r["tmin"]))} °C</td>'
                    f'<td>{round(float(r["rain_pct"]))} %</td><td class="fi-ordi">{f1(float(r["sun_h"]))} h</td>'
                    f'<td class="fi-ordi">{(str(round(float(sea))) + " °C") if sea else "–"}</td></tr>')
@@ -245,7 +262,7 @@ def main(slug):
 <div class="mg-conteneur">
 <h2 class="mg-titre mg-penche" id="t-mois">Mois par mois</h2>
 <div class="fi-tableau-cadre"><table class="fi-tableau">
-<thead><tr><th>Mois</th><th>Note</th><th>Après-midi</th><th class="fi-ordi">Nuit</th><th>Jours de pluie</th><th class="fi-ordi">Soleil par jour</th><th class="fi-ordi">Mer</th></tr></thead>
+<thead><tr><th>Mois</th><th>{"Météo générale" if extra else "Note"}</th>{"".join(f"<th>{lib}</th>" for _, lib in extra)}<th>Après-midi</th><th class="fi-ordi">Nuit</th><th>Jours de pluie</th><th class="fi-ordi">Soleil par jour</th><th class="fi-ordi">Mer</th></tr></thead>
 <tbody>{lignes}</tbody></table></div>
 <p class="fi-note-tableau">Moyennes 2016 à 2025 (réanalyse ERA5, jours de pluie recalés sur les stations météo). Note MeteoGo sur 10 : confort, pluie et soleil du mois.</p>
 </div>
@@ -268,20 +285,29 @@ def main(slug):
 </div>
 </section>
 
-<section class="mg-section" aria-labelledby="t-autres">
+<section class="mg-section" aria-labelledby="t-carte">
+<div class="mg-conteneur">
+<h2 class="mg-titre mg-penche" id="t-carte">Où se trouve {esc(nom)} ?</h2>
+<div class="fi-cartes" data-dest-map="1" data-lat="{rec['la']:.4f}" data-lon="{rec['lo']:.4f}" data-macro-zoom="5" data-world-id="carte-monde" data-macro-id="carte-region">
+<div id="carte-monde" class="fi-carte"></div><div id="carte-region" class="fi-carte"></div></div>
+</div>
+</section>
+
+<section class="mg-section mg-fond-gris" aria-labelledby="t-autres">
 <div class="mg-conteneur">
 <h2 class="mg-titre mg-penche" id="t-autres">Autres idées</h2>
 <div class="mo-blocs">{blocs}</div>
 </div>
 </section>
 
-<section class="mg-section mg-fond-gris" aria-labelledby="t-faq">
+<section class="mg-section" aria-labelledby="t-faq">
 <div class="mg-conteneur">
 <h2 class="mg-titre mg-penche" id="t-faq">Questions fréquentes</h2>
 <div class="fi-faq">{faq_html}</div>
 </div>
 </section>
 {pied(credits)}
+<script src="/js/dest-map.js" defer></script>
 </body>
 </html>"""
     titre = f'Quand partir {prep} {nom} ? Meilleure période, mois par mois | MeteoGo'
