@@ -49,6 +49,8 @@ button,select,summary{cursor:pointer}
 .mg-phrase{margin:18px 0 0;font-family:var(--titre);font-weight:800;font-size:31px;line-height:1.6;letter-spacing:-.01em}
 .mg-choix{position:relative;display:inline-block}
 .mg-choix select{font:inherit;color:var(--marine);background:#fff;border:0;border-radius:10px;padding:0 34px 0 10px;line-height:1.25;-webkit-appearance:none;appearance:none;field-sizing:content;max-width:100%}
+/* Liste déroulante ouverte : texte normal (sinon elle reprend les 54 px de la phrase) */
+.mg-choix option{font:400 16px/1.5 Inter,system-ui,sans-serif;letter-spacing:0;color:var(--marine);background:#fff}
 .mg-choix svg{position:absolute;right:10px;top:50%;transform:translateY(-50%);pointer-events:none;width:18px;height:18px}
 .mg-filtres{margin-top:10px}
 .mg-filtres summary{display:inline-flex;align-items:center;min-height:44px;font-weight:800;font-size:15px}
@@ -267,5 +269,22 @@ button,select,summary{cursor:pointer}
  .mg-bande>*{height:38px;font-size:13px}
  .mg-reponse-pied{font-size:13px;margin-top:12px}
  .mg-preuve{margin-top:30px;font-size:15px}
+}
+/* Ordinateurs à écran peu haut (14 pouces à 125 ou 150 %) : le haut de page
+   tient dans l'écran avec la ligne de preuve et le début de la section suivante */
+@media (min-width:1000px) and (max-height:820px){
+ .mg-haut{padding-bottom:20px}
+ .mg-entete{padding:8px 0}
+ .mg-logo img{width:84px;height:55px}
+ .mg-accroche{font-size:22px;margin-bottom:10px}
+ .mg-hero{padding-top:4px;gap:32px}
+ .mg-phrase{margin-top:12px;font-size:44px;line-height:1.4}
+ .mg-filtres{margin-top:8px}
+ .mg-bouton{min-height:52px;margin-top:8px;font-size:17px}
+ .mg-reponse{padding:16px 20px}
+ .mg-top li{padding:7px 0}
+ .mg-top-rang{font-size:30px}
+ .mg-note{font-size:20px}
+ .mg-preuve{margin-top:14px;font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
