@@ -37,6 +37,7 @@ sys.path.insert(0, str(ROOT))
 import generate_index_hub as HUB  # noqa: E402  (build_hub, JS_TEMPLATE, load_locale)
 from generate_piliers import load_climate, load_country_info, load_destinations  # noqa: E402
 from lib import date_engine as E  # noqa: E402
+from lib import annual_engine as AE  # noqa: E402
 from lib.engine_render import R, js_round  # noqa: E402
 from lib.page_config import strip_html_from_internal_links as strip_links  # noqa: E402
 from lib.sites import BRAND_NAME, asset_url, base_url, site_url, url as s_url  # noqa: E402
@@ -114,6 +115,14 @@ def donnees(ds, fm):
                 infos[d['s']] = [d['n'][0], d['p'][0], d['la'], d['lo']]
             if uc == 'gen':
                 mois_top.append(rows[0])
+        # 13e choix du menu des mois : toute l'année (classement de lib/annual_engine, températures mini et maxi des 12 mois)
+        sa = AE.default_state()
+        sa['uc'] = uc
+        rows = AE.compute_view(ds, sa, LANG)['rows']
+        tops[uc].append([[x['d']['s'], dixiemes(x['score']), f"{js_round(x['t1'])} à {js_round(x['t2'])}"] for x in rows[:3]])
+        for x in rows[:3]:
+            d = x['d']
+            infos[d['s']] = [d['n'][0], d['p'][0], d['la'], d['lo']]
     par_slug = {d['s']: d for d in ds}
     manquantes = [s for s in POPULAIRES if s not in par_slug]
     if manquantes:
@@ -265,7 +274,8 @@ def page_accueil(ds, fm, css, vers):
 
     # Données du script js/accueil.js (notes en dixièmes)
     data = {
-        'm': fm, 'mois': MOIS, 'url': loc()['month_url'], 'bon': BON,
+        'm': fm, 'mois': MOIS + ['toute l’année'], 'url': loc()['month_url'], 'bon': BON,
+        'annee': '/' + loc()['pilier']['all_year_url'][:-5],
         'env': [[e, uc, titre] for e, uc, _, titre in ENVIES],   # paramètre d'adresse, usage, titre
         'deps': deps, 'top': tops, 'd': infos, 'cal': cal, 'vac': vac_mois,
     }
@@ -284,7 +294,7 @@ def page_accueil(ds, fm, css, vers):
         'TETE': tete(titre, desc, base_url(LANG), f'{BRAND_NAME} : le bon endroit, au bon moment', jsonld, css),
         'ENTETE': entete(fm),
         'FORM_ACTION': pilier(fm), 'CHEVRON': CHEVRON,
-        'OPT_MOIS': options([(i, m) for i, m in enumerate(MOIS)], fm),
+        'OPT_MOIS': options([(i, 'en ' + m) for i, m in enumerate(MOIS)] + [(12, 'n’importe quand')], fm),
         'OPT_ENVIES': options([('' if e == 'soleil' else e, p) for e, _, p, _ in ENVIES], ''),
         'OPT_DEPARTS': options([('' if i == 0 else d[0].lower(), d[0]) for i, d in enumerate(deps)], ''),
         'DATE_MIN': aujourd_hui.isoformat(), 'DATE_MAX': (aujourd_hui + dt.timedelta(days=730)).isoformat(),

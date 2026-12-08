@@ -19,7 +19,7 @@
   function vol(dep, la, lo) { var t = Math.floor((0.75 + hav(dep[1], dep[2], la, lo) / 850) * 12 + 0.5) * 5; return Math.floor(t / 60) + ' h ' + pad(t % 60); }
   function liste(m) { return m.length === 1 ? m[0] : m.slice(0, -1).join(', ') + ' et ' + m[m.length - 1]; }
   var lent = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function pilier(mi) { return '/ou-partir-en-' + D.url[mi]; }
+  function pilier(mi) { return mi === 12 ? D.annee : '/ou-partir-en-' + D.url[mi]; }
 
   // ── Menus de la phrase : largeur ajustée au texte (navigateurs sans field-sizing) ──
   var ajuste = !(window.CSS && CSS.supports && CSS.supports('field-sizing', 'content'));
@@ -70,7 +70,7 @@
     $('mg-reponse-tete').textContent = 'Réponse immédiate · ' + D.mois[mi] + ' · ' + e[2].toLowerCase();
     $('mg-top').innerHTML = rangs.map(function (r, i) {
       var d = D.d[r[0]];
-      return '<li><span class="mg-top-rang">' + (i + 1) + '</span><span class="mg-top-nom"><a href="/' + r[0] + '-meteo-' + D.url[mi] + '">' + esc(d[0]) +
+      return '<li><span class="mg-top-rang">' + (i + 1) + '</span><span class="mg-top-nom"><a href="' + (mi === 12 ? '/meilleure-periode-' + r[0] : '/' + r[0] + '-meteo-' + D.url[mi]) + '">' + esc(d[0]) +
         '</a><span class="mg-top-sous">' + esc(d[1]) + ' · ' + r[2] + ' °C · ≈ ' + vol(dep, d[2], d[3]) + ' de vol</span></span><span class="mg-note">' + note10(r[1]) + '</span></li>';
     }).join('');
     $('mg-hors-saison').hidden = !(rangs.length === 0 || rangs[0][1] < D.bon);
