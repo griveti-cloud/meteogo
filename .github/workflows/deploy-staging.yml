@@ -54,6 +54,9 @@ jobs:
           python3 apply_indexation.py --check
           python3 check_deploy.py
 
+      - name: Maquettes (site de test seulement, jamais en production)
+        run: python3 scripts/maquette_carte_faq.py
+
       - name: Install wrangler
         run: npm install -g wrangler@4.77.0
 

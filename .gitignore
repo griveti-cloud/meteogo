@@ -43,3 +43,6 @@ out/
 /css/meteogo.css
 
 
+
+# Maquettes : générées seulement par deploy-staging.yml
+/maquettes/

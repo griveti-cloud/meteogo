@@ -447,7 +447,7 @@ html,body{{height:100%;font-family:Inter,system-ui,sans-serif;background:#fff;co
 <script src="{ap}vendor/leaflet/leaflet.min.js"></script>
 <script>
 var MN={json.dumps(months_short)};
-var LANG_IDX={{'fr':0,'en':1,'en-us':1,'es':2,'de':3}}[{json.dumps(lang)}]||1;
+var LANG_IDX={slug_idx};  // 0 pour fr : ne pas écrire « ||1 », 0 serait pris pour absent
 var MF={json.dumps(months_full)};
 var MS={json.dumps(months_short)};
 var MF_ANNUAL={json.dumps(m['map_annual'])};
@@ -643,9 +643,9 @@ CLABELS.forEach(function(c){{
   map.on('zoomend',function(){{var el=mk.getElement();if(el)el.style.display=map.getZoom()>=minZ?'':'none';}});
   map.fire('zoomend');
 }});
-var layer=L.layerGroup().addTo(map);
+var layer=L.layerGroup().addTo(map);var MK={{}};
 function render(){{
-  layer.clearLayers();var best=0,cnt=0;
+  layer.clearLayers();MK={{}};var best=0,cnt=0;
   (window.MAP_DATA||[]).forEach(function(d){{
     if(CUR_MODE!=='nomad'){{if(d[5]>CUR_RL||d[6]>CUR_BI)return;}}
     var s=getScore(d,CUR_M);if(!s||s<=0||s<CUR_MIN)return;
@@ -654,7 +654,8 @@ function render(){{
     var icon=L.divIcon({{className:'',html:'<div class="bdw-dot" style="width:'+sz+'px;height:'+sz+'px;background:'+col+(s<5?';opacity:.75':'')+'"></div>',iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]}});
     var mk=L.marker([d[2],d[3]],{{icon:icon,zIndexOffset:Math.round(s*10)}});
     mk.bindTooltip(getName(d),{{permanent:false,direction:'right',offset:[sz/2+2,0],className:'dest-label',opacity:1}});
-    map.on('zoomend',function(){{if(map.getZoom()>=5){{mk.bindTooltip(getName(d),{{permanent:true,direction:'right',offset:[sz/2+2,0],className:'dest-label',opacity:1}});}}else{{mk.unbindTooltip();}}}});
+    mk._nom=getName(d);mk._sz=sz;
+    MK[d[0][0]]=mk;
     mk.on('click',function(){{
       var bars=(d[8]||[]).map(function(ms,i){{
         if(!ms){{return '<div class="pi-col"><div class="pi-bar-wrap"><div class="pi-bar" style="height:0;background:#E3E7EF"></div></div><span style="font-size:6px;color:#4A5670;line-height:1">'+(MS[i]?MS[i][0]:'')+'</span></div>';}}
@@ -681,8 +682,21 @@ function render(){{
   }});
   document.getElementById('sc').textContent=cnt;
   document.getElementById('sb').textContent=best>0?fr1(best):'—';
+  ETQ=null;etiquettes();
 }}
+// noms affichés en permanence à partir du zoom 7, au survol en dessous (un seul écouteur)
+var ETQ=null;
+function etiquettes(){{var p=map.getZoom()>=7;if(p===ETQ&&!arguments.length)return;ETQ=p;
+  Object.keys(MK).forEach(function(k){{var mk=MK[k];mk.unbindTooltip();mk.bindTooltip(mk._nom,{{permanent:p,direction:'right',offset:[mk._sz/2+2,0],className:'dest-label',opacity:1}});}});}}
+map.on('zoomend',function(){{etiquettes();}});
 render();
+// liens directs : /carte?m=7 (mois 1 à 12) et /carte?d=paris (centre la carte et ouvre la fiche)
+(function(){{try{{
+  var q=new URLSearchParams(location.search),m=parseInt(q.get('m'),10),d=q.get('d');
+  if(m>=1&&m<=12)pickMonth(m-1);
+  if(d){{var x=(window.MAP_DATA||[]).filter(function(r){{return r[0][0]===d;}})[0];
+    if(x){{map.setView([x[2],x[3]],5);setTimeout(function(){{if(MK[d])MK[d].fire('click');}},300);}}}}
+}}catch(e){{}}}})();
 </script>
 </body>
 </html>'''
