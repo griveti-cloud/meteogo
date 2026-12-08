@@ -27,6 +27,7 @@ from lib.engine_render import CSS, R, esc, fmt  # noqa: E402
 from lib import annual_engine as AE  # noqa: E402
 from lib import engine_langs as _EL  # noqa: E402
 from lib import moteur_page as MP  # noqa: E402
+from lib import annee_page as AP  # noqa: E402
 from lib.charte import ecrire_css, fiche_mois  # noqa: E402
 
 CONFIG = ROOT / 'data' / 'moteur_config.json'
@@ -296,32 +297,23 @@ def annual_urls(loc, lang):
 
 
 def generate_annual(lang, ds):
+    """Page « Toute l'année » à la charte MeteoGo (lib/annee_page.py)."""
     loc = load_locale(lang)
-    gen, pil = loc['gen'], loc['pilier']
-    L = E.I18N[lang]
     X = dict(TEXTS[lang])
     X.update(ANNUAL_TEXTS[lang])
-    annual_tpl = ANNUAL_TPL[lang]
-    r = AE.RA(lang, annual_tpl)
+    r = AE.RA(lang, ANNUAL_TPL[lang])
     st = AE.default_state()
     view = AE.compute_view(ds, st, lang)
     rel, canonical, path = annual_urls(loc, lang)
-    month_links = [urls(lang, loc, i)[0] for i in range(12)]
-    nomads = site_url(loc, NOMADS[lang] + '.html')
-    world = site_url(loc, pil['world_ranking_url'])
-    others = [(X['nomads'], nomads), (X['world'], world), (X['map'], site_url(loc, pil['map_href']))]
-    main = AE.render_main(view, st, lang, annual_tpl, month_links, others, X, rel)
-    hl = {}
-    for l2 in PILIER_LANGS:
-        hl[l2] = annual_urls(load_locale(l2), l2)[1]
+    hl = {l2: annual_urls(load_locale(l2), l2)[1] for l2 in PILIER_LANGS}
     hl_tags = '\n'.join([f'<link rel="alternate" hreflang="{k}" href="{v}"/>' for k, v in sorted(hl.items())]
                          + ([f'<link rel="alternate" hreflang="x-default" href="{hl["en"]}"/>'] if 'en' in hl else []))
     top = view['rows'][0]
     title = X['title']
     desc = fmt(X['desc'], n=view['n_uc'], top=top['d']['n'][r.ni], s=r.f1(top['score']), g=top['good'])
-    pre_url = _s_origin(lang)
+    pre = _s_origin(lang)
     itemlist = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': title, 'numberOfItems': min(25, len(view['rows'])),
-                'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': x['d']['n'][r.ni], 'url': pre_url + r.href(x)} for i, x in enumerate(view['rows'][:25])]}
+                'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': x['d']['n'][r.ni], 'url': pre + r.href(x)} for i, x in enumerate(view['rows'][:25])]}
     crumb = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': loc['labels']['breadcrumb_home'], 'item': loc['meta']['schema_home_url']},
         {'@type': 'ListItem', 'position': 2, 'name': X['crumb'], 'item': canonical}]}
@@ -331,44 +323,8 @@ def generate_annual(lang, ds):
         x = eu[0]['x']
         faq_items.append({'@type': 'Question', 'name': X['faq_q2'], 'acceptedAnswer': {'@type': 'Answer', 'text': fmt(X['faq_a2'], top=x['d']['n'][r.ni], g=x['good'], t1=r.t0(x['t1']), t2=r.t0(x['t2']))}})
     faq = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': faq_items}
-    ld = lambda o: json.dumps(o, ensure_ascii=False).replace('</', '<\\/')
-    cross = []
-    for l2 in PILIER_LANGS:
-        if l2 == lang:
-            continue
-        loc2 = load_locale(l2)
-        cross.append({'url': annual_urls(loc2, l2)[0], 'flag': f'/{loc2["meta"]["flag"]}', 'label': loc2['meta']['lang_label']})
-    nav = shared_nav_html(gen['home_url'], gen['try_app_label'], gen['share_label'], map_href=pil.get('map_href', ''), map_label=pil.get('map_nav_label', ''))
-    keep = {k: L[k] for k in ('months', 'ms', 'uc', 'uc_t', 'regions', 'secu', 'budget', 'deps', 'nf')}
-    cfg = json.dumps({'lang': lang, 'state': st, 'data': DATA_URL, 'annual': annual_tpl, 'page': E.PAGE, 'i18n': keep,
-                      't': AE.A18N[lang]['t'], 'a': {'mi': AE.A18N[lang]['mi']}}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    html = f"""<!DOCTYPE html>
-<html lang="{loc['meta'].get('html_lang') or lang}">
-<head>
-<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>{esc(title)}</title>
-<meta name="description" content="{esc(desc)}"/>
-<link rel="canonical" href="{canonical}"/>
-{hl_tags}
-<meta property="og:type" content="article"/>
-<meta property="og:title" content="{esc(title)}"/>
-<meta property="og:description" content="{esc(desc)}"/>
-<meta property="og:url" content="{canonical}"/>
-{FONTS}
-<link rel="stylesheet" href="{gen['asset_prefix']}style.css"/>
-<style>{CSS}{AE.ANNUAL_CSS}</style>
-<script type="application/ld+json">{ld(crumb)}</script>
-<script type="application/ld+json">{ld(itemlist)}</script>
-<script type="application/ld+json">{ld(faq)}</script>
-</head>
-<body>
-{nav}
-{main}
-{footer_ranking_html(lang, cross)}
-<script>window.BDW_ANNUAL={cfg};</script>
-<script src="/js/annual-engine.js?v={JS_VERSION}" defer></script>
-<script src="{gen['asset_prefix']}js/share.js" defer></script>
-</body></html>"""
+    html = AP.page(view, st, (title, desc, canonical, [crumb, itemlist, faq], hl_tags), AP.config_client(st, DATA_URL),
+                   f'/js/annual-engine.js?v={JS_VERSION}')
     path.write_text(strip_links(html), encoding='utf-8')
     return path, len(view['rows'])
 

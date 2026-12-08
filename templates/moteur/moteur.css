@@ -61,6 +61,8 @@
 .mo-annees{display:inline-flex;gap:2px;vertical-align:middle}
 .mo-annees i{width:9px;height:9px;border-radius:2px}
 .a-sec{background:#15803D}.a-moyen{background:#CA8A04}.a-humide{background:#C2410C}
+.mo-frise{display:inline-flex;gap:2px;vertical-align:middle}
+.mo-frise i{width:15px;height:18px;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:9px;font-weight:700;line-height:1}
 .mo-alerte{color:#92400E;font-weight:700}
 .mo-plus{margin-top:14px;min-height:46px;padding:0 20px;border:2px solid var(--marine);border-radius:999px;background:#fff;font-weight:800;color:var(--marine)}
 .mo-legende{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:12px;color:var(--gris)}
@@ -73,6 +75,7 @@
 .mo-bloc-tete{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
 .mo-bloc-tete h3{margin:0;font-family:var(--titre);font-weight:800;font-size:20px}
 .mo-bloc-tete a{font-size:13px;font-weight:700;white-space:nowrap}
+.mo-bloc-tete h3 a{font-size:inherit;font-weight:inherit;text-decoration:none}
 .mo-mini{list-style:none;margin:0;padding:0}
 .mo-mini li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:6px 0;border-top:1px solid var(--bord);font-size:14px}
 .mo-mini li:first-child{border-top:0}

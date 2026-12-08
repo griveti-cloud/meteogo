@@ -8,7 +8,7 @@ Miroir exact de js/annual-engine.js : toute modification doit être faite dans
 les deux fichiers.
 """
 from lib.date_engine import I18N, PAGE, UC_KEY, UC_MTN, _hav, flight_h, drop_parents
-from lib.engine_render import esc, fmt, R
+from lib.engine_render import _EMOJI, fmt, R
 
 GOOD = 7.6   # niveau « Très bien » de la légende de la carte
 
@@ -187,115 +187,5 @@ class RA(R):
     def fact_text(self, f, st):
         x, L = f['x'], self.L
         return fmt(self.TA[f['fn']], g=x['good'], s=self.f1(x['score']), h=self.fmt_h(x['h']), dep=L['deps'][st['dep']][0],
-                   b=L['budget'][str(x['d']['bi'])].lower(), t1=self.t0(x['t1']), t2=self.t0(x['t2']),
+                   b=_EMOJI.sub('', L['budget'][str(x['d']['bi'])]).strip().lower(), t1=self.t0(x['t1']), t2=self.t0(x['t2']),
                    bm=L['months'][x['best']])
-
-
-def strip_html(r, x):
-    cells = ''.join('<span class="ma-c ' + cell_cls(v) + '" title="' + esc(fmt(r.TA['cell'], m=r.L['months'][i], s=r.f1(v))) + '"></span>'
-                    for i, v in enumerate(x['vals']))
-    letters = ''.join('<span>' + l + '</span>' for l in r.A['mi'])
-    return '<div class="ma-strip">' + cells + '</div><div class="ma-letters" aria-hidden="true">' + letters + '</div>'
-
-
-def item_html(r, x, i):
-    L, TA = r.L, r.TA
-    badges = ('<span class="me-badge v' + str(x['rl']) + '">' + esc(L['secu'][str(x['rl'])]) + '</span>'
-              '<span class="me-badge">' + esc(L['budget'][str(max(1, min(5, x['d']['bi'])))]) + '</span>')
-    sc = fmt(TA['score_best'] if x['uc'] in UC_MTN else TA['score_year'], s=r.f1(x['score']))
-    return ('<article class="me-item ma-item"><div class="me-rank">' + str(i + 1) + '</div>'
-            '<div class="me-name"><a href="' + r.href(x) + '">' + r.nm(x) + '</a><span>' + esc(x['d']['p'][r.ni]) + ' · ' + r.fmt_km(x['km']) + '</span><div class="me-badges">' + badges + '</div></div>'
-            '<div class="me-metrics"><span class="me-t">' + esc(fmt(TA['temps'], t1=r.t0(x['t1']), t2=r.t0(x['t2']))) + '</span><span>'
-            + esc(fmt(TA['rain'], r=r.r0(x['rain']))) + ' · ' + esc(fmt(TA['flight'], h=r.fmt_h(x['h']))) + '</span></div>'
-            '<div class="me-dry">' + strip_html(r, x) + '<div>' + fmt(TA['good_line'], g=x['good'], bm=esc(r.best_months(x))) + '</div></div>'
-            '<div class="me-side"><span class="me-score' + (' ' + 'mid' if x['score'] < 7.6 and x['score'] >= 5 else (' low' if x['score'] < 5 else '')) + '">' + esc(sc) + '</span><a href="' + r.href(x) + '">' + esc(TA['card']) + '</a></div></article>')
-
-
-def mini_li(r, x):
-    return ('<li><a href="' + r.href(x) + '">' + r.nm(x) + '</a><span>' + esc(fmt(r.TA['mini'], g=x['good'])) + ' · <b>' + r.f1(x['score']) + '</b></span></li>')
-
-
-def month_li(r, x, m):
-    return '<li><a href="' + r.href(x) + '">' + r.nm(x) + '</a><span><b>' + r.f1(x['vals'][m]) + '</b></span></li>'
-
-
-ANNUAL_CSS = r"""
-.ma-strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;max-width:252px}
-.ma-letters{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;max-width:252px;font-size:.66rem;color:var(--muted);text-align:center;line-height:1.2}
-.ma-c{height:14px;border-radius:3px;background:var(--line)}
-.ma-c.e{background:#1a7a4a}.ma-c.t{background:#2d9e60}.ma-c.b{background:#84cc16}.ma-c.p{background:#f59e0b}.ma-c.m{background:#f97316}.ma-c.x{background:#ef4444}
-.ma-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.85rem;color:var(--muted);align-items:center}
-.ma-legend span{display:inline-flex;align-items:center;gap:6px}
-.ma-legend .ma-c{display:inline-block;width:14px}
-.ma-dates{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;background:var(--gold-soft);border-radius:10px;padding:10px 14px;font-size:.92rem}
-.ma-dates b{font-weight:700}
-.ma-months{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px}
-"""
-
-
-def render_main(view, st, lang, annual_tpl, month_links, other_links, X, self_url):
-    r = RA(lang, annual_tpl)
-    L, T, TA, A = r.L, r.T, r.TA, r.A
-    months_nav = (f'<a href="{self_url}" aria-current="page">' + esc(X['all_year']) + '</a>'
-                  + ''.join(f'<a href="{u}">{esc(L["ms"][i])}</a>' for i, u in enumerate(month_links)))
-    uc_chips = ''.join(f'<button type="button" class="me-chip" data-v="{k}" aria-pressed="{"true" if k == st["uc"] else "false"}">{esc(v)}</button>' for k, v in L['uc'].items())
-    reg_opts = f'<option value="all">{esc(TA["world"])}</option>' + ''.join(f'<option value="{k}">{esc(v)}</option>' for k, v in L['regions'].items())
-    dep_opts = ''.join(f'<option value="{i}"' + (' selected' if i == st['dep'] else '') + f'>{esc(d[0])}</option>' for i, d in enumerate(L['deps'])) + f'<option value="other">{esc(TA["other_city"])}</option>'
-    sort_opts = ''.join(f'<option value="{k}"' + (' selected' if k == st['sort'] else '') + f'>{esc(v)}</option>' for k, v in A['sorts'].items())
-
-    def chips(items, cur):
-        return ''.join(f'<button type="button" class="me-chip" data-v="{v}" aria-pressed="{"true" if v == cur else "false"}">{esc(l)}</button>' for v, l in items)
-    facts = ''.join('<div class="me-fact"><div class="me-k">' + esc(TA[f['k']]) + '</div><a class="me-v" href="' + r.href(f['x']) + '">' + r.nm(f['x']) + '</a><div class="me-d">' + esc(r.fact_text(f, st)) + '</div></div>' for f in view['facts'])
-    rows = view['rows']
-    rank_title = fmt(TA['top'], n=min(st['shown'], len(rows)), uc=L['uc_t'][st['uc']], reg='')
-    count = fmt(TA['count'] if len(rows) > 1 else TA['count1'], k=len(rows), n=view['n_uc'])
-    lst = ''.join(item_html(r, x, i) for i, x in enumerate(rows[:st['shown']])) or '<p class="me-empty">' + esc(TA['empty']) + '</p>'
-    legend = '<span>' + esc(TA['lg_lead']) + '</span>' + ''.join('<span><i class="ma-c ' + c + '"></i>' + esc(l) + '</span>' for c, l in zip('etbpmx', TA['lg']))
-    projects = ''
-    for k in ('plage', 'ski', 'rando'):
-        lis = ''.join(mini_li(r, x) for x in view['projects'][k]) or '<li><span>' + esc(TA['none']) + '</span></li>'
-        projects += f'<div class="me-box"><div class="me-box-head"><h3>{esc(L["uc"][k])}</h3><button type="button" class="me-link" data-uc="{k}">{esc(TA["see_all"])}</button></div><ul class="me-mini">{lis}</ul></div>'
-    regions = ''
-    for k in L['regions']:
-        if k in view['regions']:
-            regions += f'<div class="me-box"><div class="me-box-head"><h3>{esc(L["regions"][k])}</h3><button type="button" class="me-link" data-reg="{k}">{esc(TA["see"])}</button></div><ul class="me-mini">' + ''.join(mini_li(r, x) for x in view['regions'][k]) + '</ul></div>'
-    months = ''
-    for m in range(12):
-        months += (f'<div class="me-box"><div class="me-box-head"><h3><a href="{month_links[m]}">{esc(L["months"][m][0].upper() + L["months"][m][1:])}</a></h3>'
-                   f'<a class="me-link" href="{month_links[m]}">{esc(TA["month_more"])}</a></div><ul class="me-mini">' + ''.join(month_li(r, x, m) for x in view['months'][m]) + '</ul></div>')
-    others = ''.join(f'<a href="{u}">{esc(t)}</a>' for t, u in other_links)
-    return f"""<main class="me" id="me">
-<section class="me-hero">
-<div class="me-eyebrow">{esc(X['eyebrow'])}</div>
-<h1>{X['h1']}</h1>
-<p class="me-sub">{esc(X['sub'])}</p>
-</section>
-<div class="me-months" role="navigation" aria-label="{esc(X['months_label'])}">{months_nav}</div>
-<p class="ma-dates"><b>{esc(X['dates_q'])}</b> {esc(X['dates_a'])}</p>
-<form class="me-tool" id="me-tool" aria-label="{esc(X['criteria'])}">
-<div class="me-criteria" style="border-top:0;padding-top:0">
-<div class="me-row me-wide"><div class="me-lbl" id="me-lbl-uc">{esc(X['trip_type'])}</div><div class="me-chips" id="me-uc" role="group" aria-labelledby="me-lbl-uc">{uc_chips}</div></div>
-<div class="me-row"><label class="me-lbl" for="me-reg">{esc(X['region'])}</label><select id="me-reg">{reg_opts}</select></div>
-<div class="me-row"><label class="me-lbl" for="me-dep">{esc(X['from_city'])}</label><select id="me-dep">{dep_opts}</select><div class="me-city" id="me-city" hidden><input type="search" id="me-city-q" autocomplete="off" placeholder="{esc(TA['city_ph'])}" aria-label="{esc(TA['city_ph'])}"><div class="me-city-sug" id="me-city-sug" role="listbox"></div></div></div>
-<div class="me-row"><label class="me-lbl" for="me-fly">{esc(X['max_flight'])} <span id="me-fly-val">{esc(TA['fly_any'])}</span></label><input type="range" id="me-fly" min="1" max="16" step="0.5" value="{st['fly']}"></div>
-<div class="me-row"><div class="me-lbl" id="me-lbl-good">{esc(X['good_months'])}</div><div class="me-chips" id="me-good" role="group" aria-labelledby="me-lbl-good">{chips(A['good_opts'], st['good'])}</div></div>
-<div class="me-row"><div class="me-lbl" id="me-lbl-budget">{esc(X['budget'])}</div><div class="me-chips" id="me-budget" role="group" aria-labelledby="me-lbl-budget">{chips(L['budget_opts'], st['budget'])}</div><p class="me-help">{esc(X['budget_help'])}</p></div>
-<div class="me-row"><div class="me-lbl" id="me-lbl-secu">{esc(X['safety'])}</div><div class="me-chips" id="me-secu" role="group" aria-labelledby="me-lbl-secu">{chips(L['secu_opts'], st['rl'])}</div><p class="me-help">{esc(X['safety_help'])}</p></div>
-</div>
-</form>
-<section class="me-facts" id="me-facts" style="--n:{max(1, len(view['facts']))}" aria-label="{esc(X['key_points'])}">{facts}</section>
-<section class="me-sec" id="me-classement">
-<div class="me-sec-head"><div><h2 id="me-rank-title">{esc(rank_title)}</h2><div class="me-lead" id="me-count">{esc(count)}</div></div><label class="me-sortbox" for="me-sort">{esc(X['sort_by'])} <select id="me-sort">{sort_opts}</select></label></div>
-<div class="me-list" id="me-list">{lst}</div>
-<button type="button" class="me-more" id="me-more"{'' if len(rows) > st['shown'] else ' hidden'}>{esc(X['more'])}</button>
-<div class="ma-legend">{legend}</div>
-</section>
-<section class="me-sec"><div><h2>{esc(X['by_month_title'])}</h2><p class="me-lead">{esc(X['by_month_lead'])}</p></div><div class="ma-months" id="me-bymonth">{months}</div></section>
-<section class="me-sec"><div><h2>{esc(X['projects_title'])}</h2><p class="me-lead">{esc(X['projects_lead'])}</p></div><div class="me-cols" id="me-projects">{projects}</div></section>
-<section class="me-sec"><div><h2>{esc(X['regions_title'])}</h2><p class="me-lead">{esc(X['regions_lead'])}</p></div><div class="me-regions" id="me-regions">{regions}</div></section>
-<section class="me-sec"><h2>{esc(X['others_title'])}</h2><div class="me-others">{others}</div></section>
-<section class="me-sec me-method">
-<div><h3>{esc(X['method_title'])}</h3><ul>{''.join('<li>' + esc(t) + '</li>' for t in X['method'])}</ul></div>
-<div><h3>{esc(X['know_title'])}</h3><ul>{''.join('<li>' + esc(t) + '</li>' for t in X['know'])}</ul></div>
-</section>
-</main>"""
