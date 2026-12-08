@@ -124,6 +124,11 @@ async function handle(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
 
+    // www.<domaine> → <domaine> (une seule adresse par page pour Google)
+    if (url.hostname.startsWith('www.')) {
+      return Response.redirect(`${url.protocol}//${url.hostname.slice(4)}${path}${url.search}`, 301);
+    }
+
     // ══════════════════════════════════════════════════════════════════
     // .html → URL sans extension, en 301 PERMANENT
     // ══════════════════════════════════════════════════════════════════

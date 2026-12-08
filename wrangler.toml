@@ -4,11 +4,15 @@ main = "worker-assets.js"
 workers_dev = false
 preview_urls = false
 
-# Domaines : meteogo.fr est une zone Cloudflare active depuis le 7/12/2026 ; à
-# décommenter quand le déploiement sera configuré (génération avant publication)
-# [[routes]]
-# pattern = "meteogo.fr"
-# custom_domain = true
+# Domaines (zone Cloudflare meteogo.fr active depuis le 7/12/2026) : www est
+# redirigé vers meteogo.fr par le Worker.
+[[routes]]
+pattern = "meteogo.fr"
+custom_domain = true
+
+[[routes]]
+pattern = "www.meteogo.fr"
+custom_domain = true
 
 [assets]
 directory = "."
@@ -18,4 +22,7 @@ binding = "ASSETS"
 # par défaut de html_handling="auto-trailing-slash"), ce qui empêche Google
 # de consolider les signaux des anciennes URLs .html vers les nouvelles URLs
 # sans extension. Le worker émet un 301 PERMANENT à la place.
-run_worker_first = ["/*.html"]
+# Toutes les adresses passent par le Worker (redirection de www, anciennes
+# adresses sans fichier) : trafic de lancement faible, bien sous la limite
+# gratuite de 100 000 requêtes par jour.
+run_worker_first = true
