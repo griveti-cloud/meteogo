@@ -119,6 +119,10 @@ def main():
                        f'<div class="mg-mois-note">{note(dixiemes(top["score"]))}/10</div></a>')
     m = L['months'][mi]
     quand = fmt(T['when'], a=RR.long_date(st['from']), b=RR.long_date(st['to']), n=w['n'])
+    import datetime as dt
+    d1, d2 = dt.date.fromisoformat(st['from']), dt.date.fromisoformat(st['to'])
+    dates_court = f"{RR.day_num(d1.day)} au {RR.day_num(d2.day)} {L['months'][d2.month - 1]} {d2.year}" if d1.month == d2.month else f"{RR.long_date(st['from'])} au {RR.long_date(st['to'])}"
+    mois_choix = ''.join(f'<option value="{pilier(i)}"' + (' selected' if i == mi else '') + f'>{esc(L["months"][i])}</option>' for i in range(12))
     mois_nav = ''.join(f'<a href="{pilier(i)}"' + (' aria-current="page"' if i == mi else '') + f'>{esc(L["ms"][i])}</a>' for i in range(12))
     vac = [('', 'Tout le mois')] + [(h['id'], h['chip']) for h in L['holidays'].get(str(mi), [])]
     # règles de la phrase de l'accueil réutilisées (menus .mg-choix) et des liens mois par mois
@@ -132,14 +136,11 @@ def main():
 <div class="mg-conteneur">
 {entete(mi, 'ou-partir')}
 <main id="contenu">
-<p class="mg-surtitre" style="color:var(--marine)">Classement climatique · {v['n_gen']} destinations · 2016 à 2025</p>
 <h1 class="mg-titre mg-penche mo-titre">Où partir en {m} ?</h1>
-<p class="mo-quand">{quand}</p>
-<nav class="mo-mois" aria-label="Mois">{mois_nav}</nav>
 <form class="mo-outil" action="" method="get">
-<p class="mo-phrase mg-penche">Pour <span class="mg-choix"><select name="envie" aria-label="Envie">{options(ENVIES, 'gen')}</select>{CHEVRON}</span>, depuis <span class="mg-choix"><select name="depart" aria-label="Ville de départ">{options([(i, d[0]) for i, d in enumerate(L['deps'])], 0)}</select>{CHEVRON}</span>, <span class="mg-choix"><select name="region" aria-label="Région">{options([('', 'monde entier')] + [(k, x) for k, x in L['regions'].items()])}</select>{CHEVRON}</span>.</p>
+<p class="mo-phrase mg-penche">Pour <span class="mg-choix"><select name="envie" aria-label="Envie">{options(ENVIES, 'gen')}</select>{CHEVRON}</span>, en <span class="mg-choix"><select aria-label="Mois" onchange="location.href=this.value">{mois_choix}</select>{CHEVRON}</span>, depuis <span class="mg-choix"><select name="depart" aria-label="Ville de départ">{options([(i, d[0]) for i, d in enumerate(L['deps'])], 0)}</select>{CHEVRON}</span>, <span class="mg-choix"><select name="region" aria-label="Région">{options([('', 'monde entier')] + [(k, x) for k, x in L['regions'].items()])}</select>{CHEVRON}</span>.</p>
 <div class="mo-reglages">
-<details><summary>Dates et vacances</summary><div class="mo-panneau">
+<details><summary>Du {dates_court}</summary><div class="mo-panneau">
 <label>Du<input type="date" value="{st['from']}"></label><label>Au<input type="date" value="{st['to']}"></label>
 <label>Raccourci<select>{options(vac)}</select></label></div></details>
 <details><summary>Filtres</summary><div class="mo-panneau">
@@ -154,10 +155,10 @@ def main():
 </div>
 </div>
 
-<section class="mg-section" aria-labelledby="t-classement">
+<section class="mg-section mo-resultats" aria-labelledby="t-classement">
 <div class="mg-conteneur">
-<div class="mo-tete"><div><h2 class="mg-titre mg-penche" id="t-classement">Les 25 meilleures en {m}</h2>
-<p>{len(rows)} destinations sur {v['n_uc']} analysées correspondent à vos critères · soleil et chaleur · depuis Paris.</p></div>
+<div class="mo-tete"><div><h2 id="t-classement">Les 25 meilleures sur {len(rows)} destinations possibles</h2>
+<p>{v['n_uc']} destinations analysées, climat observé de 2016 à 2025.</p></div>
 <label class="mo-tri">Trier par <select>{options([(k, L['sorts'][k]) for k in ('score', 'dry', 'hot', 'near', 'cheap')], 'score')}</select></label></div>
 <ol class="mo-liste">{liste}</ol>
 <button type="button" class="mo-plus">Afficher 25 de plus</button>
