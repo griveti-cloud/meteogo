@@ -3,7 +3,7 @@ name: Deploy Staging (branche preprod)
 # Site de test : chaque envoi sur la branche preprod génère tout le site et le
 # publie sur l'adresse Cloudflare provisoire du Worker meteogo-staging
 # (*.workers.dev, jamais indexée : voir worker-assets.js, isTestSite).
-# La production (meteogo.fr) se publie à part, depuis main, avec deploy.yml.
+# La production se publie à part, depuis main, avec deploy.yml.
 
 on:
   push:
