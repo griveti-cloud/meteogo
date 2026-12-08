@@ -57,6 +57,22 @@ ENVIES = [  # paramètre d'adresse, usage du moteur, dans la phrase, titre
 POPULAIRES = ['canaries', 'marrakech', 'lisbonne', 'seville', 'barcelone', 'athenes',
               'crete', 'new-york', 'kyoto', 'cancun', 'martinique', 'le-cap']
 QUAND_DEFAUT = 'lisbonne'
+# Envies dont la photo d'exemple vient d'une liste choisie à l'œil (8/12/2026) :
+# la première destination classée peut avoir une photo hors sujet (rue de
+# San Miguel de Allende pour la randonnée). On prend la mieux notée de la
+# liste si elle atteint un bon mois, sinon la règle générale.
+PHOTOS_ENVIE = {
+    'rando': ['bariloche', 'lake-louise', 'dolomites', 'isle-of-skye', 'lake-district', 'mammoth-mountain',
+              'lake-tahoe', 'jackson-hole', 'darjeeling', 'chapada-diamantina', 'interlaken', 'chamonix'],
+}
+# Page « Destinations » : une photo par grande région (choisies à l'œil, 8/12/2026)
+REGIONS = {  # identifiant de generate_index_hub.MEGAS : (nom affiché, destination de la photo)
+    'europe': ('Europe', 'santorin'), 'af-nord': ('Afrique du Nord', 'marrakech'),
+    'atl': ('Îles atlantiques', 'canaries'), 'af-sub': ('Afrique et océan Indien', 'zanzibar'),
+    'me': ('Moyen-Orient et Asie centrale', 'petra'), 'asie': ('Asie', 'kyoto'),
+    'ameriques-n': ('Amérique du Nord', 'lake-louise'), 'caraïbes': ('Caraïbes', 'martinique'),
+    'ameriques-s': ('Amérique du Sud', 'bariloche'), 'oceanie': ('Océanie', 'fidji'),
+}
 BANDES_MOBILE = 8
 VOLS = [('', 'Indifférent'), ('3', 'Moins de 3 h'), ('4', 'Moins de 4 h'), ('6', 'Moins de 6 h'), ('9', 'Moins de 9 h')]
 CHEVRON = ('<svg viewBox="0 0 24 24" fill="none" stroke="#011A48" stroke-width="3" stroke-linecap="round" '
@@ -81,6 +97,11 @@ def dixiemes(x):
 def note(t):
     """Dixièmes → « 9,8 »."""
     return f'{t // 10},{t % 10}'
+
+
+def note10(t):
+    """Note avec son échelle, pour les pastilles : « 9,8/10 »."""
+    return f'{note(t)}<span class="mg-sur10">/10</span>'
 
 
 def ton(t):
@@ -162,7 +183,7 @@ def donnees(ds, fm):
         tops[uc] = []
         for mi in range(12):
             rows = vue(ds, mi, uc)
-            tops[uc].append([[x['d']['s'], dixiemes(x['score'])] for x in rows[:3]])
+            tops[uc].append([[x['d']['s'], dixiemes(x['score']), js_round(x['tmax'])] for x in rows[:3]])
             for x in rows[:3]:
                 d = x['d']
                 infos[d['s']] = [d['n'][0], d['p'][0], d['la'], d['lo']]
@@ -179,7 +200,8 @@ def donnees(ds, fm):
     themes = []
     for env, uc, _, titre in ENVIES:
         rows = vue(ds, fm, uc)
-        x = next((r for r in rows if photo(r['d']['s'], 10, 10)), rows[0])
+        choix = [r for r in rows if r['d']['s'] in PHOTOS_ENVIE.get(uc, ()) and dixiemes(r['score']) >= BON]
+        x = choix[0] if choix else next((r for r in rows if photo(r['d']['s'], 10, 10)), rows[0])
         themes.append((env, uc, titre, x))
     return tops, infos, mois_top, cal, monde, proche, themes
 
@@ -192,13 +214,13 @@ def vol(x):
 
 def items_top(rangs, infos, mi, dep):
     out = []
-    for i, (slug, t) in enumerate(rangs):
+    for i, (slug, t, tmax) in enumerate(rangs):
         nom, pays, la, lo = infos[slug]
         h = E.flight_h(E._hav(dep[1], dep[2], la, lo))
         out.append(f'<li><span class="mg-top-rang">{i + 1}</span><span class="mg-top-nom">'
                    f'<a href="{fiche_mois(slug, mi)}">{esc(nom)}</a>'
-                   f'<span class="mg-top-sous">{esc(pays)} · ≈ {esc(RR.fmt_h(h))} de vol</span></span>'
-                   f'<span class="mg-note">{note(t)}</span></li>')
+                   f'<span class="mg-top-sous">{esc(pays)} · {tmax} °C · ≈ {esc(RR.fmt_h(h))} de vol</span></span>'
+                   f'<span class="mg-note">{note10(t)}</span></li>')
     return ''.join(out)
 
 
@@ -214,8 +236,7 @@ def cartes(rows, mi, credits, eager=False):
                    + ('' if eager else ' loading="lazy"') + ' decoding="async">')
         out.append(
             f'<li><a class="mg-carte" href="{fiche_mois(d["s"], mi)}">'
-            f'<div class="mg-carte-photo">{img}<span class="mg-note" aria-label="MeteoScore {note(dixiemes(x["score"]))} sur 10">'
-            f'{note(dixiemes(x["score"]))}</span></div>'
+            f'<div class="mg-carte-photo">{img}<span class="mg-note">{note10(dixiemes(x["score"]))}</span></div>'
             f'<div class="mg-carte-texte"><div class="mg-carte-nom">{esc(d["n"][0])}</div>'
             f'<div class="mg-carte-pays">{esc(d["p"][0])}</div>'
             f'<dl class="mg-chiffres"><div><dt>max.</dt><dd>{RR.t0(x["tmax"])} °C</dd></div>'
@@ -345,7 +366,7 @@ def page_accueil(ds, fm, css, vers):
     mois_liens = ''.join(
         f'<a href="{pilier(i)}"><div class="mg-mois-nom">{esc(maj(MOIS[i]))}</div>'
         f'<div class="mg-mois-dest">{esc(x["d"]["n"][0])}, {esc(x["d"]["p"][0])}</div>'
-        f'<div class="mg-mois-note">{note(dixiemes(x["score"]))}<span class="mg-ordi"> · voir le classement</span></div></a>'
+        f'<div class="mg-mois-note">{note(dixiemes(x["score"]))}/10<span class="mg-ordi"> · voir le classement</span></div></a>'
         for i, x in enumerate(mois_top))
 
     html_themes = []
@@ -358,7 +379,7 @@ def page_accueil(ds, fm, css, vers):
         html_themes.append(
             f'<a class="mg-theme" href="{pilier(fm)}?envie={env}" data-envie="{env}">{img}'
             f'<span class="mg-theme-texte"><span class="mg-theme-nom">{esc(titre)}</span>'
-            f'<span class="mg-theme-ex">{esc(x["d"]["n"][0])}, {MOIS[fm]} : {note(dixiemes(x["score"]))}</span></span></a>')
+            f'<span class="mg-theme-ex">{esc(x["d"]["n"][0])}, {MOIS[fm]} : {note(dixiemes(x["score"]))}/10</span></span></a>')
 
     cartes_monde = cartes(monde, fm, credits, eager=False)
     cartes_proche = cartes(proche, fm, credits)
@@ -412,12 +433,43 @@ def page_destinations(fm, css, vers):
     dests = _dests_csv()
     hub = HUB.build_hub(dests, loc)
     nb = len(re.findall(r'class="dh-card"', hub))
+
+    # Grandes régions : ancre, nom en toutes lettres (sans le globe répété), carte avec photo
+    ids = {labels['fr'].replace('🌐', '').strip(): mega for mega, _, labels in HUB.MEGAS}
+    comptes, credits = {}, []
+
+    def region(m):
+        mega = ids[m.group(2).strip()]
+        comptes[mega] = int(m.group(3))
+        return (f'<div class="dh-acc" id="region-{mega}">' + m.group(1)
+                + f'<span class="dh-acc-label">{esc(REGIONS[mega][0])}</span>' + m.group(4))
+    hub = re.sub(r'<div class="dh-acc">(\s*<button class="dh-acc-head"[^>]*>\s*)<span class="dh-acc-label">🌐([^<]+)</span>'
+                 r'(?=(?:(?!dh-acc-count).)*dh-acc-count">(\d+))((?:\s|.)*?(?=<span class="dh-acc-meta">))',
+                 region, hub, flags=re.S)
+    cartes_regions = []
+    for mega, _, _ in HUB.MEGAS:
+        if mega not in comptes:
+            continue
+        nom, slug = REGIONS[mega]
+        ph = photo(slug, 480, 320)
+        img = ''
+        if ph:
+            credits.append(ph)
+            img = f'<img src="{esc(ph[0])}" alt="" width="480" height="320" loading="lazy" decoding="async">'
+        cartes_regions.append(f'<a class="mg-region" href="#region-{mega}" data-region="{mega}">{img}'
+                              f'<span class="mg-region-texte"><span class="mg-region-nom">{esc(nom)}</span>'
+                              f'<span class="mg-region-nb">{comptes[mega]} destinations</span></span></a>')
     js = HUB.JS_TEMPLATE.replace("'COUNT_PLURAL':'COUNT_SINGULAR'",
                                  f"'{loc['hub']['count_plural']}':'{loc['hub']['count_singular']}'")
     # États d'ouverture lisibles par les lecteurs d'écran
     js += ("document.querySelectorAll('.dh-acc-head,.dh-sub-head').forEach(function(h){"
            "h.setAttribute('aria-expanded','false');h.setAttribute('type','button');"
-           "h.addEventListener('click',function(){h.setAttribute('aria-expanded',h.parentElement.classList.contains('open')?'true':'false')})});")
+           "h.addEventListener('click',function(){h.setAttribute('aria-expanded',h.parentElement.classList.contains('open')?'true':'false')})});"
+           # Carte de région : ouvre la région et y descend
+           "document.querySelectorAll('.mg-region').forEach(function(a){a.addEventListener('click',function(e){"
+           "var r=document.getElementById('region-'+a.dataset.region);if(!r)return;e.preventDefault();"
+           "if(!r.classList.contains('open'))r.querySelector('.dh-acc-head').click();"
+           "r.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})})});")
     titre = f'Toutes les destinations : quand partir ? | {BRAND_NAME}'
     desc = (f'{nb} destinations, du week-end en Europe au long-courrier : choisissez la vôtre et voyez '
             'son meilleur moment, mois par mois, d’après dix ans de climat observé.')
@@ -430,8 +482,8 @@ def page_destinations(fm, css, vers):
         'ENTETE': entete(fm, vers['logo'], 'destinations'),
         'INTRO': esc(f'{nb} destinations classées par région et par pays. Choisissez la vôtre pour voir '
                      'sa meilleure période, mois par mois.'),
-        'HUB': hub, 'PILIER_HREF': pilier(fm), 'MOIS_VEDETTE': MOIS[fm],
-        'PIED': pied([], vers['logo']), 'HUB_JS': js,
+        'REGIONS': ''.join(cartes_regions), 'HUB': hub, 'PILIER_HREF': pilier(fm), 'MOIS_VEDETTE': MOIS[fm],
+        'PIED': pied(credits, vers['logo']), 'HUB_JS': js,
     })
     return corps, nb
 

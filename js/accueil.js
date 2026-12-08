@@ -12,6 +12,7 @@
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function note(t) { return Math.floor(t / 10) + ',' + (t % 10); }
+  function note10(t) { return note(t) + '<span class="mg-sur10">/10</span>'; }
   function ton(t) { return t >= D.bon ? 'n-bon' : (t >= 50 ? 'n-moyen' : 'n-faible'); }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function hav(a, b, c, d) { var r = Math.PI / 180, p1 = a * r, p2 = c * r, dp = p2 - p1, dl = (d - b) * r; return 2 * 6371 * Math.asin(Math.sqrt(Math.pow(Math.sin(dp / 2), 2) + Math.cos(p1) * Math.cos(p2) * Math.pow(Math.sin(dl / 2), 2))); }
@@ -70,7 +71,7 @@
     $('mg-top').innerHTML = rangs.map(function (r, i) {
       var d = D.d[r[0]];
       return '<li><span class="mg-top-rang">' + (i + 1) + '</span><span class="mg-top-nom"><a href="/' + r[0] + '-meteo-' + D.url[mi] + '">' + esc(d[0]) +
-        '</a><span class="mg-top-sous">' + esc(d[1]) + ' · ≈ ' + vol(dep, d[2], d[3]) + ' de vol</span></span><span class="mg-note">' + note(r[1]) + '</span></li>';
+        '</a><span class="mg-top-sous">' + esc(d[1]) + ' · ' + r[2] + ' °C · ≈ ' + vol(dep, d[2], d[3]) + ' de vol</span></span><span class="mg-note">' + note10(r[1]) + '</span></li>';
     }).join('');
     $('mg-hors-saison').hidden = !(rangs.length === 0 || rangs[0][1] < D.bon);
     $('mg-depart-nom').textContent = dep[0];
