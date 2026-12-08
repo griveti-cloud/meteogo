@@ -83,7 +83,7 @@ footer a{color:var(--gold2);text-decoration:none;font-weight:600}
 <body>
 <div class="page">
 
- <a href="index" class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Retour à l'application</a>
+ <a href="index" class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Retour à l'accueil</a>
 
  <header class="hero">
   <div class="hero-tag">À propos</div>
@@ -123,12 +123,7 @@ footer a{color:var(--gold2);text-decoration:none;font-weight:600}
    <h2>Comment ça fonctionne</h2>
    <p>Pour chaque destination et chaque mois, notre algorithme analyse les données climatiques historiques fournies par <strong>Open-Meteo</strong> (sources ECMWF, DWD, NOAA, Météo-France). Chaque paramètre (température max, jours de pluie, heures d'ensoleillement, humidité, vent, température de la mer pour les côtes, neige pour les stations de ski) est pondéré et combiné en un score unique.</p>
 
-   <div class="callout gold">
-    <div class="callout-ico">📊</div>
-    <div class="callout-body">Le score intègre aussi la <strong>variabilité</strong> : une destination avec 25°C stables score mieux qu'une avec 25°C en moyenne mais des écarts de 10°C entre les jours.</div>
-   </div>
-
-   <p>L'application interactive va plus loin : elle récupère les <strong>prévisions en temps réel</strong> (J+0 à J+7 via Open-Meteo) et les <strong>tendances saisonnières</strong> (J+30 à J+270 via ECMWF) pour affiner les recommandations.</p>
+   <p><a href="app">La météo à une date</a> va plus loin : elle récupère les <strong>prévisions en temps réel</strong> (J+0 à J+7 via Open-Meteo) et les <strong>tendances saisonnières</strong> (J+30 à J+270 via ECMWF) pour affiner les recommandations.</p>
 
    <div class="callout blue">
     <div class="callout-ico">🔗</div>
@@ -139,7 +134,7 @@ footer a{color:var(--gold2);text-decoration:none;font-weight:600}
   <section class="section">
    <span class="section-num">03</span>
    <h2>Ce que nous ne sommes pas</h2>
-   <p>{{BRAND_NAME}} n'est <strong>pas un service de prévision météo</strong>. Nous ne prédisons pas s'il pleuvra le 15 juillet à Lisbonne. Nous indiquons qu'historiquement, juillet à Lisbonne affiche en moyenne 0,5 jour de pluie, 29°C et 11h de soleil — ce qui donne un excellent score.</p>
+   <p>{{BRAND_NAME}} n'est <strong>pas un service de prévision météo</strong>. Nous ne prédisons pas s'il pleuvra le 15 juillet à Lisbonne. Nous indiquons qu'historiquement, juillet à Lisbonne affiche en moyenne 0,6 jour de pluie, 28 °C et 11 h de soleil — ce qui donne un excellent score.</p>
    <p>Nous ne sommes pas non plus une agence de voyage. Nous fournissons l'information climatique ; les décisions de réservation, budget et logistique restent les vôtres.</p>
   </section>
 
@@ -162,7 +157,7 @@ footer a{color:var(--gold2);text-decoration:none;font-weight:600}
      <div class="author-role">Fondateur · {{BRAND_NAME}}</div>
     </div>
    </div>
-   <p>{{BRAND_NAME}} est édité par <strong>{{BRAND_NAME}} EI micro</strong>, entreprise individuelle enregistrée en France.</p>
+   <p>{{BRAND_NAME}} est édité par une entreprise individuelle enregistrée en France (voir les <a href="mentions-legales">mentions légales</a>).</p>
    <p>C'est un projet indépendant, autofinancé, sans investisseur extérieur ni publicité ciblée. Le site est hébergé sur Cloudflare Workers (CDN mondial, 300+ points de présence) et les données météo sont fournies par <a href="https://open-meteo.com/" rel="noopener" style="color:var(--gold);font-weight:600">Open-Meteo.com</a> sous licence CC BY 4.0.</p>
 
    <div class="callout green">
