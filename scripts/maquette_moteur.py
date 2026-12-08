@@ -162,7 +162,7 @@ def main():
 <label class="mo-tri">Trier par <select>{options([(k, L['sorts'][k]) for k in ('score', 'dry', 'hot', 'near', 'cheap')], 'score')}</select></label></div>
 <ol class="mo-liste">{liste}</ol>
 <button type="button" class="mo-plus">Afficher 25 de plus</button>
-<div class="mo-legende"><span><i class="a-sec"></i>Une case par année : presque sec (au plus {w['limit']} j de pluie)</span><span><i class="a-moyen"></i>{w['limit'] + 1} à {2 * w['limit']} j</span><span><i class="a-humide"></i>plus de {2 * w['limit']} j</span><span>€ à €€€€€ : coût de la vie sur place</span></div>
+<div class="mo-legende"><span><i class="a-sec"></i>Une case par année : presque sec (au plus {w['limit']} j de pluie)</span><span><i class="a-moyen"></i>{w['limit'] + 1} à {2 * w['limit']} j</span><span><i class="a-humide"></i>plus de {2 * w['limit']} j</span><span>Sans cases : moyenne du mois (historique jour par jour en cours de collecte)</span><span>€ à €€€€€ : coût de la vie sur place</span></div>
 <h3 class="mo-sous-titre">Autres façons de choisir</h3>
 <div class="mo-faits mo-trois">{faits}</div>
 </div>
