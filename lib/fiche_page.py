@@ -105,10 +105,10 @@ def reserver(dest, rec, kind):
     kiwi, gyg = AFF.kiwi_url('fr', dest, kind), AFF.gyg('fr', dest, kind)
     cartes = []
     if kiwi:
-        cartes.append(f'<a href="{esc(kiwi)}" rel="sponsored nofollow noopener" target="_blank"><strong>Vols</strong><span>≈ {RR.fmt_h(h)} de vol direct depuis Paris</span><em>Comparer sur Kiwi.com →</em></a>')
-    cartes.append(f'<a href="{esc(AFF.expedia_url("fr", dest))}" rel="sponsored nofollow noopener" target="_blank"><strong>Hébergement</strong><span>Hôtels et locations {prep} {esc(nom)}</span><em>Voir sur Expedia →</em></a>')
+        cartes.append(f'<a href="{esc(kiwi)}" rel="sponsored nofollow noopener" target="_blank"><small class="fi-lp">Lien partenaire</small><strong>Vols</strong><span>≈ {RR.fmt_h(h)} de vol direct depuis Paris</span><em>Comparer sur Kiwi.com →</em></a>')
+    cartes.append(f'<a href="{esc(AFF.expedia_url("fr", dest))}" rel="sponsored nofollow noopener" target="_blank"><small class="fi-lp">Lien partenaire</small><strong>Hébergement</strong><span>Hôtels et locations {prep} {esc(nom)}</span><em>Voir sur Expedia →</em></a>')
     if gyg:
-        cartes.append(f'<a href="{esc(gyg["url"])}" rel="sponsored nofollow noopener" target="_blank"><strong>Activités</strong><span>Visites, excursions, billets</span><em>Voir sur GetYourGuide →</em></a>')
+        cartes.append(f'<a href="{esc(gyg["url"])}" rel="sponsored nofollow noopener" target="_blank"><small class="fi-lp">Lien partenaire</small><strong>Activités</strong><span>Visites, excursions, billets</span><em>Voir sur GetYourGuide →</em></a>')
     return cartes, h
 
 
@@ -117,7 +117,6 @@ def section_reserver(cartes):
 <div class="mg-conteneur">
 <h2 class="mg-titre mg-penche" id="t-reserver">Préparer le voyage</h2>
 <div class="fi-reserver">{''.join(cartes)}</div>
-<p class="fi-affilie">Liens partenaires : MeteoGo peut percevoir une commission, sans surcoût pour vous.</p>
 </div>
 </section>"""
 

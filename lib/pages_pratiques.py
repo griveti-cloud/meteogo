@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Maquettes des pages pratiques (méthode, à propos, contact, mentions légales,
-confidentialité), à la charte. Site de test seulement : écrites dans /maquettes/,
-en noindex, jamais publiées en production (étape de deploy-staging.yml).
+"""Pages pratiques à la charte : méthode, à propos, contact, mentions légales,
+confidentialité. Écrites à la racine (pages non versionnées).
 
-Les chiffres sur la méthode viennent du code et des données (scoring.py,
-data/climate.csv) au moment de la génération."""
+Les chiffres de la méthode viennent du code et des données (scoring.py,
+data/climate.csv) au moment de la génération : à relire si le calcul change."""
 import csv
 import json
 import sys
@@ -16,14 +15,10 @@ from lib.charte import carte, entete, mois_vedette, nb_destinations, pied, tete 
 from lib.date_engine import SKI_DUPES  # noqa: E402
 from lib.sites import CONTACT_EMAIL, site_url  # noqa: E402
 
-OUT = ROOT / 'maquettes'
-NOINDEX = '<meta name="robots" content="noindex,nofollow"/>'
 PAGES = [('Méthode', 'methodologie'), ('À propos', 'a-propos'), ('Contact', 'contact'),
          ('Mentions légales', 'mentions-legales'), ('Confidentialité', 'confidentialite')]
 
 CSS = """
-.mq-bandeau{position:sticky;top:0;z-index:50;background:#B91C1C;color:#fff;font:700 13px Inter,system-ui,sans-serif;text-align:center;padding:6px 10px}
-.mq-bandeau a{color:#fff}
 .fi-fil{margin:4px 0 0;font-size:13px;font-weight:700}
 .fi-fil a{text-decoration:none;color:#011A48}
 .cl-titre{font-size:34px;line-height:1.1;margin:8px 0 0}
@@ -60,14 +55,8 @@ CSS = """
 .pr-contact strong{display:block;font-size:17px;color:#011A48;margin-bottom:4px}
 .pr-contact span{display:block;font-size:15px;color:#4A5670;line-height:1.5}
 .pr-courriel{display:inline-flex;align-items:center;gap:10px;margin-top:14px;min-height:52px;padding:0 24px;border-radius:999px;background:#011A48;color:#fff!important;font-size:18px;font-weight:800;text-decoration:none}
-.pr-a-valider{background:#FEF3C7;border:1px dashed #B45309;border-radius:6px;padding:0 4px;color:#7C2D12;font-weight:700}
 @media(max-width:600px){.pr-dl{grid-template-columns:1fr}.pr-dl dd{margin-bottom:8px}.pr-tableau{font-size:14px}}
 """
-
-
-def a_valider(txt):
-    """Passage à confirmer par Gilles (surligné dans la maquette, jamais publié tel quel)."""
-    return f'<span class="pr-a-valider" title="À confirmer">{txt}</span>'
 
 
 def stats_sources():
@@ -87,11 +76,9 @@ def stats_sources():
 
 def page(titre, fichier, chapo, corps, maj=''):
     fm = mois_vedette()
-    liens = ' · '.join(f'<a href="/maquettes/{f}.html">{t}</a>' for t, f in PAGES)
-    h = tete(f'{titre} · MeteoGo', chapo, f'{site_url()}/{fichier}', titre, [], CSS, robots=NOINDEX)
+    h = tete(f'{titre} · MeteoGo', chapo, f'{site_url()}/{fichier}', titre, [], CSS)
     s = f"""{h}
 <body>
-<div class="mq-bandeau">Maquette : {titre} · {liens}</div>
 <div class="mg-haut">
 <div class="mg-conteneur">
 {entete(fm)}
@@ -109,7 +96,7 @@ def page(titre, fichier, chapo, corps, maj=''):
 {pied()}
 </body>
 </html>"""
-    (OUT / f'{fichier}.html').write_text(s, encoding='utf-8')
+    (ROOT / f'{fichier}.html').write_text(s, encoding='utf-8')
 
 
 def methode():
@@ -235,11 +222,11 @@ def mentions():
 <h2 class="mg-titre mg-penche">Éditeur</h2>
 <dl class="pr-dl">
 <dt>Site</dt><dd>MeteoGo ({site_url().split('//')[-1]})</dd>
-<dt>Éditeur</dt><dd>Gilles {a_valider('[nom de famille]')}, entrepreneur individuel</dd>
-<dt>Immatriculation</dt><dd>{a_valider('SIREN 101 550 291')}, {a_valider('R.C.S. Versailles ?')}</dd>
-<dt>Adresse</dt><dd>Chatou (78400), France {a_valider('[adresse complète ou domiciliation]')}</dd>
+<dt>Statut</dt><dd>Entreprise individuelle</dd>
+<dt>Activité</dt><dd>Édition de services numériques</dd>
+<dt>Immatriculation</dt><dd>101 550 291 R.C.S. Versailles</dd>
+<dt>Ville</dt><dd>Chatou (78400), France</dd>
 <dt>Courriel</dt><dd><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></dd>
-<dt>Directeur de la publication</dt><dd>Gilles {a_valider('[nom de famille]')}</dd>
 </dl>
 
 <h2 class="mg-titre mg-penche">Hébergement</h2>
@@ -250,13 +237,13 @@ def mentions():
 <p>Les données climatiques viennent d’<a href="https://open-meteo.com/" rel="noopener">Open-Meteo.com</a> (licence CC BY 4.0). Les photos viennent d’<a href="https://unsplash.com/" rel="noopener">Unsplash</a> ; leurs auteurs sont cités en bas de chaque page.</p>
 
 <h2 class="mg-titre mg-penche">Liens partenaires</h2>
-<p>Certains liens mènent vers des sites partenaires : Expedia (hébergement), Kiwi.com par l’intermédiaire de Travelpayouts (vols), GetYourGuide (activités). Si vous réservez par ces liens, MeteoGo peut percevoir une commission. Ces liens n’influencent ni les notes ni les classements, et sont signalés par la mention « Liens partenaires ».</p>
+<p>Certains liens mènent vers des sites partenaires : Expedia (hébergement), Kiwi.com par l’intermédiaire de Travelpayouts (vols), GetYourGuide (activités). Si vous réservez par ces liens, MeteoGo peut percevoir une commission. Ces liens n’influencent ni les notes ni les classements, et sont signalés par la mention « Lien partenaire ».</p>
 
 <h2 class="mg-titre mg-penche">Responsabilité</h2>
 <p>Les informations climatiques décrivent les dix dernières années et ne sont pas des prévisions. MeteoGo ne peut être tenu responsable du temps qu’il fera pendant votre voyage. Les temps de vol sont des estimations d’un vol direct.</p>
 
 <h2 class="mg-titre mg-penche">Données personnelles</h2>
-<p>Voir la <a href="/confidentialite">politique de confidentialité</a>.</p>
+<p>Prestataires : Google (mesure d’audience, Google Analytics) et Brevo SAS, 55 rue d’Amsterdam, 75008 Paris (envoi des alertes par courriel). Voir la <a href="/confidentialite">politique de confidentialité</a>.</p>
 
 <h2 class="mg-titre mg-penche">Droit applicable</h2>
 <p>Le site est soumis au droit français.</p>
@@ -266,14 +253,21 @@ def mentions():
 
 def confidentialite():
     corps = f"""
-<div class="pr-cadre"><p><strong>En bref :</strong> MeteoGo n’a pas de compte utilisateur et ne dépose aucun cookie de publicité. La fréquentation est mesurée sans cookie. Votre adresse électronique n’est demandée que si vous voulez recevoir des alertes sur vos destinations favorites.</p></div>
+<div class="pr-cadre"><p><strong>En bref :</strong> MeteoGo n’a pas de compte utilisateur et n’affiche pas de publicité. La fréquentation est mesurée avec Google Analytics, qui dépose des cookies. Votre adresse électronique n’est demandée que si vous voulez recevoir des alertes sur vos destinations favorites.</p></div>
 
 <h2 class="mg-titre mg-penche">Responsable du traitement</h2>
-<p>Gilles {a_valider('[nom de famille]')}, entrepreneur individuel, éditeur de MeteoGo, Chatou (78400). Contact : <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>
+<p>L’éditeur de MeteoGo, entreprise individuelle, Chatou (78400). Contact : <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>
 
 <h2 class="mg-titre mg-penche">Ce qui est collecté</h2>
 <h3>La mesure de fréquentation</h3>
-<p>{a_valider('MeteoGo utilise Cloudflare Web Analytics')}, qui compte les pages vues sans déposer de cookie ni rien enregistrer sur votre appareil, et sans suivre les visiteurs d’une page à l’autre. Les statistiques obtenues sont globales : pages vues, pays, type d’appareil, site de provenance.</p>
+<p>MeteoGo utilise Google Analytics 4 pour savoir quelles pages sont lues et comment les visiteurs arrivent sur le site. Le service est chargé après votre première action sur la page (clic, défilement, touche) ou au bout de quatre secondes.</p>
+<ul>
+<li>Données recueillies : pages vues, durée de visite, site de provenance, pays et ville approximative, type d’appareil et de navigateur.</li>
+<li>Cookies déposés : <code>_ga</code> et <code>_ga_NTCJTDPSJL</code>, qui distinguent les visiteurs d’une visite à l’autre.</li>
+<li>Conservation : 14 mois au plus dans Google Analytics.</li>
+<li>Ces données sont traitées par Google et peuvent être transférées aux États-Unis.</li>
+</ul>
+<p>Pour refuser cette mesure, vous pouvez bloquer les cookies de MeteoGo dans votre navigateur ou installer le <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">module de désactivation de Google Analytics</a>.</p>
 <h3>Les alertes sur vos favoris</h3>
 <p>Dans l’application « La météo à une date », vous pouvez laisser votre adresse électronique pour recevoir des nouvelles de vos destinations favorites. C’est facultatif. L’adresse est confiée à Brevo SAS (55 rue d’Amsterdam, 75008 Paris), qui gère les envois ; elle est conservée jusqu’à votre désinscription, possible à tout moment par le lien présent dans chaque message.</p>
 <h3>Vos messages</h3>
@@ -282,7 +276,7 @@ def confidentialite():
 <p>Votre ville de départ et vos destinations favorites sont enregistrées dans votre navigateur, pas chez nous. Vous pouvez les effacer en vidant les données du site dans votre navigateur.</p>
 
 <h2 class="mg-titre mg-penche">Les sites partenaires</h2>
-<p>Quand vous suivez un lien vers Expedia, Kiwi.com ou GetYourGuide, ce site applique sa propre politique de confidentialité et peut déposer ses propres cookies.</p>
+<p>Quand vous suivez un lien partenaire vers Expedia, Kiwi.com ou GetYourGuide, ce site applique sa propre politique de confidentialité et peut déposer ses propres cookies.</p>
 
 <h2 class="mg-titre mg-penche">Vos droits</h2>
 <p>Vous pouvez demander l’accès à vos données, leur rectification ou leur effacement, et vous opposer à leur utilisation, en écrivant à <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>. Si la réponse ne vous satisfait pas, vous pouvez saisir la <a href="https://www.cnil.fr/" rel="noopener">CNIL</a>.</p>
@@ -290,15 +284,14 @@ def confidentialite():
     page('Confidentialité', 'confidentialite', 'Quelles données MeteoGo utilise, et ce que vous pouvez en faire.', corps, maj='décembre 2026')
 
 
-def main():
-    OUT.mkdir(exist_ok=True)
+def ecrire():
     methode()
     a_propos()
     contact()
     mentions()
     confidentialite()
-    print('Maquettes écrites dans', OUT.relative_to(ROOT))
+    print('✅ Pages pratiques :', ', '.join(f + '.html' for _, f in PAGES))
 
 
 if __name__ == '__main__':
-    main()
+    ecrire()
