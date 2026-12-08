@@ -12,7 +12,7 @@ import re
 from urllib.parse import urlsplit
 
 from lib import date_engine as E
-from lib.charte import entete, fiche_mois, lire, maj, photo, pied, pilier, tete, ROOT, loc
+from lib.charte import encart_carte, entete, fiche_mois, lire, maj, photo, pied, pilier, tete, ROOT, loc
 from lib.engine_render import R, esc, fmt
 from lib.sites import site_url
 
@@ -280,11 +280,13 @@ def page(ds, mi, view, st, meilleurs, tete_args, config_js, js_src):
                          for i, n, p, s in meilleurs)
     autres = (f'<a href="/meilleures-destinations-meteo">Toute l’année</a>'
               f'<a href="/{lo["classement_pages"]["mondial"]["fr_file"][:-5]}">Classement mondial</a>'
-              f'<a href="/{lo["map"]["map_filename"][:-5]}">Carte du climat</a><a href="/destinations">Toutes les destinations</a>')
+              f'<a href="/destinations">Toutes les destinations</a>')
     sections.append(('t-mois', f'<h2 class="mg-titre mg-penche" id="t-mois">Où partir, mois par mois</h2>'
                                f'<div class="mg-mois-liens">{liens_mois}</div><div class="mo-autres">{autres}</div>'))
     corps_sections = ''
     for n, (ident, contenu) in enumerate(sections):
+        if ident == 't-mois':
+            corps_sections += encart_carte(mi)
         corps_sections += (f'<section class="mg-section{" mg-fond-gris" if n % 2 == 0 else ""}" aria-labelledby="{ident}">\n'
                            f'<div class="mg-conteneur">{contenu}</div>\n</section>\n')
     zone_opts = options([(z, f'Zone {z}') for z in ('A', 'B', 'C')], st['zone'])

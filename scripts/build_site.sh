@@ -19,6 +19,7 @@ etape() {
 }
 
 etape "Pages rédigées à la main" python3 generate_static_pages.py
+etape "Questions fréquentes" python3 generate_faq.py
 for L in $(python3 -c "from lib.sites import active_langs; print(' '.join(active_langs()))"); do
   etape "Fiches destinations ($L)" python3 generate_pages.py --lang "$L" --v6
 done

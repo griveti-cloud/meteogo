@@ -476,7 +476,7 @@ HERO_SUBS = {
         "es": "Ischia, isla termal del golfo de Nápoles — jardines botánicos de Mortella, aguas hidrotermales y Castillo Aragonés en el islote frente a Capri."
     },
     # ── ASIE CENTRALE ──
-    "douchanbé": {
+    "douchanbe": {
         "fr": "Douchanbé, capitale du Tadjikistan entre cimes et bazars — proximité du Pamir, marchés animés et renouveau architectural sur fond de montagnes.",
         "en": "Dushanbe, Tajikistan's capital between peaks and bazaars — Pamir proximity, lively markets and architectural revival against a mountain backdrop.",
         "es": "Dushambé, capital de Tayikistán entre cimas y bazares — proximidad al Pamir, mercados animados y renacimiento arquitectónico ante un telón de montañas."

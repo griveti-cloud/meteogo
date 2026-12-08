@@ -41,7 +41,7 @@ from lib import annual_engine as AE  # noqa: E402
 from lib.engine_render import R, js_round  # noqa: E402
 from lib.page_config import strip_html_from_internal_links as strip_links  # noqa: E402
 from lib.sites import BRAND_NAME, asset_url, base_url, site_url, url as s_url  # noqa: E402
-from lib.charte import (BON, dixiemes, ecrire_css, entete, fiche_annuelle, fiche_mois, lire, liste_fr, loc,  # noqa: E402
+from lib.charte import (BON, encart_carte, dixiemes, ecrire_css, entete, fiche_annuelle, fiche_mois, lire, liste_fr, loc,  # noqa: E402
                         maj, note, note10, photo, pied, pilier, remplir, tete, ton, version)
 
 LANG = 'fr'
@@ -294,6 +294,7 @@ def page_accueil(ds, fm, css, vers):
         'TETE': tete(titre, desc, base_url(LANG), f'{BRAND_NAME} : le bon endroit, au bon moment', jsonld, css),
         'ENTETE': entete(fm),
         'FORM_ACTION': pilier(fm), 'CHEVRON': CHEVRON,
+        'ENCART_CARTE': encart_carte(fm, style=' style="padding-top:0"'),
         'OPT_MOIS': options([(i, 'en ' + m) for i, m in enumerate(MOIS)] + [(12, 'n’importe quand')], fm),
         'OPT_ENVIES': options([('' if e == 'soleil' else e, p) for e, _, p, _ in ENVIES], ''),
         'OPT_DEPARTS': options([('' if i == 0 else d[0].lower(), d[0]) for i, d in enumerate(deps)], ''),

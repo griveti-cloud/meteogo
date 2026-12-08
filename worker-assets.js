@@ -289,6 +289,8 @@ Sitemap: ${url.origin}/sitemap-index.xml`;
     }
 
     // ── Comparatifs « X ou Y » supprimés le 8/12/2026 : vers la liste des destinations ──
+    // Ancienne adresse accentuée de Douchanbé (« douchanbé-… », encodée par le navigateur) vers « douchanbe-… »
+    if (/^\/(?:[a-z-]*-)?douchanb%C3%A9/i.test(path)) return Response.redirect(`${url.origin}${path.replace(/douchanb%C3%A9/i, 'douchanbe')}${url.search}`, 301);
     if (/^\/[a-z0-9-]+-ou-[a-z0-9-]+-climat(\.html)?$/.test(path)) return Response.redirect(`${url.origin}/destinations`, 301);
 
     // ── loreto-baja supprimé : redirect vers homepage ──

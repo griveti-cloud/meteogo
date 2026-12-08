@@ -162,7 +162,7 @@ NEW_DESTINATIONS = [
     ("ischia","ischia","ischia","Ischia","Ischia","Ischia","Ischia","Italie","it","Italy","Italia","à","en",40.73,13.90,False,True,False,True,-3172616,"thermes thermal naples"),
 
     # ── ASIE CENTRALE (2) ──
-    ("douchanbé","dushanbe","dushanbé","Douchanbé","Douchanbé","Dushanbe","Dushanbé","Tadjikistan","tj","Tajikistan","Tayikistán","à","en",38.56,68.77,False,False,True,True,-1221874,"tadjikistan tajikistan"),
+    ("douchanbe","dushanbe","dushanbé","Douchanbé","Douchanbé","Dushanbe","Dushanbé","Tadjikistan","tj","Tajikistan","Tayikistán","à","en",38.56,68.77,False,False,True,True,-1221874,"tadjikistan tajikistan"),
     ("astana","astana","astana","Astana","Astana","Astana","Astana","Kazakhstan","kz","Kazakhstan","Kazajistán","à","en",51.18,71.45,False,False,False,True,-1526273,"nur sultan nour-sultan kazakhstan"),
 
     # ── ESPAGNE (2) ──

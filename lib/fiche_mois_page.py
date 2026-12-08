@@ -219,7 +219,7 @@ def page(dest, clim, mi, ci, head, faq_items=None):
 </div>
 </section>
 
-{section_carte(nom, rec, ' mg-fond-gris')}
+{section_carte(nom, rec, ' mg-fond-gris', slug=slug, mi=mi)}
 
 {f'''<section class="mg-section" aria-labelledby="t-faq">
 <div class="mg-conteneur">

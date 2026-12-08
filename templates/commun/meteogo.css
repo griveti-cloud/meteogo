@@ -124,3 +124,36 @@ button,select,summary{cursor:pointer}
  .mg-logo img{width:84px;height:55px}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Carte du climat : encart (accueil, pages des mois) et bandeau (fiches) */
+.cp{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:0;border-radius:20px;overflow:hidden;
+  background:#011A48;color:#fff;text-decoration:none;box-shadow:0 10px 30px rgba(1,26,72,.18)}
+.cp-img{display:block;position:relative;height:100%;min-height:260px;background:#D6E4F2}
+.cp-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:35% 40%}
+.cp-texte{padding:28px 30px}
+.cp-texte .mg-surtitre{color:#FFC400}
+.cp-texte h2{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:30px;line-height:1.1;margin:6px 0 10px;transform:skewX(-8deg);transform-origin:left bottom}
+.cp-texte .mg-surtitre{display:block}
+.cp-p{display:block;color:#D5DCEA;font-size:16px;line-height:1.5;margin:0}
+.cp-legende{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0 0;font-size:13px;color:#D5DCEA}
+.cp-legende i{display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid #011A48;margin-right:5px;vertical-align:-1px;box-shadow:0 0 0 1px #fff}
+.cp-btn{display:inline-flex;align-items:center;gap:8px;margin-top:18px;min-height:48px;padding:0 22px;border-radius:999px;background:#FFC400;color:#011A48;font-weight:800;font-size:16px}
+.cp:hover .cp-btn{background:#FFD23F}
+.cp-mois{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.cp-mois a{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:999px;border:2px solid #011A48;color:#011A48;font-weight:700;font-size:13px;text-decoration:none;background:#fff}
+.cp-mois a:hover{background:#FFC400}
+.cb{display:flex;align-items:center;gap:16px;margin-top:16px;padding:12px;border:2px solid #011A48;border-radius:16px;background:#fff;color:#011A48;text-decoration:none}
+.cb img{width:150px;height:84px;object-fit:cover;object-position:46% 38%;border-radius:10px;flex-shrink:0;background:#D6E4F2}
+.cb strong{display:block;font-size:17px;font-weight:800;color:#011A48}
+.cb span{display:block;font-size:14px;color:#4A5670;margin-top:2px}
+.cb em{margin-left:auto;flex-shrink:0;font-style:normal;font-weight:800;background:#FFC400;border-radius:999px;padding:10px 16px;white-space:nowrap}
+.cb:hover em{background:#FFD23F}
+@media(max-width:760px){
+  .cp{grid-template-columns:1fr}
+  .cp-img{min-height:180px}
+  .cp-texte{padding:22px}
+  .cp-texte h2{font-size:25px}
+  .cb{flex-wrap:wrap}
+  .cb img{width:100%;height:120px}
+  .cb em{margin-left:0;width:100%;text-align:center}
+}

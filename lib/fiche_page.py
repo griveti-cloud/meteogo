@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 from lib import affiliates as AFF  # noqa: E402
 from lib import date_engine as E  # noqa: E402
-from lib.charte import (BON, entete, fiche_annuelle, fiche_mois, lire, maj, photo, pied, pilier, tete)  # noqa: E402
+from lib.charte import (BON, bande_carte, entete, fiche_annuelle, fiche_mois, lire, maj, photo, pied, pilier, tete)  # noqa: E402
 from lib.engine_render import _EMOJI, R, esc  # noqa: E402
 from lib.koppen import climate_label  # noqa: E402
 from lib.moteur_page import css_page  # noqa: E402
@@ -148,12 +148,13 @@ def bon_a_savoir(dest, clim, ci, rec, h):
     return climat, savoir
 
 
-def section_carte(nom, rec, fond=''):
+def section_carte(nom, rec, fond='', slug=None, mi=None):
     return f"""<section class="mg-section{fond}" aria-labelledby="t-carte">
 <div class="mg-conteneur">
 <h2 class="mg-titre mg-penche" id="t-carte">Où se trouve {esc(nom)} ?</h2>
 <div class="fi-cartes" data-dest-map="1" data-lat="{rec['la']:.4f}" data-lon="{rec['lo']:.4f}" data-macro-zoom="5" data-world-id="carte-monde" data-macro-id="carte-region">
 <div id="carte-monde" class="fi-carte"></div><div id="carte-region" class="fi-carte"></div></div>
+{bande_carte(nom, slug, mi) if slug else ''}
 </div>
 </section>"""
 
@@ -349,7 +350,7 @@ def page(dest, clim, ci, head, faq_items=None):
 </div>
 </section>
 
-{section_carte(nom, rec)}
+{section_carte(nom, rec, slug=slug)}
 
 <section class="mg-section mg-fond-gris" aria-labelledby="t-autres">
 <div class="mg-conteneur">

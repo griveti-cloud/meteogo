@@ -103,6 +103,7 @@ def versions():
         _cache['vers'] = {
             'font': font,
             'logo': version(ROOT / 'img' / 'meteogo-logo.svg', ROOT / 'img' / 'meteogo-logo-blanc.svg'),
+            'apercu': version(ROOT / 'img' / 'carte-apercu.webp'),
             'css': hashlib.sha256(css.encode()).hexdigest()[:8],
         }
     return _cache['vers']
@@ -154,10 +155,66 @@ def photo(slug, w, h):
 
 # ── Parties communes des pages ──────────────────────────────────────────────
 
+MOIS_FR = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août',
+           'septembre', 'octobre', 'novembre', 'décembre']
+
+
+def carte(mi=None, slug=None):
+    """Adresse de la carte du climat ; mi (0 à 11) la règle sur un mois, slug la centre sur une destination."""
+    q = [f'd={slug}'] if slug else []
+    if mi is not None:
+        q.append(f'm={mi + 1}')
+    return '/' + loc()['map']['map_filename'][:-5] + ('?' + '&'.join(q) if q else '')
+
+
+def nb_destinations():
+    """(destinations, pays entiers) publiés : sans doublons ni stations en double, comme le moteur."""
+    if 'nb' not in _cache:
+        import csv
+        from lib.date_engine import SKI_DUPES
+        dup = set(json.loads((ROOT / 'data' / 'duplicate_destinations.json').read_text(encoding='utf-8'))) | SKI_DUPES
+        with open(ROOT / 'data' / 'destinations.csv', encoding='utf-8') as f:
+            rows = [r for r in csv.DictReader(f) if r['slug_fr'] not in dup]
+        pays = sum(1 for r in rows if r.get('precision') == 'country')
+        _cache['nb'] = (len(rows) - pays, pays)
+    return _cache['nb']
+
+
+def encart_carte(mi, ident='titre-carte', style=''):
+    """Encart « Carte du climat » (accueil, pages des mois) : aperçu, légende, bouton réglé sur le mois mi."""
+    puces = ''.join(f'<a href="{carte(i)}">{maj(m)}</a>' for i, m in enumerate(MOIS_FR))
+    v = versions()['apercu']
+    return f"""<section class="mg-section" aria-labelledby="{ident}"{style}>
+<div class="mg-conteneur">
+<a class="cp" href="{carte(mi)}">
+<span class="cp-img"><img src="/img/carte-apercu.webp?v={v}" alt="Aperçu de la carte du climat : en jaune, les destinations où il fait beau" width="1100" height="560" loading="lazy" decoding="async"></span>
+<span class="cp-texte"><span class="mg-surtitre">Carte du climat</span>
+<h2 id="{ident}">Le beau temps, vu du ciel</h2>
+<span class="cp-p">{nb_destinations()[0]} destinations sur une seule carte, colorées selon leur note du mois choisi. En jaune, là où il fait beau.</span>
+<span class="cp-legende"><span><i style="background:#FFC400"></i>Excellent</span><span><i style="background:#FFE58A"></i>Très bon</span><span><i style="background:#C3CBDA"></i>Moyen</span><span><i style="background:#7A859C"></i>Défavorable</span></span>
+<span class="cp-btn">Voir la carte {"d’" if MOIS_FR[mi][0] in "aeiouo" else "de "}{MOIS_FR[mi]} →</span></span>
+</a>
+<nav class="cp-mois" aria-label="Ouvrir la carte sur un autre mois">{puces}</nav>
+</div>
+</section>
+"""
+
+
+def bande_carte(nom, slug, mi=None):
+    """Bandeau des fiches : la destination et ses voisines sur la carte (réglée sur le mois mi s'il est donné)."""
+    quand = f'en {MOIS_FR[mi]}' if mi is not None else 'mois par mois'
+    v = versions()['apercu']
+    return (f'<a class="cb" href="{carte(mi, slug)}"><img src="/img/carte-apercu.webp?v={v}" alt="" width="150" height="84" loading="lazy" decoding="async">'
+            f'<span><strong>{esc(nom)} et ses voisines sur la carte du climat</strong>'
+            f'<span>Comparez d’un coup d’œil la météo {quand} des destinations proches.</span></span>'
+            f'<em>Voir sur la carte →</em></a>')
+
+
 def nav_liens(fm, courant=''):
     """Navigation principale ; courant : 'destinations', 'ou-partir'… (aria-current)."""
     liens = [('Où partir ?', pilier(fm), 'ou-partir'), ('Quand partir ?', '/#quand', ''),
-             ('Destinations', '/destinations', 'destinations'), ('Calendrier climatique', '/#calendrier', ''),
+             ('Destinations', '/destinations', 'destinations'), ('Carte du climat', carte(), 'carte'),
+             ('Calendrier climatique', '/#calendrier', ''),
              ('Méthode', '/methodologie', 'methode')]
     return '\n'.join(f'<a href="{h}"' + (' aria-current="page"' if c and c == courant else '') + f'>{esc(t)}</a>'
                      for t, h, c in liens)
