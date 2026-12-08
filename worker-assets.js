@@ -288,6 +288,9 @@ Sitemap: ${url.origin}/sitemap-index.xml`;
       }
     }
 
+    // ── Comparatifs « X ou Y » supprimés le 8/12/2026 : vers la liste des destinations ──
+    if (/^\/[a-z0-9-]+-ou-[a-z0-9-]+-climat(\.html)?$/.test(path)) return Response.redirect(`${url.origin}/destinations`, 301);
+
     // ── loreto-baja supprimé : redirect vers homepage ──
     if (path.includes('loreto-baja')) return Response.redirect(`${url.origin}/`, 301);
 

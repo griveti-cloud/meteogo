@@ -24,7 +24,6 @@ for L in $(python3 -c "from lib.sites import active_langs; print(' '.join(active
 done
 etape "Classements" python3 generate_classements.py
 etape "Pages piliers" python3 generate_piliers.py
-etape "Comparatifs" python3 generate_comparatifs.py
 etape "Pages « Où partir en [mois] » et données du moteur" python3 generate_moteur_mois.py
 etape "Carte du climat" python3 generate_map.py
 etape "Widgets" python3 generate_widgets.py

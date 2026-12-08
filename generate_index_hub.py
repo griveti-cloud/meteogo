@@ -1187,7 +1187,7 @@ def generate_from_template(lang, loc):
         '{{TRUST_BLOCK}}':  load_block('trust'),
         '{{BRAND_BLOCK}}':  load_block('brand'),
         '{{SILO2_BLOCK}}':  load_block('silo2'),
-        '{{SILO3_BLOCK}}':  load_block('silo3'),
+        '{{SILO3_BLOCK}}':  '',   # comparatifs supprimés le 8/12/2026
     }
     for placeholder, value in blocks.items():
         content = content.replace(placeholder, value)
