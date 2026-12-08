@@ -1,29 +1,24 @@
-#!/usr/bin/env python3
-"""Maquette de la fiche destination « Quand partir à X ? » à la charte MeteoGo (8/12/2026).
-
-Page statique avec les vraies données (moteur, climate.csv, historique
-hebdomadaire, pays), publiée seulement sur le site de test, en /maquettes/,
-pour validation avant de refaire les ≈ 750 fiches annuelles.
-
-Usage : python3 scripts/maquette_fiche.py lisbonne [bangkok …]
 """
-import csv
+Fiche destination « Quand partir à X ? » à la charte MeteoGo (maquette validée le 8/12/2026).
+
+Appelée par lib/v6_adapter.gen_annual_v6 pour le français : titre, description,
+adresse canonique, données structurées et questions viennent de la fiche V6
+(référencement inchangé) ; le corps de page est celui de la charte.
+"""
 import json
 import math
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
 
-from generate_piliers import load_climate, load_country_info, load_destinations  # noqa: E402
 from lib import affiliates as AFF  # noqa: E402
 from lib import date_engine as E  # noqa: E402
-from lib.charte import (BON, ecrire_css, entete, fiche_annuelle, fiche_mois, lire, maj, photo, pied, pilier, tete)  # noqa: E402
+from lib.charte import (BON, entete, fiche_annuelle, fiche_mois, lire, maj, photo, pied, pilier, tete)  # noqa: E402
 from lib.engine_render import _EMOJI, R, esc  # noqa: E402
 from lib.koppen import climate_label  # noqa: E402
 from lib.moteur_page import css_page  # noqa: E402
-from lib.sites import url as s_url  # noqa: E402
+from lib.common import _ski_kwargs  # noqa: E402
+from scoring import compute_hiking_score, compute_ski_score  # noqa: E402
 
 L = E.I18N['fr']
 MOIS, MS = L['months'], L['ms']
@@ -56,7 +51,8 @@ def plages(mois_ok):
 
 def texte_plages(pl):
     def un(a, b):
-        return f'en {MOIS[a]}' if a == b else f'de {MOIS[a]} à {MOIS[b]}'
+        de = 'd’' if MOIS[a][0] in 'aeiouéâ' else 'de '
+        return f'en {MOIS[a]}' if a == b else f'{de}{MOIS[a]} à {MOIS[b]}'
     t = [un(a, b) for a, b in pl]
     return t[0] if len(t) == 1 else ', '.join(t[:-1]) + ' et ' + t[-1]
 
@@ -65,17 +61,54 @@ def hav(a, b, c, d):
     return E._hav(a, b, c, d)
 
 
-def main(slug):
-    ds = E.build_dataset(load_destinations(), load_climate(), load_country_info())
-    par = {d['s']: d for d in ds}
-    rec = par[slug]
-    dest = next(r for r in csv.DictReader(open(ROOT / 'data' / 'destinations.csv', encoding='utf-8-sig')) if r['slug_fr'] == slug)
-    clim = sorted((r for r in csv.DictReader(open(ROOT / 'data' / 'climate.csv', encoding='utf-8')) if r['slug'] == slug),
-                  key=lambda r: int(r['mois_num']))
-    ci = load_country_info().get(dest['pays'], {})
-    nom, pays, prep = dest['nom_fr'], dest['pays'], dest['prep_fr'] or 'à'
+def _f(v):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def record(dest, clim, ci):
+    """Notes et chiffres mensuels d'une destination (mêmes règles que lib/date_engine.build_dataset)."""
+    mtn = str(dest.get('mountain', '')).strip().lower() in ('true', '1', 'yes')
+    coastal = str(dest.get('coastal', '')).strip().lower() in ('true', '1', 'yes')
+    slug = dest['slug_fr']
+    M = {k: [None] * 12 for k in ('s', 'b', 'k', 'hk', 'tx', 'tn')}
+    for i, c in enumerate(clim):
+        M['s'][i] = round(_f(c['score']), 1)
+        if coastal and _f(c.get('beach_score')) is not None:
+            M['b'][i] = round(_f(c['beach_score']), 1)
+        if mtn:
+            M['k'][i] = round(compute_ski_score(_f(c['tmax']), _f(c['rain_pct']), _f(c['sun_h']), **_ski_kwargs(slug, month=i + 1)), 1)
+            M['hk'][i] = round(compute_hiking_score(_f(c['tmax']), _f(c['rain_pct']), _f(c['sun_h']), _f(c.get('precip_mm', c.get('precip')))), 1)
+        M['tx'][i], M['tn'][i] = _f(c['tmax']), _f(c['tmin'])
+    return {'s': slug, 'M': M, 'm': mtn, 'la': float(dest['lat']), 'lo': float(dest['lon']),
+            'rl': int(ci.get('risk_level') or 1), 'bi': int(ci.get('budget_index') or 3)}
+
+
+_DS = {}
+
+
+def _dataset():
+    """Destinations du moteur (pour « À proximité » et « Au climat proche »), calculées une fois."""
+    if 'ds' not in _DS:
+        from generate_piliers import load_climate, load_country_info, load_destinations
+        _DS['ds'] = E.build_dataset(load_destinations(), load_climate(), load_country_info())
+    return _DS['ds']
+
+
+def page(dest, clim, ci, head, faq_items=None):
+    """Page complète. dest : ligne de destinations.csv ; clim : 12 mois (climate.csv) ;
+    ci : informations du pays ; head : (titre, description, canonique, données structurées, balises en plus)."""
+    slug = dest['slug_fr']
+    ds = _dataset()
+    rec = record(dest, clim, ci)
+    monthly = str(dest.get('monthly', 'True')).strip().lower() in ('true', '1', 'yes', '')
+    nom, pays, prep = dest['nom_fr'], dest['pays'], dest.get('prep_fr') or 'à'
     sc = rec['M']['s']
-    ecrire_css()
+
+    def lien_mois(m):
+        return fiche_mois(slug, m) if monthly else fiche_annuelle(slug)
 
     # ── Verdict ──
     bons = [m for m in range(12) if sc[m] >= BON / 10]
@@ -89,7 +122,7 @@ def main(slug):
     v2 = f'Meilleur mois : {MOIS[best]} ({f1(sc[best])}/10, {round(rec["M"]["tx"][best])} °C l’après-midi).'
     v3 = (f'À éviter : {texte_plages(plages(mauvais))}.' if mauvais else 'Aucun mois vraiment défavorable.')
     def ligne_bande(vals):
-        return ''.join(f'<a href="{fiche_mois(slug, m)}" class="{ton(vals[m])}" title="{esc(maj(MOIS[m]))} : {f1(vals[m])}/10">'
+        return ''.join(f'<a href="{lien_mois(m)}" class="{ton(vals[m])}" title="{esc(maj(MOIS[m]))} : {f1(vals[m])}/10">'
                        f'{INI[m]}<small>{f1(vals[m])}</small></a>' for m in range(12))
     usages = [('s', 'Météo générale')]
     if dest.get('coastal') == 'True' and all(v is not None for v in rec['M']['b']):
@@ -106,18 +139,18 @@ def main(slug):
         if k != 's':
             b2 = max(range(12), key=lambda m: (vals[m], -m))
             ok = [m for m in range(12) if vals[m] >= BON / 10]
-            v3 += f' {lib} : {texte_plages(plages(ok)) if ok else "meilleur mois " + MOIS[b2]} ({MOIS[b2]} : {f1(vals[b2])}/10).'
+            v3 += (f' {lib} : {texte_plages(plages(ok))}.' if ok else f' {lib} : meilleur mois {MOIS[b2]} ({f1(vals[b2])}/10).')
     if rec['m']:
         # station de montagne : la réponse porte sur le ski et la randonnée, pas sur la météo générale
         parts = []
         for k, lib in (('k', 'Ski'), ('hk', 'Randonnée')):
             vals = rec['M'][k]
-            ok = [m for m in range(12) if vals[m] >= BON / 10]
+            ok = [m for m in range(12) if vals[m] >= 7]   # mois bons et presque bons (validé le 8/12/2026)
             if ok:
                 parts.append(f'{lib} {texte_plages(plages(ok))}')
         if parts:
             v1 = '<strong>' + '. '.join(parts) + '.</strong>'
-            v2 = 'Météo générale : ' + v2[0].lower() + v2[1:]
+            v2 = f'Météo générale : {MOIS[best]} est le meilleur mois ({f1(sc[best])}/10, {round(rec["M"]["tx"][best])} °C l’après-midi).'
             v3 = ''
     ph = photo(slug, 900, 675)
     credits = [ph] if ph else []
@@ -133,9 +166,9 @@ def main(slug):
     lignes = ''
     for m, r in enumerate(clim):
         sea = r.get('sea_temp')
-        lignes += (f'<tr class="{"fi-bon" if sc[m] >= BON / 10 and not extra else ""}"><td><a href="{fiche_mois(slug, m)}">{esc(maj(MOIS[m]))}</a></td>'
+        lignes += (f'<tr class="{"fi-bon" if sc[m] >= BON / 10 and not extra else ""}"><td><a href="{lien_mois(m)}">{esc(maj(MOIS[m]))}</a></td>'
                    f'<td class="fi-n">{pastille(sc[m])}</td>' + ''.join(f'<td class="fi-n">{pastille(rec["M"][k][m])}</td>' for k, _ in extra) +
-                   f'<td>{round(float(r["tmax"]))} °C</td><td class="fi-ordi">{round(float(r["tmin"]))} °C</td>'
+                   f'<td class="{"fi-ordi" if extra else ""}">{round(float(r["tmax"]))} °C</td><td class="fi-ordi">{round(float(r["tmin"]))} °C</td>'
                    f'<td>{round(float(r["rain_pct"]))} %</td><td class="fi-ordi">{f1(float(r["sun_h"]))} h</td>'
                    + (f'<td class="fi-ordi">{(str(round(float(sea))) + " °C") if sea else "–"}</td>' if a_mer else '') + '</tr>')
 
@@ -186,7 +219,7 @@ def main(slug):
     # ── À savoir ──
     def ligne(k, v):
         return f'<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>' if v else ''
-    mois_c = [{'tmin': r['tmin'], 'tmax': r['tmax'], 'precip_mm': r['precip_mm']} for r in clim]
+    mois_c = [{'tmin': r['tmin'], 'tmax': r['tmax'], 'precip_mm': r.get('precip_mm', r.get('precip'))} for r in clim]
     climat = climate_label(mois_c, rec['la'], 'fr', bool(rec['m']))
     climat = climat[7:] if climat.lower().startswith('climat ') else climat
     chaud = max(range(12), key=lambda m: float(clim[m]['tmax']))
@@ -237,6 +270,8 @@ def main(slug):
          f'De décembre à février, la note moyenne est de {f1(moy_h)}/10, avec {round(sum(float(clim[m]["tmax"]) for m in hiver) / 3)} °C l’après-midi.'),
     ]
     faq_html = ''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in faq)
+    if faq_items:   # questions de la fiche V6 (gabarits du site, HTML de confiance), identiques aux données structurées
+        faq_html = ''.join(f'<details><summary>{x["q"]}</summary><p>{x["a"]}</p></details>' for x in faq_items)
 
     corps = f"""<body>
 <div class="mg-haut">
@@ -263,7 +298,7 @@ def main(slug):
 <div class="mg-conteneur">
 <h2 class="mg-titre mg-penche" id="t-mois">Mois par mois</h2>
 <div class="fi-tableau-cadre"><table class="fi-tableau">
-<thead><tr><th>Mois</th><th class="fi-n">{"Météo générale" if extra else "Note"}</th>{"".join(f'<th class="fi-n">{lib}</th>' for _, lib in extra)}<th>Après-midi</th><th class="fi-ordi">Nuit</th><th>Jours de pluie</th><th class="fi-ordi">Soleil par jour</th>{'<th class="fi-ordi">Mer</th>' if a_mer else ''}</tr></thead>
+<thead><tr><th>Mois</th><th class="fi-n">{"Météo générale" if extra else "Note"}</th>{"".join(f'<th class="fi-n">{lib}</th>' for _, lib in extra)}<th class="{'fi-ordi' if extra else ''}">Après-midi</th><th class="fi-ordi">Nuit</th><th>Jours de pluie</th><th class="fi-ordi">Soleil par jour</th>{'<th class="fi-ordi">Mer</th>' if a_mer else ''}</tr></thead>
 <tbody>{lignes}</tbody></table></div>
 <p class="fi-note-tableau">Moyennes 2016 à 2025 (réanalyse ERA5, jours de pluie recalés sur les stations météo). Note MeteoGo sur 10 : confort, pluie et soleil du mois.</p>
 </div>
@@ -271,7 +306,7 @@ def main(slug):
 
 {semaines_html}
 
-<section class="mg-section" aria-labelledby="t-reserver">
+<section id="planifier" class="mg-section" aria-labelledby="t-reserver">
 <div class="mg-conteneur">
 <h2 class="mg-titre mg-penche" id="t-reserver">Préparer le voyage</h2>
 <div class="fi-reserver">{''.join(cartes)}</div>
@@ -311,16 +346,6 @@ def main(slug):
 <script src="/js/dest-map.js" defer></script>
 </body>
 </html>"""
-    titre = f'Quand partir {prep} {nom} ? Meilleure période, mois par mois | MeteoGo'
-    page = tete(titre, f'Maquette de la fiche {nom}.', s_url('fr', fiche_annuelle(slug)[1:]), titre, [],
-                css_page() + '\n' + lire(ROOT / 'templates' / 'fiche' / 'fiche.css'),
-                '<meta name="robots" content="noindex, nofollow"/>') + corps
-    out = ROOT / 'maquettes' / f'meilleure-periode-{slug}.html'
-    out.parent.mkdir(exist_ok=True)
-    out.write_text(page, encoding='utf-8')
-    print(f'✅ {out.relative_to(ROOT)}')
-
-
-if __name__ == '__main__':
-    for s in sys.argv[1:] or ['lisbonne']:
-        main(s)
+    titre, desc, canonical, jsonld, extra_head = head
+    return tete(titre, desc, canonical, titre, jsonld, css_page() + '\n' + lire(ROOT / 'templates' / 'fiche' / 'fiche.css'),
+                extra_head) + corps

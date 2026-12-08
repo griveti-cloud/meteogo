@@ -30,7 +30,7 @@
 .fi-tableau th{font-size:12px;font-weight:700;color:var(--gris);text-align:right;padding:8px 6px;border-bottom:1px solid var(--bord);white-space:nowrap}
 .fi-tableau th:first-child,.fi-tableau td:first-child{text-align:left}
 .fi-tableau td{padding:9px 6px;border-bottom:1px solid var(--bord);text-align:right;white-space:nowrap}
-.fi-tableau .fi-n{text-align:center;width:8.5em;white-space:normal}
+.fi-tableau .fi-n{text-align:center;width:4.6em;white-space:normal;padding-left:2px;padding-right:2px}
 .fi-tableau td:first-child a{font-weight:800;text-decoration:none}
 .fi-tableau td:first-child a:hover{text-decoration:underline}
 .fi-tableau tr.fi-bon td:first-child{box-shadow:inset 4px 0 0 var(--jaune);padding-left:12px}
@@ -82,6 +82,7 @@
  .fi-verdict{padding:18px 22px;border-radius:22px}
  .fi-verdict p{font-size:16px}
  .fi-ordi{display:table-cell}
+ .fi-tableau .fi-n{width:8.5em}
  .fi-semaines{grid-template-columns:70px repeat(5,minmax(0,1fr));gap:6px;font-size:13px}
  .fi-reserver{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
  .fi-savoir{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}

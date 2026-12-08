@@ -364,7 +364,9 @@ for page in V6_SAMPLE:
     if not os.path.exists(page):
         continue
     content = open(page, encoding='utf-8').read()
-    missing = [m for m in V6_MARKERS if m not in content]
+    # Fiches françaises à la charte MeteoGo (lib/fiche_page.py, 8/12/2026) : autres repères
+    markers = ['fi-verdict', 'fi-tableau', 'id="planifier"'] if '/' not in page else V6_MARKERS
+    missing = [m for m in markers if m not in content]
     if missing:
         v5_regressions += 1
         err(f"RÉGRESSION V5→V6 sur {page}: markers absents {missing} "

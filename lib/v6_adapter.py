@@ -1030,9 +1030,23 @@ def gen_annual_v6(cfg: dict, fn, dest: dict, months: list,
     # 5. Related destinations (cross-links interne SEO)
     page_data['related'] = _build_related_v6(cfg, dest, similarities, all_dests)
 
+    from lib.page_config import strip_html_from_internal_links
+    if cfg['lang'] == 'fr':
+        # Charte MeteoGo (8/12/2026) : corps de page de lib/fiche_page.py, référencement de la fiche V6
+        import json as _json
+        from lib import fiche_page
+        from lib.v6 import _is_indexable_url
+        from generate_piliers import load_country_info
+        ci = load_country_info().get(dest.get('pays', ''), {})
+        extra = page_data.get('hreflang_tags', '') or ''
+        if not _is_indexable_url(page_data['canonical_url']):
+            extra += '\n<meta name="robots" content="noindex,follow"/>'
+        jsonld = [_json.loads(b) for b in page_data.get('json_ld_blocks') or []]
+        html = fiche_page.page(dest, months, ci, (page_data['page_title'], page_data['page_desc'],
+                                                 page_data['canonical_url'], jsonld, extra), page_data.get('faq_items'))
+        return strip_html_from_internal_links(html)
     html = render_v6_full_page(page_data)
     # Post-traitement : retirer .html des liens internes (footer, cross-lang, related...)
-    from lib.page_config import strip_html_from_internal_links
     return strip_html_from_internal_links(html)
 
 
