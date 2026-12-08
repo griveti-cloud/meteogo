@@ -1,0 +1,126 @@
+/* MeteoGo : feuille commune à toutes les pages à la charte (accueil, Destinations, puis les autres).
+   Publiée en /css/meteogo.css?v=… par lib/charte.py ; {{FONT_V}} = version des polices. */
+@font-face{font-family:"Baloo 2";font-style:normal;font-weight:800;font-display:swap;src:url(/fonts/baloo2-800.woff2?v={{FONT_V}}) format("woff2")}
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/inter-400.woff2?v={{FONT_V}}) format("woff2")}
+@font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/inter-700.woff2?v={{FONT_V}}) format("woff2")}
+@font-face{font-family:Inter;font-style:normal;font-weight:800;font-display:swap;src:url(/fonts/inter-800.woff2?v={{FONT_V}}) format("woff2")}
+:root{--jaune:#FFC400;--marine:#011A48;--gris:#4A5670;--surface:#F4F6FA;--bord:#E3E7EF;--champ:#C9D0DD;--titre:"Baloo 2",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:12px}
+body{margin:0;background:#fff;color:var(--marine);font:400 15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--marine)}a:hover{color:#0B3A8C}
+img{max-width:100%}
+button,select,input{font:inherit;color:inherit}
+button,select,summary{cursor:pointer}
+:focus-visible{outline:3px solid var(--marine);outline-offset:2px}
+.mg-fond-marine :focus-visible{outline-color:var(--jaune)}
+.mg-cache{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mg-lien-evitement{position:absolute;left:8px;top:-60px;z-index:10;background:var(--marine);color:#fff;padding:10px 14px;border-radius:10px;font-weight:700}
+.mg-lien-evitement:focus{top:8px;color:#fff}
+.mg-conteneur{max-width:1240px;margin:0 auto;padding:0 16px}
+.mg-penche{transform:skewX(-8deg);transform-origin:left bottom}
+.mg-titre{font-family:var(--titre);font-weight:800;line-height:1.1;margin:0}
+.mg-surtitre{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
+
+/* En-tête */
+.mg-haut{background:var(--jaune);padding-bottom:24px}
+.mg-entete{display:flex;align-items:center;gap:10px;padding:12px 0}
+.mg-logo{display:flex}
+.mg-logo img{display:block;width:76px;height:50px}
+.mg-nav{display:none}
+.mg-nav a{text-decoration:none;font-weight:700;font-size:15px}
+.mg-nav a[aria-current]{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.mg-menu{margin-left:auto;position:relative}
+.mg-menu summary{list-style:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px}
+.mg-menu summary::-webkit-details-marker{display:none}
+.mg-menu[open] summary{background:#fff}
+.mg-menu-liste{position:absolute;right:0;top:50px;z-index:5;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(1,26,72,.18);padding:8px;min-width:230px;display:flex;flex-direction:column}
+.mg-menu-liste a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;text-decoration:none;font-weight:700}
+.mg-menu-liste a:hover{background:var(--surface)}
+
+/* Boutons, notes, bandes de 12 mois */
+.mg-bouton{display:inline-flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:52px;margin-top:12px;padding:0 24px;border:0;border-radius:12px;background:var(--marine);color:#fff;font-size:17px;font-weight:800;text-decoration:none}
+.mg-bouton:hover{color:#fff;background:#0B2A63}
+.mg-note{font-family:var(--titre);font-weight:800;line-height:1;border-radius:9px;background:var(--marine);color:var(--jaune);font-size:19px;padding:7px 8px 5px}
+.mg-sur10{font-size:.62em;margin-left:1px;opacity:.85}
+.mg-bande{display:flex;gap:3px}
+.mg-bande>*{flex:1;height:34px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.n-bon{background:var(--jaune);color:var(--marine)}
+.n-moyen{background:#9AA5BA;color:var(--marine)}
+.n-faible{background:#3B4767;color:#fff}
+.mg-lien-secondaire{display:table;margin-top:12px;font-weight:700;font-size:14px}
+.mg-ordi{display:none}
+
+/* Sections et cartes */
+.mg-section{padding:28px 0}
+.mg-section h2{font-size:30px}
+.mg-section-tete{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+.mg-pastilles{display:flex;gap:6px;flex-wrap:wrap}
+.mg-pastille{min-height:42px;border:2px solid var(--marine);border-radius:999px;padding:0 14px;font-size:14px;font-weight:700;background:#fff;color:var(--marine)}
+.mg-pastille[aria-pressed="true"]{background:var(--marine);color:#fff}
+.mg-cartes{list-style:none;margin:14px -16px 0;padding:0 16px 6px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory}
+.mg-cartes li{flex:0 0 236px;scroll-snap-align:start}
+.mg-carte{display:block;height:100%;text-decoration:none;color:var(--marine);border:1px solid var(--bord);border-radius:14px;overflow:hidden}
+.mg-carte:hover{border-color:var(--marine)}
+.mg-carte-photo{position:relative;background:var(--surface)}
+.mg-carte-photo img{display:block;width:100%;height:140px;object-fit:cover}
+.mg-carte-photo .mg-note{position:absolute;top:8px;left:8px;background:var(--jaune);color:var(--marine);font-size:18px;border-radius:8px;padding:6px 8px 4px}
+.mg-carte-texte{padding:10px 12px 12px}
+.mg-carte-nom{font-size:16px;font-weight:700}
+.mg-carte-pays{font-size:12px;color:var(--gris)}
+.mg-chiffres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 0;font-size:12px;color:var(--gris)}
+.mg-chiffres dd{margin:0;font-size:15px;font-weight:700;color:var(--marine)}
+.mg-chiffres dt{order:2}
+.mg-chiffres div{display:flex;flex-direction:column}
+
+.mg-fond-marine{background:var(--marine);color:#fff}
+.mg-fond-marine a{color:#fff}
+.mg-fond-marine .mg-surtitre{color:#C3CCDD}
+.mg-fond-marine h2{color:var(--jaune)}
+.mg-fond-marine p{color:#D5DCEA}
+.mg-legende{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#D5DCEA}
+.mg-legende span{display:flex;align-items:center;gap:6px}
+.mg-legende i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.mg-legende .n-faible{outline:1px solid #5C6A8C}
+.mg-fond-gris{background:var(--surface)}
+
+/* Pied de page */
+.mg-pied{background:var(--marine);color:#C3CCDD;padding:32px 0 24px;font-size:14px}
+.mg-pied-haut{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center}
+.mg-pied-haut img{display:block;width:92px;height:60px}
+.mg-pied-liens{display:flex;flex-wrap:wrap;gap:10px 22px;flex:1 1 480px}
+.mg-pied a{color:#fff}
+.mg-pied p{margin:18px 0 0;font-size:12px;color:#9DA9C0}
+
+/* Titre de page intérieure */
+.mg-page-titre{margin:14px 0 0;font-size:34px;line-height:1.15}
+.mg-intro{margin:10px 0 0;max-width:720px;font-size:15px}
+
+@media (min-width:720px){
+ .mg-conteneur{padding:0 32px}
+ .mg-section{padding:48px 0}
+ .mg-section h2{font-size:40px}
+ .mg-cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin:20px 0 0;padding:0;overflow:visible}
+ .mg-carte-photo img{height:150px}
+ .mg-ordi{display:inline}
+ .mg-page-titre{font-size:48px}
+}
+@media (min-width:1000px){
+ .mg-haut{padding-bottom:36px}
+ .mg-entete{gap:32px;padding:18px 0}
+ .mg-logo img{width:104px;height:68px}
+ .mg-nav{display:flex;gap:26px;flex-wrap:wrap}
+ .mg-menu{display:none}
+ .mg-bouton{width:auto;min-height:60px;padding:0 30px;margin-top:16px;border-radius:14px;font-size:18px}
+ .mg-note{font-size:22px;padding:8px 10px 6px;border-radius:10px}
+ .mg-bande{gap:4px}
+ .mg-bande>*{height:38px;font-size:13px}
+}
+/* Ordinateurs à écran peu haut (14 pouces à 125 ou 150 %) : en-tête compact */
+@media (min-width:1000px) and (max-height:820px){
+ .mg-haut{padding-bottom:20px}
+ .mg-entete{padding:8px 0}
+ .mg-logo img{width:84px;height:55px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}

@@ -40,3 +40,4 @@ out/
 /carte.html
 # Données servies par le Worker, copiées par scripts/build_site.sh
 /donnees/
+/css/meteogo.css
