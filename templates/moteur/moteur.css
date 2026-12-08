@@ -25,6 +25,9 @@
 .mo-fait-nom{display:block;margin-top:2px;font-family:var(--titre);font-weight:800;font-size:22px;line-height:1.15}
 .mo-fait-txt{display:block;margin-top:2px;font-size:13px;color:var(--gris)}
 .mo-fait:hover{border-color:var(--marine)}
+.mo-trois{grid-template-columns:minmax(0,1fr)}
+.mo-sous-titre{margin:32px 0 10px;font-size:18px}
+.mo-piege{margin-top:20px;max-width:560px}
 
 /* Classement */
 .mo-tete{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 20px}
@@ -85,6 +88,7 @@
  .mo-phrase{font-size:30px}
  .mo-panneau{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:16px}
  .mo-faits{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+ .mo-trois{grid-template-columns:repeat(3,minmax(0,1fr))}
  .mo-lien{grid-template-columns:30px 72px minmax(180px,1.3fr) minmax(0,2fr) auto;grid-template-areas:"rang img nom infos note";padding:12px 8px}
  .mo-img{width:72px;height:72px}
  .mo-rang{font-size:26px}

@@ -95,9 +95,13 @@ def main():
     credits = []
     ecrire_css()
 
-    faits = ''.join(f'<a class="mo-fait{" alerte" if f["cls"] == "warn" else ""}" href="{fiche_mois(f["x"]["d"]["s"], mi)}">'
-                    f'<span class="mo-fait-cle">{esc(T[f["k"]])}</span><span class="mo-fait-nom">{esc(f["x"]["d"]["n"][0])}</span>'
-                    f'<span class="mo-fait-txt">{esc(propre(RR.fact_text(f, w, st)))}</span></a>' for f in v['facts'])
+    def carte(f):
+        return (f'<a class="mo-fait{" alerte" if f["cls"] == "warn" else ""}" href="{fiche_mois(f["x"]["d"]["s"], mi)}">'
+                f'<span class="mo-fait-cle">{esc(T[f["k"]])}</span><span class="mo-fait-nom">{esc(f["x"]["d"]["n"][0])}</span>'
+                f'<span class="mo-fait-txt">{esc(propre(RR.fact_text(f, w, st)))}</span></a>')
+    # « À retenir » descend sous le classement (choix de Gilles, 8/12/2026) ; le piège de dates passe dans « À éviter »
+    faits = ''.join(carte(f) for f in v['facts'] if f['cls'] != 'warn')
+    piege = ''.join(carte(f) for f in v['facts'] if f['cls'] == 'warn')
     liste = ''.join(ligne(x, i, w, mi, credits) for i, x in enumerate(rows[:25]))
     envies = ''
     for k, titre in (('plage', 'Plage et baignade'), ('rando', 'Nature et randonnée'), ('ski', 'Ski et neige')):
@@ -130,7 +134,7 @@ def main():
 <main id="contenu">
 <p class="mg-surtitre" style="color:var(--marine)">Classement climatique · {v['n_gen']} destinations · 2016 à 2025</p>
 <h1 class="mg-titre mg-penche mo-titre">Où partir en {m} ?</h1>
-<p class="mo-quand">{quand} Classement établi jour par jour sur dix ans quand l’historique existe.</p>
+<p class="mo-quand">{quand}</p>
 <nav class="mo-mois" aria-label="Mois">{mois_nav}</nav>
 <form class="mo-outil" action="" method="get">
 <p class="mo-phrase mg-penche">Pour <span class="mg-choix"><select name="envie" aria-label="Envie">{options(ENVIES, 'gen')}</select>{CHEVRON}</span>, depuis <span class="mg-choix"><select name="depart" aria-label="Ville de départ">{options([(i, d[0]) for i, d in enumerate(L['deps'])], 0)}</select>{CHEVRON}</span>, <span class="mg-choix"><select name="region" aria-label="Région">{options([('', 'monde entier')] + [(k, x) for k, x in L['regions'].items()])}</select>{CHEVRON}</span>.</p>
@@ -150,13 +154,6 @@ def main():
 </div>
 </div>
 
-<section class="mg-section" aria-labelledby="t-retenir" style="padding-bottom:0">
-<div class="mg-conteneur">
-<h2 class="mg-titre mg-penche" id="t-retenir" style="font-size:26px;margin-bottom:12px">À retenir</h2>
-<div class="mo-faits">{faits}</div>
-</div>
-</section>
-
 <section class="mg-section" aria-labelledby="t-classement">
 <div class="mg-conteneur">
 <div class="mo-tete"><div><h2 class="mg-titre mg-penche" id="t-classement">Les 25 meilleures en {m}</h2>
@@ -165,6 +162,8 @@ def main():
 <ol class="mo-liste">{liste}</ol>
 <button type="button" class="mo-plus">Afficher 25 de plus</button>
 <div class="mo-legende"><span><i class="a-sec"></i>Une case par année : presque sec (au plus {w['limit']} j de pluie)</span><span><i class="a-moyen"></i>{w['limit'] + 1} à {2 * w['limit']} j</span><span><i class="a-humide"></i>plus de {2 * w['limit']} j</span><span>€ à €€€€€ : coût de la vie sur place</span></div>
+<h3 class="mo-sous-titre">Autres façons de choisir</h3>
+<div class="mo-faits mo-trois">{faits}</div>
 </div>
 </section>
 
@@ -182,6 +181,7 @@ def main():
 <h2 class="mg-titre mg-penche" style="margin-top:36px">À éviter en {m}</h2>
 <p style="color:var(--gris);margin:6px 0 0">Les moins favorables sur les {v['n_gen']} destinations analysées (stations de montagne à part).</p>
 <ul class="mo-mini mo-eviter mo-blocs mo-quatre" style="display:grid">{eviter}</ul>
+{f'<div class="mo-piege">{piege}</div>' if piege else ''}
 </div>
 </section>
 
