@@ -7,8 +7,14 @@ name: Fetch weekly history (ERA5)
 # Les données seules sont commitées : les pages sont régénérées ensuite, en
 # une fois, quand la couverture est complète (pas de régénération quotidienne).
 
+# MeteoGo (8/12/2026) : relancé chaque nuit pour couvrir les 686 destinations du
+# moteur (≈ 15 jours). Les données vont sur la branche de travail preprod ; ce
+# fichier doit être identique sur main, car GitHub lit l'horaire sur main.
+
 on:
-  workflow_dispatch:  # MeteoGo : manuel seulement tant que le déploiement n'est pas configuré
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -24,6 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: preprod
           fetch-depth: 1
 
       - uses: actions/setup-python@v5
