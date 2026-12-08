@@ -138,9 +138,12 @@ for url in V6_URLS:
     if status != 200:
         err(f"{url.replace(BASE,'')}: HTTP {status}")
         continue
-    missing = [m for m in V6_MARKERS if m not in body]
+    # fiches françaises à la charte MeteoGo (lib/fiche_page.py) : autres repères
+    fr = '/meilleure-periode-' in url
+    markers = ['fi-verdict', 'fi-tableau', 'id="planifier"'] if fr else V6_MARKERS
+    missing = [m for m in markers if m not in body]
     if missing:
-        err(f"{url.replace(BASE,'')}: RÉGRESSION V6 — markers absents {missing}")
+        err(f"{url.replace(BASE,'')}: RÉGRESSION — repères absents {missing}")
     else:
         ok(f"V6 OK: {url.replace(BASE,'')}")
 
