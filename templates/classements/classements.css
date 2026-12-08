@@ -1,0 +1,50 @@
+/* Classements à la charte MeteoGo (8/12/2026) : complète /css/meteogo.css. */
+.cl-titre{font-size:34px;line-height:1.1;margin:8px 0 0}
+.cl-chapo{margin:10px 0 0;font-size:16px;max-width:60ch}
+.hero-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hstat{background:#fff;border-radius:999px;padding:6px 14px;font-size:14px}
+.hstat-val{font-weight:800;margin-right:6px}
+.insights-inner{display:grid;gap:10px}
+.insights-label{font-family:var(--titre);font-weight:800;font-size:24px;transform:skewX(-8deg);transform-origin:left bottom}
+.insights-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.insight-item{border:1px solid var(--bord);border-top:4px solid var(--jaune);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--gris)}
+.insight-item strong{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--marine);margin-bottom:2px}
+.cl-section+.cl-section{margin-top:40px}
+.cl-section h2{font-family:var(--titre);font-weight:800;font-size:28px;line-height:1.15;margin:0;transform:skewX(-8deg);transform-origin:left bottom}
+.cl-section p{color:var(--gris);margin:6px 0 0}
+.rt-wrap{overflow-x:auto;margin-top:14px}
+table.rt{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+table.rt th{font-size:12px;font-weight:700;color:var(--gris);text-align:left;padding:8px 6px;border-bottom:1px solid var(--bord);white-space:nowrap}
+table.rt td{padding:10px 6px;border-bottom:1px solid var(--bord);vertical-align:middle}
+table.rt td.rank{font-family:var(--titre);font-weight:800;font-size:18px;color:var(--gris);width:2.2em;text-align:center}
+.dest-link{font-weight:800;text-decoration:none}
+.dest-link:hover{text-decoration:underline}
+.region-tag{display:block;font-size:12px;color:var(--gris)}
+table.rt td.sc{font-family:var(--titre);font-weight:800;font-size:18px;white-space:nowrap}
+table.rt td.sc{color:var(--marine)}
+table.rt td.sc span{font-size:.7em;color:var(--gris)}
+.cl-secu{font-size:12px;font-weight:700;color:var(--gris)}
+.cl-secu.v2{color:#92400E}.cl-secu.v3,.cl-secu.v4{color:#B91C1C}
+.rt-sec{display:none}
+.dest-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.dest-photo-card{position:relative;display:block;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:var(--surface);text-decoration:none}
+.dest-photo-card img{width:100%;height:100%;object-fit:cover;display:block}
+.dest-photo-overlay{position:absolute;inset:auto 0 0 0;padding:28px 10px 8px;background:linear-gradient(transparent,rgba(1,26,72,.75));color:#fff}
+.dest-photo-rank{display:inline-block;background:var(--jaune);color:var(--marine);font-family:var(--titre);font-weight:800;font-size:14px;border-radius:7px;padding:2px 7px 0;margin-right:6px}
+.dest-photo-name{font-weight:800;font-size:15px}
+.meth{margin-top:36px;border:1px solid var(--bord);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--gris)}
+.meth strong{display:block;color:var(--marine);font-size:16px;margin-bottom:4px}
+.meth p{margin:0}
+.related-pages{display:grid;gap:10px;margin-top:16px}
+.related-card{display:block;border:1px solid var(--bord);border-radius:14px;padding:12px 14px;text-decoration:none;background:#fff}
+.related-card:hover{border-color:var(--marine)}
+.related-card strong{display:block;font-family:var(--titre);font-weight:800;font-size:18px}
+.related-card span{display:block;font-size:13px;color:var(--gris)}
+@media (min-width:720px){
+ .cl-titre{font-size:52px}
+ .insights-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+ .cl-section h2{font-size:36px}
+ .rt-sec{display:table-cell}
+ .dest-photos{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+ .related-pages{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+}

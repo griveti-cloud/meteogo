@@ -552,10 +552,7 @@ def e(s):
     return html.escape(str(s))
 
 def rank_icon(i):
-    if i == 1: return '🥇'
-    if i == 2: return '🥈'
-    if i == 3: return '🥉'
-    return str(i)
+    return str(i)   # charte MeteoGo : rang en chiffres, sans médailles
 
 def dest_link(slug, nom, lang, dest=None):
     if lang == 'fr':
@@ -612,16 +609,16 @@ def safety_badge(dest, country_info):
     level = info.get('risk_level', 1)
     cc = (dest.get('flag') or '').upper()
     attr = f' data-advisory-cc="{cc}"' if cc else ''
-    icons = {1: ('safety-1', '🟢'), 2: ('safety-2', '🟡'), 3: ('safety-3', '🟠'), 4: ('safety-4', '🔴')}
-    cls, icon = icons.get(level, icons[1])
-    return f'<span class="{cls}"{attr}>{icon}</span>'
+    # charte MeteoGo : libellé au lieu d'une pastille de couleur
+    txt = {1: 'Normale', 2: 'Renforcée', 3: 'Déconseillé', 4: 'Formellement déconseillé'}.get(level, 'Normale')
+    return f'<span class="cl-secu v{level}"{attr}>{txt}</span>'
 
 def budget_badge(dest, country_info, lang):
     """Return a budget badge from country_info budget_index."""
     pays = dest.get('pays', '')
     info = country_info.get(pays, {})
     idx = max(1, min(5, info.get('budget_index', 3)))
-    icons = {1: '💚', 2: '💛', 3: '🟡', 4: '🟠', 5: '🔴'}
+    icons = {1: '€', 2: '€€', 3: '€€€', 4: '€€€€', 5: '€€€€€'}   # charte MeteoGo
     labels = {
         'fr':    {1:'Éco.',  2:'Abord.', 3:'Modéré', 4:'Coûteux', 5:'Cher'},
         'en':    {1:'Budget',2:'Afford.',3:'Moderate',4:'Pricey',  5:'Expensive'},
@@ -877,11 +874,76 @@ def make_related(lang, exclude_href=''):
 
 # ── Page Assembly ─────────────────────────────────────────────────────────────
 
+def _fr_texte(s):
+    """Titres de la charte : sans pictogrammes ni tirets longs."""
+    from lib.engine_render import _EMOJI
+    return re.sub(r'\s+—\s+', ' : ', _EMOJI.sub('', s)).strip()
+
+
+def _fr_virgules(html_tables):
+    """Nombres décimaux à la française dans les cellules des tableaux."""
+    return re.sub(r'>([^<]*)<', lambda m: '>' + re.sub(r'(\d)\.(\d)', r'\1,\2', m.group(1)) + '<', html_tables)
+
+
+def make_page_charte(*, title, description, h1, hero_sub, stats_html, insights_html,
+                     sections, jsonld_str, related_html, meth_html, canonical, extra_sections_html='', hreflang=''):
+    """Page de classement française à la charte MeteoGo (8/12/2026)."""
+    from lib.charte import ecrire_css, entete, lire, mois_vedette, pied, tete
+    ecrire_css()
+    h1_txt = _fr_texte(re.sub(r'<[^>]+>', ' ', h1)).replace('  ', ' ')
+    corps_sections = ''
+    for sec in sections:
+        corps_sections += (f'<div class="cl-section"><h2>{_fr_texte(sec["h2"])}</h2><p>{sec["intro"]}</p>'
+                           f'<div class="rt-wrap">{_fr_virgules(sec["table"])}</div></div>')
+    related = re.sub(r'<strong>([^<]*)</strong>', lambda m: '<strong>' + _fr_texte(m.group(1)) + '</strong>', related_html)
+    corps = f"""<body>
+<div class="mg-haut">
+<div class="mg-conteneur">
+{entete(mois_vedette())}
+<main id="contenu">
+<p class="fi-fil"><a href="/">Accueil</a> › Classements</p>
+<h1 class="mg-titre mg-penche cl-titre">{e(h1_txt)}</h1>
+<p class="cl-chapo">{_fr_texte(re.sub(r'(\d)\.(\d)', r'\1,\2', hero_sub))}</p>
+{re.sub(r'(\d)(\d{3})\s000\+', r'\1 \2 000+', stats_html)}
+</main>
+</div>
+</div>
+<section class="mg-section">
+<div class="mg-conteneur">
+{_fr_texte(_fr_virgules(insights_html))}
+</div>
+</section>
+<section class="mg-section mg-fond-gris">
+<div class="mg-conteneur">
+{corps_sections}
+{extra_sections_html}
+</div>
+</section>
+<section class="mg-section">
+<div class="mg-conteneur">
+<h2 class="mg-titre mg-penche">Autres classements</h2>
+{related}
+{meth_html}
+</div>
+</section>
+{pied()}
+</body>
+</html>"""
+    css = lire(ROOT / 'templates' / 'fiche' / 'fiche.css').split('/* Fiche mensuelle */')[0] + lire(ROOT / 'templates' / 'classements' / 'classements.css')
+    return tete(title, description, canonical, title, [json.loads(jsonld_str)], css, hreflang) + corps
+
+
 def make_page(*, title, description, h1, hero_sub, stats_html, insights_html,
               sections, jsonld_str, related_html, meth_html, footer_html, lang, canonical,
               extra_sections_html='',
               hreflang_fr='', hreflang_en='', hreflang_es='', hreflang_de='', hreflang_us='',
               asset_prefix=''):
+    if lang == 'fr':
+        return make_page_charte(title=title, description=description, h1=h1, hero_sub=hero_sub, stats_html=stats_html,
+                                insights_html=insights_html, sections=sections, jsonld_str=jsonld_str,
+                                related_html=related_html, meth_html=meth_html, canonical=canonical,
+                                extra_sections_html=extra_sections_html,
+                                hreflang=f'<link rel="alternate" hreflang="fr" href="{hreflang_fr}"/>' if hreflang_fr else '')
     fonts = (
         '<link rel="preconnect" href="https://fonts.googleapis.com"/>'
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>'
@@ -1179,7 +1241,7 @@ def gen_hiver(dests, climate, lang, country_info=None):
 
 def _make_photo_grid(entries, n, lang, photo_db, rank_labels=None):
     """Génère une grille de photos pour les n premières destinations du classement."""
-    RANK_EMOJI = {1: '🥇', 2: '🥈', 3: '🥉'}
+    RANK_EMOJI = {}   # charte MeteoGo : rang en chiffres
     cards = []
     rank = 1
     for e in entries[:n]:
@@ -1190,7 +1252,7 @@ def _make_photo_grid(entries, n, lang, photo_db, rank_labels=None):
             rank += 1
             continue
         nom = _dest_name(e['dest'], lang)
-        rank_lbl = RANK_EMOJI.get(rank, f'#{rank}')
+        rank_lbl = RANK_EMOJI.get(rank, str(rank))
         # Resize Unsplash: 400px wide, crop
         img_url = re.sub(r'\?.*$', '', url) + '?w=400&q=75&fm=jpg&fit=crop&crop=entropy' if 'unsplash' in url else url
         link = dest_link(slug, nom, lang, e['dest'])
