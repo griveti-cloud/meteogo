@@ -1,0 +1,85 @@
+/* Fiche destination « Quand partir à X ? » à la charte MeteoGo (maquette du 8/12/2026).
+   Complète /css/meteogo.css et templates/moteur/moteur.css (blocs et listes courtes). */
+.fi-fil{margin:4px 0 0;font-size:13px;font-weight:700}
+.fi-fil a{text-decoration:none}
+.fi-fil a:hover{text-decoration:underline}
+.fi-hero{display:grid;gap:16px;margin-top:6px}
+.fi-titre{font-size:36px;line-height:1.1;margin:0}
+.fi-lieu{margin:6px 0 0;font-size:15px;font-weight:700}
+.fi-verdict{margin:14px 0 0;background:#fff;border-radius:18px;padding:14px 16px}
+.fi-verdict p{margin:0;font-size:15px;line-height:1.5}
+.fi-verdict p+p{margin-top:6px}
+.fi-verdict strong{font-size:17px}
+.fi-bande{margin-top:12px}
+.fi-usage{margin:12px 0 -6px!important;font-size:13px!important;font-weight:800}
+.fi-bande a{text-decoration:none;flex-direction:column;gap:1px}
+.fi-bande a small{font-size:10px;font-weight:700;opacity:.85}
+.fi-bande a:hover{outline:2px solid var(--marine);outline-offset:1px}
+.fi-bande a[aria-current]{outline:3px solid var(--marine);outline-offset:1px}
+.fi-legende{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:12px}
+.fi-legende span{display:inline-flex;align-items:center;gap:6px}
+.fi-legende i{width:12px;height:12px;border-radius:3px}
+.fi-photo{position:relative;margin:0;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:var(--surface)}
+.fi-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.fi-photo figcaption{position:absolute;right:8px;bottom:6px;font-size:11px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.fi-photo figcaption a{color:#fff}
+
+/* Mois par mois */
+.fi-tableau-cadre{margin-top:16px;overflow-x:auto}
+.fi-tableau{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.fi-tableau th{font-size:12px;font-weight:700;color:var(--gris);text-align:right;padding:8px 6px;border-bottom:1px solid var(--bord);white-space:nowrap}
+.fi-tableau th:first-child,.fi-tableau td:first-child{text-align:left}
+.fi-tableau td{padding:9px 6px;border-bottom:1px solid var(--bord);text-align:right;white-space:nowrap}
+.fi-tableau td:first-child a{font-weight:800;text-decoration:none}
+.fi-tableau td:first-child a:hover{text-decoration:underline}
+.fi-tableau tr.fi-bon td:first-child{box-shadow:inset 4px 0 0 var(--jaune);padding-left:12px}
+.fi-tableau .mg-note{font-size:15px;padding:4px 7px 3px}
+.fi-tableau .fi-moyen{background:#9AA5BA;color:var(--marine)}
+.fi-tableau .fi-faible{background:#3B4767;color:#fff}
+.fi-ordi{display:none}
+.fi-note-tableau{margin:10px 0 0;font-size:12px;color:var(--gris)}
+
+/* Semaine par semaine */
+.fi-semaines{display:grid;grid-template-columns:52px repeat(5,minmax(0,1fr));gap:4px;margin-top:16px;font-size:12px}
+.fi-semaines .fi-m{font-weight:800;align-self:center}
+.fi-semaines span{border-radius:7px;padding:5px 2px;text-align:center;line-height:1.2}
+.fi-semaines span b{display:block;font-size:14px}
+.fi-semaines span small{display:block;font-size:10px;opacity:.85}
+.fi-cle{margin:8px 0 0;font-size:15px}
+
+/* Préparer le voyage */
+.fi-reserver{display:grid;gap:10px;margin-top:16px}
+.fi-reserver a{display:block;border:1px solid var(--bord);border-radius:14px;padding:14px 16px;text-decoration:none;background:#fff}
+.fi-reserver a:hover{border-color:var(--marine)}
+.fi-reserver strong{display:block;font-family:var(--titre);font-weight:800;font-size:20px}
+.fi-reserver span{display:block;font-size:14px;color:var(--gris)}
+.fi-reserver em{display:inline-block;margin-top:8px;font-style:normal;font-weight:800;font-size:14px}
+.fi-affilie{margin:8px 0 0;font-size:12px;color:var(--gris)}
+
+/* À savoir */
+.fi-savoir{display:grid;gap:12px;margin-top:16px}
+.fi-savoir dl{margin:0;border:1px solid var(--bord);border-radius:14px;padding:6px 14px;background:#fff}
+.fi-savoir h3{margin:8px 0 4px;font-family:var(--titre);font-weight:800;font-size:20px}
+.fi-savoir div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--bord);font-size:14px}
+.fi-savoir h3+div{border-top:0}
+.fi-savoir dt{color:var(--gris)}
+.fi-savoir dd{margin:0;font-weight:700;text-align:right}
+
+/* Questions */
+.fi-faq{margin-top:16px;display:grid;gap:8px}
+.fi-faq details{border:1px solid var(--bord);border-radius:12px;background:#fff;padding:0 14px}
+.fi-faq summary{min-height:48px;display:flex;align-items:center;font-weight:800;cursor:pointer}
+.fi-faq p{margin:0 0 12px;color:var(--gris)}
+
+@media (min-width:720px){
+ .fi-titre{font-size:52px}
+ .fi-verdict{padding:18px 22px;border-radius:22px}
+ .fi-verdict p{font-size:16px}
+ .fi-ordi{display:table-cell}
+ .fi-semaines{grid-template-columns:70px repeat(5,minmax(0,1fr));gap:6px;font-size:13px}
+ .fi-reserver{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+ .fi-savoir{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+}
+@media (min-width:1000px){
+ .fi-hero{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px;align-items:center}
+}
