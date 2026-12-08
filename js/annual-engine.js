@@ -80,54 +80,60 @@
     return { rows: rows, n_uc: ev[st.uc].length, facts: facts, projects: projects, regions: regions, months: months };
   }
 
-  // ── rendu (miroir de lib/annual_engine.py) ──
+  // ── rendu (miroir de lib/annee_page.py) ──
+  var X = C.tx, EMO = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]️?\s?/gu, EUROS = ['', '€', '€€', '€€€', '€€€€', '€€€€€'];
+  function sansEmoji(s) { return s.replace(EMO, '').trim(); }
   function nm(x) { return esc(x.d.n[NI]); }
-  function href(x) { return fmt(C.annual, { s: x.d.s, e: x.d.e, se: x.d.se || '', sd: x.d.sd || '' }); }
-  function bestMonths(x) { return x.best3.map(function (i) { return L.ms[i]; }).join(', '); }
-  function factText(f) { var x = f.x; return fmt(T[f.fn], { g: x.good, s: f1(x.score), h: fmtH(x.h), dep: depOf()[0], b: L.budget[String(x.d.bi)].toLowerCase(), t1: t0(x.t1), t2: t0(x.t2), bm: L.months[x.best] }); }
-  function stripHtml(x) {
-    var cells = x.vals.map(function (v, i) { return '<span class="ma-c ' + cellCls(v) + '" title="' + esc(fmt(T.cell, { m: L.months[i], s: f1(v) })) + '"></span>'; }).join('');
-    return '<div class="ma-strip">' + cells + '</div><div class="ma-letters" aria-hidden="true">' + A.mi.map(function (l) { return '<span>' + l + '</span>'; }).join('') + '</div>';
+  function href(x) { return fmt(C.annual, { s: x.d.s }); }
+  function factText(f) { var x = f.x; return fmt(T[f.fn], { g: x.good, s: f1(x.score), h: fmtH(x.h), dep: depOf()[0], b: sansEmoji(L.budget[String(x.d.bi)]).toLowerCase(), t1: t0(x.t1), t2: t0(x.t2), bm: L.months[x.best] }); }
+  function ton(v) { return v >= C.bon ? 'n-bon' : (v >= 5 ? 'n-moyen' : 'n-faible'); }
+  function frise(x) { return '<span class="mo-frise">' + x.vals.map(function (v, i) { return '<i class="' + ton(v) + '" title="' + esc(fmt(X.cell, { m: L.months[i], s: f1(v) })) + '">' + C.ini[i] + '</i>'; }).join('') + '</span>'; }
+  function ligne(x, i) {
+    var d = x.d, nom = d.n[NI], ph = d.ph;
+    var img = ph ? '<img class="mo-img" src="' + esc(ph[0]) + '" alt="" width="72" height="72" loading="lazy" decoding="async" title="' + esc(fmt(X.photo_t, { n: ph[1] })) + '">'
+      : '<span class="mo-img mo-sans" aria-hidden="true">' + esc(nom.charAt(0)) + '</span>';
+    var alerte = x.rl >= 2 ? ' · <span class="mo-alerte">' + esc(sansEmoji(L.secu[String(x.rl)])) + '</span>' : '';
+    var bi = Math.max(1, Math.min(5, d.bi));
+    return '<li class="mo-ligne"><a class="mo-lien" href="' + href(x) + '"><span class="mo-rang">' + (i + 1) + '</span>' + img +
+      '<span class="mo-nom"><strong>' + esc(nom) + '</strong><span>' + esc(d.p[NI]) + ' · ' + esc(fmt(X.flight, { h: fmtH(x.h) })) + '</span></span>' +
+      '<span class="mo-infos"><span>' + fmt(X.temps, { a: t0(x.t1), b: t0(x.t2) }) + '</span><span>' + fmt(X.good, { g: x.good }) + ' ' + frise(x) + '</span>' +
+      '<span title="' + esc(fmt(X.budget_t, { b: sansEmoji(L.budget[String(bi)]) })) + '">' + EUROS[bi] + alerte + '</span></span>' +
+      '<span class="mg-note">' + f1(x.score) + '<span class="mg-sur10">/10</span></span></a></li>';
   }
-  function itemHtml(x, i) {
-    var mtn = x.uc === 'ski' || x.uc === 'rando';
-    var badges = '<span class="me-badge v' + x.rl + '">' + esc(L.secu[String(x.rl)]) + '</span><span class="me-badge">' + esc(L.budget[String(Math.max(1, Math.min(5, x.d.bi)))]) + '</span>';
-    var sc = fmt(mtn ? T.score_best : T.score_year, { s: f1(x.score) });
-    var cls = x.score < 5 ? ' low' : (x.score < 7.6 ? ' mid' : '');
-    return '<article class="me-item ma-item"><div class="me-rank">' + (i + 1) + '</div>' +
-      '<div class="me-name"><a href="' + href(x) + '">' + nm(x) + '</a><span>' + esc(x.d.p[NI]) + ' · ' + fmtKm(x.km) + '</span><div class="me-badges">' + badges + '</div></div>' +
-      '<div class="me-metrics"><span class="me-t">' + esc(fmt(T.temps, { t1: t0(x.t1), t2: t0(x.t2) })) + '</span><span>' + esc(fmt(T.rain, { r: r0(x.rain) })) + ' · ' + esc(fmt(T.flight, { h: fmtH(x.h) })) + '</span></div>' +
-      '<div class="me-dry">' + stripHtml(x) + '<div>' + fmt(T.good_line, { g: x.good, bm: esc(bestMonths(x)) }) + '</div></div>' +
-      '<div class="me-side"><span class="me-score' + cls + '">' + esc(sc) + '</span><a href="' + href(x) + '">' + esc(T.card) + '</a></div></article>';
+  function mini(x) { return '<li><span><a href="' + href(x) + '">' + nm(x) + '</a></span><span>' + esc(fmt(X.mini, { g: x.good })) + ' · <b>' + f1(x.score) + '</b></span></li>'; }
+  function miniMois(x, m) { return '<li><span><a href="' + href(x) + '">' + nm(x) + '</a></span><span><b>' + f1(x.vals[m]) + '</b></span></li>'; }
+  function carte(f) { return '<a class="mo-fait" href="' + href(f.x) + '"><span class="mo-fait-cle">' + esc(T[f.k]) + '</span><span class="mo-fait-nom">' + nm(f.x) + '</span><span class="mo-fait-txt">' + esc(factText(f)) + '</span></a>'; }
+  function bloc(titre, lien, lis) { return '<div class="mo-bloc"><div class="mo-bloc-tete"><h3>' + titre + '</h3>' + lien + '</div><ul class="mo-mini">' + lis + '</ul></div>'; }
+  function titreListe(n, k) { return k === 0 ? X.list_0 : (k === 1 ? X.list_1 : (n >= k ? fmt(X.list_all, { k: k }) : fmt(X.list_n, { n: n, k: k }))); }
+  function setSelect(id, v, label) {
+    var sel = $(id), has = Array.prototype.some.call(sel.options, function (o) { return o.value === String(v); });
+    if (!has && label) { var o = document.createElement('option'); o.value = String(v); o.textContent = label; sel.appendChild(o); }
+    sel.value = String(v);
   }
-  function miniLi(x) { return '<li><a href="' + href(x) + '">' + nm(x) + '</a><span>' + esc(fmt(T.mini, { g: x.good })) + ' · <b>' + f1(x.score) + '</b></span></li>'; }
-  function monthLi(x, m) { return '<li><a href="' + href(x) + '">' + nm(x) + '</a><span><b>' + f1(x.vals[m]) + '</b></span></li>'; }
   function renderControls() {
-    [['me-uc', 'uc', false], ['me-good', 'good', true], ['me-budget', 'budget', true], ['me-secu', 'rl', true]].forEach(function (g) {
-      Array.prototype.forEach.call($(g[0]).querySelectorAll('.me-chip'), function (b) { var v = g[2] ? Number(b.dataset.v) : b.dataset.v; b.setAttribute('aria-pressed', String(v === st[g[1]])); });
-    });
-    $('me-fly-val').textContent = st.fly >= 16 ? T.fly_any : (st.fly % 1 === 0 ? fmt(NF.h0, { h: st.fly }) : fmtH(st.fly));
-    $('me-reg').value = st.reg; $('me-fly').value = String(st.fly); $('me-sort').value = st.sort;
+    $('me-uc').value = st.uc;
+    setSelect('me-fly', st.fly, st.fly >= 16 ? '' : 'Moins de ' + (st.fly % 1 === 0 ? fmt(NF.h0, { h: st.fly }) : fmtH(st.fly)));
+    setSelect('me-good', st.good); setSelect('me-budget', st.budget); setSelect('me-secu', st.rl);
+    $('me-reg').value = st.reg; $('me-sort').value = st.sort;
     var sel = $('me-dep'), cust = sel.querySelector('option[value="custom"]');
     if (st.dep < 0) { if (!cust) { cust = document.createElement('option'); cust.value = 'custom'; sel.insertBefore(cust, sel.querySelector('option[value="other"]')); } cust.textContent = st.depName; sel.value = 'custom'; }
     else { if (cust) cust.remove(); sel.value = String(st.dep); }
   }
   function renderView(v) {
-    $('me-facts').style.setProperty('--n', Math.max(1, v.facts.length));
-    $('me-facts').innerHTML = v.facts.map(function (f) { return '<div class="me-fact"><div class="me-k">' + esc(T[f.k]) + '</div><a class="me-v" href="' + href(f.x) + '">' + nm(f.x) + '</a><div class="me-d">' + esc(factText(f)) + '</div></div>'; }).join('');
-    var reg = st.reg !== 'all' ? ' · ' + L.regions[st.reg] : '';
-    $('me-rank-title').textContent = fmt(T.top, { n: Math.min(st.shown, v.rows.length), uc: L.uc_t[st.uc], reg: reg });
-    $('me-count').textContent = fmt(v.rows.length > 1 ? T.count : T.count1, { k: v.rows.length, n: v.n_uc });
-    $('me-list').innerHTML = v.rows.length ? v.rows.slice(0, st.shown).map(itemHtml).join('') : '<p class="me-empty">' + esc(T.empty) + '</p>';
+    var mtn = st.uc === 'ski' || st.uc === 'rando';
+    $('me-rank-title').textContent = titreListe(Math.min(st.shown, v.rows.length), v.rows.length);
+    $('me-count').textContent = fmt(mtn ? X.count_m : X.count, { n: v.n_uc });
+    $('me-list').innerHTML = v.rows.length ? v.rows.slice(0, st.shown).map(ligne).join('') : '<li class="mo-vide">' + esc(X.empty) + '</li>';
     $('me-more').hidden = v.rows.length <= st.shown;
-    $('me-projects').innerHTML = ['plage', 'ski', 'rando'].map(function (k) {
+    $('me-facts').innerHTML = v.facts.map(carte).join('');
+    $('me-projects').innerHTML = ['plage', 'rando', 'ski'].map(function (k) {
       var top = v.projects[k];
-      return '<div class="me-box"><div class="me-box-head"><h3>' + esc(L.uc[k]) + '</h3><button type="button" class="me-link" data-uc="' + k + '">' + esc(T.see_all) + '</button></div><ul class="me-mini">' + (top.length ? top.map(miniLi).join('') : '<li><span>' + esc(T.none) + '</span></li>') + '</ul></div>';
+      return bloc(esc(C.proj[k]), '<a href="?envie=' + k + '" data-uc="' + k + '">' + esc(X.see_all) + '</a>', top.length ? top.map(mini).join('') : '<li><span>' + esc(X.none) + '</span></li>');
     }).join('');
     $('me-regions').innerHTML = Object.keys(L.regions).filter(function (r) { return v.regions[r]; }).map(function (r) {
-      return '<div class="me-box"><div class="me-box-head"><h3>' + esc(L.regions[r]) + '</h3><button type="button" class="me-link" data-reg="' + r + '">' + esc(T.see) + '</button></div><ul class="me-mini">' + v.regions[r].map(miniLi).join('') + '</ul></div>';
+      return bloc(esc(L.regions[r]), '<a href="?region=' + r + '" data-reg="' + r + '">' + esc(X.see) + '</a>', v.regions[r].map(mini).join(''));
     }).join('');
-    Array.prototype.forEach.call($('me-bymonth').querySelectorAll('.me-mini'), function (ul, m) { ul.innerHTML = v.months[m].map(function (x) { return monthLi(x, m); }).join(''); });
+    Array.prototype.forEach.call($('me-bymonth').querySelectorAll('.mo-mini'), function (ul, m) { ul.innerHTML = v.months[m].map(function (x) { return miniMois(x, m); }).join(''); });
   }
   function render() { renderControls(); if (DATA) renderView(computeView()); }
   function fail() { $('me-count').textContent = T.err_load; }
@@ -140,15 +146,15 @@
     return pending;
   }
   function act(fn) { return function (e) { C.touched = true; var r = fn(e); if (r === false) return; render(); ensureData().then(render, fail); }; }
-  function onChips(id, key, numeric) { $(id).addEventListener('click', act(function (e) { var b = e.target.closest('.me-chip'); if (!b) return false; st[key] = numeric ? Number(b.dataset.v) : b.dataset.v; st.shown = C.page; })); }
+  function onSelect(id, key, numeric) { $(id).addEventListener('change', act(function (e) { st[key] = numeric ? Number(e.target.value) : e.target.value; st.shown = C.page; })); }
   function goList() { var el = $('me-classement'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
-  onChips('me-uc', 'uc', false); onChips('me-good', 'good', true); onChips('me-budget', 'budget', true); onChips('me-secu', 'rl', true);
+  onSelect('me-uc', 'uc', false); onSelect('me-good', 'good', true); onSelect('me-budget', 'budget', true); onSelect('me-secu', 'rl', true); onSelect('me-fly', 'fly', true);
+  $('me-mois').addEventListener('change', function (e) { location.href = e.target.value; });
   $('me-reg').addEventListener('change', act(function (e) { st.reg = e.target.value; st.shown = C.page; }));
-  $('me-fly').addEventListener('input', act(function (e) { st.fly = Number(e.target.value); st.shown = C.page; }));
   $('me-sort').addEventListener('change', act(function (e) { st.sort = e.target.value; }));
   $('me-more').addEventListener('click', act(function () { st.shown += C.page; }));
-  $('me-projects').addEventListener('click', function (e) { var b = e.target.closest('[data-uc]'); if (!b) return; C.touched = true; st.uc = b.dataset.uc; st.shown = C.page; render(); ensureData().then(function () { render(); goList(); }, fail); });
-  $('me-regions').addEventListener('click', function (e) { var b = e.target.closest('[data-reg]'); if (!b) return; C.touched = true; st.reg = b.dataset.reg; st.uc = 'gen'; st.shown = C.page; render(); ensureData().then(function () { render(); goList(); }, fail); });
+  $('me-projects').addEventListener('click', function (e) { var b = e.target.closest('[data-uc]'); if (!b) return; e.preventDefault(); C.touched = true; st.uc = b.dataset.uc; st.shown = C.page; render(); ensureData().then(function () { render(); goList(); }, fail); });
+  $('me-regions').addEventListener('click', function (e) { var b = e.target.closest('[data-reg]'); if (!b) return; e.preventDefault(); C.touched = true; st.reg = b.dataset.reg; st.uc = 'gen'; st.shown = C.page; render(); ensureData().then(function () { render(); goList(); }, fail); });
   $('me-tool').addEventListener('submit', function (e) { e.preventDefault(); });
   // ville de départ (mêmes règles et même mémorisation que les pages mensuelles)
   function saveDep() { try { localStorage.setItem('bdw_dep_' + LANG, JSON.stringify(st.dep >= 0 ? { i: st.dep } : { n: st.depName, la: st.depLat, lo: st.depLon })); } catch (e) {} }
@@ -182,7 +188,21 @@
   });
   var fromStore = false;
   try { var sd = JSON.parse(localStorage.getItem('bdw_dep_' + LANG) || 'null'); if (sd) { if (sd.i != null && sd.i !== st.dep && L.deps[sd.i]) { st.dep = sd.i; fromStore = true; } else if (sd.n && typeof sd.la === 'number') { st.dep = -1; st.depName = sd.n; st.depLat = sd.la; st.depLon = sd.lo; fromStore = true; } } } catch (e) {}
-  if (fromStore) { C.touched = true; render(); ensureData().then(render, fail); }
+  // paramètres d'adresse envoyés par l'accueil (« n'importe quand ») : ?envie=plage&depart=lyon&region=eu&vol=4&budget=3&securite=1
+  function fromQuery() {
+    var q = {}, any = false;
+    (location.search || '').slice(1).split('&').forEach(function (kv) { if (!kv) return; var p = kv.split('='); try { q[decodeURIComponent(p[0])] = decodeURIComponent((p[1] || '').replace(/\+/g, ' ')); } catch (e) {} });
+    function norm(x) { return String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]+/g, '-'); }
+    function vals(id) { return Array.prototype.map.call($(id).options, function (o) { return o.value; }); }
+    var uc = { soleil: 'gen', gen: 'gen', plage: 'plage', rando: 'rando', randonnee: 'rando', ski: 'ski' }[q.envie];
+    if (uc) { st.uc = uc; any = true; }
+    if (q.depart) { for (var i = 0; i < L.deps.length; i++) if (norm(L.deps[i][0]) === norm(q.depart)) { st.dep = i; saveDep(); any = true; } }
+    if (q.region && Object.prototype.hasOwnProperty.call(L.regions, q.region)) { st.reg = q.region; any = true; }
+    var v = Number(q.vol); if (q.vol && v >= 1 && v <= 16) { st.fly = Math.round(v * 2) / 2; any = true; }
+    [['budget', 'budget', 'me-budget'], ['securite', 'rl', 'me-secu'], ['bons', 'good', 'me-good']].forEach(function (f) { if (q[f[0]] && vals(f[2]).indexOf(q[f[0]]) >= 0) { st[f[1]] = Number(q[f[0]]); any = true; } });
+    return any;
+  }
+  if (fromQuery() || fromStore) { C.touched = true; render(); ensureData().then(render, fail); }
   var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 1500); };
   idle(function () { ensureData().catch(function () {}); });
   window.BDW_ANNUAL_TEST = { compute: function (s) { st = JSON.parse(JSON.stringify(s)); return ensureData().then(function () { var v = computeView(); return { rows: v.rows.map(function (x) { return [x.d.s, f1(x.score), x.good]; }), facts: v.facts.map(function (f) { return [f.k, f.x.d.s]; }), months: v.months.map(function (a) { return a.map(function (x) { return x.d.s; }); }) }; }); } };

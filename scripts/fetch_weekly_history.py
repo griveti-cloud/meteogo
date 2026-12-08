@@ -16,7 +16,8 @@ un poids de (jours demandés / 14) par requête. 10 ans de données quotidiennes
 Le script est REPRENABLE : il saute les destinations déjà traitées, s'arrête
 proprement en cas de quota atteint, et sauvegarde après chaque destination.
 Il tourne chaque jour via .github/workflows/fetch-weekly-history.yml jusqu'à
-couverture complète.
+couverture complète. Cibles : destinations indexées à forte demande, puis
+toutes celles du moteur (data/historique_cibles.json).
 
 Usage :
     python3 scripts/fetch_weekly_history.py [--budget 9000] [--max-dest N]
@@ -204,6 +205,14 @@ def targets():
         if s in allowed and s not in seen:
             seen.add(s)
             out.append(s)
+    # MeteoGo (8/12/2026) : puis toutes les destinations classées du moteur,
+    # listées par scripts/cibles_historique.py
+    cibles = os.path.join(ROOT, 'data', 'historique_cibles.json')
+    if os.path.exists(cibles):
+        for s in json.load(open(cibles, encoding='utf-8')):
+            if s not in seen:
+                seen.add(s)
+                out.append(s)
     return out
 
 

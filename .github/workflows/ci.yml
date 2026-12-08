@@ -184,7 +184,7 @@ jobs:
       - name: Check Python generators syntax
         run: |
           for f in generate_pages.py generate_classements.py generate_piliers.py \
-                   generate_comparatifs.py generate_sitemaps.py generate_accueil.py scoring.py \
+                   generate_sitemaps.py generate_accueil.py scoring.py \
                    lib/common.py lib/page_config.py; do
             python3 -c "import py_compile; py_compile.compile('$f', doraise=True)" && echo "  ✓ $f"
           done

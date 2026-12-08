@@ -1,3 +1,7 @@
+# Site de test MeteoGo : publié depuis la branche preprod (.github/workflows/deploy-staging.yml)
+# sur l'adresse Cloudflare provisoire meteogo-staging.<sous-domaine du compte>.workers.dev.
+# Même Worker que la production (worker-assets.js) ; sur une adresse *.workers.dev,
+# il interdit l'indexation (robots.txt « Disallow: / » et en-tête X-Robots-Tag).
 name = "meteogo-staging"
 compatibility_date = "2026-03-26"
 main = "worker-assets.js"
@@ -7,3 +11,6 @@ preview_urls = true
 [assets]
 directory = "."
 binding = "ASSETS"
+# Le Worker passe avant les fichiers pour toutes les adresses : sinon les pages
+# servies directement n'auraient pas l'en-tête X-Robots-Tag.
+run_worker_first = true

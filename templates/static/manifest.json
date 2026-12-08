@@ -1,17 +1,17 @@
 {
-  "id": "com.bestdateweather.app",
+  "id": "/",
   "name": "{{BRAND_APP_NAME}}",
   "short_name": "{{BRAND_SHORT_NAME}}",
-  "description": "Planifiez voyages et événements avec 10 ans de données météo. Mariages, vacances, festivals.",
+  "description": "Où et quand partir selon la météo : chaque destination notée sur 10, mois par mois, d'après dix ans de climat observé.",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#1a1f2e",
-  "theme_color": "#1a1f2e",
+  "background_color": "#FFC400",
+  "theme_color": "#FFC400",
   "lang": "fr",
   "dir": "ltr",
-  "categories": ["weather", "travel", "lifestyle"],
+  "categories": ["travel", "weather"],
   "icons": [
     {
       "src": "favicon-32x32.png",
@@ -53,10 +53,10 @@
   "screenshots": [
     {
       "src": "screenshot-mobile.png",
-      "sizes": "390x844",
+      "sizes": "780x1688",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "Recherche de destination météo"
+      "label": "Où partir selon la météo : réponse immédiate"
     }
   ],
   "prefer_related_applications": false

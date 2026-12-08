@@ -12,7 +12,7 @@
 
 <div class="mg-hero" id="panneau-ou" role="tabpanel" aria-labelledby="onglet-ou">
 <form class="mg-hero-texte" id="mg-form-ou" action="{{FORM_ACTION}}" method="get">
-<p class="mg-phrase mg-penche">Je pars en <span class="mg-choix"><select id="mg-mois" aria-label="Mois">{{OPT_MOIS}}</select>{{CHEVRON}}</span>, pour <span class="mg-choix"><select id="mg-envie" name="envie" aria-label="Envie">{{OPT_ENVIES}}</select>{{CHEVRON}}</span>, depuis <span class="mg-choix"><select id="mg-depart" name="depart" aria-label="Ville de départ">{{OPT_DEPARTS}}</select>{{CHEVRON}}</span>.</p>
+<p class="mg-phrase mg-penche">Je pars <span class="mg-choix"><select id="mg-mois" aria-label="Mois">{{OPT_MOIS}}</select>{{CHEVRON}}</span>, pour <span class="mg-choix"><select id="mg-envie" name="envie" aria-label="Envie">{{OPT_ENVIES}}</select>{{CHEVRON}}</span>, depuis <span class="mg-choix"><select id="mg-depart" name="depart" aria-label="Ville de départ">{{OPT_DEPARTS}}</select>{{CHEVRON}}</span>.</p>
 <details class="mg-filtres">
 <summary>+ Dates précises et filtres</summary>
 <div class="mg-filtres-grille">
@@ -27,7 +27,7 @@
 <p class="mg-filtres-note">Les dates et les vacances l'emportent sur le mois choisi.</p>
 </div>
 </details>
-<button type="submit" class="mg-bouton">Voir toutes les destinations<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<button type="submit" class="mg-bouton">Trouver ma destination<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 </form>
 <section class="mg-reponse" aria-labelledby="mg-reponse-tete">
 <h2 class="mg-reponse-tete" id="mg-reponse-tete">{{REPONSE_TETE}}</h2>
@@ -78,6 +78,7 @@
 </div>
 </section>
 
+{{ENCART_CARTE}}
 <section class="mg-section mg-fond-marine" id="calendrier" aria-labelledby="titre-calendrier">
 <div class="mg-conteneur">
 <div class="mg-section-tete">

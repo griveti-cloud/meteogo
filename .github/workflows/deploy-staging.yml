@@ -1,7 +1,18 @@
-name: Deploy Staging (feature branches)
+name: Deploy Staging (branche preprod)
+
+# Site de test : chaque envoi sur la branche preprod génère tout le site et le
+# publie sur l'adresse Cloudflare provisoire du Worker meteogo-staging
+# (*.workers.dev, jamais indexée : voir worker-assets.js, isTestSite).
+# La production se publie à part, depuis main, avec deploy.yml.
 
 on:
-  workflow_dispatch:  # MeteoGo : manuel seulement tant que le déploiement n'est pas configuré
+  push:
+    branches: [preprod]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-staging
+  cancel-in-progress: true
 
 jobs:
   deploy-staging:
@@ -11,22 +22,64 @@ jobs:
         with:
           fetch-depth: 1
 
+      - name: Clé d'accès Cloudflare présente
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::Secret CLOUDFLARE_API_TOKEN absent du dépôt : le créer dans Settings > Secrets and variables > Actions (jeton Cloudflare « Edit Cloudflare Workers »)."
+            exit 1
+          fi
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Dépendances de la génération
+        run: pip install -r requirements-build.txt
+
+      - name: Générer tout le site
+        run: bash scripts/build_site.sh
+
+      - name: Contrôles avant publication
+        run: |
+          set -e
+          python3 scripts/check_hardcoded_domains.py
+          python3 apply_indexation.py --check
+          python3 check_deploy.py
+
       - name: Install wrangler
         run: npm install -g wrangler@4.77.0
 
-      - name: Deploy to Cloudflare Workers Staging
+      - name: Publier sur le site de test
+        id: publier
         run: |
-          set -e
+          set -eo pipefail
           for i in 1 2 3 4 5; do
-            if wrangler deploy --config wrangler-staging.toml; then
-              echo "✅ Staging deploy succeeded on attempt $i"
+            if wrangler deploy --config wrangler-staging.toml | tee /tmp/wrangler.log; then
+              URL=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' /tmp/wrangler.log | head -1)
+              echo "url=$URL" >> "$GITHUB_OUTPUT"
+              echo "✅ Site de test publié (tentative $i) : $URL"
+              echo "### Site de test : $URL" >> "$GITHUB_STEP_SUMMARY"
               exit 0
             fi
-            echo "⚠️  Attempt $i failed, retrying in 30s..."
+            echo "⚠️  Tentative $i échouée, nouvel essai dans 30 s..."
             sleep 30
           done
-          echo "❌ Staging deploy failed after 5 attempts"
+          echo "❌ Publication du site de test échouée après 5 tentatives"
           exit 1
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: b41738c7ecde63202108d350cd786f4b
+
+      - name: Vérifier le site de test
+        if: steps.publier.outputs.url != ''
+        run: |
+          sleep 20
+          python3 smoke_test_prod.py "${{ steps.publier.outputs.url }}"

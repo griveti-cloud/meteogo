@@ -85,7 +85,7 @@ async function handleAdvisories(request) {
   }
   try {
     const r = await fetch('https://www.auswaertiges-amt.de/opendata/travelwarning', {
-      headers: { 'User-Agent': 'BestDateWeather/1.0' },
+      headers: { 'User-Agent': 'MeteoGo/1.0' },
       cf: { cacheTtl: 21600, cacheEverything: true },
     });
     if (!r.ok) throw new Error('upstream ' + r.status);
@@ -100,10 +100,34 @@ async function handleAdvisories(request) {
   }
 }
 
+// ── Site de test : adresse Cloudflare provisoire (*.workers.dev) ──
+// Publié depuis la branche preprod (deploy-staging.yml). Il ne doit jamais
+// être indexé : il dupliquerait le site de production.
+function isTestSite(url) { return url.hostname.endsWith('.workers.dev'); }
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (!isTestSite(url)) return handle(request, env);
+    if (url.pathname === '/robots.txt') {
+      return new Response('User-agent: *\nDisallow: /\n', { headers: { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } });
+    }
+    const resp = await handle(request, env);
+    const r = new Response(resp.body, resp);
+    r.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    return r;
+  }
+};
+
+async function handle(request, env) {
+  {
+    const url = new URL(request.url);
     const path = url.pathname;
+
+    // www.<domaine> → <domaine> (une seule adresse par page pour Google)
+    if (url.hostname.startsWith('www.')) {
+      return Response.redirect(`${url.protocol}//${url.hostname.slice(4)}${path}${url.search}`, 301);
+    }
 
     // ══════════════════════════════════════════════════════════════════
     // .html → URL sans extension, en 301 PERMANENT
@@ -269,6 +293,11 @@ Sitemap: ${url.origin}/sitemap-index.xml`;
       }
     }
 
+    // ── Comparatifs « X ou Y » supprimés le 8/12/2026 : vers la liste des destinations ──
+    // Ancienne adresse accentuée de Douchanbé (« douchanbé-… », encodée par le navigateur) vers « douchanbe-… »
+    if (/^\/(?:[a-z-]*-)?douchanb%C3%A9/i.test(path)) return Response.redirect(`${url.origin}${path.replace(/douchanb%C3%A9/i, 'douchanbe')}${url.search}`, 301);
+    if (/^\/[a-z0-9-]+-ou-[a-z0-9-]+-climat(\.html)?$/.test(path)) return Response.redirect(`${url.origin}/destinations`, 301);
+
     // ── loreto-baja supprimé : redirect vers homepage ──
     if (path.includes('loreto-baja')) return Response.redirect(`${url.origin}/`, 301);
 
@@ -297,21 +326,19 @@ Sitemap: ${url.origin}/sitemap-index.xml`;
       if (m) { const fr = EN_TO_FR_MONTH[m[1]] || m[1]; return Response.redirect(`${url.origin}/amalfi-meteo-${fr}`, 301); }
     }
 
-    // ── Proxy /data/monthly.json depuis GitHub (hors limite 20k assets CF) ──
+    // ── /data/monthly.json : copie publiée dans donnees/ par scripts/build_site.sh ──
+    // (data/ n'est pas publié ; autrefois lu dans le dépôt public de bestdateweather)
     if (path === '/data/monthly.json') {
-      const r = await fetch('https://raw.githubusercontent.com/griveti-cloud/bestdateweather/main/data/monthly.json', {
-        cf: { cacheTtl: 86400, cacheEverything: true }
-      });
+      const r = await env.ASSETS.fetch(new Request(new URL('/donnees/monthly.json', url), request));
       if (!r.ok) return new Response('{}', { status: 200, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=86400' } });
       const body = await r.text();
       return new Response(body, { status: 200, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=86400', 'Access-Control-Allow-Origin': '*' } });
     }
 
-    // ── Proxy /data/suggestions.json depuis GitHub (hors limite 20k assets CF) ──
+    // ── /data/suggestions.json : copie publiée dans donnees/ par scripts/build_site.sh ──
+    // (data/ n'est pas publié ; autrefois lu dans le dépôt public de bestdateweather)
     if (path === '/data/suggestions.json') {
-      const r = await fetch('https://raw.githubusercontent.com/griveti-cloud/bestdateweather/main/data/suggestions.json', {
-        cf: { cacheTtl: 86400, cacheEverything: true }
-      });
+      const r = await env.ASSETS.fetch(new Request(new URL('/donnees/suggestions.json', url), request));
       if (!r.ok) return new Response('{}', { status: 200, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=86400' } });
       const body = await r.text();
       return new Response(body, { status: 200, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=86400', 'Access-Control-Allow-Origin': '*' } });
@@ -346,4 +373,4 @@ Sitemap: ${url.origin}/sitemap-index.xml`;
     }
     return resp;
   }
-};
+}

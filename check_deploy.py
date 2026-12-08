@@ -22,6 +22,10 @@ def get_score_in_page(filepath, slug=None):
     """Extrait le premier score /10 d'une page HTML."""
     try:
         content = open(filepath, encoding='utf-8').read()
+        # fiche mensuelle à la charte MeteoGo : note en tête de page, écrite à la française
+        m = re.search(r'class="mg-note fm-note">(\d+),(\d)', content)
+        if m:
+            return float(f'{m.group(1)}.{m.group(2)}')
         m = re.search(r'(\d\.\d)/10', content)
         return float(m.group(1)) if m else None
     except FileNotFoundError:
@@ -151,7 +155,11 @@ annual_files = {
     'DE': 'de/beste-reisezeit-tokyo.html',
     'US': 'us/best-time-to-visit-tokyo.html',
 }
+# MeteoGo : seules les langues publiées (lib/sites.py) sont exigées
+_LANG_CODE = {'FR': 'fr', 'EN': 'en', 'ES': 'es', 'DE': 'de', 'US': 'en-us'}
 for lang, f in annual_files.items():
+    if not _s_is_active(_LANG_CODE[lang]):
+        continue
     if os.path.exists(f):
         ok(f"{lang}: {f}")
     else:
@@ -263,7 +271,7 @@ for page in PILIER_CHECKS:
             continue
         if '/js/annual-engine.js' not in content:
             err(f"Page annuelle {page}: script js/annual-engine.js absent")
-        _n_rows = content.count('class="me-item ma-item"')
+        _n_rows = content.count('class="mo-ligne"')
         if _n_rows < 10:
             err(f"Page annuelle {page}: classement absent du HTML ({_n_rows} lignes)")
         else:
@@ -279,7 +287,7 @@ for page in PILIER_CHECKS:
             continue
         if '/js/date-engine.js' not in content:
             err(f"Moteur {page}: script js/date-engine.js absent")
-        _n_rows = content.count('class="me-item"')
+        _n_rows = content.count('class="mo-ligne"')
         if _n_rows < 10:
             err(f"Moteur {page}: classement par défaut absent du HTML ({_n_rows} lignes)")
         else:
@@ -360,7 +368,9 @@ for page in V6_SAMPLE:
     if not os.path.exists(page):
         continue
     content = open(page, encoding='utf-8').read()
-    missing = [m for m in V6_MARKERS if m not in content]
+    # Fiches françaises à la charte MeteoGo (lib/fiche_page.py, 8/12/2026) : autres repères
+    markers = ['fi-verdict', 'fi-tableau', 'id="planifier"'] if '/' not in page else V6_MARKERS
+    missing = [m for m in markers if m not in content]
     if missing:
         v5_regressions += 1
         err(f"RÉGRESSION V5→V6 sur {page}: markers absents {missing} "

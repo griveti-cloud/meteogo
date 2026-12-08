@@ -1030,9 +1030,23 @@ def gen_annual_v6(cfg: dict, fn, dest: dict, months: list,
     # 5. Related destinations (cross-links interne SEO)
     page_data['related'] = _build_related_v6(cfg, dest, similarities, all_dests)
 
+    from lib.page_config import strip_html_from_internal_links
+    if cfg['lang'] == 'fr':
+        # Charte MeteoGo (8/12/2026) : corps de page de lib/fiche_page.py, référencement de la fiche V6
+        import json as _json
+        from lib import fiche_page
+        from lib.v6 import _is_indexable_url
+        from generate_piliers import load_country_info
+        ci = load_country_info().get(dest.get('pays', ''), {})
+        extra = page_data.get('hreflang_tags', '') or ''
+        if not _is_indexable_url(page_data['canonical_url']):
+            extra += '\n<meta name="robots" content="noindex,follow"/>'
+        jsonld = [_json.loads(b) for b in page_data.get('json_ld_blocks') or []]
+        html = fiche_page.page(dest, months, ci, (page_data['page_title'], page_data['page_desc'],
+                                                 page_data['canonical_url'], jsonld, extra), page_data.get('faq_items'))
+        return strip_html_from_internal_links(html)
     html = render_v6_full_page(page_data)
     # Post-traitement : retirer .html des liens internes (footer, cross-lang, related...)
-    from lib.page_config import strip_html_from_internal_links
     return strip_html_from_internal_links(html)
 
 
@@ -1762,6 +1776,24 @@ def gen_monthly_v6(cfg, fn, dest, months, mi, all_dests=None,
         ],
     }
     monthly_json_ld.append(_json_bc.dumps(breadcrumb, ensure_ascii=False))
+
+    if lang == 'fr':
+        # Charte MeteoGo (8/12/2026) : corps de page de lib/fiche_mois_page.py, référencement de la fiche V6
+        from lib import fiche_mois_page
+        from lib.page_config import strip_html_from_internal_links as _strip
+        from generate_piliers import load_country_info
+        extra = hreflang_tags or ''
+        if not _is_indexable_url(canonical):
+            extra += '\n<meta name="robots" content="noindex,follow"/>'
+        _ci = load_country_info().get(dest.get('pays', ''), {})
+        # même note que la page (ski ou randonnée pour la montagne), écrite à la française
+        _n = fiche_mois_page.note_principale(dest, months, mi, _ci)
+        _old, _new = f'{this_score:.1f}/10', f'{_n:.1f}'.replace('.', ',') + '/10'
+        _jl = [_json_bc.loads(b.replace(_old, _new)) for b in monthly_json_ld]
+        html = fiche_mois_page.page(dest, months, mi, _ci,
+                                    (page_title.replace(_old, _new), page_desc.replace(_old, _new), canonical, _jl, extra),
+                                    faq_items)
+        return _strip(html)
 
     head = render_v6_head(
         lang=lang, page_title=page_title, page_desc=page_desc,

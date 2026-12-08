@@ -10,7 +10,7 @@ Direction D, validée par Gilles le 8/12/2026 (canevas de maquettes) :
 
 Sorties : index.html (accueil) et destinations.html (toutes les fiches,
 carrefour repris de generate_index_hub.build_hub).
-Gabarits : templates/accueil/ ; script : js/accueil.js.
+Gabarits : templates/accueil/ et templates/commun/ (lib/charte.py) ; script : js/accueil.js.
 
 Toutes les notes viennent du moteur des pages « Où partir en [mois] »
 (lib/date_engine.compute_view), avec ses réglages par défaut : zones
@@ -25,13 +25,11 @@ l'adresse (js/date-engine.js, fromQuery).
 """
 import argparse
 import datetime as dt
-import hashlib
 import html
 import json
 import re
 import sys
 from pathlib import Path
-from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
@@ -39,14 +37,15 @@ sys.path.insert(0, str(ROOT))
 import generate_index_hub as HUB  # noqa: E402  (build_hub, JS_TEMPLATE, load_locale)
 from generate_piliers import load_climate, load_country_info, load_destinations  # noqa: E402
 from lib import date_engine as E  # noqa: E402
+from lib import annual_engine as AE  # noqa: E402
 from lib.engine_render import R, js_round  # noqa: E402
-from lib.photos import photo_db  # noqa: E402
 from lib.page_config import strip_html_from_internal_links as strip_links  # noqa: E402
 from lib.sites import BRAND_NAME, asset_url, base_url, site_url, url as s_url  # noqa: E402
+from lib.charte import (BON, encart_carte, dixiemes, ecrire_css, entete, fiche_annuelle, fiche_mois, lire, liste_fr, loc,  # noqa: E402
+                        maj, note, note10, photo, pied, pilier, remplir, tete, ton, version)
 
 LANG = 'fr'
 TPL = ROOT / 'templates' / 'accueil'
-BON = 76  # « bon mois » : 7,6 sur 10 ou plus (niveau « Très bien » de la carte, lib/annual_engine.GOOD)
 ENVIES = [  # paramètre d'adresse, usage du moteur, dans la phrase, titre
     ('soleil', 'gen', 'le soleil', 'Soleil et chaleur'),
     ('plage', 'plage', 'la plage', 'Plage et baignade'),
@@ -57,6 +56,22 @@ ENVIES = [  # paramètre d'adresse, usage du moteur, dans la phrase, titre
 POPULAIRES = ['canaries', 'marrakech', 'lisbonne', 'seville', 'barcelone', 'athenes',
               'crete', 'new-york', 'kyoto', 'cancun', 'martinique', 'le-cap']
 QUAND_DEFAUT = 'lisbonne'
+# Envies dont la photo d'exemple vient d'une liste choisie à l'œil (8/12/2026) :
+# la première destination classée peut avoir une photo hors sujet (rue de
+# San Miguel de Allende pour la randonnée). On prend la mieux notée de la
+# liste si elle atteint un bon mois, sinon la règle générale.
+PHOTOS_ENVIE = {
+    'rando': ['bariloche', 'lake-louise', 'dolomites', 'isle-of-skye', 'lake-district', 'mammoth-mountain',
+              'lake-tahoe', 'jackson-hole', 'darjeeling', 'chapada-diamantina', 'interlaken', 'chamonix'],
+}
+# Page « Destinations » : une photo par grande région (choisies à l'œil, 8/12/2026)
+REGIONS = {  # identifiant de generate_index_hub.MEGAS : (nom affiché, destination de la photo)
+    'europe': ('Europe', 'santorin'), 'af-nord': ('Afrique du Nord', 'marrakech'),
+    'atl': ('Îles atlantiques', 'canaries'), 'af-sub': ('Afrique et océan Indien', 'zanzibar'),
+    'me': ('Moyen-Orient et Asie centrale', 'petra'), 'asie': ('Asie', 'kyoto'),
+    'ameriques-n': ('Amérique du Nord', 'lake-louise'), 'caraïbes': ('Caraïbes', 'martinique'),
+    'ameriques-s': ('Amérique du Sud', 'bariloche'), 'oceanie': ('Océanie', 'fidji'),
+}
 BANDES_MOBILE = 8
 VOLS = [('', 'Indifférent'), ('3', 'Moins de 3 h'), ('4', 'Moins de 4 h'), ('6', 'Moins de 6 h'), ('9', 'Moins de 9 h')]
 CHEVRON = ('<svg viewBox="0 0 24 24" fill="none" stroke="#011A48" stroke-width="3" stroke-linecap="round" '
@@ -73,78 +88,10 @@ MOIS_COURT = L['ms']        # janv.…
 
 # ── Petits outils ────────────────────────────────────────────────────────────
 
-def dixiemes(x):
-    """Note en dixièmes, arrondie comme le moteur (R.f1)."""
-    return js_round(x * 10 + 1e-9)
-
-
-def note(t):
-    """Dixièmes → « 9,8 »."""
-    return f'{t // 10},{t % 10}'
-
-
-def ton(t):
-    return 'n-bon' if t >= BON else ('n-moyen' if t >= 50 else 'n-faible')
-
-
-def liste_fr(mots):
-    return mots[0] if len(mots) == 1 else ', '.join(mots[:-1]) + ' et ' + mots[-1]
-
-
-def maj(s):
-    return s[:1].upper() + s[1:]
-
-
-def version(*chemins):
-    h = hashlib.sha256()
-    for c in chemins:
-        h.update(Path(c).read_bytes())
-    return h.hexdigest()[:8]
-
-
-def remplir(gabarit, valeurs):
-    for k, v in valeurs.items():
-        gabarit = gabarit.replace('{{' + k + '}}', v)
-    reste = set(re.findall(r'\{\{[A-Z_]+\}\}', gabarit))
-    if reste:
-        raise SystemExit(f'Marqueurs non remplis : {sorted(reste)}')
-    return gabarit
-
-
-def lire(nom):
-    return (TPL / nom).read_text(encoding='utf-8')
-
-
-def pilier(mi):
-    return f"/ou-partir-en-{LOC['month_url'][mi]}"
-
-
-def fiche_mois(slug, mi):
-    return f"/{slug}{LOC['url']['monthly_sep']}{LOC['month_url'][mi]}"
-
-
-def fiche_annuelle(slug):
-    return f'/meilleure-periode-{slug}'
-
-
 def options(paires, choisi=None):
     return ''.join(f'<option value="{esc(str(v))}"' + (' selected' if str(v) == str(choisi) else '')
                    + f'>{esc(l)}</option>' for v, l in paires)
 
-
-def photo(slug, w, h):
-    """Adresse de la photo (Unsplash recadrée à la taille d'affichage) et crédit, ou None."""
-    r = PHOTOS.get(slug)
-    u = (r or {}).get('photo_url', '').strip()
-    if not u:
-        return None
-    p = urlsplit(u)
-    if p.netloc == 'images.unsplash.com':
-        q = {k: v for k, v in parse_qsl(p.query) if k in ('ixid', 'ixlib')}
-        q.update({'w': str(w), 'h': str(h), 'fit': 'crop', 'crop': 'entropy', 'q': '70', 'auto': 'format'})
-        u = urlunsplit((p.scheme, p.netloc, p.path, urlencode(q), ''))
-    nom = re.sub(r'\s+via Unsplash$', '', r.get('photo_credit_name', '').strip())
-    return u, nom, r.get('photo_page_url', '').strip() or r.get('photo_credit_url', '').strip()
 
 
 # ── Données du moteur ───────────────────────────────────────────────────────
@@ -162,12 +109,20 @@ def donnees(ds, fm):
         tops[uc] = []
         for mi in range(12):
             rows = vue(ds, mi, uc)
-            tops[uc].append([[x['d']['s'], dixiemes(x['score'])] for x in rows[:3]])
+            tops[uc].append([[x['d']['s'], dixiemes(x['score']), js_round(x['tmax'])] for x in rows[:3]])
             for x in rows[:3]:
                 d = x['d']
                 infos[d['s']] = [d['n'][0], d['p'][0], d['la'], d['lo']]
             if uc == 'gen':
                 mois_top.append(rows[0])
+        # 13e choix du menu des mois : toute l'année (classement de lib/annual_engine, températures mini et maxi des 12 mois)
+        sa = AE.default_state()
+        sa['uc'] = uc
+        rows = AE.compute_view(ds, sa, LANG)['rows']
+        tops[uc].append([[x['d']['s'], dixiemes(x['score']), f"{js_round(x['t1'])} à {js_round(x['t2'])}"] for x in rows[:3]])
+        for x in rows[:3]:
+            d = x['d']
+            infos[d['s']] = [d['n'][0], d['p'][0], d['la'], d['lo']]
     par_slug = {d['s']: d for d in ds}
     manquantes = [s for s in POPULAIRES if s not in par_slug]
     if manquantes:
@@ -179,7 +134,8 @@ def donnees(ds, fm):
     themes = []
     for env, uc, _, titre in ENVIES:
         rows = vue(ds, fm, uc)
-        x = next((r for r in rows if photo(r['d']['s'], 10, 10)), rows[0])
+        choix = [r for r in rows if r['d']['s'] in PHOTOS_ENVIE.get(uc, ()) and dixiemes(r['score']) >= BON]
+        x = choix[0] if choix else next((r for r in rows if photo(r['d']['s'], 10, 10)), rows[0])
         themes.append((env, uc, titre, x))
     return tops, infos, mois_top, cal, monde, proche, themes
 
@@ -192,13 +148,13 @@ def vol(x):
 
 def items_top(rangs, infos, mi, dep):
     out = []
-    for i, (slug, t) in enumerate(rangs):
+    for i, (slug, t, tmax) in enumerate(rangs):
         nom, pays, la, lo = infos[slug]
         h = E.flight_h(E._hav(dep[1], dep[2], la, lo))
         out.append(f'<li><span class="mg-top-rang">{i + 1}</span><span class="mg-top-nom">'
                    f'<a href="{fiche_mois(slug, mi)}">{esc(nom)}</a>'
-                   f'<span class="mg-top-sous">{esc(pays)} · ≈ {esc(RR.fmt_h(h))} de vol</span></span>'
-                   f'<span class="mg-note">{note(t)}</span></li>')
+                   f'<span class="mg-top-sous">{esc(pays)} · {tmax} °C · ≈ {esc(RR.fmt_h(h))} de vol</span></span>'
+                   f'<span class="mg-note">{note10(t)}</span></li>')
     return ''.join(out)
 
 
@@ -214,8 +170,7 @@ def cartes(rows, mi, credits, eager=False):
                    + ('' if eager else ' loading="lazy"') + ' decoding="async">')
         out.append(
             f'<li><a class="mg-carte" href="{fiche_mois(d["s"], mi)}">'
-            f'<div class="mg-carte-photo">{img}<span class="mg-note" aria-label="MeteoScore {note(dixiemes(x["score"]))} sur 10">'
-            f'{note(dixiemes(x["score"]))}</span></div>'
+            f'<div class="mg-carte-photo">{img}<span class="mg-note">{note10(dixiemes(x["score"]))}</span></div>'
             f'<div class="mg-carte-texte"><div class="mg-carte-nom">{esc(d["n"][0])}</div>'
             f'<div class="mg-carte-pays">{esc(d["p"][0])}</div>'
             f'<dl class="mg-chiffres"><div><dt>max.</dt><dd>{RR.t0(x["tmax"])} °C</dd></div>'
@@ -259,52 +214,6 @@ def calendrier(cal, mi):
     return entetes, puces, lignes, bandes
 
 
-def nav_liens(fm, courant=''):
-    liens = [('Où partir ?', pilier(fm), ''), ('Quand partir ?', '/#quand', ''),
-             ('Destinations', '/destinations', 'destinations'), ('Calendrier climatique', '/#calendrier', ''),
-             ('Méthode', '/methodologie', '')]
-    return '\n'.join(f'<a href="{h}"' + (' aria-current="page"' if c and c == courant else '') + f'>{esc(t)}</a>'
-                     for t, h, c in liens)
-
-
-def pied(credits, logo_v):
-    liens = [('Toutes les destinations', '/destinations'),
-             ('Classements', '/' + LOC['classement_pages']['mondial']['fr_file'][:-5]),
-             ('Carte du climat', '/' + LOC['map']['map_filename'][:-5]), ('La météo à une date', '/app'),
-             ('Méthode', '/methodologie'), ('À propos', '/a-propos'), ('FAQ', '/faq'), ('Contact', '/contact'),
-             ('Mentions légales', '/mentions-legales'), ('Confidentialité', '/confidentialite')]
-    vus, noms = set(), []
-    for _, nom, page in credits:
-        if nom and nom not in vus:
-            vus.add(nom)
-            noms.append(f'<a href="{esc(page)}" rel="noopener">{esc(nom)}</a>' if page else esc(nom))
-    sources = ('Climat observé de 2016 à 2025 : réanalyse ERA5 de l’ECMWF, données '
-               '<a href="https://open-meteo.com/" rel="noopener">Open-Meteo.com</a> (licence CC BY 4.0). '
-               'Temps de vol : durée estimée d’un vol direct, à titre indicatif.')
-    if noms:
-        sources += ' Photos Unsplash : ' + ', '.join(noms) + '.'
-    return remplir(lire('pied.html'), {
-        'BRAND_NAME': esc(BRAND_NAME), 'LOGO_V': logo_v,
-        'PIED_LIENS': '\n'.join(f'<a href="{h}">{esc(t)}</a>' for t, h in liens),
-        'PIED_SOURCES': sources,
-    })
-
-
-def tete(titre, desc, canonical, og_titre, jsonld, css, font_v):
-    return remplir(lire('tete.html'), {
-        'TITLE': esc(titre), 'DESC': esc(desc), 'CANONICAL': esc(canonical), 'HREFLANG': '',
-        'FONT_V': font_v, 'CSS': css, 'BRAND_NAME': esc(BRAND_NAME), 'OG_TITLE': esc(og_titre),
-        'SITE_URL': site_url(),
-        'JSONLD': '\n'.join('<script type="application/ld+json">' + json.dumps(j, ensure_ascii=False, separators=(',', ':'))
-                            + '</script>' for j in jsonld),
-    })
-
-
-def entete(fm, logo_v, courant=''):
-    return remplir(lire('entete.html'), {'BRAND_NAME': esc(BRAND_NAME), 'LOGO_V': logo_v,
-                                         'NAV_LIENS': nav_liens(fm, courant)})
-
-
 # ── Pages ───────────────────────────────────────────────────────────────────
 
 def page_accueil(ds, fm, css, vers):
@@ -345,7 +254,7 @@ def page_accueil(ds, fm, css, vers):
     mois_liens = ''.join(
         f'<a href="{pilier(i)}"><div class="mg-mois-nom">{esc(maj(MOIS[i]))}</div>'
         f'<div class="mg-mois-dest">{esc(x["d"]["n"][0])}, {esc(x["d"]["p"][0])}</div>'
-        f'<div class="mg-mois-note">{note(dixiemes(x["score"]))}<span class="mg-ordi"> · voir le classement</span></div></a>'
+        f'<div class="mg-mois-note">{note(dixiemes(x["score"]))}/10<span class="mg-ordi"> · voir le classement</span></div></a>'
         for i, x in enumerate(mois_top))
 
     html_themes = []
@@ -358,14 +267,15 @@ def page_accueil(ds, fm, css, vers):
         html_themes.append(
             f'<a class="mg-theme" href="{pilier(fm)}?envie={env}" data-envie="{env}">{img}'
             f'<span class="mg-theme-texte"><span class="mg-theme-nom">{esc(titre)}</span>'
-            f'<span class="mg-theme-ex">{esc(x["d"]["n"][0])}, {MOIS[fm]} : {note(dixiemes(x["score"]))}</span></span></a>')
+            f'<span class="mg-theme-ex">{esc(x["d"]["n"][0])}, {MOIS[fm]} : {note(dixiemes(x["score"]))}/10</span></span></a>')
 
     cartes_monde = cartes(monde, fm, credits, eager=False)
     cartes_proche = cartes(proche, fm, credits)
 
     # Données du script js/accueil.js (notes en dixièmes)
     data = {
-        'm': fm, 'mois': MOIS, 'url': LOC['month_url'], 'bon': BON,
+        'm': fm, 'mois': MOIS + ['toute l’année'], 'url': loc()['month_url'], 'bon': BON,
+        'annee': '/' + loc()['pilier']['all_year_url'][:-5],
         'env': [[e, uc, titre] for e, uc, _, titre in ENVIES],   # paramètre d'adresse, usage, titre
         'deps': deps, 'top': tops, 'd': infos, 'cal': cal, 'vac': vac_mois,
     }
@@ -380,11 +290,12 @@ def page_accueil(ds, fm, css, vers):
         {'@context': 'https://schema.org', '@type': 'Organization', '@id': site_url() + '/#organization',
          'name': BRAND_NAME, 'url': base_url(LANG), 'logo': asset_url('icon-512.png')},
     ]
-    corps = remplir(lire('accueil.html'), {
-        'TETE': tete(titre, desc, base_url(LANG), f'{BRAND_NAME} : le bon endroit, au bon moment', jsonld, css, vers['font']),
-        'ENTETE': entete(fm, vers['logo']),
+    corps = remplir(lire(TPL / 'accueil.html'), {
+        'TETE': tete(titre, desc, base_url(LANG), f'{BRAND_NAME} : le bon endroit, au bon moment', jsonld, css),
+        'ENTETE': entete(fm),
         'FORM_ACTION': pilier(fm), 'CHEVRON': CHEVRON,
-        'OPT_MOIS': options([(i, m) for i, m in enumerate(MOIS)], fm),
+        'ENCART_CARTE': encart_carte(fm, style=' style="padding-top:0"'),
+        'OPT_MOIS': options([(i, 'en ' + m) for i, m in enumerate(MOIS)] + [(12, 'n’importe quand')], fm),
         'OPT_ENVIES': options([('' if e == 'soleil' else e, p) for e, _, p, _ in ENVIES], ''),
         'OPT_DEPARTS': options([('' if i == 0 else d[0].lower(), d[0]) for i, d in enumerate(deps)], ''),
         'DATE_MIN': aujourd_hui.isoformat(), 'DATE_MAX': (aujourd_hui + dt.timedelta(days=730)).isoformat(),
@@ -400,7 +311,7 @@ def page_accueil(ds, fm, css, vers):
         'CARTES_MONDE': cartes_monde, 'CARTES_PROCHE': cartes_proche, 'THEMES': ''.join(html_themes),
         'CAL_PUCES': puces, 'CAL_BANDES': bandes, 'CAL_NB': str(len(cal)), 'CAL_ENTETES': entetes, 'CAL_LIGNES': lignes,
         'MOIS_LIENS': mois_liens,
-        'PIED': pied(credits, vers['logo']),
+        'PIED': pied(credits),
         'DONNEES': json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'),
         'JS_V': vers['js'],
     })
@@ -409,15 +320,49 @@ def page_accueil(ds, fm, css, vers):
 
 def page_destinations(fm, css, vers):
     loc = HUB.load_locale(LANG)
-    dests = _dests_csv()
+    # mêmes destinations que le moteur : sans les doublons (data/duplicate_destinations.json) ni les stations en double
+    _dup = set(json.load(open(ROOT / 'data' / 'duplicate_destinations.json', encoding='utf-8'))) | E.SKI_DUPES
+    dests = [d for d in _dests_csv() if d['slug_fr'] not in _dup]
     hub = HUB.build_hub(dests, loc)
-    nb = len(re.findall(r'class="dh-card"', hub))
+    n_pays = sum(1 for d in dests if d.get('precision') == 'country')
+    nb = len(dests) - n_pays
+
+    # Grandes régions : ancre, nom en toutes lettres (sans le globe répété), carte avec photo
+    ids = {labels['fr'].replace('🌐', '').strip(): mega for mega, _, labels in HUB.MEGAS}
+    comptes, credits = {}, []
+
+    def region(m):
+        mega = ids[m.group(2).strip()]
+        comptes[mega] = int(m.group(3))
+        return (f'<div class="dh-acc" id="region-{mega}">' + m.group(1)
+                + f'<span class="dh-acc-label">{esc(REGIONS[mega][0])}</span>' + m.group(4))
+    hub = re.sub(r'<div class="dh-acc">(\s*<button class="dh-acc-head"[^>]*>\s*)<span class="dh-acc-label">🌐([^<]+)</span>'
+                 r'(?=(?:(?!dh-acc-count).)*dh-acc-count">(\d+))((?:\s|.)*?(?=<span class="dh-acc-meta">))',
+                 region, hub, flags=re.S)
+    cartes_regions = []
+    for mega, _, _ in HUB.MEGAS:
+        if mega not in comptes:
+            continue
+        nom, slug = REGIONS[mega]
+        ph = photo(slug, 480, 320)
+        img = ''
+        if ph:
+            credits.append(ph)
+            img = f'<img src="{esc(ph[0])}" alt="" width="480" height="320" loading="lazy" decoding="async">'
+        cartes_regions.append(f'<a class="mg-region" href="#region-{mega}" data-region="{mega}">{img}'
+                              f'<span class="mg-region-texte"><span class="mg-region-nom">{esc(nom)}</span>'
+                              f'<span class="mg-region-nb">{comptes[mega]} destinations</span></span></a>')
     js = HUB.JS_TEMPLATE.replace("'COUNT_PLURAL':'COUNT_SINGULAR'",
                                  f"'{loc['hub']['count_plural']}':'{loc['hub']['count_singular']}'")
     # États d'ouverture lisibles par les lecteurs d'écran
     js += ("document.querySelectorAll('.dh-acc-head,.dh-sub-head').forEach(function(h){"
            "h.setAttribute('aria-expanded','false');h.setAttribute('type','button');"
-           "h.addEventListener('click',function(){h.setAttribute('aria-expanded',h.parentElement.classList.contains('open')?'true':'false')})});")
+           "h.addEventListener('click',function(){h.setAttribute('aria-expanded',h.parentElement.classList.contains('open')?'true':'false')})});"
+           # Carte de région : ouvre la région et y descend
+           "document.querySelectorAll('.mg-region').forEach(function(a){a.addEventListener('click',function(e){"
+           "var r=document.getElementById('region-'+a.dataset.region);if(!r)return;e.preventDefault();"
+           "if(!r.classList.contains('open'))r.querySelector('.dh-acc-head').click();"
+           "r.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})})});")
     titre = f'Toutes les destinations : quand partir ? | {BRAND_NAME}'
     desc = (f'{nb} destinations, du week-end en Europe au long-courrier : choisissez la vôtre et voyez '
             'son meilleur moment, mois par mois, d’après dix ans de climat observé.')
@@ -425,13 +370,13 @@ def page_destinations(fm, css, vers):
     jsonld = [{'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': BRAND_NAME, 'item': base_url(LANG)},
         {'@type': 'ListItem', 'position': 2, 'name': 'Toutes les destinations', 'item': canon}]}]
-    corps = remplir(lire('destinations.html'), {
-        'TETE': tete(titre, desc, canon, f'Toutes les destinations | {BRAND_NAME}', jsonld, css, vers['font']),
-        'ENTETE': entete(fm, vers['logo'], 'destinations'),
-        'INTRO': esc(f'{nb} destinations classées par région et par pays. Choisissez la vôtre pour voir '
+    corps = remplir(lire(TPL / 'destinations.html'), {
+        'TETE': tete(titre, desc, canon, f'Toutes les destinations | {BRAND_NAME}', jsonld, css),
+        'ENTETE': entete(fm, 'destinations'),
+        'INTRO': esc(f'{nb} destinations et {n_pays} pays, classés par région. Choisissez le vôtre pour voir '
                      'sa meilleure période, mois par mois.'),
-        'HUB': hub, 'PILIER_HREF': pilier(fm), 'MOIS_VEDETTE': MOIS[fm],
-        'PIED': pied([], vers['logo']), 'HUB_JS': js,
+        'REGIONS': ''.join(cartes_regions), 'HUB': hub, 'PILIER_HREF': pilier(fm), 'MOIS_VEDETTE': MOIS[fm],
+        'PIED': pied(credits), 'HUB_JS': js,
     })
     return corps, nb
 
@@ -448,26 +393,18 @@ def main():
     a = ap.parse_args()
     fm = (a.mois - 1) if a.mois else dt.date.today().month % 12
 
-    global LOC, PHOTOS
-    LOC = HUB.load_locale(LANG)
-    PHOTOS = photo_db()
     ds = E.build_dataset(load_destinations(), load_climate(), load_country_info())
-    vers = {
-        'font': version(*sorted((ROOT / 'fonts').glob('*.woff2'))),
-        'logo': version(ROOT / 'img' / 'meteogo-logo.svg', ROOT / 'img' / 'meteogo-logo-blanc.svg'),
-        'js': version(ROOT / 'js' / 'accueil.js'),
-    }
-    css = remplir(lire('accueil.css'), {'FONT_V': vers['font']}).strip()
+    ecrire_css()   # feuille commune /css/meteogo.css
+    vers = {'js': version(ROOT / 'js' / 'accueil.js')}
+    css = lire(TPL / 'accueil.css').strip()
 
     accueil, nb = page_accueil(ds, fm, css, vers)
     (ROOT / 'index.html').write_text(strip_links(accueil), encoding='utf-8')
     print(f'✅ index.html : accueil, {nb} destinations dans le moteur, mois mis en avant : {MOIS[fm]}')
-    dest, n = page_destinations(fm, css, vers)
+    dest, n = page_destinations(fm, lire(TPL / 'destinations.css').strip(), vers)
     (ROOT / 'destinations.html').write_text(strip_links(dest), encoding='utf-8')
     print(f'✅ destinations.html : {n} destinations')
 
-
-LOC, PHOTOS = {}, {}
 
 if __name__ == '__main__':
     main()

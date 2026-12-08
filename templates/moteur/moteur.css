@@ -1,0 +1,115 @@
+/* Pages « Où partir en [mois] » à la charte MeteoGo (lib/moteur_page.py) : complète /css/meteogo.css.
+   Maquette validée le 8/12/2026. Les blocs dynamiques sont réécrits par js/date-engine.js. */
+[hidden]{display:none!important}
+.mo-titre{margin:6px 0 0;font-size:36px;line-height:1.1}
+.mo-titre em{font-style:normal}
+.mo-outil{margin-top:16px;background:#fff;border-radius:18px;padding:14px 16px}
+.mo-phrase{margin:0;font-family:var(--titre);font-weight:800;font-size:24px;line-height:1.75}
+.mo-phrase .mg-choix select{background:var(--surface);border-radius:10px;padding:0 30px 0 10px}
+.mo-phrase .mg-choix svg{right:9px;width:16px;height:16px}
+.mo-reglages{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.mo-reglages summary{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border:2px solid var(--marine);border-radius:999px;font-weight:700;font-size:14px;list-style:none}
+.mo-reglages summary::-webkit-details-marker{display:none}
+.mo-reglages details[open] summary{background:var(--marine);color:#fff}
+.mo-panneau{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px;padding:12px;border:1px solid var(--bord);border-radius:14px}
+.mo-panneau label{font-size:12px;font-weight:700}
+.mo-panneau label{display:block}
+.mo-panneau input,.mo-panneau select{display:block;width:100%;height:44px;margin-top:4px;padding:0 8px;border:1px solid var(--champ);border-radius:10px;background:#fff;font-size:14px;color:var(--marine)}
+.mo-panneau select{padding-right:40px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23011A48' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/18px 18px;-webkit-appearance:none;appearance:none}
+.mo-ville{margin-top:10px;max-width:520px}
+.mo-ville input{width:100%;height:46px;padding:0 12px;border:2px solid var(--marine);border-radius:12px;font-size:16px;color:var(--marine)}
+.mo-ville-sug{display:grid;gap:2px;margin-top:6px}
+.mo-ville-sug button{text-align:left;min-height:40px;padding:0 12px;border:0;border-radius:8px;background:var(--surface);color:var(--marine);font-size:15px}
+.mo-ville-sug button:hover,.mo-ville-sug button:focus-visible{background:#FFE58A}
+.mo-ville-sug p{margin:0;font-size:14px;color:var(--gris)}
+
+/* À retenir */
+.mo-faits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:4px}
+.mo-fait{display:block;padding:12px 14px;border:1px solid var(--bord);border-top:4px solid var(--jaune);border-radius:12px;text-decoration:none}
+.mo-fait.alerte{border-top-color:#C2410C}
+.mo-fait-cle{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--gris)}
+.mo-fait-nom{display:block;margin-top:2px;font-family:var(--titre);font-weight:800;font-size:22px;line-height:1.15}
+.mo-fait-txt{display:block;margin-top:2px;font-size:13px;color:var(--gris)}
+.mo-fait:hover{border-color:var(--marine)}
+.mo-trois{grid-template-columns:minmax(0,1fr)}
+.mo-sous-titre{margin:32px 0 10px;font-size:18px}
+.mo-piege{margin-top:20px;max-width:560px}
+.mo-piege:empty{display:none}
+.mo-chapo{color:var(--gris);margin:6px 0 0}
+.mo-h2-suite{margin-top:36px}
+.mo-vide{padding:20px 0;color:var(--gris)}
+
+/* Classement */
+.mo-tete{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 20px}
+.mg-section.mo-resultats{padding-top:24px}
+.mo-tete h2{margin:0;font-size:18px;font-weight:800;line-height:1.3}
+.mo-tete p{margin:4px 0 0;color:var(--gris);font-size:14px}
+.mo-tri{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}
+.mo-tri select{height:44px;padding:0 44px 0 12px;border:2px solid var(--marine);border-radius:12px;font-size:15px;font-weight:700;color:var(--marine);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23011A48' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/20px 20px;-webkit-appearance:none;appearance:none}
+.mo-liste{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--bord)}
+.mo-ligne{border-bottom:1px solid var(--bord)}
+.mo-lien{display:grid;grid-template-columns:22px 64px minmax(0,1fr) auto;grid-template-areas:"rang img nom note" "rang img infos infos";gap:2px 12px;align-items:center;padding:12px 4px;text-decoration:none}
+.mo-lien:hover{background:var(--surface)}
+.mo-rang{grid-area:rang;font-family:var(--titre);font-weight:800;font-size:22px;color:var(--gris);text-align:center}
+.mo-img{grid-area:img;width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--surface)}
+.mo-nom{grid-area:nom;min-width:0}
+.mo-nom strong{display:block;font-size:17px;line-height:1.2}
+.mo-nom span{display:block;font-size:13px;color:var(--gris)}
+.mo-lien .mg-note{grid-area:note;font-size:17px;padding:6px 8px 4px}
+.mo-infos{grid-area:infos;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;font-size:13px;color:var(--gris)}
+.mo-infos b{color:var(--marine)}
+.mo-annees{display:inline-flex;gap:2px;vertical-align:middle}
+.mo-annees i{width:9px;height:9px;border-radius:2px}
+.a-sec{background:#15803D}.a-moyen{background:#CA8A04}.a-humide{background:#C2410C}
+.mo-frise{display:inline-flex;gap:2px;vertical-align:middle}
+.mo-frise i{width:15px;height:18px;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:9px;font-weight:700;line-height:1}
+.mo-alerte{color:#92400E;font-weight:700}
+.mo-plus{margin-top:14px;min-height:46px;padding:0 20px;border:2px solid var(--marine);border-radius:999px;background:#fff;font-weight:800;color:var(--marine)}
+.mo-legende{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:12px;color:var(--gris)}
+.mo-legende span{display:inline-flex;align-items:center;gap:6px}
+.mo-legende i{width:10px;height:10px;border-radius:2px}
+
+/* Listes courtes (envies, régions, à éviter) */
+.mo-blocs{display:grid;gap:12px;margin-top:16px}
+.mo-bloc{border:1px solid var(--bord);border-radius:14px;padding:12px 14px}
+.mo-bloc-tete{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+.mo-bloc-tete h3{margin:0;font-family:var(--titre);font-weight:800;font-size:20px}
+.mo-bloc-tete a{font-size:13px;font-weight:700;white-space:nowrap}
+.mo-bloc-tete h3 a{font-size:inherit;font-weight:inherit;text-decoration:none}
+.mo-mini{list-style:none;margin:0;padding:0}
+.mo-mini li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:6px 0;border-top:1px solid var(--bord);font-size:14px}
+.mo-mini li:first-child{border-top:0}
+.mo-mini a{font-weight:700;text-decoration:none}
+.mo-mini a:hover{text-decoration:underline}
+.mo-mini span{white-space:nowrap;color:var(--gris);font-size:13px}
+.mo-mini li>span:first-child,.mo-mini li>span:first-child span{white-space:normal}
+.mo-mini b{color:var(--marine)}
+.mo-sans{display:flex;align-items:center;justify-content:center;font:800 26px 'Baloo 2',sans-serif;color:var(--marine);background:#FFE58A}
+.mo-eviter{gap:0 24px;margin-top:14px}
+.mo-eviter li:first-child{border-top:1px solid var(--bord)}
+.mo-eviter b{color:#C2410C}
+.mo-autres{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.mo-autres a{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border:1px solid var(--bord);border-radius:999px;font-weight:700;font-size:14px;text-decoration:none}
+.mo-autres a:hover{border-color:var(--marine)}
+.mo-methode{display:grid;gap:20px}
+.mo-methode h3{margin:0 0 6px;font-size:16px;font-weight:800}
+.mo-methode ul{margin:0;padding-left:18px;color:var(--gris);font-size:14px}
+.mo-methode li{margin:4px 0}
+
+@media (min-width:720px){
+ .mo-titre{font-size:48px}
+ .mo-tete h2{font-size:20px}
+ .mo-outil{padding:18px 22px;border-radius:22px}
+ .mo-phrase{font-size:30px}
+ .mo-panneau{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:16px}
+ .mo-faits{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+ .mo-trois{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .mo-lien{grid-template-columns:30px 72px minmax(180px,1.3fr) minmax(0,2fr) auto;grid-template-areas:"rang img nom infos note";padding:12px 8px}
+ .mo-img{width:72px;height:72px}
+ .mo-rang{font-size:26px}
+ .mo-lien .mg-note{font-size:20px;padding:7px 9px 5px}
+ .mo-infos{font-size:14px;display:grid;grid-template-columns:12em minmax(0,1fr) 11.5em;gap:4px 16px}
+ .mo-blocs{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+ .mo-blocs.mo-quatre{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .mo-methode{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+}

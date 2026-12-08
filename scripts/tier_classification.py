@@ -47,7 +47,7 @@ TIER4 = {
     'tofo' if False else None,
     
     # Asie centrale peu touristique
-    'achgabat', 'douchanbé', 'bichkek',
+    'achgabat', 'douchanbe', 'bichkek',
     
     # Moyen-Orient instable
     'bagdad', 'damas',

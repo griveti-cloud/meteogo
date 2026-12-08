@@ -1,0 +1,363 @@
+"""
+Page « Où partir en [mois] » à la charte MeteoGo (maquette validée le 8/12/2026).
+
+Le HTML écrit ici est l'état par défaut (le mois entier, depuis Paris) ;
+js/date-engine.js recalcule et réécrit les mêmes blocs, avec le même balisage,
+quand le visiteur change ses critères. Toute modification du rendu d'une ligne,
+d'une carte ou d'une liste courte doit être faite des deux côtés.
+"""
+import datetime as dt
+import json
+import re
+from urllib.parse import urlsplit
+
+from lib import date_engine as E
+from lib.charte import encart_carte, entete, fiche_mois, lire, maj, photo, pied, pilier, tete, ROOT, loc
+from lib.engine_render import R, esc, fmt
+from lib.sites import site_url
+
+PAGE_TPL = ROOT / 'templates' / 'moteur'
+CHEVRON = ('<svg viewBox="0 0 24 24" fill="none" stroke="#011A48" stroke-width="3" stroke-linecap="round" '
+           'aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>')
+ENVIES = [('gen', 'le soleil'), ('plage', 'la plage'), ('rando', 'la randonnée'), ('ski', 'le ski')]
+EUROS = ['', '€', '€€', '€€€', '€€€€', '€€€€€']
+PROJETS = {'plage': 'Plage et baignade', 'rando': 'Nature et randonnée', 'ski': 'Ski et neige'}
+VOLS = [(16, 'Indifférent'), (3, 'Moins de 3 h'), (4, 'Moins de 4 h'), (6, 'Moins de 6 h'), (9, 'Moins de 9 h'), (12, 'Moins de 12 h')]
+SECU_TXT = {4: 'Toutes, y compris déconseillées', 2: 'Hors zones déconseillées', 1: 'Vigilance normale seulement'}
+_EMOJI = re.compile('[\U0001F000-\U0001FAFF☀-➿]️?\\s?')
+
+# Textes partagés avec js/date-engine.js (passés dans la configuration du client)
+TX = {
+    'list_0': 'Aucune destination ne correspond',
+    'list_1': 'Une seule destination possible',
+    'list_all': 'Les {k} destinations possibles',
+    'list_n': 'Les {n} meilleures sur {k} destinations possibles',
+    'count': '{n} destinations analysées, climat observé de 2016 à 2025.',
+    'dry': 'Presque sec <b>{k} {u} sur {n}</b>', 'lt1': '<b>Moins d’un jour</b> de pluie sur {n}',
+    'approx': '<b>≈ {x} j</b> de pluie sur {n}', 'temp': '<b>{t} °C</b> max.', 'temp_ski': '<b>{a} / {b} °C</b>',
+    'sea': ' · mer {t} °C', 'flight': '≈ {h} de vol', 'budget_t': 'Coût de la vie sur place : {b}',
+    'photo_t': 'Photo : {n}',
+    'lg_dry': 'Une case par {u} : presque sec (au plus {l} j de pluie)', 'lg_mid': '{a} à {b} j', 'lg_wet': 'plus de {b} j',
+    'lg_approx': 'Sans cases : moyenne du mois (historique jour par jour en cours de collecte)',
+    'lg_budget': '€ à €€€€€ : coût de la vie sur place',
+    'reg_m': 'Par région en {m}', 'reg_o': 'Par région · {w}', 'avoid_m': 'À éviter en {m}', 'avoid_o': 'À éviter · {w}',
+    'avoid_lead': 'Les moins favorables sur les {n} destinations analysées (stations de montagne à part).',
+    'see_all': 'Tout voir', 'see': 'Voir', 'none': 'Aucune destination avec ces critères',
+    'dates': 'Du {a} au {b}',
+}
+
+
+def sans_emoji(s):
+    return _EMOJI.sub('', s).strip()
+
+
+def options(paires, choisi=None):
+    return ''.join(f'<option value="{esc(str(v))}"' + (' selected' if str(v) == str(choisi) else '') + f'>{esc(l)}</option>'
+                   for v, l in paires)
+
+
+def choix(nom, aria, opts, ident):
+    return f'<span class="mg-choix"><select id="{ident}" name="{nom}" aria-label="{aria}">{opts}</select>{CHEVRON}</span>'
+
+
+class Rendu:
+    """Mise en forme des blocs dynamiques (miroir des fonctions de rendu de js/date-engine.js)."""
+
+    def __init__(self, mi):
+        self.r = R('fr', '/meilleure-periode-{s}')
+        self.L, self.T = self.r.L, self.r.T
+        self.mi = mi
+
+    def href(self, x, st):
+        """Fiche mensuelle de la destination, pour le mois du départ."""
+        return fiche_mois(x['d']['s'], int(st['from'][5:7]) - 1)
+
+    def pluie(self, x, w):
+        r = self.r
+        if x['uc'] == 'ski':
+            return esc(fmt(self.T['ski_line'], s=r.f1(x['sun']), tn=r.t0(x['tmin'])))
+        if x['daily']:
+            cases = ''
+            for s in x['seasons']:
+                c = 'a-sec' if s['rd'] <= w['limit'] else ('a-moyen' if s['rd'] <= 2 * w['limit'] else 'a-humide')
+                y = f"{s['y']}-{str(s['y'] + 1)[2:]}" if w['cross'] else str(s['y'])
+                cases += f'<i class="{c}" title="{esc(fmt(self.T["season_title"], y=y, r=s["rd"], p="s" if s["rd"] > 1 else ""))}"></i>'
+            return fmt(TX['dry'], k=x['dry'], u='saisons' if w['cross'] else 'ans', n=x['ns']) + f' <span class="mo-annees" aria-hidden="true">{cases}</span>'
+        if x['mean'] < 0.5:
+            return fmt(TX['lt1'], n=w['n'])
+        return fmt(TX['approx'], x=r.f1(x['mean']), n=w['n'])
+
+    def ligne(self, x, i, w, st):
+        r, d, L = self.r, x['d'], self.L
+        nom = d['n'][0]
+        ph = d.get('ph')
+        img = (f'<img class="mo-img" src="{esc(ph[0])}" alt="" width="72" height="72" loading="lazy" decoding="async" title="{esc(fmt(TX["photo_t"], n=ph[1]))}">'
+               if ph else f'<span class="mo-img mo-sans" aria-hidden="true">{esc(nom[:1])}</span>')
+        temp = fmt(TX['temp_ski'], a=r.t0(x['tmin']), b=r.t0(x['tmax'])) if x['uc'] == 'ski' else fmt(TX['temp'], t=r.t0(x['tmax']))
+        mer = fmt(TX['sea'], t=r.t0(x['sea'])) if (x['sea'] is not None and x['uc'] != 'ski') else ''
+        alerte = f' · <span class="mo-alerte">{esc(sans_emoji(L["secu"][str(x["rl"])]))}</span>' if x['rl'] >= 2 else ''
+        bi = max(1, min(5, d['bi']))
+        return (f'<li class="mo-ligne"><a class="mo-lien" href="{self.href(x, st)}">'
+                f'<span class="mo-rang">{i + 1}</span>{img}'
+                f'<span class="mo-nom"><strong>{esc(nom)}</strong><span>{esc(d["p"][0])} · {esc(fmt(TX["flight"], h=r.fmt_h(x["h"])))}</span></span>'
+                f'<span class="mo-infos"><span>{temp}{mer}</span><span>{self.pluie(x, w)}</span>'
+                f'<span title="{esc(fmt(TX["budget_t"], b=sans_emoji(L["budget"][str(bi)])))}">{EUROS[bi]}{alerte}</span></span>'
+                f'<span class="mg-note">{r.f1(x["score"])}<span class="mg-sur10">/10</span></span></a></li>')
+
+    def mini(self, x, st, pays=False):
+        r = self.r
+        p = f' <span>({esc(x["d"]["p"][0])})</span>' if pays else ''
+        t = (r.t0(x['tmin']) + '/' + r.t0(x['tmax']) + ' °C') if x['uc'] == 'ski' else fmt(self.T['mini_rain'], t=r.t0(x['tmax']), r=r.r0(x['share'] * 100))
+        return (f'<li><span><a href="{self.href(x, st)}">{esc(x["d"]["n"][0])}</a>{p}</span>'
+                f'<span>{esc(t)} · <b>{r.f1(x["score"])}</b></span></li>')
+
+    def carte(self, f, w, st):
+        return (f'<a class="mo-fait{" alerte" if f["cls"] == "warn" else ""}" href="{self.href(f["x"], st)}">'
+                f'<span class="mo-fait-cle">{esc(self.T[f["k"]])}</span><span class="mo-fait-nom">{esc(f["x"]["d"]["n"][0])}</span>'
+                f'<span class="mo-fait-txt">{esc(self.r.fact_text(f, w, st))}</span></a>')
+
+    def titre_liste(self, n, k):
+        if k == 0:
+            return TX['list_0']
+        if k == 1:
+            return TX['list_1']
+        return fmt(TX['list_all'], k=k) if n >= k else fmt(TX['list_n'], n=n, k=k)
+
+    def legende(self, st, w):
+        if st['uc'] in ('ski', 'rando'):
+            return ''
+        lim = w['limit']
+        return (f'<span><i class="a-sec"></i>{esc(fmt(TX["lg_dry"], u="saison" if w["cross"] else "année", l=lim))}</span>'
+                f'<span><i class="a-moyen"></i>{esc(fmt(TX["lg_mid"], a=lim + 1, b=2 * lim))}</span>'
+                f'<span><i class="a-humide"></i>{esc(fmt(TX["lg_wet"], b=2 * lim))}</span>'
+                f'<span>{esc(TX["lg_approx"])}</span><span>{esc(TX["lg_budget"])}</span>')
+
+    def bloc(self, titre, lien, lis):
+        return (f'<div class="mo-bloc"><div class="mo-bloc-tete"><h3>{esc(titre)}</h3>{lien}</div>'
+                f'<ul class="mo-mini">{lis}</ul></div>')
+
+    def projets(self, view, st):
+        out = ''
+        for k in ('plage', 'rando', 'ski'):
+            top = view['projects'][k]
+            lis = ''.join(self.mini(x, st) for x in top) or f'<li><span>{esc(TX["none"])}</span></li>'
+            out += self.bloc(PROJETS[k], f'<a href="?envie={k}" data-uc="{k}">{esc(TX["see_all"])}</a>', lis)
+        return out
+
+    def regions(self, view, st):
+        return ''.join(self.bloc(self.L['regions'][k], f'<a href="?region={k}" data-reg="{k}">{esc(TX["see"])}</a>',
+                                 ''.join(self.mini(x, st) for x in view['regions'][k]))
+                       for k in self.L['regions'] if k in view['regions'])
+
+    def titre_ou(self, cle, st):
+        if st['preset'] == 'month':
+            return fmt(TX[cle + '_m'], m=self.L['months'][st['month']])
+        return fmt(TX[cle + '_o'], w=self.r.where(st))
+
+
+def date_courte(L, r, a, b):
+    A, B = dt.date.fromisoformat(a), dt.date.fromisoformat(b)
+    if A.month == B.month and A.year == B.year:
+        return fmt(TX['dates'], a=r.day_num(A.day), b=f"{r.day_num(B.day)} {L['months'][B.month - 1]} {B.year}")
+    if A.year == B.year:
+        return fmt(TX['dates'], a=f"{r.day_num(A.day)} {L['months'][A.month - 1]}", b=f"{r.day_num(B.day)} {L['months'][B.month - 1]} {B.year}")
+    return fmt(TX['dates'], a=f"{r.day_num(A.day)} {L['months'][A.month - 1]} {A.year}", b=f"{r.day_num(B.day)} {L['months'][B.month - 1]} {B.year}")
+
+
+def court(L, a, b):
+    """« 13 → 28 févr. » ou « 20 févr. → 7 mars »."""
+    A, B = dt.date.fromisoformat(a), dt.date.fromisoformat(b)
+    if A.month == B.month:
+        return f"{A.day} → {B.day} {L['ms'][B.month - 1]}"
+    return f"{A.day} {L['ms'][A.month - 1]} → {B.day} {L['ms'][B.month - 1]}"
+
+
+def ajouter_photos(ds):
+    """Photo (adresse recadrée, photographe) de chaque destination, pour les lignes du classement."""
+    for d in ds:
+        p = photo(d['s'], 160, 160)
+        if p:
+            u = urlsplit(p[0])
+            # photos hébergées par le site : adresse relative (pas de domaine écrit en dur dans les données)
+            credit = p[1] + (' (Unsplash)' if u.netloc == 'images.unsplash.com' else '')
+            d['ph'] = [u.path if u.netloc == urlsplit(site_url()).netloc else p[0], credit]
+    return ds
+
+
+def _vue_vacances(ds, mi, hid, a, b):
+    st = E.default_state(mi, 'fr')
+    st.update({'preset': hid, 'from': a, 'to': b, 'heat': 20, 'sort': 'score'})
+    v = E.compute_view(ds, st, 'fr')
+    return [x for x in v['rows'] if x['share'] <= 0.15], v['w'], st
+
+
+def vacances(ds, mi, rd):
+    """Blocs fixes des vacances scolaires du mois (contenu lisible par Google) et réponse de la FAQ."""
+    L, r = rd.L, rd.r
+    blocs, faq = '', None
+    for h in L['holidays'].get(str(mi), []):
+        if h.get('zones'):
+            zones = []
+            for z in ('A', 'B', 'C'):
+                a, b = h['zones'][z]
+                top, w, st = _vue_vacances(ds, mi, h['id'], a, b)
+                top = top[:5]
+                lien = f'<a href="#{h["id"]}-{z.lower()}">{esc(TX["see_all"])}</a>'
+                blocs += rd.bloc(f'Zone {z} · {court(L, a, b)}', lien, ''.join(rd.mini(x, st) for x in top))
+                zones.append((z, r.long_date(a), r.long_date(b), [x['d']['n'][0] for x in top[:3]]))
+            faq = faq or (h, None, None, zones)
+            titre, lead = f'{h["chip"]} : où partir au soleil ?', ('Les dates dépendent de votre zone. Les meilleurs scores à 20 °C et plus, '
+                                                                  'avec au plus 15 % de jours de pluie sur ces dates.')
+        else:
+            top, w, st = _vue_vacances(ds, mi, h['id'], h['a'], h['b'])
+            top = top[:8]
+            blocs += rd.bloc(date_courte(L, r, h['a'], h['b']), f'<a href="#{h["id"]}">{esc(TX["see_all"])}</a>',
+                             ''.join(rd.mini(x, st) for x in top))
+            faq = faq or (h, r.long_date(h['a']), r.long_date(h['b']), [x['d']['n'][0] for x in top[:3]])
+            titre, lead = f'{h["chip"]} : où partir au soleil ?', 'Les meilleurs scores à 20 °C et plus, avec au plus 15 % de jours de pluie sur ces dates.'
+        return titre, lead, blocs, faq
+    return None
+
+
+def mois_par_mois(ds):
+    """Meilleure destination de chaque mois (calculée une fois pour les 12 pages)."""
+    out = []
+    for i in range(12):
+        top = E.compute_view(ds, E.default_state(i, 'fr'), 'fr')['rows'][0]
+        out.append((i, top['d']['n'][0], top['d']['p'][0], R('fr', '').f1(top['score'])))
+    return out
+
+
+def css_page():
+    """Feuille propre à la page, plus les règles de la phrase et des liens mois par mois reprises de l'accueil."""
+    acc = lire(ROOT / 'templates' / 'accueil' / 'accueil.css')
+    pref = ('.mg-choix', '.mg-mois-liens', '.mg-mois-nom', '.mg-mois-dest', '.mg-mois-note')
+    hors = [l for l in acc.split('\n') if l.startswith(pref)]
+    dans = [l for l in acc.split('\n') if l.startswith(tuple(' ' + p for p in pref[1:]))]
+    return lire(PAGE_TPL / 'moteur.css') + '\n' + '\n'.join(hors) + '\n@media (min-width:720px){\n' + '\n'.join(dans) + '\n}'
+
+
+def page(ds, mi, view, st, meilleurs, tete_args, config_js, js_src):
+    """Page complète. tete_args : (titre, desc, canonical, jsonld_de(faq) → liste, hreflang)."""
+    rd = Rendu(mi)
+    L, T, r = rd.L, rd.T, rd.r
+    w, rows = view['w'], view['rows']
+    m = L['months'][mi]
+    lo = loc()
+    credits = []
+    for x in rows[:st['shown']]:
+        p = photo(x['d']['s'], 160, 160)
+        if p:
+            credits.append(p)
+    liste = ''.join(rd.ligne(x, i, w, st) for i, x in enumerate(rows[:st['shown']]))
+    faits = ''.join(rd.carte(f, w, st) for f in view['facts'] if f['cls'] != 'warn')
+    piege = ''.join(rd.carte(f, w, st) for f in view['facts'] if f['cls'] == 'warn')
+    eviter = ''.join(rd.mini(x, st, True) for x in view['avoid'])
+    hs = L['holidays'].get(str(mi), [])
+    presets = [('month', fmt(T['all_month'], m=m))] + [(h['id'], h['chip']) for h in hs]
+    mois_choix = ''.join(f'<option value="{pilier(i)}"' + (' selected' if i == mi else '') + f'>en {esc(L["months"][i])}</option>' for i in range(12)) \
+        + f'<option value="/{lo["pilier"]["all_year_url"][:-5]}">n’importe quand</option>'
+    regions_opts = [('all', 'monde entier')] + [(k, v) for k, v in L['regions'].items()]
+    dep_opts = options([(i, d[0]) for i, d in enumerate(L['deps'])], st['dep']) + f'<option value="other">{esc(T["other_city"])}</option>'
+    sorts = options([(k, L['sorts'][k]) for k in ('score', 'dry', 'hot', 'near', 'cheap')], st['sort'])
+    vac = vacances(ds, mi, rd)
+    faq = None
+    sections = []
+    if vac:
+        titre_v, lead_v, blocs_v, faq = vac
+        sections.append(('t-vacances', f'<h2 class="mg-titre mg-penche" id="t-vacances">{esc(titre_v)}</h2>'
+                                       f'<p class="mo-chapo">{esc(lead_v)}</p><div class="mo-blocs">{blocs_v}</div>'))
+    sections.append(('t-envies', f'<h2 class="mg-titre mg-penche" id="t-envies">Selon votre envie</h2>'
+                                 f'<div class="mo-blocs" id="me-projects">{rd.projets(view, st)}</div>'))
+    sections.append(('me-reg-title', f'<h2 class="mg-titre mg-penche" id="me-reg-title">{esc(rd.titre_ou("reg", st))}</h2>'
+                                     f'<div class="mo-blocs mo-quatre" id="me-regions">{rd.regions(view, st)}</div>'
+                                     f'<h2 class="mg-titre mg-penche mo-h2-suite" id="me-avoid-title">{esc(rd.titre_ou("avoid", st))}</h2>'
+                                     f'<p class="mo-chapo" id="me-avoid-lead">{esc(fmt(TX["avoid_lead"], n=view["n_gen"]))}</p>'
+                                     f'<ul class="mo-mini mo-eviter mo-blocs mo-quatre" id="me-avoid">{eviter}</ul>'
+                                     f'<div class="mo-piege" id="me-piege">{piege}</div>'))
+    liens_mois = ''.join(f'<a href="{pilier(i)}"{" aria-current=page" if i == mi else ""}><div class="mg-mois-nom">{esc(maj(L["months"][i]))}</div>'
+                         f'<div class="mg-mois-dest">{esc(n)}, {esc(p)}</div><div class="mg-mois-note">{s}/10</div></a>'
+                         for i, n, p, s in meilleurs)
+    autres = (f'<a href="/meilleures-destinations-meteo">Toute l’année</a>'
+              f'<a href="/{lo["classement_pages"]["mondial"]["fr_file"][:-5]}">Classement mondial</a>'
+              f'<a href="/destinations">Toutes les destinations</a>')
+    sections.append(('t-mois', f'<h2 class="mg-titre mg-penche" id="t-mois">Où partir, mois par mois</h2>'
+                               f'<div class="mg-mois-liens">{liens_mois}</div><div class="mo-autres">{autres}</div>'))
+    corps_sections = ''
+    for n, (ident, contenu) in enumerate(sections):
+        if ident == 't-mois':
+            corps_sections += encart_carte(mi)
+        corps_sections += (f'<section class="mg-section{" mg-fond-gris" if n % 2 == 0 else ""}" aria-labelledby="{ident}">\n'
+                           f'<div class="mg-conteneur">{contenu}</div>\n</section>\n')
+    zone_opts = options([(z, f'Zone {z}') for z in ('A', 'B', 'C')], st['zone'])
+    corps = f"""<body>
+<div class="mg-haut">
+<div class="mg-conteneur">
+{entete(mi, 'ou-partir')}
+<main id="contenu">
+<h1 class="mg-titre mg-penche mo-titre" id="me-h1">Où partir en {esc(m)} ?</h1>
+<form class="mo-outil" id="me-tool" action="" method="get" aria-label="Critères">
+<p class="mo-phrase mg-penche">Pour {choix('envie', 'Envie', options(ENVIES, st['uc']), 'me-uc')}, <span class="mg-choix"><select id="me-mois" aria-label="Mois">{mois_choix}</select>{CHEVRON}</span>, depuis {choix('depart', 'Ville de départ', dep_opts, 'me-dep')}, {choix('region', 'Région', options(regions_opts, st['reg']), 'me-reg')}.</p>
+<div class="mo-ville" id="me-city" hidden><input type="search" id="me-city-q" autocomplete="off" placeholder="{esc(T['city_ph'])}" aria-label="{esc(T['city_ph'])}"><div class="mo-ville-sug" id="me-city-sug" role="listbox"></div></div>
+<div class="mo-reglages">
+<details><summary id="me-dates-lbl">{esc(date_courte(L, r, st['from'], st['to']))}</summary><div class="mo-panneau">
+<label>Départ<input type="date" id="me-from" value="{st['from']}"></label><label>Retour<input type="date" id="me-to" value="{st['to']}"></label>
+<label>Raccourci<select id="me-presets">{options(presets, st['preset'])}</select></label>
+<label id="me-zone-row" hidden>Zone scolaire<select id="me-zone">{zone_opts}</select></label></div></details>
+<details><summary>Filtres</summary><div class="mo-panneau">
+<label>Temps de vol<select id="me-fly">{options(VOLS, st['fly'])}</select></label>
+<label id="me-heat-row">Chaleur l’après-midi<select id="me-heat">{options(L['heat_opts'], st['heat'])}</select></label>
+<label>Budget sur place<select id="me-budget">{options([(v, sans_emoji(t)) for v, t in L['budget_opts']], st['budget'])}</select></label>
+<label>Sécurité<select id="me-secu">{options([(v, SECU_TXT[v]) for v, _ in L['secu_opts']], st['rl'])}</select></label>
+</div></details>
+</div>
+</form>
+</main>
+</div>
+</div>
+
+<section class="mg-section mo-resultats" id="me-classement" aria-labelledby="me-rank-title">
+<div class="mg-conteneur">
+<div class="mo-tete"><div><h2 id="me-rank-title">{esc(rd.titre_liste(min(st['shown'], len(rows)), len(rows)))}</h2>
+<p id="me-count">{esc(fmt(TX['count'], n=view['n_uc']))}</p></div>
+<label class="mo-tri">Trier par <select id="me-sort">{sorts}</select></label></div>
+<ol class="mo-liste" id="me-list">{liste}</ol>
+<button type="button" class="mo-plus" id="me-more"{'' if len(rows) > st['shown'] else ' hidden'}>Afficher 25 de plus</button>
+<div class="mo-legende" id="me-legend">{rd.legende(st, w)}</div>
+<h3 class="mo-sous-titre">Autres façons de choisir</h3>
+<div class="mo-faits mo-trois" id="me-facts">{faits}</div>
+</div>
+</section>
+
+{corps_sections}
+<section class="mg-section" aria-labelledby="t-methode">
+<div class="mg-conteneur mo-methode">
+<div><h3 id="t-methode">Comment ce classement est calculé</h3><ul>
+<li>Score MeteoGo (général, plage, randonnée ou ski) du mois, pondéré par le nombre de jours de votre séjour dans chaque mois.</li>
+<li>Pluie : quand l’historique quotidien existe, vos dates sont rejouées sur chacune des années 2016 à 2025 (réanalyse ERA5, seuil recalé sur les stations météo) ; sinon, part de jours de pluie du mois.</li>
+<li>« Presque sec » : au plus un jour de pluie par semaine de séjour, en moyenne.</li>
+<li>Dates de vacances : calendrier scolaire officiel du ministère de l’Éducation nationale.</li></ul></div>
+<div><h3>Ce qu’il faut savoir</h3><ul>
+<li>Dix saisons, c’est un historique court : « 8 ans sur 10 » veut dire « le plus souvent », pas « garanti ».</li>
+<li>Temps de vol estimé d’après la distance (45 min plus la distance à 850 km/h), pour un vol direct.</li>
+<li>Zones déconseillées exclues par défaut (France Diplomatie et ministère allemand des Affaires étrangères).</li>
+<li>Températures de la réanalyse ERA5 : sur les petites îles, parfois 1 à 2 °C sous les relevés des stations côtières.</li></ul></div>
+</div>
+</section>
+{pied(credits)}
+<script>window.BDW_ENGINE={config_js};</script>
+<script src="{js_src}" defer></script>
+</body>
+</html>"""
+    titre, desc, canonical, jsonld_de, hreflang = tete_args
+    return tete(titre, desc, canonical, titre, jsonld_de(faq), css_page(), hreflang) + corps
+
+
+def config_client(st, data_url, mi):
+    """Configuration lue par js/date-engine.js."""
+    L = E.I18N['fr']
+    keep = {k: L[k] for k in ('months', 'ms', 'wd', 'uc', 'uc_t', 'regions', 'secu', 'budget', 'sorts', 'deps', 'holidays', 'zones', 't', 'nf')}
+    lo = loc()
+    return json.dumps({'lang': 'fr', 'state': st, 'data': data_url, 'annual': '/meilleure-periode-{s}', 'page': E.PAGE, 'i18n': keep,
+                       'tx': TX, 'proj': PROJETS, 'fm': '/{s}' + lo['url']['monthly_sep'] + '{m}', 'mu': lo['month_url'],
+                       'vols': VOLS}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')

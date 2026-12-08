@@ -1,0 +1,2 @@
+# Dépendances de la génération du site (scripts/build_site.sh)
+pandas>=2.2,<4

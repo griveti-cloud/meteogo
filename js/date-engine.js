@@ -1,5 +1,5 @@
 /* Moteur « Où partir à mes dates » : pages « Où partir en [mois] ».
- * Miroir exact de lib/date_engine.py + lib/engine_render.py : le HTML écrit par
+ * Miroir exact de lib/date_engine.py + lib/moteur_page.py : le HTML écrit par
  * le générateur est l'état par défaut ; ce script ne recalcule qu'après une
  * action du visiteur. Données : engine/data-v1.json (chargées à la demande). */
 (function () {
@@ -130,104 +130,127 @@
     return { w: w, rows: rows, n_uc: ev[st.uc].length, n_gen: ev.gen.length, facts: facts, projects: projects, regions: regions, avoid: avoid };
   }
 
-  // ── rendu (miroir de lib/engine_render.py) ──
-  var NI = NF.ni;
+  // ── rendu (miroir de lib/moteur_page.py et lib/engine_render.py) ──
+  var NI = NF.ni, X = C.tx;
+  var EMO = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]️?\s?/gu;
+  var EUROS = ['', '€', '€€', '€€€', '€€€€', '€€€€€'];
+  function sansEmoji(s) { return s.replace(EMO, '').trim(); }
   function nm(x) { return esc(x.d.n[NI]); }
-  function href(x) { return fmt(C.annual, { s: x.d.s, e: x.d.e, se: x.d.se || '', sd: x.d.sd || '' }); }
+  function href(x) { return fmt(C.fm, { s: x.d.s, m: C.mu[D(st.from).getUTCMonth()] }); }
   function where() { var h = holiday(); return st.preset === 'month' ? L.months[st.month] : (h ? (h.wh || h.chip.charAt(0).toLowerCase() + h.chip.slice(1)) : T.your_dates_where); }
-  function scoreCls(s) { return s >= 7.6 ? '' : (s >= 5 ? ' mid' : ' low'); }
   function dryTxt(x, w) { return x.daily ? fmt(T.dry_years, { k: x.dry, n: x.ns }) : (x.mean < 0.5 ? fmt(T.lt1, { n: w.n }) : fmt(T.approx_days, { x: f1(x.mean), n: w.n })); }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   function factText(f, w) {
-    var x = f.x, o = { t: t1(x.tmax), h: fmtH(x.h), dep: depOf()[0], b: L.budget[String(x.d.bi)].toLowerCase(), dry: dryTxt(x, w), bm: L.months[x.best], bs: f1(x.bestSc), x: f1(x.mean), n: w.n, s: f1(x.score), tn: t0(x.tmin), tx: t0(x.tmax) };
+    var x = f.x, o = { t: t0(x.tmax), h: fmtH(x.h), dep: depOf()[0], b: sansEmoji(L.budget[String(x.d.bi)]).toLowerCase(), dry: dryTxt(x, w), bm: L.months[x.best], bs: f1(x.bestSc), x: f1(x.mean), n: w.n, s: f1(x.score), tn: t0(x.tmin), tx: t0(x.tmax) };
     var s = fmt(T[f.fn], o);
     return f.fn === 'fd_safe' ? cap(s) : s;
   }
+  function dateCourte(a, b) {
+    var A = D(a), B = D(b), ma = A.getUTCMonth(), mb = B.getUTCMonth(), ya = A.getUTCFullYear(), yb = B.getUTCFullYear();
+    var da = dayNum(A.getUTCDate()), db = dayNum(B.getUTCDate()) + ' ' + L.months[mb] + ' ' + yb;
+    if (ma === mb && ya === yb) return fmt(X.dates, { a: da, b: db });
+    return fmt(X.dates, { a: da + ' ' + L.months[ma] + (ya === yb ? '' : ' ' + ya), b: db });
+  }
   function renderHero(w) {
     var h = holiday();
-    if (st.preset === 'month') $('me-h1').innerHTML = fmt(T.h1_month, { m: L.months[st.month] });
-    else $('me-h1').innerHTML = fmt(T.h1_other, { x: h ? h.em : (w.error ? T.your_dates : shortRange()) });
-    $('me-when').innerHTML = w.error ? '' : fmt(T.when, { a: longDate(st.from), b: longDate(st.to), n: w.n });
-    $('me-sub').textContent = h ? (h.zones ? fmt(T.sub_zone, { z: st.zone, list: L.zones[st.zone] }) : h.note) : (st.preset === 'month' ? T.sub_month : T.sub_dates);
-    $('me-span').textContent = w.error ? '' : fmt(T.n_days, { n: w.n });
+    $('me-h1').innerHTML = st.preset === 'month' ? 'Où partir en ' + esc(L.months[st.month]) + ' ?' : fmt(T.h1_other, { x: h ? esc(h.em) : (w.error ? esc(T.your_dates) : esc(shortRange())) });
+    $('me-dates-lbl').textContent = w.error ? cap(T.your_dates) : dateCourte(st.from, st.to);
+  }
+  function opt(v, l, cur) { return '<option value="' + esc(String(v)) + '"' + (String(v) === String(cur) ? ' selected' : '') + '>' + esc(l) + '</option>'; }
+  function setSelect(id, v, label) {
+    var sel = $(id); if (!sel) return;
+    var has = Array.prototype.some.call(sel.options, function (o) { return o.value === String(v); });
+    if (!has && label) { var o = document.createElement('option'); o.value = String(v); o.textContent = label; sel.appendChild(o); }
+    sel.value = String(v);
   }
   function renderPresets() {
-    var hs = holidays(), h = holiday();
-    $('me-presets').innerHTML = '<button type="button" class="me-chip" data-p="month" aria-pressed="' + (st.preset === 'month') + '">' + esc(fmt(T.all_month, { m: L.months[st.month] })) + '</button>' +
-      hs.map(function (x) { return '<button type="button" class="me-chip" data-p="' + x.id + '" aria-pressed="' + (st.preset === x.id) + '">' + esc(x.chip) + (x.zones ? ' ▾' : '') + '</button>'; }).join('');
-    var z = $('me-zone');
-    z.hidden = !(h && h.zones);
-    if (h && h.zones) z.innerHTML = ['A', 'B', 'C'].map(function (k) {
-      var A = D(h.zones[k][0]), B = D(h.zones[k][1]);
-      var r = A.getUTCMonth() === B.getUTCMonth() ? A.getUTCDate() + ' → ' + B.getUTCDate() + ' ' + L.ms[B.getUTCMonth()] : A.getUTCDate() + ' ' + L.ms[A.getUTCMonth()] + ' → ' + B.getUTCDate() + ' ' + L.ms[B.getUTCMonth()];
-      return '<button type="button" class="me-chip me-zone" data-z="' + k + '" aria-pressed="' + (k === st.zone) + '">' + esc(fmt(T.zone_chip, { z: k, r: r })) + '</button>';
-    }).join('');
+    var hs = holidays(), h = holiday(), cur = st.preset || 'custom';
+    $('me-presets').innerHTML = opt('month', fmt(T.all_month, { m: L.months[st.month] }), cur) + hs.map(function (x) { return opt(x.id, x.chip, cur); }).join('') + (st.preset ? '' : opt('custom', cap(T.your_dates), cur));
+    $('me-zone-row').hidden = !(h && h.zones);
+    $('me-zone').value = st.zone;
   }
   function renderControls() {
     $('me-from').value = st.from; $('me-to').value = st.to;
-    [['me-uc', 'uc', false], ['me-heat', 'heat', true], ['me-budget', 'budget', true], ['me-secu', 'rl', true]].forEach(function (g) {
-      var box = $(g[0]); if (!box) return;
-      Array.prototype.forEach.call(box.querySelectorAll('.me-chip'), function (b) { var v = g[2] ? Number(b.dataset.v) : b.dataset.v; b.setAttribute('aria-pressed', String(v === st[g[1]])); });
-    });
-    $('me-heat-row').hidden = st.uc === 'ski' || st.uc === 'rando';
-    $('me-fly-val').textContent = st.fly >= 16 ? T.fly_any : (st.fly % 1 === 0 ? fmt(NF.h0, { h: st.fly }) : fmtH(st.fly));
-    var allowed = (st.uc === 'ski' || st.uc === 'rando') ? ['score', 'near', 'cheap'] : ['score', 'dry', 'hot', 'near', 'cheap'];
+    $('me-uc').value = st.uc;
+    var mtn = st.uc === 'ski' || st.uc === 'rando';
+    $('me-heat-row').hidden = mtn;
+    setSelect('me-fly', st.fly, st.fly >= 16 ? '' : 'Moins de ' + (st.fly % 1 === 0 ? fmt(NF.h0, { h: st.fly }) : fmtH(st.fly)));
+    setSelect('me-heat', st.heat); setSelect('me-budget', st.budget); setSelect('me-secu', st.rl);
+    var allowed = mtn ? ['score', 'near', 'cheap'] : ['score', 'dry', 'hot', 'near', 'cheap'];
     if (allowed.indexOf(st.sort) < 0) st.sort = 'score';
-    $('me-sort').innerHTML = allowed.map(function (k) { return '<option value="' + k + '"' + (k === st.sort ? ' selected' : '') + '>' + esc(L.sorts[k]) + '</option>'; }).join('');
-    $('me-reg').value = st.reg; $('me-fly').value = String(st.fly);
+    $('me-sort').innerHTML = allowed.map(function (k) { return opt(k, L.sorts[k], st.sort); }).join('');
+    $('me-reg').value = st.reg;
     var sel = $('me-dep'), cust = sel.querySelector('option[value="custom"]');
     if (st.dep < 0) { if (!cust) { cust = document.createElement('option'); cust.value = 'custom'; sel.insertBefore(cust, sel.querySelector('option[value="other"]')); } cust.textContent = st.depName; sel.value = 'custom'; }
     else { if (cust) cust.remove(); sel.value = String(st.dep); }
   }
-  function seasonLbl(y, cross) { return cross ? y + '-' + String(y + 1).slice(2) : String(y); }
-  function dryHtml(x, w) {
-    if (x.uc === 'ski') return '<div class="me-approx">' + esc(fmt(T.ski_line, { s: f1(x.sun), tn: t0(x.tmin) })) + '</div>';
+  function pluie(x, w) {
+    if (x.uc === 'ski') return esc(fmt(T.ski_line, { s: f1(x.sun), tn: t0(x.tmin) }));
     if (x.daily) {
-      var sq = x.seasons.map(function (s) { var c = s.rd <= w.limit ? 'd' : (s.rd <= 2 * w.limit ? 'm' : 'w'); return '<span class="me-sq ' + c + '" title="' + esc(fmt(T.season_title, { y: seasonLbl(s.y, w.cross), r: s.rd, p: s.rd > 1 ? 's' : '' })) + '"></span>'; }).join('');
-      return '<div' + (x.dry / x.ns < 0.5 ? ' class="me-low"' : '') + '>' + fmt(T.dry_line, { k: x.dry, n: x.ns, x: f1(x.mean), d: w.n }) + '</div><div class="me-seasons">' + sq + '</div>';
+      var cases = x.seasons.map(function (s) {
+        var c = s.rd <= w.limit ? 'a-sec' : (s.rd <= 2 * w.limit ? 'a-moyen' : 'a-humide');
+        var y = w.cross ? s.y + '-' + String(s.y + 1).slice(2) : String(s.y);
+        return '<i class="' + c + '" title="' + esc(fmt(T.season_title, { y: y, r: s.rd, p: s.rd > 1 ? 's' : '' })) + '"></i>';
+      }).join('');
+      return fmt(X.dry, { k: x.dry, u: w.cross ? 'saisons' : 'ans', n: x.ns }) + ' <span class="mo-annees" aria-hidden="true">' + cases + '</span>';
     }
-    var inner = x.mean < 0.5 ? fmt(T.approx_lt1, { n: w.n }) : fmt(T.approx_n, { x: f1(x.mean), n: w.n });
-    return '<div class="me-approx">' + esc(fmt(T.approx_line, { x: inner })) + '</div>';
+    return x.mean < 0.5 ? fmt(X.lt1, { n: w.n }) : fmt(X.approx, { x: f1(x.mean), n: w.n });
   }
-  function itemHtml(x, i, w) {
-    var badges = '<span class="me-badge v' + x.rl + '">' + esc(L.secu[String(x.rl)]) + '</span><span class="me-badge">' + esc(L.budget[String(Math.max(1, Math.min(5, x.d.bi)))]) + '</span>';
-    var temp = x.uc === 'ski' ? t0(x.tmin) + ' / ' + t0(x.tmax) + U : t1(x.tmax) + U;
-    var sub = (x.sea != null && x.uc !== 'ski' ? fmt(T.sea, { t: t1(x.sea) }) + ' · ' : '') + fmt(T.flight, { h: fmtH(x.h) });
-    return '<article class="me-item"><div class="me-rank">' + (i + 1) + '</div>' +
-      '<div class="me-name"><a href="' + href(x) + '">' + nm(x) + '</a><span>' + esc(x.d.p[NI]) + ' · ' + fmtKm(x.km) + '</span><div class="me-badges">' + badges + '</div></div>' +
-      '<div class="me-metrics"><span class="me-t">' + temp + '</span><span>' + esc(sub) + '</span></div>' +
-      '<div class="me-dry">' + dryHtml(x, w) + '</div>' +
-      '<div class="me-side"><span class="me-score' + scoreCls(x.score) + '">' + f1(x.score) + '/10</span><a href="' + href(x) + '">' + esc(T.card) + '</a></div></article>';
+  function ligne(x, i, w) {
+    var d = x.d, nom = d.n[NI], ph = d.ph;
+    var img = ph ? '<img class="mo-img" src="' + esc(ph[0]) + '" alt="" width="72" height="72" loading="lazy" decoding="async" title="' + esc(fmt(X.photo_t, { n: ph[1] })) + '">'
+      : '<span class="mo-img mo-sans" aria-hidden="true">' + esc(nom.charAt(0)) + '</span>';
+    var temp = x.uc === 'ski' ? fmt(X.temp_ski, { a: t0(x.tmin), b: t0(x.tmax) }) : fmt(X.temp, { t: t0(x.tmax) });
+    var mer = x.sea != null && x.uc !== 'ski' ? fmt(X.sea, { t: t0(x.sea) }) : '';
+    var alerte = x.rl >= 2 ? ' · <span class="mo-alerte">' + esc(sansEmoji(L.secu[String(x.rl)])) + '</span>' : '';
+    var bi = Math.max(1, Math.min(5, d.bi));
+    return '<li class="mo-ligne"><a class="mo-lien" href="' + href(x) + '"><span class="mo-rang">' + (i + 1) + '</span>' + img +
+      '<span class="mo-nom"><strong>' + esc(nom) + '</strong><span>' + esc(d.p[NI]) + ' · ' + esc(fmt(X.flight, { h: fmtH(x.h) })) + '</span></span>' +
+      '<span class="mo-infos"><span>' + temp + mer + '</span><span>' + pluie(x, w) + '</span>' +
+      '<span title="' + esc(fmt(X.budget_t, { b: sansEmoji(L.budget[String(bi)]) })) + '">' + EUROS[bi] + alerte + '</span></span>' +
+      '<span class="mg-note">' + f1(x.score) + '<span class="mg-sur10">/10</span></span></a></li>';
   }
-  function miniRain(x) { return x.uc === 'ski' ? t0(x.tmin) + '/' + t0(x.tmax) + U : fmt(T.mini_rain, { t: t0(x.tmax), r: r0(x.share * 100) }); }
-  function miniLi(x, showP) { return '<li><a href="' + href(x) + '">' + nm(x) + '</a>' + (showP ? ' <span class="me-help">(' + esc(x.d.p[NI]) + ')</span>' : '') + '<span>' + esc(miniRain(x)) + ' · <b>' + f1(x.score) + '</b></span></li>'; }
+  function mini(x, pays) {
+    var t = x.uc === 'ski' ? t0(x.tmin) + '/' + t0(x.tmax) + U : fmt(T.mini_rain, { t: t0(x.tmax), r: r0(x.share * 100) });
+    return '<li><span><a href="' + href(x) + '">' + nm(x) + '</a>' + (pays ? ' <span>(' + esc(x.d.p[NI]) + ')</span>' : '') + '</span><span>' + esc(t) + ' · <b>' + f1(x.score) + '</b></span></li>';
+  }
+  function carte(f, w) {
+    return '<a class="mo-fait' + (f.cls === 'warn' ? ' alerte' : '') + '" href="' + href(f.x) + '"><span class="mo-fait-cle">' + esc(T[f.k]) + '</span><span class="mo-fait-nom">' + nm(f.x) + '</span><span class="mo-fait-txt">' + esc(factText(f, w)) + '</span></a>';
+  }
+  function bloc(titre, lien, lis) { return '<div class="mo-bloc"><div class="mo-bloc-tete"><h3>' + esc(titre) + '</h3>' + lien + '</div><ul class="mo-mini">' + lis + '</ul></div>'; }
+  function titreListe(n, k) { return k === 0 ? X.list_0 : (k === 1 ? X.list_1 : (n >= k ? fmt(X.list_all, { k: k }) : fmt(X.list_n, { n: n, k: k }))); }
+  function titreOu(cle) { return st.preset === 'month' ? fmt(X[cle + '_m'], { m: L.months[st.month] }) : fmt(X[cle + '_o'], { w: where() }); }
+  function legende(w) {
+    if (st.uc === 'ski' || st.uc === 'rando') return '';
+    var l = w.limit;
+    return '<span><i class="a-sec"></i>' + esc(fmt(X.lg_dry, { u: w.cross ? 'saison' : 'année', l: l })) + '</span><span><i class="a-moyen"></i>' + esc(fmt(X.lg_mid, { a: l + 1, b: 2 * l })) +
+      '</span><span><i class="a-humide"></i>' + esc(fmt(X.lg_wet, { b: 2 * l })) + '</span><span>' + esc(X.lg_approx) + '</span><span>' + esc(X.lg_budget) + '</span>';
+  }
   function renderView(v) {
     var w = v.w;
     if (v.error) {
-      $('me-list').innerHTML = '<p class="me-empty">' + esc(T[v.error]) + '</p>';
-      ['me-facts', 'me-projects', 'me-regions', 'me-avoid', 'me-legend'].forEach(function (id) { $(id).innerHTML = ''; });
-      $('me-count').textContent = ''; $('me-more').hidden = true; return;
+      $('me-list').innerHTML = '<li class="mo-vide">' + esc(T[v.error]) + '</li>';
+      ['me-facts', 'me-piege', 'me-projects', 'me-regions', 'me-avoid', 'me-legend'].forEach(function (id) { $(id).innerHTML = ''; });
+      $('me-rank-title').textContent = X.list_0; $('me-more').hidden = true; return;
     }
-    $('me-facts').style.setProperty('--n', Math.max(1, v.facts.length));
-    $('me-facts').innerHTML = v.facts.map(function (f) { return '<div class="me-fact' + (f.cls ? ' ' + f.cls : '') + '"><div class="me-k">' + esc(T[f.k]) + '</div><a class="me-v" href="' + href(f.x) + '">' + nm(f.x) + '</a><div class="me-d">' + esc(factText(f, w)) + '</div></div>'; }).join('');
-    var reg = st.reg !== 'all' ? ' · ' + L.regions[st.reg] : '';
-    $('me-rank-title').textContent = fmt(T.top, { n: Math.min(st.shown, v.rows.length), uc: L.uc_t[st.uc], reg: reg, where: where() });
-    $('me-count').textContent = fmt(v.rows.length > 1 ? T.count : T.count1, { k: v.rows.length, n: v.n_uc });
-    $('me-list').innerHTML = v.rows.length ? v.rows.slice(0, st.shown).map(function (x, i) { return itemHtml(x, i, w); }).join('') : '<p class="me-empty">' + esc(T.empty) + '</p>';
+    $('me-rank-title').textContent = titreListe(Math.min(st.shown, v.rows.length), v.rows.length);
+    $('me-count').textContent = fmt(X.count, { n: v.n_uc });
+    $('me-list').innerHTML = v.rows.length ? v.rows.slice(0, st.shown).map(function (x, i) { return ligne(x, i, w); }).join('') : '<li class="mo-vide">' + esc(T.empty) + '</li>';
     $('me-more').hidden = v.rows.length <= st.shown;
-    var l = w.limit, mtn = st.uc === 'ski' || st.uc === 'rando';
-    $('me-legend').innerHTML = mtn ? '' : '<span><i class="me-sq d"></i>' + esc(fmt(T.lg_dry, { l: l })) + '</span><span><i class="me-sq m"></i>' + esc(fmt(T.lg_mid, { a: l + 1, b: 2 * l })) + '</span><span><i class="me-sq w"></i>' + esc(fmt(T.lg_wet, { b: 2 * l })) + '</span><span>' + esc(w.cross ? T.lg_one_s : T.lg_one_y) + '</span><span>' + esc(T.lg_approx) + '</span>';
-    $('me-projects').innerHTML = ['plage', 'ski', 'rando'].map(function (k) {
+    $('me-legend').innerHTML = legende(w);
+    $('me-facts').innerHTML = v.facts.filter(function (f) { return f.cls !== 'warn'; }).map(function (f) { return carte(f, w); }).join('');
+    $('me-piege').innerHTML = v.facts.filter(function (f) { return f.cls === 'warn'; }).map(function (f) { return carte(f, w); }).join('');
+    $('me-projects').innerHTML = ['plage', 'rando', 'ski'].map(function (k) {
       var top = v.projects[k];
-      return '<div class="me-box"><div class="me-box-head"><h3>' + esc(L.uc[k]) + '</h3><button type="button" class="me-link" data-uc="' + k + '">' + esc(T.see_all) + '</button></div><ul class="me-mini">' + (top.length ? top.map(function (x) { return miniLi(x, false); }).join('') : '<li><span>' + esc(T.none) + '</span></li>') + '</ul></div>';
+      return bloc(C.proj[k], '<a href="?envie=' + k + '" data-uc="' + k + '">' + esc(X.see_all) + '</a>', top.length ? top.map(function (x) { return mini(x, false); }).join('') : '<li><span>' + esc(X.none) + '</span></li>');
     }).join('');
-    $('me-reg-title').textContent = fmt(T.reg_title, { where: where() });
+    $('me-reg-title').textContent = titreOu('reg');
     $('me-regions').innerHTML = Object.keys(L.regions).filter(function (r) { return v.regions[r]; }).map(function (r) {
-      return '<div class="me-box"><div class="me-box-head"><h3>' + esc(L.regions[r]) + '</h3><button type="button" class="me-link" data-reg="' + r + '">' + esc(T.see) + '</button></div><ul class="me-mini">' + v.regions[r].map(function (x) { return miniLi(x, false); }).join('') + '</ul></div>';
+      return bloc(L.regions[r], '<a href="?region=' + r + '" data-reg="' + r + '">' + esc(X.see) + '</a>', v.regions[r].map(function (x) { return mini(x, false); }).join(''));
     }).join('');
-    $('me-avoid-title').textContent = fmt(T.avoid_title, { where: where() });
-    $('me-avoid-lead').textContent = fmt(T.avoid_lead, { n: v.n_gen });
-    $('me-avoid').innerHTML = v.avoid.map(function (x) { return miniLi(x, true); }).join('');
+    $('me-avoid-title').textContent = titreOu('avoid');
+    $('me-avoid-lead').textContent = fmt(X.avoid_lead, { n: v.n_gen });
+    $('me-avoid').innerHTML = v.avoid.map(function (x) { return mini(x, true); }).join('');
   }
 
   // ── cycle de vie ──
@@ -242,7 +265,7 @@
   }
   function fail() { $('me-count').textContent = T.err_load; }
   function act(fn) { return function (e) { C.touched = true; var r = fn(e); if (r === false) return; render(); ensureData().then(render, fail); }; }
-  function onChips(id, key, numeric) { var box = $(id); if (!box) return; box.addEventListener('click', act(function (e) { var b = e.target.closest('.me-chip'); if (!b) return false; st[key] = numeric ? Number(b.dataset.v) : b.dataset.v; st.shown = C.page; })); }
+  function onSelect(id, key, numeric) { $(id).addEventListener('change', act(function (e) { st[key] = numeric ? Number(e.target.value) : e.target.value; st.shown = C.page; })); }
   function goList() { var el = $('me-classement'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
   function matchDates() {
     var mr = monthRange();
@@ -255,14 +278,15 @@
     }
     st.preset = null;
   }
-  onChips('me-uc', 'uc', false); onChips('me-heat', 'heat', true); onChips('me-budget', 'budget', true); onChips('me-secu', 'rl', true);
-  $('me-presets').addEventListener('click', act(function (e) {
-    var b = e.target.closest('.me-chip'); if (!b) return false;
-    if (b.dataset.p === 'month') { st.preset = 'month'; var r = monthRange(); st.from = r[0]; st.to = r[1]; }
-    else { var hs = holidays(); for (var i = 0; i < hs.length; i++) if (hs[i].id === b.dataset.p) { st.preset = hs[i].id; var rr = rangeOf(hs[i]); st.from = rr[0]; st.to = rr[1]; } }
+  onSelect('me-uc', 'uc', false); onSelect('me-heat', 'heat', true); onSelect('me-budget', 'budget', true); onSelect('me-secu', 'rl', true); onSelect('me-fly', 'fly', true);
+  $('me-mois').addEventListener('change', function (e) { location.href = e.target.value; });
+  $('me-presets').addEventListener('change', act(function (e) {
+    var p = e.target.value;
+    if (p === 'month') { st.preset = 'month'; var r = monthRange(); st.from = r[0]; st.to = r[1]; }
+    else { var hs = holidays(); for (var i = 0; i < hs.length; i++) if (hs[i].id === p) { st.preset = hs[i].id; var rr = rangeOf(hs[i]); st.from = rr[0]; st.to = rr[1]; } }
     st.shown = C.page;
   }));
-  $('me-zone').addEventListener('click', act(function (e) { var b = e.target.closest('.me-chip'); if (!b) return false; st.zone = b.dataset.z; var h = holiday(); if (h) { var r = rangeOf(h); st.from = r[0]; st.to = r[1]; } st.shown = C.page; }));
+  $('me-zone').addEventListener('change', act(function (e) { st.zone = e.target.value; var h = holiday(); if (h) { var r = rangeOf(h); st.from = r[0]; st.to = r[1]; } st.shown = C.page; }));
   $('me-reg').addEventListener('change', act(function (e) { st.reg = e.target.value; st.shown = C.page; }));
   // ville de départ : liste courte + recherche libre (géocodage Open-Meteo, déjà utilisé par l'application)
   function saveDep() { try { localStorage.setItem('bdw_dep_' + LANG, JSON.stringify(st.dep >= 0 ? { i: st.dep } : { n: st.depName, la: st.depLat, lo: st.depLon })); } catch (e) {} }
@@ -294,13 +318,12 @@
     st.dep = -1; st.depName = x.name; st.depLat = x.latitude; st.depLon = x.longitude; saveDep();
     $('me-city').hidden = true; C.touched = true; render(); ensureData().then(render, fail);
   });
-  $('me-fly').addEventListener('input', act(function (e) { st.fly = Number(e.target.value); st.shown = C.page; }));
   $('me-sort').addEventListener('change', act(function (e) { st.sort = e.target.value; }));
   var onDate = act(function () { st.from = $('me-from').value; st.to = $('me-to').value; if (st.from && st.to) { if (st.to < st.from) st.to = st.from; matchDates(); } st.shown = C.page; });
   $('me-from').addEventListener('change', onDate); $('me-to').addEventListener('change', onDate);
   $('me-more').addEventListener('click', act(function () { st.shown += C.page; }));
-  $('me-projects').addEventListener('click', function (e) { var b = e.target.closest('[data-uc]'); if (!b) return; C.touched = true; st.uc = b.dataset.uc; st.shown = C.page; render(); ensureData().then(function () { render(); goList(); }, fail); });
-  $('me-regions').addEventListener('click', function (e) { var b = e.target.closest('[data-reg]'); if (!b) return; C.touched = true; st.reg = b.dataset.reg; st.uc = 'gen'; st.shown = C.page; render(); ensureData().then(function () { render(); goList(); }, fail); });
+  $('me-projects').addEventListener('click', function (e) { var b = e.target.closest('[data-uc]'); if (!b) return; e.preventDefault(); C.touched = true; st.uc = b.dataset.uc; st.shown = C.page; render(); ensureData().then(function () { render(); goList(); }, fail); });
+  $('me-regions').addEventListener('click', function (e) { var b = e.target.closest('[data-reg]'); if (!b) return; e.preventDefault(); C.touched = true; st.reg = b.dataset.reg; st.uc = 'gen'; st.shown = C.page; render(); ensureData().then(function () { render(); goList(); }, fail); });
   $('me-tool').addEventListener('submit', function (e) { e.preventDefault(); });
   // liens profonds : #noel, #christmas, #semanasanta, #hiver-c…
   function fromHash() {
@@ -318,7 +341,7 @@
     var q = {}, any = false;
     (location.search || '').slice(1).split('&').forEach(function (kv) { if (!kv) return; var p = kv.split('='); try { q[decodeURIComponent(p[0])] = decodeURIComponent((p[1] || '').replace(/\+/g, ' ')); } catch (e) {} });
     function norm(x) { return String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]+/g, '-'); }
-    function chipVals(id) { return Array.prototype.map.call(document.querySelectorAll('#' + id + ' .me-chip'), function (b) { return b.dataset.v; }); }
+    function chipVals(id) { return Array.prototype.map.call($(id).options, function (o) { return o.value; }); }
     var uc = { soleil: 'gen', gen: 'gen', plage: 'plage', rando: 'rando', randonnee: 'rando', ski: 'ski' }[q.envie];
     if (uc) { st.uc = uc; any = true; }
     if (q.depart) { for (var i = 0; i < L.deps.length; i++) if (norm(L.deps[i][0]) === norm(q.depart)) { st.dep = i; saveDep(); any = true; } }

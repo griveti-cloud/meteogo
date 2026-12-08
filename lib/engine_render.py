@@ -5,6 +5,7 @@ ces blocs à l'identique quand le visiteur change ses critères.
 """
 import json
 import math
+import re
 
 from lib.date_engine import I18N, LEN, PAGE
 
@@ -118,6 +119,9 @@ color:var(--ink);font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe U
 """
 
 
+_EMOJI = re.compile('[\U0001F000-\U0001FAFF\u2600-\u27BF]\ufe0f?\\s?')
+
+
 def esc(s):
     return str(s).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
 
@@ -204,8 +208,9 @@ class R:
 
     def fact_text(self, f, w, st):
         x, L = f['x'], self.L
-        s = fmt(self.T[f['fn']], t=self.t1(x['tmax']), h=self.fmt_h(x['h']), dep=L['deps'][st['dep']][0],
-                b=L['budget'][str(x['d']['bi'])].lower(), dry=self.dry_txt(x, w), bm=L['months'][x['best']],
+        # température arrondie et budget sans pictogramme (charte MeteoGo, 8/12/2026)
+        s = fmt(self.T[f['fn']], t=self.t0(x['tmax']), h=self.fmt_h(x['h']), dep=L['deps'][st['dep']][0] if st['dep'] >= 0 else st.get('depName', ''),
+                b=_EMOJI.sub('', L['budget'][str(x['d']['bi'])]).strip().lower(), dry=self.dry_txt(x, w), bm=L['months'][x['best']],
                 bs=self.f1(x['bestSc']), x=self.f1(x['mean']), n=w['n'], s=self.f1(x['score']),
                 tn=self.t0(x['tmin']), tx=self.t0(x['tmax']))
         return s[0].upper() + s[1:] if f['fn'] == 'fd_safe' else s

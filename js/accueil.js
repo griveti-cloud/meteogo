@@ -12,13 +12,14 @@
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function note(t) { return Math.floor(t / 10) + ',' + (t % 10); }
+  function note10(t) { return note(t) + '<span class="mg-sur10">/10</span>'; }
   function ton(t) { return t >= D.bon ? 'n-bon' : (t >= 50 ? 'n-moyen' : 'n-faible'); }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function hav(a, b, c, d) { var r = Math.PI / 180, p1 = a * r, p2 = c * r, dp = p2 - p1, dl = (d - b) * r; return 2 * 6371 * Math.asin(Math.sqrt(Math.pow(Math.sin(dp / 2), 2) + Math.cos(p1) * Math.cos(p2) * Math.pow(Math.sin(dl / 2), 2))); }
   function vol(dep, la, lo) { var t = Math.floor((0.75 + hav(dep[1], dep[2], la, lo) / 850) * 12 + 0.5) * 5; return Math.floor(t / 60) + ' h ' + pad(t % 60); }
   function liste(m) { return m.length === 1 ? m[0] : m.slice(0, -1).join(', ') + ' et ' + m[m.length - 1]; }
   var lent = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function pilier(mi) { return '/ou-partir-en-' + D.url[mi]; }
+  function pilier(mi) { return mi === 12 ? D.annee : '/ou-partir-en-' + D.url[mi]; }
 
   // ── Menus de la phrase : largeur ajustée au texte (navigateurs sans field-sizing) ──
   var ajuste = !(window.CSS && CSS.supports && CSS.supports('field-sizing', 'content'));
@@ -69,8 +70,8 @@
     $('mg-reponse-tete').textContent = 'Réponse immédiate · ' + D.mois[mi] + ' · ' + e[2].toLowerCase();
     $('mg-top').innerHTML = rangs.map(function (r, i) {
       var d = D.d[r[0]];
-      return '<li><span class="mg-top-rang">' + (i + 1) + '</span><span class="mg-top-nom"><a href="/' + r[0] + '-meteo-' + D.url[mi] + '">' + esc(d[0]) +
-        '</a><span class="mg-top-sous">' + esc(d[1]) + ' · ≈ ' + vol(dep, d[2], d[3]) + ' de vol</span></span><span class="mg-note">' + note(r[1]) + '</span></li>';
+      return '<li><span class="mg-top-rang">' + (i + 1) + '</span><span class="mg-top-nom"><a href="' + (mi === 12 ? '/meilleure-periode-' + r[0] : '/' + r[0] + '-meteo-' + D.url[mi]) + '">' + esc(d[0]) +
+        '</a><span class="mg-top-sous">' + esc(d[1]) + ' · ' + r[2] + ' °C · ≈ ' + vol(dep, d[2], d[3]) + ' de vol</span></span><span class="mg-note">' + note10(r[1]) + '</span></li>';
     }).join('');
     $('mg-hors-saison').hidden = !(rangs.length === 0 || rangs[0][1] < D.bon);
     $('mg-depart-nom').textContent = dep[0];

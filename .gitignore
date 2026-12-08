@@ -38,3 +38,11 @@ out/
 /destinations.html
 /app.html
 /carte.html
+# Données servies par le Worker, copiées par scripts/build_site.sh
+/donnees/
+/css/meteogo.css
+
+
+
+# Maquettes : générées seulement par deploy-staging.yml
+/maquettes/

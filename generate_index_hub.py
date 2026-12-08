@@ -1187,7 +1187,7 @@ def generate_from_template(lang, loc):
         '{{TRUST_BLOCK}}':  load_block('trust'),
         '{{BRAND_BLOCK}}':  load_block('brand'),
         '{{SILO2_BLOCK}}':  load_block('silo2'),
-        '{{SILO3_BLOCK}}':  load_block('silo3'),
+        '{{SILO3_BLOCK}}':  '',   # comparatifs supprimés le 8/12/2026
     }
     for placeholder, value in blocks.items():
         content = content.replace(placeholder, value)
@@ -1725,7 +1725,7 @@ def build_trust_bar(lang):
     return (
         f'<div class="home-divider"></div>'
         f'<div class="trust-bar">'
-        f'<div class="trust-item"><div class="trust-n">754</div><div class="trust-l">{labels[0]}</div></div>'
+        f'<div class="trust-item"><div class="trust-n">686</div><div class="trust-l">{labels[0]}</div></div>'
         f'<div class="trust-item"><div class="trust-n">10 ans</div><div class="trust-l">{labels[1]}</div></div>'
         f'<div class="trust-item"><div class="trust-n">1 an</div><div class="trust-l">{labels[2]}</div></div>'
         f'<div class="trust-item"><div class="trust-n">5</div><div class="trust-l">{labels[3]}</div></div>'
