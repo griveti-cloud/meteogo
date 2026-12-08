@@ -319,9 +319,12 @@ def page_accueil(ds, fm, css, vers):
 
 def page_destinations(fm, css, vers):
     loc = HUB.load_locale(LANG)
-    dests = _dests_csv()
+    # mêmes destinations que le moteur : sans les doublons (data/duplicate_destinations.json) ni les stations en double
+    _dup = set(json.load(open(ROOT / 'data' / 'duplicate_destinations.json', encoding='utf-8'))) | E.SKI_DUPES
+    dests = [d for d in _dests_csv() if d['slug_fr'] not in _dup]
     hub = HUB.build_hub(dests, loc)
-    nb = len(re.findall(r'class="dh-card"', hub))
+    n_pays = sum(1 for d in dests if d.get('precision') == 'country')
+    nb = len(dests) - n_pays
 
     # Grandes régions : ancre, nom en toutes lettres (sans le globe répété), carte avec photo
     ids = {labels['fr'].replace('🌐', '').strip(): mega for mega, _, labels in HUB.MEGAS}
@@ -369,7 +372,7 @@ def page_destinations(fm, css, vers):
     corps = remplir(lire(TPL / 'destinations.html'), {
         'TETE': tete(titre, desc, canon, f'Toutes les destinations | {BRAND_NAME}', jsonld, css),
         'ENTETE': entete(fm, 'destinations'),
-        'INTRO': esc(f'{nb} destinations classées par région et par pays. Choisissez la vôtre pour voir '
+        'INTRO': esc(f'{nb} destinations et {n_pays} pays, classés par région. Choisissez le vôtre pour voir '
                      'sa meilleure période, mois par mois.'),
         'REGIONS': ''.join(cartes_regions), 'HUB': hub, 'PILIER_HREF': pilier(fm), 'MOIS_VEDETTE': MOIS[fm],
         'PIED': pied(credits), 'HUB_JS': js,

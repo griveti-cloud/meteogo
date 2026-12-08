@@ -24,7 +24,9 @@ table.rt td.sc{font-family:var(--titre);font-weight:800;font-size:18px;white-spa
 table.rt td.sc{color:var(--marine)}
 table.rt td.sc span{font-size:.7em;color:var(--gris)}
 .cl-secu{font-size:12px;font-weight:700;color:var(--gris)}
-.cl-secu.v2{color:#92400E}.cl-secu.v3,.cl-secu.v4{color:#B91C1C}
+.cl-secu.v2{color:#92400E}
+.cl-secu.v3,.cl-secu.v4{display:inline-block;background:#FEE2E2;color:#991B1B;border:1px solid #FCA5A5;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800;font-family:Inter,system-ui,sans-serif;white-space:nowrap}
+.cl-secu.v3::before,.cl-secu.v4::before{content:"⚠ "}
 .rt-sec{display:none}
 .dest-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
 .dest-photo-card{position:relative;display:block;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:var(--surface);text-decoration:none}

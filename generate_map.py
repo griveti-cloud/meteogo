@@ -45,9 +45,15 @@ def build_map_data():
         if r['nomad_score'] is not None:
             nomad_map[r['slug']] = round(r['nomad_score'], 1)
 
+    # mêmes destinations que le moteur : sans doublons, stations en double ni pays entiers (686)
+    from lib.date_engine import SKI_DUPES
+    from lib.common import _ski_kwargs
+    _dup = set(json.load(open('data/duplicate_destinations.json', encoding='utf-8'))) | SKI_DUPES
     dests = {}
     with open('data/destinations.csv') as f:
         for row in csv.DictReader(f):
+            if row['slug_fr'] in _dup or row.get('precision') == 'country':
+                continue
             pays = row['pays']
             ci = country_info.get(pays, {})
             dests[row['slug_fr']] = {
@@ -79,7 +85,7 @@ def build_map_data():
                 except: pp = None
                 s    = round(float(row['score']), 1)
                 b    = round(float(row['beach_score']), 1) if row.get('beach_score','').strip() else None
-                k    = round(compute_ski_score(tmax, rain, sun), 1)
+                k    = round(compute_ski_score(tmax, rain, sun, **_ski_kwargs(slug, month=mi + 1)), 1)
                 hk   = round(compute_hiking_score(tmax, rain, sun, pp), 1)
                 sc   = round(profile_score(tmax, rain, sun, dew, 'cool') * 10, 1)
                 sw   = round(profile_score(tmax, rain, sun, dew, 'warm') * 10, 1)
@@ -192,6 +198,8 @@ def generate_map_page(lang, map_data_js, world_json, clabels_json, clabels_by_la
     months_short = [mn[:3] for mn in months_full]
 
     # Labels localisés
+    from lib.engine_render import _EMOJI
+    _sans = lambda t: _EMOJI.sub('', t).strip()
     tab_gen   = pil.get('tab_meteo_annual', '☀️ General weather')
     tab_beach = pil.get('tab_beach_annual', '🏖️ Beach')
     tab_ski   = pil.get('tab_ski_annual',   '⛷️ Ski')
@@ -199,12 +207,18 @@ def generate_map_page(lang, map_data_js, world_json, clabels_json, clabels_by_la
     mtn_sub_max = pil.get('tab_mountain_sub_max', 'Max')
     mtn_sub_ski = pil.get('tab_mountain_sub_ski', '⛷️ Ski')
     mtn_sub_rando = pil.get('tab_mountain_sub_rando', '🥾 Rando')
-    sl = pil.get('secu_labels', {'1':'🟢','2':'🟡','3':'🟠','4':'🔴'})
-    bl = pil.get('budget_labels', {'1':'💚','2':'💛','3':'🟡','4':'🟠','5':'🔴'})
+    tab_gen, tab_beach, tab_ski, tab_nomad = map(_sans, (tab_gen, tab_beach, tab_ski, tab_nomad))
+    mtn_sub_ski, mtn_sub_rando = _sans(mtn_sub_ski), _sans(mtn_sub_rando)
+    from lib.charte import versions as _versions, pilier as _pilier, mois_vedette as _mv
+    _v = _versions()
+    # charte MeteoGo : libellés en toutes lettres et budget en €
+    sl = {'1': 'Vigilance normale', '2': 'Vigilance renforcée', '3': 'Déconseillé sauf raison impérative', '4': 'Formellement déconseillé'}
+    bl = {'1': '€', '2': '€€', '3': '€€€', '4': '€€€€', '5': '€€€€€'}
     secu_all   = pil.get('secu_all', 'All destinations')
     budget_all = pil.get('budget_all', 'All budgets')
-    fp_secu    = pil.get('fp_secu', 'SAFETY')
-    fp_budget  = pil.get('fp_budget', 'BUDGET')
+    fp_secu    = 'Sécurité' if lang == 'fr' else pil.get('fp_secu', 'SAFETY')
+    fp_budget  = 'Budget' if lang == 'fr' else pil.get('fp_budget', 'BUDGET')
+    m = {k: (_sans(v).replace('★', '').strip() if isinstance(v, str) else v) for k, v in m.items()}
 
     # Balanced / Cool / Warm / Humid labels — source: lib.common.profile_translations
     # La map utilise les clés courtes bal/cool/warm/hum côté JS (CUR_PROF='bal'…);
@@ -218,6 +232,7 @@ def generate_map_page(lang, map_data_js, world_json, clabels_json, clabels_by_la
         'bal': _pt['sub_balanced'], 'cool': _pt['sub_cool'],
         'warm': _pt['sub_warm'], 'hum': _pt['sub_humid'],
     }
+    pl = {k: _sans(v) for k, v in pl.items()}
 
     # Hub URL (back link)
     hub_fn = public_name(cfg['hub'])
@@ -268,81 +283,77 @@ def generate_map_page(lang, map_data_js, world_json, clabels_json, clabels_by_la
 <link rel="canonical" href="{canonical}"/>
 {hreflang}
 <link rel="stylesheet" href="{ap}vendor/leaflet/leaflet.min.css"/>
+<link rel="preload" href="/fonts/inter-400.woff2?v={_v['font']}" as="font" type="font/woff2" crossorigin/>
+<link rel="stylesheet" href="/css/meteogo.css?v={_v['css']}"/>
+<meta name="theme-color" content="#FFC400"/>
 <link rel="icon" type="image/x-icon" href="{ap}favicon.ico"/>
 <style>
 *{{box-sizing:border-box;margin:0;padding:0}}
-html,body{{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#1a1f2e;color:white;overflow:hidden}}
-.topbar{{position:fixed;top:0;left:0;right:0;z-index:1000;background:#1a1f2e;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:space-between;padding:0 12px;height:48px;gap:8px}}
-.brand{{font-size:16px;font-weight:700;color:white;text-decoration:none;white-space:nowrap;flex-shrink:0}}
-.brand em{{color:#c9a84c;font-style:normal}}
-.topbar-stats{{font-size:11px;color:rgba(255,255,255,.4);white-space:nowrap;flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis}}
-.topbar-stats b{{color:white}}
-.topbar-right{{display:flex;align-items:center;gap:6px;flex-shrink:0}}
-.cta-btn{{display:inline-flex;align-items:center;padding:6px 14px;background:linear-gradient(135deg,#c99438,#e8b84b);border-radius:20px;font-size:12px;font-weight:700;color:#1a1f2e;text-decoration:none;white-space:nowrap;flex-shrink:0;transition:filter .15s}}
-.cta-btn:hover{{filter:brightness(1.08)}}
-.share-btn{{background:none;border:1.5px solid rgba(255,255,255,.18);border-radius:50%;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:rgba(255,255,255,.6);flex-shrink:0;transition:all .15s;padding:0}}
-.share-btn:hover{{border-color:rgba(255,255,255,.4);color:white;background:rgba(255,255,255,.08)}}
-.back:hover{{color:white}}
-.lang-btn{{background:none;border:1.5px solid rgba(255,255,255,.15);border-radius:8px;padding:4px 8px;cursor:pointer;color:rgba(255,255,255,.7);display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;font-family:inherit;transition:all .15s}}
-.lang-btn:hover{{border-color:rgba(255,255,255,.35);color:#fff;background:rgba(255,255,255,.08)}}
-.lang-btn img{{border-radius:2px;display:block}}
-.lang-drop{{display:none;position:fixed;background:#1e2640;border:1px solid rgba(255,255,255,.12);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.6);padding:4px;z-index:9999;min-width:120px}}
-.lang-drop.open{{display:block}}
-.lang-drop a{{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:7px;font-size:12px;color:rgba(255,255,255,.7);text-decoration:none;white-space:nowrap}}
-.lang-drop a:hover{{background:rgba(255,255,255,.08);color:white}}
-.lang-drop a.active{{color:#c9a84c;font-weight:700}}
-.fbar{{position:fixed;top:48px;left:0;right:0;z-index:990;background:rgba(20,25,40,.97);border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:6px;padding:7px 12px;overflow-x:auto;overflow-y:visible;scrollbar-width:none}}
+html,body{{height:100%;font-family:Inter,system-ui,sans-serif;background:#fff;color:#011A48;overflow:hidden}}
+.topbar{{position:fixed;top:0;left:0;right:0;z-index:1000;background:#FFC400;display:flex;align-items:center;justify-content:space-between;padding:0 14px;height:60px;gap:12px}}
+.brand{{display:flex;align-items:center;gap:12px;text-decoration:none;color:#011A48;flex-shrink:0}}
+.brand img{{height:40px;width:auto;display:block}}
+.topbar h1{{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:22px;line-height:1;transform:skewX(-8deg);transform-origin:left bottom;white-space:nowrap}}
+.topbar-stats{{font-size:13px;color:#011A48;white-space:nowrap;flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis}}
+.topbar-stats b{{font-weight:800}}
+.topbar-right{{display:flex;align-items:center;gap:8px;flex-shrink:0}}
+.cta-btn{{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;background:#011A48;border-radius:999px;font-size:14px;font-weight:800;color:#fff;text-decoration:none;white-space:nowrap}}
+.cta-btn:hover{{background:#0B2A66}}
+.share-btn{{background:#fff;border:2px solid #011A48;border-radius:50%;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:#011A48;flex-shrink:0;padding:0}}
+.lang-btn,.lang-drop{{display:none!important}}
+.fbar{{position:fixed;top:60px;left:0;right:0;z-index:990;background:#fff;border-bottom:1px solid #E3E7EF;display:flex;align-items:center;gap:6px;padding:8px 14px;overflow-x:auto;overflow-y:visible;scrollbar-width:none}}
 .fbar::-webkit-scrollbar{{display:none}}
 .dd{{position:relative;display:inline-flex;flex-shrink:0}}
-.dd-btn{{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border:1px solid rgba(255,255,255,.18);border-radius:16px;font-size:11px;font-weight:600;cursor:pointer;color:rgba(255,255,255,.75);background:transparent;white-space:nowrap;transition:border-color .12s;font-family:inherit}}
-.dd-btn:hover{{border-color:#c9a84c;color:white}}
-.dd-btn.sel{{border-color:#c9a84c;background:rgba(201,168,76,.12);color:#c9a84c}}
-.dd-arr{{font-size:7px;opacity:.45}}
-.dd-menu{{display:none;position:fixed;background:#1e2640;border:1px solid rgba(255,255,255,.12);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.6);padding:4px;z-index:9999;min-width:150px;max-height:280px;overflow-y:auto}}
+.dd-btn{{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 12px;border:2px solid #011A48;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;color:#011A48;background:#fff;white-space:nowrap;font-family:inherit}}
+.dd-btn:hover{{background:#F4F6FA}}
+.dd-btn.sel{{background:#011A48;color:#fff}}
+.dd-arr{{font-size:9px;opacity:.7}}
+.dd-menu{{display:none;position:fixed;background:#fff;border:1px solid #E3E7EF;border-radius:12px;box-shadow:0 8px 24px rgba(1,26,72,.15);padding:4px;z-index:9999;min-width:150px;max-height:300px;overflow-y:auto}}
 .dd.open .dd-menu{{display:block}}
-.dd-item{{padding:7px 12px;border-radius:7px;font-size:12px;cursor:pointer;color:rgba(255,255,255,.7);white-space:nowrap}}
-.dd-item:hover{{background:rgba(255,255,255,.08);color:white}}
-.dd-item.on{{color:#c9a84c;font-weight:700}}
+.dd-item{{padding:8px 12px;border-radius:8px;font-size:14px;cursor:pointer;color:#011A48;white-space:nowrap}}
+.dd-item:hover{{background:#F4F6FA}}
+.dd-item.on{{background:#FFC400;font-weight:800}}
 .dd-menu-profile{{min-width:240px;max-width:min(280px,calc(100vw - 24px))}}
 .dd-item-profile{{display:flex;flex-direction:column;align-items:flex-start;gap:2px;white-space:normal;padding:8px 12px}}
-.dd-item-profile .dd-lbl{{font-size:13px;font-weight:600;line-height:1.3;color:rgba(255,255,255,.85)}}
-.dd-item-profile .dd-sub{{font-size:11px;font-weight:400;line-height:1.35;color:rgba(255,255,255,.5)}}
-.dd-item-profile.on .dd-lbl{{color:#c9a84c;font-weight:700}}
-.dd-item-profile.on .dd-sub{{color:rgba(201,168,76,.7)}}
-.fsep{{width:1px;height:16px;background:rgba(255,255,255,.1);flex-shrink:0}}
-#map{{position:fixed;top:88px;left:0;right:0;bottom:0}}
-.leaflet-container{{background:#070b16}}
-.bdw-dot{{border-radius:50%;border:1.5px solid rgba(255,255,255,.2);cursor:pointer;transition:transform .1s}}
+.dd-item-profile .dd-lbl{{font-size:14px;font-weight:700;line-height:1.3}}
+.dd-item-profile .dd-sub{{font-size:12px;line-height:1.35;color:#4A5670}}
+.fsep{{width:1px;height:18px;background:#E3E7EF;flex-shrink:0}}
+#map{{position:fixed;top:113px;left:0;right:0;bottom:0}}
+.leaflet-container{{background:#D6E4F2;font-family:Inter,system-ui,sans-serif}}
+.bdw-dot{{border-radius:50%;border:1.5px solid #011A48;cursor:pointer;transition:transform .1s}}
 .bdw-dot:hover{{transform:scale(1.5)}}
-.leaflet-popup-content-wrapper{{background:#1a1f2e;border:1px solid rgba(255,255,255,.12);border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,.6);padding:0;overflow:hidden}}
-.leaflet-popup-tip{{background:#1a1f2e}}
-.leaflet-popup-content{{margin:0;width:200px!important}}
+.leaflet-popup-content-wrapper{{background:#fff;border:1px solid #E3E7EF;border-radius:14px;box-shadow:0 8px 24px rgba(1,26,72,.2);padding:0;overflow:hidden;color:#011A48}}
+.leaflet-popup-tip{{background:#fff}}
+.leaflet-popup-content{{margin:0;width:210px!important}}
 .pi{{padding:14px}}
-.pi-flag{{font-size:14px;color:rgba(255,255,255,.45);font-weight:600;letter-spacing:.5px}}
-.pi-name{{font-size:15px;font-weight:700;margin:5px 0 2px;color:white}}
-.pi-score{{font-size:26px;font-weight:700;line-height:1;margin:6px 0 2px}}
-.pi-month{{font-size:11px;color:rgba(255,255,255,.55);margin-bottom:10px}}
-.pi-bars{{display:flex;gap:1px;align-items:stretch;margin-bottom:8px}}
+.pi-flag{{font-size:14px;color:#4A5670;font-weight:700;letter-spacing:.5px}}
+.pi-name{{font-family:"Baloo 2",system-ui,sans-serif;font-size:20px;font-weight:800;line-height:1.1;margin:4px 0 2px;color:#011A48}}
+.pi-score{{font-family:"Baloo 2",system-ui,sans-serif;font-size:28px;font-weight:800;line-height:1;margin:6px 0 2px;color:#011A48!important}}
+.pi-month{{font-size:12px;color:#4A5670;margin-bottom:10px}}
+.pi-bars{{display:flex;gap:1px;align-items:stretch;margin-bottom:10px}}
 .pi-col{{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px}}
 .pi-bar-wrap{{height:28px;width:100%;display:flex;align-items:flex-end}}
 .pi-bar{{width:100%;border-radius:2px 2px 0 0;min-height:2px}}
-.pi-bar.cur{{outline:2px solid white;outline-offset:1px}}
-.pi-link{{display:block;background:#c9a84c;color:#1a1f2e;text-align:center;padding:7px;font-size:12px;font-weight:700;text-decoration:none;border-radius:7px}}
-.dest-label{{background:rgba(20,25,40,.85);border:1px solid rgba(255,255,255,.1);border-radius:4px;padding:2px 5px;font-size:10px;font-weight:600;color:rgba(255,255,255,.85);white-space:nowrap;pointer-events:none}}
+.pi-bar.cur{{outline:2px solid #011A48;outline-offset:1px}}
+.pi-link,.pi-link:visited{{display:block;background:#FFC400;color:#011A48!important;text-align:center;padding:9px;font-size:14px;font-weight:800;text-decoration:none;border-radius:999px}}
+.dest-label{{background:#fff;border:1px solid #E3E7EF;border-radius:6px;padding:2px 6px;font-size:11px;font-weight:700;color:#011A48;white-space:nowrap;pointer-events:none}}
 .dest-label::before{{display:none}}
-.clbl{{background:transparent!important;border:none!important;box-shadow:none!important;color:rgba(255,255,255,.72);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.7),0 0 6px rgba(0,0,0,.5)}}
-.legend{{position:fixed;bottom:16px;left:16px;z-index:900;background:rgba(20,25,40,.92);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:9px 12px;font-size:11px}}
-.lt{{font-weight:600;color:#5a6c7d;text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px}}
-.lr{{display:flex;align-items:center;gap:7px;margin-bottom:3px;color:rgba(255,255,255,.6)}}
-.ld{{width:9px;height:9px;border-radius:50%;border:1px solid rgba(255,255,255,.2)}}
+.clbl{{background:transparent!important;border:none!important;box-shadow:none!important;color:#4A5670;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;pointer-events:none;text-shadow:0 0 3px #fff,0 0 3px #fff}}
+.pi-flag:empty{{display:none}}
+.legend{{position:fixed;bottom:16px;left:16px;z-index:900;background:#fff;border:1px solid #E3E7EF;border-radius:12px;padding:10px 12px;font-size:12px;box-shadow:0 4px 14px rgba(1,26,72,.12)}}
+.lt{{font-weight:800;color:#011A48;margin-bottom:6px}}
+.lr{{display:flex;align-items:center;gap:8px;margin-bottom:4px;color:#011A48}}
+.ld{{width:11px;height:11px;border-radius:50%;border:1.5px solid #011A48}}
 .leaflet-control-attribution{{display:none!important}}
-@media(max-width:500px){{
+@media(max-width:700px){{
   .topbar-stats{{display:none}}
-  .brand{{font-size:14px}}
-  .fbar{{padding:5px 8px;gap:4px}}
-  .dd-btn{{font-size:10px;padding:4px 7px;border-radius:12px}}
+  .topbar h1{{font-size:18px}}
+  .brand img{{height:32px}}
+  .cta-btn{{padding:0 12px;font-size:13px}}
+  .fbar{{padding:6px 10px;gap:4px}}
+  .dd-btn{{font-size:12px;padding:0 9px;min-height:32px}}
   .dd-arr{{display:none}}
-  #map{{top:82px}}
+  #map{{top:106px}}
   .legend{{display:none}}
 }}
 </style>
@@ -356,9 +367,8 @@ html,body{{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',s
 }}</script>
 </head>
 <body>
-<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap">{m['map_title']}</h1>
 <div class="topbar">
-  <a href="/" class="brand">{_s_logo()}</a>
+  <a href="/" class="brand" aria-label="{_S_BRAND}, accueil"><img src="/img/meteogo-logo.svg?v={_v['logo']}" alt="{_S_BRAND}" width="61" height="40"><h1>Carte du climat</h1></a>
   <div class="topbar-stats">{m['map_showing']} <b id="sc">—</b> {m['map_destinations']} · {m['map_best']} <b id="sb">—</b>/10</div>
   <div class="topbar-right">
     <div style="position:relative">
@@ -367,7 +377,7 @@ html,body{{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',s
     <button class="share-btn" onclick="bdwShareMap()" title="Share">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
       </button>
-    <a href="{hub_url}" class="cta-btn">{m['cta']}</a>
+    <a href="{_pilier(_mv())}" class="cta-btn">Où partir ?</a>
   </div>
 </div>
 <div class="fbar">
@@ -427,13 +437,11 @@ html,body{{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',s
 </div>
 <div id="map"></div>
 <div class="legend">
-  <div class="lt">Score</div>
-  <div class="lr"><div class="ld" style="background:#1a7a4a"></div>8.6+ {leg['excellent']}</div>
-  <div class="lr"><div class="ld" style="background:#2d9e60"></div>7.6–8.5 {leg['great']}</div>
-  <div class="lr"><div class="ld" style="background:#84cc16"></div>6.3–7.5 {leg['good']}</div>
-  <div class="lr"><div class="ld" style="background:#f59e0b"></div>5.0–6.2 {leg['fair']}</div>
-  <div class="lr"><div class="ld" style="background:#f97316"></div>3.5–4.9 {leg['poor']}</div>
-  <div class="lr"><div class="ld" style="background:#ef4444"></div>0–3.4 {leg['avoid']}</div>
+  <div class="lt">Note sur 10</div>
+  <div class="lr"><div class="ld" style="background:#FFC400"></div>8,6 et plus : excellent</div>
+  <div class="lr"><div class="ld" style="background:#FFE58A"></div>7,6 à 8,5 : très bon</div>
+  <div class="lr"><div class="ld" style="background:#C3CBDA"></div>5 à 7,5 : moyen</div>
+  <div class="lr"><div class="ld" style="background:#7A859C"></div>moins de 5 : défavorable</div>
 </div>
 <script src="{mapdata_src}"></script>
 <script src="{ap}vendor/leaflet/leaflet.min.js"></script>
@@ -456,7 +464,8 @@ document.getElementById('dd-m-btn').innerHTML=MF_ANNUAL+' <span class="dd-arr">�
 document.querySelectorAll('#dd-m-menu .dd-item').forEach(function(el,i){{el.classList.toggle('on',i===CUR_M+1);}});
 
 function getName(d){{return Array.isArray(d[1])?d[1][LANG_IDX]||d[1][1]:d[1];}}
-function scoreColor(s){{return s>=8.6?'#1a7a4a':s>=7.6?'#2d9e60':s>=6.3?'#84cc16':s>=5?'#f59e0b':s>=3.5?'#f97316':'#ef4444';}}
+function scoreColor(s){{return s>=8.6?'#FFC400':s>=7.6?'#FFE58A':s>=5?'#C3CBDA':'#7A859C';}}
+function fr1(x){{return x.toFixed(1).replace('.',',');}}
 function flagEmoji(c){{try{{return c.toUpperCase().split('').map(function(x){{return String.fromCodePoint(x.charCodeAt(0)+127397)}}).join('')}}catch(e){{return '🌍'}}}}
 
 function getScore(d,mi){{
@@ -515,7 +524,7 @@ function openDD(id){{
   btn.classList.add('_dd-open');
   var r=btn.getBoundingClientRect();
   var left=Math.max(4,Math.min(r.left,window.innerWidth-164));
-  menu.style.cssText='display:block!important;position:fixed!important;top:'+(r.bottom+4)+'px;left:'+left+'px;z-index:99999;min-width:150px;max-height:280px;overflow-y:auto;background:#1e2640;border:1px solid rgba(255,255,255,.12);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.6);padding:4px;';
+  menu.style.cssText='display:block!important;position:fixed!important;top:'+(r.bottom+4)+'px;left:'+left+'px;z-index:99999;min-width:150px;max-height:280px;overflow-y:auto;background:#fff;border:1px solid #E3E7EF;border-radius:12px;box-shadow:0 8px 24px rgba(1,26,72,.15);padding:4px;';
 }}
 function closeDD(){{
   if(_openMenuId){{
@@ -535,7 +544,7 @@ document.addEventListener('DOMContentLoaded',function(){{
 }});
 function setBtn(id,label,active){{var btn=document.getElementById('dd-'+id+'-btn');if(btn){{btn.innerHTML=label+' <span class="dd-arr">▾</span>';btn.classList.toggle('sel',active);}}}}
 
-function pickMonth(mi){{CUR_M=mi;setBtn('m',mi===12?MF_ANNUAL:MN[mi],true);document.querySelectorAll('#dd-m-menu .dd-item').forEach(function(el,i){{el.classList.toggle('on',i===(mi===12?0:mi+1));}});if(CUR_MODE==='nomad'){{CUR_MODE='gen';setBtn('mode','{tab_gen}',false);}}closeDD();render();}}
+function pickMonth(mi){{CUR_M=mi;setBtn('m',mi===12?MF_ANNUAL:MF[mi],true);document.querySelectorAll('#dd-m-menu .dd-item').forEach(function(el,i){{el.classList.toggle('on',i===(mi===12?0:mi+1));}});if(CUR_MODE==='nomad'){{CUR_MODE='gen';setBtn('mode','{tab_gen}',false);}}closeDD();render();}}
 function pickMode(mode,label){{
   CUR_MODE=mode;setBtn('mode',label,mode!=='gen');
   if(mode==='nomad'){{CUR_M=12;setBtn('m',MF_ANNUAL,true);document.querySelectorAll('#dd-m-menu .dd-item').forEach(function(el,i){{el.classList.toggle('on',i===0);}});}}
@@ -570,7 +579,7 @@ function pickMtnSub(sub,label){{
 function pickProf(prof,label){{CUR_PROF=prof;setBtn('prof',label,prof!=='bal');document.querySelectorAll('#dd-prof-menu .dd-item').forEach(function(el){{el.classList.toggle('on',el.dataset.prof===prof);}});closeDD();render();}}
 function pickRL(rl){{CUR_RL=rl;var lbl=SECU_LABELS[String(rl)];var active=rl<4;setBtn('rl',active?'🛡 ≤ '+lbl:FP_SECU,active);document.querySelectorAll('#dd-rl-menu .dd-item').forEach(function(el,i){{el.classList.toggle('on',i===(rl===4?0:rl===1?1:rl===2?2:3));}});closeDD();render();}}
 function pickBI(bi){{CUR_BI=bi;var lbl=BUDGET_LABELS[String(bi)];var active=bi<5;setBtn('bi',active?'≤ '+lbl:FP_BUDGET,active);document.querySelectorAll('#dd-bi-menu .dd-item').forEach(function(el,i){{el.classList.toggle('on',i===(bi===5?0:bi===1?1:bi===2?2:bi===3?3:4));}});closeDD();render();}}
-function pickMin(min){{CUR_MIN=min;setBtn('min',min>0?('≥ '+min.toFixed(1)):'{m['map_min_score']}',min>0);document.querySelectorAll('#dd-min-menu .dd-item').forEach(function(el,i){{el.classList.toggle('on',i===(min===0?0:min-4));}});closeDD();render();}}
+function pickMin(min){{CUR_MIN=min;setBtn('min',min>0?('≥ '+fr1(min)):'{m['map_min_score']}',min>0);document.querySelectorAll('#dd-min-menu .dd-item').forEach(function(el,i){{el.classList.toggle('on',i===(min===0?0:min-4));}});closeDD();render();}}
 
 // ── Projection Equal Earth (Savric, Patterson, Jenny, 2018) ──
 // Mercator gonflait les hautes latitudes jusqu'a 14 fois et ecrasait la zone
@@ -623,7 +632,7 @@ var EqualEarthCRS=L.extend({{}},L.CRS,{{
 // Map
 var map=L.map('map',{{crs:EqualEarthCRS,center:[20,10],zoom:2,minZoom:1,maxZoom:7,zoomControl:true,attributionControl:false,worldCopyJump:false}});
 var WORLD={world_json};
-L.geoJSON(WORLD,{{style:{{fillColor:'#2a3450',fillOpacity:0.92,color:'#6a7d9e',weight:0.8}}}}).addTo(map);
+L.geoJSON(WORLD,{{style:{{fillColor:'#FFFFFF',fillOpacity:1,color:'#AEBBD0',weight:0.8}}}}).addTo(map);
 var CLABELS={clabels_lang_json};
 CLABELS.forEach(function(c){{
   var sz=c.l===0?'11px':c.l===1?'9px':'8px';
@@ -641,14 +650,14 @@ function render(){{
     if(CUR_MODE!=='nomad'){{if(d[5]>CUR_RL||d[6]>CUR_BI)return;}}
     var s=getScore(d,CUR_M);if(!s||s<=0||s<CUR_MIN)return;
     cnt++;if(s>best)best=s;
-    var z=map.getZoom();var sz=Math.max(4,Math.min(10,z+1));var col=scoreColor(s);
-    var icon=L.divIcon({{className:'',html:'<div class="bdw-dot" style="width:'+sz+'px;height:'+sz+'px;background:'+col+';opacity:'+(0.5+s/20)+'"></div>',iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]}});
+    var z=map.getZoom();var sz=Math.max(6,Math.min(13,z+3))+(s>=7.6?3:0);var col=scoreColor(s);
+    var icon=L.divIcon({{className:'',html:'<div class="bdw-dot" style="width:'+sz+'px;height:'+sz+'px;background:'+col+(s<5?';opacity:.75':'')+'"></div>',iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]}});
     var mk=L.marker([d[2],d[3]],{{icon:icon,zIndexOffset:Math.round(s*10)}});
     mk.bindTooltip(getName(d),{{permanent:false,direction:'right',offset:[sz/2+2,0],className:'dest-label',opacity:1}});
     map.on('zoomend',function(){{if(map.getZoom()>=5){{mk.bindTooltip(getName(d),{{permanent:true,direction:'right',offset:[sz/2+2,0],className:'dest-label',opacity:1}});}}else{{mk.unbindTooltip();}}}});
     mk.on('click',function(){{
       var bars=(d[8]||[]).map(function(ms,i){{
-        if(!ms){{return '<div class="pi-col"><div class="pi-bar-wrap"><div class="pi-bar" style="height:0;background:#333"></div></div><span style="font-size:6px;color:#64748b;line-height:1">'+(MS[i]?MS[i][0]:'')+'</span></div>';}}
+        if(!ms){{return '<div class="pi-col"><div class="pi-bar-wrap"><div class="pi-bar" style="height:0;background:#E3E7EF"></div></div><span style="font-size:6px;color:#4A5670;line-height:1">'+(MS[i]?MS[i][0]:'')+'</span></div>';}}
         var sv;
         if(CUR_MODE==='beach')sv=ms[1];
         else if(CUR_MODE==='ski'){{
@@ -662,16 +671,16 @@ function render(){{
         else if(CUR_PROF==='hum')sv=ms[5];
         else sv=ms[0];
         var h=Math.round(((sv||0)/10)*100);
-        var c=sv!=null?scoreColor(sv):'#333';
+        var c=sv!=null?scoreColor(sv):'#E3E7EF';
         var lbl=MS[i]?MS[i][0]:'';
-        return '<div class="pi-col"><div class="pi-bar-wrap"><div class="pi-bar'+(i===CUR_M?' cur':'')+'\" style="height:'+h+'%;background:'+c+'"></div></div><span style="font-size:6px;color:#64748b;line-height:1">'+lbl+'</span></div>';
+        return '<div class="pi-col"><div class="pi-bar-wrap"><div class="pi-bar'+(i===CUR_M?' cur':'')+'\" style="height:'+h+'%;background:'+c+'"></div></div><span style="font-size:6px;color:#4A5670;line-height:1">'+lbl+'</span></div>';
       }}).join('');
-      L.popup({{maxWidth:200}}).setLatLng([d[2],d[3]]).setContent('<div class="pi"><div class="pi-flag">'+flagEmoji(d[4])+'</div><div class="pi-name">'+getName(d)+'</div><div class="pi-score" style="color:'+col+'">'+s.toFixed(1)+'<span style="font-size:13px;color:#5a6c7d">/10</span></div><div class="pi-month">'+(CUR_M===12?MF_ANNUAL:MF[CUR_M])+'</div><div class="pi-bars">'+bars+'</div><a href="{ap}'+ANNUAL_PREFIX+(d[0][SLUG_IDX]||d[0][1]||'')+'" class="pi-link">{m['cta']}</a></div>').openOn(map);
+      L.popup({{maxWidth:200}}).setLatLng([d[2],d[3]]).setContent('<div class="pi"><div class="pi-name">'+getName(d)+'</div><div class="pi-score">'+fr1(s)+'<span style="font-size:13px;color:#4A5670">/10</span></div><div class="pi-month">'+(CUR_M===12?MF_ANNUAL:MF[CUR_M])+'</div><div class="pi-bars">'+bars+'</div><a href="{ap}'+ANNUAL_PREFIX+(d[0][SLUG_IDX]||d[0][1]||'')+'" class="pi-link">{m['cta']}</a></div>').openOn(map);
     }});
     mk.addTo(layer);
   }});
   document.getElementById('sc').textContent=cnt;
-  document.getElementById('sb').textContent=best>0?best.toFixed(1):'—';
+  document.getElementById('sb').textContent=best>0?fr1(best):'—';
 }}
 render();
 </script>

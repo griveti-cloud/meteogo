@@ -1161,7 +1161,8 @@ def gen_mondial(dests, climate, lang, country_info=None):
     driest   = dedup_country(compute_driest(climate, dests), dests)
     europe_annual = dedup_country(compute_annual(climate, dests, europe_only=True), dests)
     top1 = annual[0]; sun1 = sunniest[0]; dry1 = driest[0]; eu1 = europe_annual[0]
-    n_dests = len(annual)
+    # destinations analysées : toutes, avant le retrait des régions qui ont des villes classées (686, comme le moteur)
+    n_dests = len(compute_annual(climate, dests))
     pc  = load_locale(lang)['classement_pages']['mondial']
     ctx = dict(
         n=n_dests, days=n_dests * 10 * 365 // 1000,
@@ -1429,6 +1430,10 @@ def gen_caribbean(dests, climate, lang, country_info=None):
 def main():
     print('Loading data...')
     dests = load_destinations()
+    # mêmes destinations que le moteur (lib/date_engine) : sans les doublons ni les stations en double
+    from lib.date_engine import SKI_DUPES
+    _dup = set(json.load(open(ROOT / 'data' / 'duplicate_destinations.json', encoding='utf-8')))
+    dests = {k: v for k, v in dests.items() if k not in _dup and k not in SKI_DUPES}
     climate = load_climate()
     country_info = load_country_info()
     print(f'  {len(dests)} destinations, {len(climate)} climate entries')
