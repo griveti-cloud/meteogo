@@ -283,7 +283,7 @@ for page in PILIER_CHECKS:
             continue
         if '/js/date-engine.js' not in content:
             err(f"Moteur {page}: script js/date-engine.js absent")
-        _n_rows = content.count('class="me-item"')
+        _n_rows = content.count('class="mo-ligne"')
         if _n_rows < 10:
             err(f"Moteur {page}: classement par défaut absent du HTML ({_n_rows} lignes)")
         else:

@@ -23,12 +23,14 @@ from lib.sites import BRAND_NAME as _S_BRAND, brand_logo_html as _s_logo  # noqa
 from lib.sites import site_url as _s_site, url as _s_url, asset_url as _s_asset, base_url as _s_base, origin as _s_origin, home_url as _s_home, site_host as _s_host, origin_regex as _s_origin_re  # noqa: E402
 from lib.common import footer_ranking_html, shared_nav_html  # noqa: E402
 from lib import date_engine as E  # noqa: E402
-from lib.engine_render import render_main, client_config, CSS, R, fmt, esc  # noqa: E402
+from lib.engine_render import CSS, R, esc, fmt  # noqa: E402
 from lib import annual_engine as AE  # noqa: E402
 from lib import engine_langs as _EL  # noqa: E402
+from lib import moteur_page as MP  # noqa: E402
+from lib.charte import ecrire_css, fiche_mois  # noqa: E402
 
 CONFIG = ROOT / 'data' / 'moteur_config.json'
-JS_VERSION = 4
+JS_VERSION = 5
 DATA_URL = f'/engine/data-{E.DATA_VERSION}.json'
 
 
@@ -174,150 +176,52 @@ def hreflang_tags(mi):
     return '\n'.join(lines), out
 
 
-def _hol_view(ds, lang, mi, hid, a, b):
-    st = E.default_state(mi, lang)
-    st.update({'preset': hid, 'from': a, 'to': b, 'heat': 20, 'sort': 'score'})
-    v = E.compute_view(ds, st, lang)
-    return [x for x in v['rows'] if x['share'] <= 0.15], v['w']
-
-
-def _hol_li(r, x, w, i):
-    d = r.dry_txt(x, w)
-    return ('<li><span class="me-hol-n">' + str(i + 1) + '</span><span class="me-hol-d"><a href="' + r.href(x) + '">' + r.nm(x)
-            + '</a> <span class="me-help">' + esc(x['d']['p'][r.ni]) + '</span></span><span class="me-hol-x">'
-            + esc(d[:1].upper() + d[1:]) + ' · ' + r.t1(x['tmax']) + r.U + ' · <b>' + r.f1(x['score']) + '/10</b></span></li>')
-
-
-def _short(L, a, b):
-    import datetime as dt
-    A, B = dt.date.fromisoformat(a), dt.date.fromisoformat(b)
-    if A.month == B.month:
-        return f"{A.day} → {B.day} {L['ms'][B.month - 1]}"
-    return f"{A.day} {L['ms'][A.month - 1]} → {B.day} {L['ms'][B.month - 1]}"
-
-
-def holiday_block(ds, lang, mi, r, X):
-    """Bloc statique par vacances du mois (contenu lisible par Google, dates fixes)."""
-    L = E.I18N[lang]
-    out, faq = '', None
-    for h in L['holidays'].get(str(mi), []):
-        if h.get('zones'):
-            cols, per_zone = '', []
-            for z in ('A', 'B', 'C'):
-                a, b = h['zones'][z]
-                top, w = _hol_view(ds, lang, mi, h['id'], a, b)
-                top = top[:5]
-                lis = ''.join(_hol_li(r, x, w, i) for i, x in enumerate(top))
-                cols += (f'<div class="me-box"><div class="me-box-head"><h3>{esc(fmt(X["zone_h3"], z=z, r=_short(L, a, b)))}</h3>'
-                         f'<a class="me-link" href="#{h["id"]}-{z.lower()}">{esc(X["see_all_short"])}</a></div><ol class="me-hol">{lis}</ol>'
-                         f'<p class="me-help">{esc(fmt(X["zone_list"], list=L["zones"][z]))}</p></div>')
-                per_zone.append((z, r.long_date(a), r.long_date(b), [x['d']['n'][r.ni] for x in top[:3]]))
-            out += (f'<section class="me-sec" id="me-h-{h["id"]}"><div><h2>{esc(fmt(X["holiday_title"], chip=h["chip"]))}</h2>'
-                    f'<p class="me-lead">{esc(X["zone_lead"])}</p></div><div class="me-cols">{cols}</div></section>')
-            faq = faq or (h, None, None, per_zone)
-            continue
-        top, w = _hol_view(ds, lang, mi, h['id'], h['a'], h['b'])
-        top = top[:8]
-        lis = ''.join(_hol_li(r, x, w, i) for i, x in enumerate(top))
-        a, b = r.long_date(h['a']), r.long_date(h['b'])
-        lead = fmt(X['holiday_lead'], a=a, b=b)
-        out += (f'<section class="me-sec" id="me-h-{h["id"]}"><div><h2>{esc(fmt(X["holiday_title"], chip=h["chip"]))}</h2>'
-                f'<p class="me-lead">{esc(lead[0].upper() + lead[1:])}</p></div><ol class="me-hol">{lis}</ol>'
-                f'<p><a class="me-link" href="#{h["id"]}">{esc(X["holiday_cta"])} →</a></p></section>')
-        faq = faq or (h, a, b, [x['d']['n'][r.ni] for x in top[:3]])
-    return out, faq
-
-
-def generate(mi, lang, ds):
+def generate(mi, lang, ds, meilleurs):
+    """Page « Où partir en [mois] » à la charte MeteoGo (lib/moteur_page.py)."""
     loc = load_locale(lang)
-    gen, pil = loc['gen'], loc['pilier']
     L, X = E.I18N[lang], TEXTS[lang]
-    annual_tpl = ANNUAL_TPL[lang]
-    r = R(lang, annual_tpl)
+    r = R(lang, ANNUAL_TPL[lang])
     st = E.default_state(mi, lang)
     view = E.compute_view(ds, st, lang)
     rel, canonical, path = urls(lang, loc, mi)
     hl_tags, _ = hreflang_tags(mi)
-    month_links = [urls(lang, loc, i)[0] for i in range(12)]
-    prev, nxt = (mi + 11) % 12, (mi + 1) % 12
-    world = site_url(loc, pil['world_ranking_url'])
-    year_url = site_url(loc, pil['all_year_url'])
-    map_url = site_url(loc, pil['map_href'])
-    others = [(fmt(X['prev'], m=L['months'][prev]), month_links[prev]), (fmt(X['next'], m=L['months'][nxt]), month_links[nxt]),
-              (X['year'], year_url), (X['world'], world), (X['map'], map_url)]
-    main = render_main(view, st, lang, annual_tpl, month_links, others, X)
-    hol_html, faq_h = holiday_block(ds, lang, mi, r, X)
-    # bloc vacances inséré juste après le classement
-    main = main.replace('<section class="me-sec"><div><h2>' + esc(X['projects_title']), hol_html + '<section class="me-sec"><div><h2>' + esc(X['projects_title']), 1)
-
     m_name, y = L['months'][mi], int(st['from'][:4])
-    m_title = m_name if lang == 'fr' else m_name
     hs = L['holidays'].get(str(mi), [])
     top = view['rows'][0]
     if hs and hs[0].get('zones'):
-        title = fmt(X['title_z'], m=m_title, y=y)
+        title = fmt(X['title_z'], m=m_name, y=y)
         dh = X['desc_z']
     elif hs:
-        title = fmt(X['title_h'], m=m_title, y=y, em=hs[0]['em'])
+        title = fmt(X['title_h'], m=m_name, y=y, em=hs[0]['em'])
         dh = fmt(X['desc_h'], em=hs[0]['em'])
     else:
-        title, dh = fmt(X['title_m'], m=m_title, y=y), ''
+        title, dh = fmt(X['title_m'], m=m_name, y=y), ''
     desc = fmt(X['desc'], n=view['n_uc'], m=m_name, y=y, h=dh, top=top['d']['n'][r.ni], s=r.f1(top['score']), t=r.t0(top['tmax']))
-    canon_prefix = _s_origin(lang)
+    pre = _s_origin(lang)
     itemlist = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': title, 'numberOfItems': min(25, len(view['rows'])),
-                'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': x['d']['n'][r.ni], 'url': canon_prefix + r.href(x)}
+                'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': x['d']['n'][r.ni], 'url': pre + fiche_mois(x['d']['s'], mi)}
                                     for i, x in enumerate(view['rows'][:25])]}
     crumb = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': loc['labels']['breadcrumb_home'], 'item': loc['meta']['schema_home_url']},
         {'@type': 'ListItem', 'position': 2, 'name': fmt(X['crumb'], m=m_name), 'item': canonical}]}
-    faq_items = [{'@type': 'Question', 'name': fmt(X['faq_q1'], m=m_name),
-                  'acceptedAnswer': {'@type': 'Answer', 'text': fmt(X['faq_a1'], m=m_name, top=top['d']['n'][r.ni], s=r.f1(top['score']), t=r.t0(top['tmax']))}}]
+
     def _lst(names):
         return ', '.join(names[:-1]) + X['and'] + names[-1] if len(names) > 1 else (names[0] if names else '')
-    if faq_h:
-        h, a, b, names = faq_h
-        if h.get('zones'):
-            txt = ' '.join(fmt(X['faq_a2_zone'], z=z, a=za, b=zb, l=_lst(nn)) for z, za, zb, nn in names)
-        else:
-            txt = fmt(X['faq_a2'], a=a, b=b, l=_lst(names))
-        faq_items.append({'@type': 'Question', 'name': fmt(X['faq_q2'], em=h['em']), 'acceptedAnswer': {'@type': 'Answer', 'text': txt}})
-    faq = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': faq_items}
-    ld = lambda o: json.dumps(o, ensure_ascii=False).replace('</', '<\\/')
-    cross = []
-    for l2 in PILIER_LANGS:
-        if l2 == lang:
-            continue
-        loc2 = load_locale(l2)
-        cross.append({'url': urls(l2, loc2, mi)[0], 'flag': f'/{loc2["meta"]["flag"]}', 'label': loc2['meta']['lang_label']})
-    nav = shared_nav_html(gen['home_url'], gen['try_app_label'], gen['share_label'], map_href=pil.get('map_href', ''), map_label=pil.get('map_nav_label', ''))
-    cfg = client_config(lang, st, DATA_URL, annual_tpl)
-    html = f"""<!DOCTYPE html>
-<html lang="{loc['meta'].get('html_lang') or lang}">
-<head>
-<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>{esc(title)}</title>
-<meta name="description" content="{esc(desc)}"/>
-<link rel="canonical" href="{canonical}"/>
-{hl_tags}
-<meta property="og:type" content="article"/>
-<meta property="og:title" content="{esc(title)}"/>
-<meta property="og:description" content="{esc(desc)}"/>
-<meta property="og:url" content="{canonical}"/>
-{FONTS}
-<link rel="stylesheet" href="{gen['asset_prefix']}style.css"/>
-<style>{CSS}</style>
-<script type="application/ld+json">{ld(crumb)}</script>
-<script type="application/ld+json">{ld(itemlist)}</script>
-<script type="application/ld+json">{ld(faq)}</script>
-</head>
-<body>
-{nav}
-{main}
-{footer_ranking_html(lang, cross)}
-<script>window.BDW_ENGINE={cfg};</script>
-<script src="/js/date-engine.js?v={JS_VERSION}" defer></script>
-<script src="{gen['asset_prefix']}js/share.js" defer></script>
-</body></html>"""
+
+    def jsonld(faq_h):
+        items = [{'@type': 'Question', 'name': fmt(X['faq_q1'], m=m_name),
+                  'acceptedAnswer': {'@type': 'Answer', 'text': fmt(X['faq_a1'], m=m_name, top=top['d']['n'][r.ni], s=r.f1(top['score']), t=r.t0(top['tmax']))}}]
+        if faq_h:
+            h, a, b, names = faq_h
+            if h.get('zones'):
+                txt = ' '.join(fmt(X['faq_a2_zone'], z=z, a=za, b=zb, l=_lst(nn)) for z, za, zb, nn in names)
+            else:
+                txt = fmt(X['faq_a2'], a=a, b=b, l=_lst(names))
+            items.append({'@type': 'Question', 'name': fmt(X['faq_q2'], em=h['em']), 'acceptedAnswer': {'@type': 'Answer', 'text': txt}})
+        return [crumb, itemlist, {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': items}]
+
+    cfg = MP.config_client(st, DATA_URL, mi)
+    html = MP.page(ds, mi, view, st, meilleurs, (title, desc, canonical, jsonld, hl_tags), cfg, f'/js/date-engine.js?v={JS_VERSION}')
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(strip_links(html), encoding='utf-8')
     return path, len(view['rows'])
@@ -472,12 +376,14 @@ def generate_annual(lang, ds):
 def main():
     months, langs = load_config()
     dests, climate, ci = load_destinations(), load_climate(), load_country_info()
-    ds = E.build_dataset(dests, climate, ci)
+    ds = MP.ajouter_photos(E.build_dataset(dests, climate, ci))
     p = E.write_dataset(ds)
+    ecrire_css()
+    meilleurs = MP.mois_par_mois(ds)
     print(f'{p.relative_to(ROOT)} : {len(ds)} destinations, {sum(1 for x in ds if "r" in x)} avec historique quotidien')
     for lang in langs:
         for mi in months:
-            path, n = generate(mi, lang, ds)
+            path, n = generate(mi, lang, ds, meilleurs)
             print(f'  ✅ {path.relative_to(ROOT)} ({n} destinations classées par défaut)')
         if annual_enabled():
             path, n = generate_annual(lang, ds)

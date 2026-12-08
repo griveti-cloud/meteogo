@@ -54,12 +54,6 @@ jobs:
           python3 apply_indexation.py --check
           python3 check_deploy.py
 
-      - name: Maquettes (site de test seulement, jamais en production)
-        run: |
-          set -e
-          python3 scripts/maquette_moteur.py --mois 1
-          python3 scripts/maquette_moteur.py --mois 2
-
       - name: Install wrangler
         run: npm install -g wrangler@4.77.0
 

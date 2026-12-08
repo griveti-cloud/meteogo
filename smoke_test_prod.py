@@ -227,7 +227,7 @@ if status == 200:
         # Page du moteur par dates : la règle est dans js/date-engine.js
         m = re.search(r'src="(/js/date-engine\.js[^"]*)"', body)
         js_status, _, js = fetch(f'{BASE}{m.group(1)}') if m else (0, None, '')
-        n_rows = body.count('class="me-item"')
+        n_rows = body.count('class="mo-ligne"')
         if js_status == 200 and 'Math.max(v, ADV[d.cc])' in js and n_rows >= 10:
             ok(f"classement (moteur par dates): Math.max sur advisories, {n_rows} lignes dans le HTML")
         else:
