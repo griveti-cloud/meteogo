@@ -1,46 +1,32 @@
 name: Deploy to Cloudflare Workers
 
+# Production (domaine de lib/sites.py) : lancement manuel, depuis main uniquement.
+# Les pages ne sont pas versionnées : le job génère tout le site, le contrôle,
+# puis le publie. Les essais se font d'abord sur le site de test (branche
+# preprod, deploy-staging.yml) ; main reçoit preprod quand Gilles l'a validé.
+
 on:
-  workflow_dispatch:  # MeteoGo : manuel seulement tant que le déploiement n'est pas configuré
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
 
 jobs:
   # ════════════════════════════════════════════════════════════════════════════
-  # JOB 1 — VALIDATION (bloque le déploiement si un bug structurel est détecté)
+  # JOB 1 — GÉNÉRATION, CONTRÔLES ET PUBLICATION
   # ════════════════════════════════════════════════════════════════════════════
-  # check_deploy.py vérifie notamment (ajouté juin 2026 après les bugs de session) :
+  # check_deploy.py vérifie notamment :
   #   - 0 lien .html interne (anti "Page avec redirection" / 307 en masse)
   #   - markers V6 présents (anti-régression V5->V6 silencieuse)
-  #   - canonical sans .html, cohérent avec l'URL servie
-  #   - sitemaps sans .html, sans noindex, sans doublon
-  #   - cohérence sécurité (classement combine FR/DE avec Math.max)
-  #   - cohérence scoring CSV <-> pages, emojis, dewpoint
-  # Si check_deploy.py exit != 0, le job deploy ne tourne PAS.
-  validate:
+  #   - cohérence des scores, version de core.js, pages annuelles des langues publiées
+  deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
-
-      # ── Garde-fou « gel » du plan B (octobre 2026) ──────────────────────────
-      # Google a déclassé le site après des régénérations massives répétées.
-      # Pendant la période de gel, un commit qui modifie plus de 1 500 pages
-      # HTML est bloqué, sauf mention explicite [regeneration-autorisee] dans
-      # son message.
-      - name: Garde-fou gel (pas de régénération massive)
-        if: github.event_name == 'push'
-        run: |
-          if ! git rev-parse -q --verify HEAD~1 >/dev/null; then echo "Pas de parent, contrôle ignoré"; exit 0; fi
-          N=$(git diff --name-only HEAD~1 HEAD -- '*.html' | wc -l)
-          echo "Pages HTML modifiées par le dernier commit : $N"
-          if [ "$N" -gt 1500 ]; then
-            if git log -1 --format=%B | grep -q '\[regeneration-autorisee\]'; then
-              echo "Régénération massive autorisée explicitement."
-            else
-              echo "::error::$N pages HTML modifiées : gel du plan B. Ajouter [regeneration-autorisee] au message de commit si c'est voulu."
-              exit 1
-            fi
-          fi
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -52,26 +38,16 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Domaines uniquement dans lib/sites.py
-        run: python3 scripts/check_hardcoded_domains.py
+      - name: Générer tout le site
+        run: bash scripts/build_site.sh
 
-      - name: Run structural validation (check_deploy.py)
+      - name: Contrôles avant publication
         run: |
           set -e
-          echo "=== Validation structurelle pre-deploiement ==="
+          python3 scripts/check_hardcoded_domains.py
+          python3 apply_indexation.py --check
           python3 check_deploy.py
-          echo "Validation reussie -- deploiement autorise"
-
-  # ════════════════════════════════════════════════════════════════════════════
-  # JOB 2 — DEPLOY (ne tourne QUE si validate réussit)
-  # ════════════════════════════════════════════════════════════════════════════
-  deploy:
-    needs: validate
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 2
+          echo "Validation réussie : publication autorisée"
 
       - name: Install wrangler
         run: npm install -g wrangler@4.77.0
@@ -110,7 +86,7 @@ jobs:
           fi
 
   # ════════════════════════════════════════════════════════════════════════════
-  # JOB 3 — SMOKE TEST PROD (vérifie que le site déployé est sain)
+  # JOB 2 — SMOKE TEST PROD (vérifie que le site déployé est sain)
   # ════════════════════════════════════════════════════════════════════════════
   smoke-test:
     needs: deploy

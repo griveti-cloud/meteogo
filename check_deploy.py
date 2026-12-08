@@ -151,7 +151,11 @@ annual_files = {
     'DE': 'de/beste-reisezeit-tokyo.html',
     'US': 'us/best-time-to-visit-tokyo.html',
 }
+# MeteoGo : seules les langues publiées (lib/sites.py) sont exigées
+_LANG_CODE = {'FR': 'fr', 'EN': 'en', 'ES': 'es', 'DE': 'de', 'US': 'en-us'}
 for lang, f in annual_files.items():
+    if not _s_is_active(_LANG_CODE[lang]):
+        continue
     if os.path.exists(f):
         ok(f"{lang}: {f}")
     else:

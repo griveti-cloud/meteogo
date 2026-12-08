@@ -8,7 +8,11 @@ problèmes qui n'apparaissent qu'en prod (config worker, redirections,
 propagation cache, headers).
 
 Tourne dans le job smoke-test de la CI (après deploy), ou à la main :
-    python3 smoke_test_prod.py
+    python3 smoke_test_prod.py                      # production (lib/sites.py)
+    python3 smoke_test_prod.py https://…workers.dev # site de test
+Sur le site de test, robots.txt et l'en-tête X-Robots-Tag doivent au
+contraire interdire l'indexation. Les adresses des langues non publiées
+(lib/sites.py) sont ignorées.
 
 Exit 0 si tout OK, exit 1 si au moins une erreur (alerte CI).
 """
@@ -17,9 +21,18 @@ import re
 import urllib.request
 import urllib.error
 
-from lib.sites import site_url
+from lib.sites import site_url, is_active
 
-BASE = site_url()
+CANON = site_url()                      # domaine des adresses canoniques
+BASE = (sys.argv[1] if len(sys.argv) > 1 else CANON).rstrip('/')
+TEST = BASE != CANON                    # site de test (adresse provisoire)
+_PREFIX_LANG = {'/en/': 'en', '/us/': 'en-us', '/es/': 'es', '/de/': 'de'}
+
+
+def publiee(url):
+    """Faux pour une adresse d'une langue non publiée (lib/sites.py)."""
+    path = url.replace(BASE, '')
+    return all(is_active(l) for p, l in _PREFIX_LANG.items() if path.startswith(p))
 
 ERRORS = []
 WARNINGS = []
@@ -40,7 +53,7 @@ def fetch(url, follow=True, timeout=15):
     opener = urllib.request.build_opener() if follow else \
              urllib.request.build_opener(NoRedirect)
     req = urllib.request.Request(url, headers={
-        'User-Agent': 'Mozilla/5.0 (smoke-test bestdateweather CI)',
+        'User-Agent': 'Mozilla/5.0 (smoke-test MeteoGo CI)',
         'Accept-Encoding': 'identity',
     })
     try:
@@ -71,7 +84,10 @@ DIRECT_200 = [
     f'{BASE}/meilleures-destinations-meteo',
     f'{BASE}/a-propos',
     f'{BASE}/methodologie',
+    f'{BASE}/app',
+    f'{BASE}/destinations',
 ]
+DIRECT_200 = [u for u in DIRECT_200 if publiee(u)]
 for url in DIRECT_200:
     status, final, _ = fetch(url, follow=False)
     if status == 200:
@@ -85,10 +101,13 @@ for url in DIRECT_200:
 # ── 2. Canonical == URL servie (sans .html, pas de redirect) ─────────────────
 print("\n2. Canonical cohérent (sans .html)")
 CANON_CHECK = [
-    (f'{BASE}/meilleure-periode-paris', f'{BASE}/meilleure-periode-paris'),
-    (f'{BASE}/paris-meteo-juillet', f'{BASE}/paris-meteo-juillet'),
-    (f'{BASE}/ou-partir-en-mai', f'{BASE}/ou-partir-en-mai'),
-    (f'{BASE}/a-propos', f'{BASE}/a-propos'),
+    (f'{BASE}/meilleure-periode-paris', f'{CANON}/meilleure-periode-paris'),
+    (f'{BASE}/paris-meteo-juillet', f'{CANON}/paris-meteo-juillet'),
+    (f'{BASE}/ou-partir-en-mai', f'{CANON}/ou-partir-en-mai'),
+    (f'{BASE}/a-propos', f'{CANON}/a-propos'),
+    (f'{BASE}/', f'{CANON}/'),
+    (f'{BASE}/app', f'{CANON}/app'),
+    (f'{BASE}/destinations', f'{CANON}/destinations'),
 ]
 for url, expected in CANON_CHECK:
     status, _, body = fetch(url)
@@ -113,6 +132,7 @@ V6_URLS = [
     f'{BASE}/en/best-time-to-visit-paris',
     f'{BASE}/de/beste-reisezeit-bali',
 ]
+V6_URLS = [u for u in V6_URLS if publiee(u)]
 for url in V6_URLS:
     status, _, body = fetch(url)
     if status != 200:
@@ -130,6 +150,7 @@ LINK_URLS = [
     f'{BASE}/meilleure-periode-paris',
     f'{BASE}/ou-partir-en-mai',
     f'{BASE}/',
+    f'{BASE}/destinations',
 ]
 for url in LINK_URLS:
     status, _, body = fetch(url)
@@ -160,7 +181,21 @@ else:
 # ── 6. robots.txt autorise Googlebot ─────────────────────────────────────────
 print("\n6. robots.txt")
 status, _, body = fetch(f'{BASE}/robots.txt')
-if status == 200:
+if TEST:
+    # Site de test : rien ne doit être indexé
+    if status == 200 and re.search(r'^Disallow:\s*/\s*$', body, re.MULTILINE):
+        ok("robots.txt (test) : exploration interdite")
+    else:
+        err(f"robots.txt (test) : HTTP {status}, l'exploration devrait être interdite")
+    try:
+        h = urllib.request.urlopen(urllib.request.Request(f'{BASE}/', headers={'User-Agent': 'Mozilla/5.0 (smoke-test MeteoGo CI)'}), timeout=15).headers
+        if 'noindex' in (h.get('X-Robots-Tag') or ''):
+            ok("X-Robots-Tag (test) : noindex")
+        else:
+            err("X-Robots-Tag (test) : noindex absent")
+    except Exception as e:
+        err(f"X-Robots-Tag (test) : {e}")
+elif status == 200:
     # Googlebot ne doit PAS être bloqué globalement
     if re.search(r'User-agent:\s*Googlebot\s*\nDisallow:\s*/\s*$', body, re.MULTILINE):
         err("robots.txt: Googlebot bloqué (Disallow: /) !")
@@ -170,6 +205,19 @@ if status == 200:
         warn("robots.txt: pas de directive Sitemap")
 else:
     err(f"robots.txt: HTTP {status}")
+
+# ── 6 bis. Accueil MeteoGo : phrase-moteur et données du moteur ─────────────
+print("\n6 bis. Accueil")
+status, _, body = fetch(f'{BASE}/')
+if status == 200 and 'id="mg-form-ou"' in body and 'id="mg-donnees"' in body:
+    m = re.search(r'src="(/js/accueil\.js[^"]*)"', body)
+    js_status = fetch(f'{BASE}{m.group(1)}')[0] if m else None
+    if js_status == 200:
+        ok("accueil : formulaire, données et script présents")
+    else:
+        err(f"accueil : script accueil.js HTTP {js_status}")
+else:
+    err(f"accueil : HTTP {status} ou formulaire absent")
 
 # ── 7. Sécurité : badge cohérent (Jordanie rl=4 → pas vert) ──────────────────
 print("\n7. Cohérence sécurité (classement)")
