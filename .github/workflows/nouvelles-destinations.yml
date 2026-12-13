@@ -1,0 +1,37 @@
+name: Climat des nouvelles destinations
+
+# Se déclenche par un envoi sur une branche donnees-* : calcule le climat des
+# destinations de destinations.csv absentes de climate.csv (ERA5, Open-Meteo)
+# et commite le résultat sur la même branche. Le contrôle de l'ensoleillement
+# s'affiche dans le journal.
+on:
+  push:
+    branches: ['donnees-*']
+    paths: ['data/destinations.csv', 'scripts/climat_nouvelles_destinations.py', '.github/workflows/nouvelles-destinations.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  climat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Données brutes des nouvelles destinations
+        run: python3 scripts/climat_nouvelles_destinations.py
+      - name: Ensoleillement ERA5 des destinations à station (référence)
+        if: always()
+        run: python3 scripts/climat_nouvelles_destinations.py --reference 150
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/brut_era5
+          git diff --cached --quiet && exit 0
+          git commit -m "Auto: données ERA5 brutes (nouvelles destinations, référence soleil)"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 10; done
