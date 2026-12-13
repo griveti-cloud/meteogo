@@ -6,7 +6,8 @@
   "destinations_historique_gsc : destinations dont les pages ont reçu des impressions Google avant la chute d'avril (ex-monthly_indexable.json).",
   "destinations_forte_demande : grandes destinations des voyageurs francophones, liste éditoriale à ajuster.",
   "exceptions_gsc : pages avec au moins 1 impression du 6 juillet au 5 octobre 2026 (export Search Console), gardées indexables quelle que soit leur langue.",
-  "Les destinations en doublon de coordonnées (duplicate_destinations.json) sont toujours exclues."
+  "Les destinations en doublon de coordonnées (duplicate_destinations.json) sont toujours exclues.",
+  "pilote_mensuel (lot 2, décembre 2026) : fiches mensuelles indexables des 30 premières destinations éligibles de destinations_forte_demande (historique jour par jour présent, hors quarantaine et doublons). Bilan 6 semaines après la mise en production : au moins 50 % indexées et des impressions sur au moins 30 % des indexées → lot suivant ; moins de 20 % indexées → arrêt et retour en noindex."
  ],
  "langues_indexees": [
   "fr",
@@ -271,5 +272,37 @@
   "es/app",
   "de/app",
   "us/app"
+ ],
+ "pilote_mensuel": [
+  "bangkok",
+  "phuket",
+  "chiang-mai",
+  "koh-lanta",
+  "krabi",
+  "lisbonne",
+  "porto",
+  "madere",
+  "new-york",
+  "londres",
+  "amsterdam",
+  "tokyo",
+  "kyoto",
+  "dubai",
+  "guadeloupe",
+  "martinique",
+  "reunion",
+  "ile-maurice",
+  "hanoi",
+  "ho-chi-minh",
+  "hoi-an",
+  "sri-lanka",
+  "la-havane",
+  "republique-dominicaine",
+  "le-caire",
+  "louxor",
+  "hurghada",
+  "mykonos",
+  "corse",
+  "sardaigne"
  ]
 }

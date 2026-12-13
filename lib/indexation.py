@@ -130,6 +130,13 @@ def indexable_paths() -> set:
         slug_en = (r.get('slug_en') or '').strip()
         if slug_en:
             add(f'en/best-time-to-visit-{slug_en}')
+    # Lot pilote : les 12 fiches mensuelles de quelques destinations (voir pilote_mensuel)
+    mois = ('janvier', 'fevrier', 'mars', 'avril', 'mai', 'juin', 'juillet', 'aout',
+            'septembre', 'octobre', 'novembre', 'decembre')
+    for slug in pol.get('pilote_mensuel', []):
+        if slug in rows and slug not in _duplicates():
+            for m in mois:
+                add(f'{slug}-meteo-{m}')
     for p in pol.get('exceptions_gsc', []):
         add(p)
     _cache['paths'] = paths

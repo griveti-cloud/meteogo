@@ -61,6 +61,7 @@ jobs:
           python3 check_deploy.py
           python3 scripts/check_liens.py
           python3 scripts/check_donnees.py
+          python3 scripts/recompute_scores_m4.py
           pip install --quiet pytest
           python3 tests/test_scoring.py
           python3 -m pytest -q tests

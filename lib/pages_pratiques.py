@@ -137,14 +137,15 @@ def methode():
 </ul>
 <h3>2. Des retenues pour l’inconfort</h3>
 <ul>
-<li>l’air lourd : quand il fait plus de 26 °C et que le point de rosée dépasse 16 °C ;</li>
+<li>la forte chaleur : retenue progressive au-delà de 33 °C de maximale moyenne ;</li>
+<li>l’air lourd : quand il fait plus de 26 °C et que le point de rosée dépasse 16 °C, retenue renforcée au-delà de 20 °C ;</li>
 <li>l’air très sec et chaud, au-delà de 25 °C ;</li>
 <li>les pluies diluviennes, au-delà de 15 mm par jour en moyenne ;</li>
 <li>la pollution de l’air, quand l’indice européen de qualité de l’air dépasse 60 en moyenne sur le mois (jusqu’à 0,8 point retiré).</li>
 </ul>
 <h3>3. Une échelle commune à toutes les destinations</h3>
-<p>Chaque mois est d’abord classé favorable, moyen ou défavorable. Une forte chaleur fait descendre de classe : un mois à 38 °C de moyenne ne peut pas être favorable, même s’il fait beau. Le mois est ensuite placé sur l’échelle de sa classe en le comparant à tous les mois de toutes les destinations. Un 8 à Lisbonne vaut donc un 8 à Bangkok.</p>
-<p>Sous les tropiques, la saison des pluies reste souvent possible pour voyager : les averses sont courtes. Ses mois sont notés sur l’échelle des mois moyens plutôt que défavorables.</p>
+<p>Le résultat est converti en note sur 10 par une seule courbe, la même pour tous les mois de toutes les destinations. Un 8 à Lisbonne vaut donc un 8 à Bangkok. La note d’un mois ne dépend que de ses propres données : ajouter une destination ne change aucune autre note, et chaque note peut être recalculée à l’identique.</p>
+<p>Il n’y a pas de palier : un mois un peu plus chaud ou un peu plus pluvieux perd un peu de note, jamais plusieurs points d’un coup.</p>
 
 <h2 class="mg-titre mg-penche" id="lire">Lire une note</h2>
 <table class="pr-tableau">
