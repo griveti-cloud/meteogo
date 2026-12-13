@@ -88,6 +88,12 @@ def libelle_note(dest, clim, mi, ci):
     return hk, 'note rando'
 
 
+def lien_pays(pays):
+    """Fil d'Ariane : le pays mène à sa page quand il en a une (au moins 3 destinations)."""
+    from lib.pays_page import pays_avec_page, url
+    return f'<a href="{url(pays)}">{esc(pays)}</a>' if pays in pays_avec_page() else esc(pays)
+
+
 def page(dest, clim, mi, ci, head, faq_items=None):
     slug = dest['slug_fr']
     rec = record(dest, clim, ci)
@@ -192,7 +198,7 @@ def page(dest, clim, mi, ci, head, faq_items=None):
 <div class="mg-conteneur">
 {entete(mi, 'destinations')}
 <main id="contenu">
-<p class="fi-fil"><a href="/destinations">Destinations</a> › {esc(pays)} › <a href="{fiche_annuelle(slug)}">{esc(nom)}</a></p>
+<p class="fi-fil"><a href="/destinations">Destinations</a> › {lien_pays(pays)} › <a href="{fiche_annuelle(slug)}">{esc(nom)}</a></p>
 <div class="fi-hero">
 <div>
 <h1 class="mg-titre mg-penche fi-titre">{esc(nom)} en {m_nom} : partir ou pas ?</h1>

@@ -652,7 +652,8 @@ function render(){{
     cnt++;if(s>best)best=s;
     var z=map.getZoom();var sz=Math.max(6,Math.min(13,z+3))+(s>=7.6?3:0);var col=scoreColor(s);
     var icon=L.divIcon({{className:'',html:'<div class="bdw-dot" style="width:'+sz+'px;height:'+sz+'px;background:'+col+(s<5?';opacity:.75':'')+'"></div>',iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]}});
-    var mk=L.marker([d[2],d[3]],{{icon:icon,zIndexOffset:Math.round(s*10)}});
+    // title : nom accessible du repère (lecteurs d'écran, info-bulle au clavier) ; Leaflet le rend focalisable
+    var mk=L.marker([d[2],d[3]],{{icon:icon,zIndexOffset:Math.round(s*10),title:getName(d)+' : '+fr1(s)+'/10',keyboard:true}});
     mk.bindTooltip(getName(d),{{permanent:false,direction:'right',offset:[sz/2+2,0],className:'dest-label',opacity:1}});
     mk._nom=getName(d);mk._sz=sz;
     MK[d[0][0]]=mk;

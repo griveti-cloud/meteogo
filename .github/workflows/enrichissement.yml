@@ -1,0 +1,42 @@
+name: Enrichissement des données (Wikipédia)
+
+# Se déclenche par un envoi sur une branche donnees-enrichissement* : vues
+# Wikipédia (intérêt touristique) et normales de stations des destinations
+# qui n'en ont pas encore ; commite les fichiers de données sur la même branche.
+on:
+  push:
+    branches: ['donnees-enrichissement*']
+    paths: ['scripts/fetch_interet_wikipedia.py', 'scripts/fetch_station_normals.py', '.github/workflows/enrichissement.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  enrichir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Intérêt touristique (vues Wikipédia)
+        run: python3 scripts/fetch_interet_wikipedia.py
+      - name: Normales de stations des nouvelles destinations
+        if: always()
+        run: |
+          python3 - <<'PY' > /tmp/slugs
+          import csv, json
+          st = json.load(open('data/station_normals.json'))
+          print(','.join(r['slug_fr'] for r in csv.DictReader(open('data/destinations.csv', encoding='utf-8-sig')) if r['slug_fr'] not in st))
+          PY
+          [ -s /tmp/slugs ] && python3 scripts/fetch_station_normals.py --only "$(cat /tmp/slugs)" || true
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/interet_touristique.json data/station_normals.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Auto: intérêt touristique (Wikipédia) et normales de stations"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 10; done

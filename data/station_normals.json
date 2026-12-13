@@ -20550,5 +20550,765 @@
 "page_coord": null,
 "dist_km": null,
 "validation": "nom+pays"
+},
+"batoumi": {
+"location": "Batumi Airport (normals for 1981-2010)",
+"rain_days": [
+14.0,
+12.7,
+12.6,
+9.6,
+9.6,
+9.9,
+10.1,
+11.5,
+11.1,
+12.4,
+12.2,
+13.1
+],
+"rain_days_key": "precipitation days",
+"rain_days_unit": "1 mm",
+"high_c": [
+6.6,
+7.6,
+12.3,
+18.6,
+22.8,
+27.7,
+31.1,
+30.9,
+26.1,
+19.4,
+12.4,
+7.6
+],
+"page": "Batumi",
+"box_source": "Batumi",
+"page_coord": [
+41.645833333333336,
+41.641666666666666
+],
+"dist_km": 1,
+"validation": "coord"
+},
+"mostar": {
+"location": "Mostar (1991–2020, extremes 1893–present)",
+"rain_days": [
+9.5,
+8.8,
+9.0,
+9.9,
+8.6,
+6.6,
+4.6,
+4.8,
+7.2,
+8.5,
+10.9,
+10.8
+],
+"rain_days_key": "precipitation days",
+"rain_days_unit": "1 mm",
+"high_c": [
+9.3,
+11.6,
+15.8,
+20.1,
+25.1,
+29.8,
+33.0,
+33.5,
+27.2,
+21.5,
+15.1,
+10.1
+],
+"page": "Mostar",
+"box_source": "Mostar",
+"page_coord": [
+43.34361111111111,
+17.8075
+],
+"dist_km": 0,
+"validation": "coord"
+},
+"varna": {
+"location": "Varna (normals for 1991–2020  extremes 1961–2020)",
+"rain_days": [
+6.0,
+5.0,
+6.0,
+6.0,
+7.0,
+6.0,
+5.0,
+3.0,
+5.0,
+6.0,
+6.0,
+6.0
+],
+"rain_days_key": "precipitation days",
+"rain_days_unit": "1.0 mm",
+"high_c": [
+6.6,
+8.1,
+11.2,
+15.5,
+21.2,
+26.1,
+28.9,
+29.4,
+24.8,
+19.0,
+13.2,
+8.2
+],
+"page": "Varna, Bulgaria",
+"box_source": "Varna, Bulgaria",
+"page_coord": [
+43.21666666666667,
+27.916666666666668
+],
+"dist_km": 1,
+"validation": "coord"
+},
+"bourgas": {
+"location": "Burgas, Bulgaria (1991-2020, extremes 1953-present)",
+"rain_days": [
+6.0,
+5.0,
+7.0,
+6.0,
+7.0,
+6.0,
+5.0,
+3.0,
+5.0,
+6.0,
+5.0,
+7.0
+],
+"rain_days_key": "precipitation days",
+"rain_days_unit": "1 mm",
+"high_c": [
+6.6,
+8.8,
+12.2,
+16.2,
+21.7,
+26.5,
+28.8,
+28.8,
+24.7,
+19.2,
+13.5,
+8.1
+],
+"page": "Burgas",
+"box_source": "Burgas",
+"page_coord": [
+42.502965,
+27.47017888888889
+],
+"dist_km": 1,
+"validation": "coord"
+},
+"rabat": {
+"location": "Rabat (Rabat–Salé Airport) 1991–2020, extremes 1943–present",
+"rain_days": [
+7.6,
+6.4,
+6.4,
+5.3,
+2.7,
+0.8,
+0.2,
+0.3,
+1.9,
+5.2,
+7.4,
+7.6
+],
+"rain_days_key": "precipitation days",
+"rain_days_unit": "1.0 mm",
+"high_c": [
+17.4,
+18.2,
+20.2,
+21.2,
+23.6,
+25.6,
+27.2,
+27.8,
+26.6,
+24.8,
+21.1,
+18.6
+],
+"page": "Rabat",
+"box_source": "Rabat",
+"page_coord": [
+34.02111111111111,
+-6.841388888888889
+],
+"dist_km": 2,
+"validation": "coord"
+},
+"sousse": {
+"location": "Sousse",
+"high_c": [
+15.8,
+16.3,
+17.8,
+20.2,
+23.4,
+27.1,
+30.7,
+31.5,
+30.2,
+25.6,
+20.8,
+16.7
+],
+"page": "Sousse",
+"box_source": "Sousse",
+"page_coord": [
+35.833333333333336,
+10.633333333333333
+],
+"dist_km": 1,
+"validation": "coord"
+},
+"tarragone": {
+"not_found": [
+"Tarragona",
+"Tarragona",
+"Climate of Tarragona"
+]
+},
+"benicassim": {
+"not_found": [
+"Benicàssim",
+"Benicàssim, Spain",
+"Climate of Benicàssim"
+]
+},
+"nazare": {
+"location": "Nazaré (Alcobaça), 1991–2020, altitude: {{convert",
+"rain_days": [
+11.7,
+8.9,
+9.3,
+10.0,
+7.7,
+3.6,
+1.5,
+2.0,
+4.9,
+9.8,
+11.8,
+11.0
+],
+"rain_days_key": "precipitation days",
+"rain_days_unit": "1 mm",
+"high_c": [
+15.3,
+16.3,
+18.5,
+19.7,
+22.1,
+24.6,
+26.1,
+27.0,
+25.9,
+22.9,
+18.2,
+16.1
+],
+"page": "Nazaré, Portugal",
+"box_source": "Nazaré, Portugal",
+"page_coord": [
+39.60111111111111,
+-9.070555555555556
+],
+"dist_km": 0,
+"validation": "coord"
+},
+"brighton": {
+"location": "Brighton",
+"high_c": [
+8.0,
+8.6,
+10.6,
+13.5,
+16.5,
+19.4,
+21.2,
+21.2,
+19.4,
+15.9,
+11.6,
+8.8
+],
+"page": "Brighton",
+"box_source": "Brighton",
+"page_coord": [
+50.82083333333333,
+-0.1375
+],
+"dist_km": 1,
+"validation": "coord"
+},
+"heidelberg": {
+"location": "Heidelberg (1991–2010 normals, extremes 1935–2012)",
+"high_c": [
+5.1,
+7.0,
+11.5,
+16.4,
+20.7,
+24.0,
+26.0,
+25.7,
+20.8,
+15.3,
+9.3,
+5.4
+],
+"page": "Heidelberg",
+"box_source": "Heidelberg",
+"page_coord": [
+49.416666666666664,
+8.716666666666667
+],
+"dist_km": 2,
+"validation": "coord"
+},
+"cesky-krumlov": {
+"not_found": [
+"Český Krumlov",
+"Český Krumlov",
+"Climate of Český Krumlov"
+]
+},
+"alesund": {
+"not_found": [
+"Ålesund",
+"Ålesund",
+"Climate of Ålesund"
+]
+},
+"pula": {
+"location": "Pula",
+"high_c": [
+10.0,
+10.0,
+13.0,
+16.0,
+21.0,
+25.0,
+28.0,
+28.0,
+24.0,
+20.0,
+14.0,
+10.0
+],
+"page": "Pula",
+"box_source": "Pula",
+"page_coord": [
+44.87027777777778,
+13.845555555555556
+],
+"dist_km": 0,
+"validation": "coord"
+},
+"kranjska-gora": {
+"not_found": [
+"Kranjska Gora",
+"Kranjska Gora",
+"Climate of Kranjska Gora"
+]
+},
+"tihany": {
+"not_found": [
+"Tihany",
+"Tihany, Hungary",
+"Climate of Tihany"
+]
+},
+"perros-guirec": {
+"location": "Perros-Guirec[https://donneespubliques.meteofrance.fr/metadonnees_publiques/fiches/fiche_22168001.pdf weather station da",
+"rain_days": [
+15.9,
+12.4,
+12.2,
+11.3,
+10.2,
+8.1,
+8.7,
+8.3,
+9.2,
+13.8,
+15.6,
+15.6
+],
+"rain_days_key": "precipitation days",
+"rain_days_unit": "1.0 mm",
+"high_c": [
+9.6,
+9.7,
+11.5,
+12.7,
+15.2,
+17.7,
+19.8,
+20.4,
+18.9,
+16.0,
+12.5,
+10.2
+],
+"page": "Perros-Guirec",
+"box_source": "Perros-Guirec",
+"page_coord": [
+48.8142,
+-3.4422
+],
+"dist_km": 0,
+"validation": "coord"
+},
+"takayama": {
+"not_found": [
+"Takayama",
+"Takayama, Japan",
+"Climate of Takayama"
+]
+},
+"gyeongju": {
+"location": "Gyeongju (2011–2020 normals, extremes 2010–present)",
+"high_c": [
+5.9,
+8.4,
+14.4,
+19.7,
+25.7,
+27.7,
+30.6,
+31.4,
+26.2,
+21.6,
+15.3,
+7.7
+],
+"page": "Gyeongju",
+"box_source": "Gyeongju",
+"page_coord": [
+35.85,
+129.21666666666667
+],
+"dist_km": 1,
+"validation": "coord"
+},
+"sukhothai": {
+"not_found": [
+"Sukhothai",
+"Sukhothai, Thailand",
+"Climate of Sukhothai"
+]
+},
+"ha-giang": {
+"not_found": [
+"Hà Giang",
+"Ha Giang, Vietnam",
+"Climate of Ha Giang"
+]
+},
+"cao-bang": {
+"location": "Cao Bằng",
+"high_c": [
+18.0,
+19.0,
+23.0,
+27.0,
+31.0,
+32.0,
+32.0,
+32.0,
+31.0,
+27.0,
+24.0,
+20.0
+],
+"page": "Cao Bằng province",
+"box_source": "Cao Bằng province",
+"page_coord": [
+22.666666666666668,
+106.0
+],
+"dist_km": 27,
+"validation": "coord"
+},
+"nong-khiaw": {
+"not_found": [
+"Nong Khiaw",
+"Nong Khiaw, Laos",
+"Climate of Nong Khiaw"
+]
+},
+"karakol": {
+"location": "Karakol",
+"high_c": [
+-4.7,
+-2.9,
+4.8,
+14.0,
+18.9,
+23.1,
+25.5,
+25.0,
+20.2,
+12.7,
+3.4,
+-2.3
+],
+"page": "Karakol",
+"box_source": "Karakol",
+"page_coord": [
+42.49027777777778,
+78.39166666666667
+],
+"dist_km": 0,
+"validation": "coord"
+},
+"port-barton": {
+"not_found": [
+"Port Barton",
+"Port Barton, Philippines",
+"Climate of Port Barton"
+]
+},
+"varadero": {
+"not_found": [
+"Varadero",
+"Varadero",
+"Climate of Varadero"
+]
+},
+"la-fortuna": {
+"not_found": [
+"La Fortuna",
+"La Fortuna",
+"Climate of La Fortuna"
+]
+},
+"bacalar": {
+"not_found": [
+"Bacalar",
+"Bacalar",
+"Climate of Bacalar"
+]
+},
+"san-pedro-de-atacama": {
+"location": "San Pedro de Atacama",
+"high_c": [
+28.0,
+28.0,
+27.0,
+25.0,
+21.8,
+18.9,
+19.3,
+21.5,
+23.4,
+25.7,
+27.3,
+28.0
+],
+"page": "San Pedro de Atacama",
+"box_source": "San Pedro de Atacama",
+"page_coord": [
+-22.916666666666668,
+-68.2
+],
+"dist_km": 1,
+"validation": "coord"
+},
+"arica": {
+"location": "Arica (1991–2020, extremes 1955–present)",
+"rain_days": [
+0.1,
+0.1,
+0.2,
+0.0,
+0.0,
+0.1,
+0.1,
+0.0,
+0.1,
+0.0,
+0.0,
+0.0
+],
+"rain_days_key": "precipitation days",
+"rain_days_unit": "1.0 mm",
+"high_c": [
+25.7,
+26.2,
+25.4,
+23.5,
+21.3,
+19.3,
+18.2,
+18.2,
+18.9,
+20.4,
+22.2,
+24.0
+],
+"page": "Arica",
+"box_source": "Arica",
+"page_coord": null,
+"dist_km": null,
+"validation": "nom+pays"
+},
+"banos": {
+"not_found": [
+"Banos",
+"Baños, Ecuador",
+"Climate of Baños"
+]
+},
+"paraty": {
+"not_found": [
+"Paraty",
+"Paraty",
+"Climate of Paraty"
+]
+},
+"cabo-frio": {
+"location": "Cabo Frio, Rio de Janeiro, Brazil",
+"high_c": [
+28.7,
+29.1,
+28.8,
+27.5,
+26.1,
+24.9,
+24.7,
+24.3,
+24.3,
+25.2,
+26.5,
+27.9
+],
+"page": "Cabo Frio",
+"box_source": "Cabo Frio",
+"page_coord": [
+-22.878888888888888,
+-42.01888888888889
+],
+"dist_km": 2,
+"validation": "coord"
+},
+"niagara-falls": {
+"location": "Niagara Falls (1991–2020 normals, extremes 1942–present)",
+"high_c": [
+0.2,
+0.4,
+5.5,
+12.5,
+20.4,
+25.5,
+27.5,
+26.0,
+22.8,
+15.5,
+8.6,
+2.7
+],
+"page": "Niagara Falls, Ontario",
+"box_source": "Niagara Falls, Ontario",
+"page_coord": [
+43.06,
+-79.10666666666667
+],
+"dist_km": 5,
+"validation": "coord"
+},
+"ottawa": {
+"not_found": [
+"Ottawa",
+"Ottawa",
+"Climate of Ottawa"
+]
+},
+"byron-bay": {
+"location": "Byron Bay (Cape Byron AWS, 2002–present)",
+"high_c": [
+28.0,
+27.5,
+26.6,
+24.0,
+21.5,
+19.4,
+18.9,
+20.1,
+22.1,
+23.6,
+25.3,
+26.7
+],
+"page": "Byron Bay",
+"box_source": "Byron Bay",
+"page_coord": [
+-28.643055555555556,
+153.615
+],
+"dist_km": 1,
+"validation": "coord"
+},
+"sunshine-coast": {
+"location": "Sunshine Coast Airport (1996–2025)",
+"rain_days": [
+10.3,
+11.6,
+12.5,
+11.1,
+10.2,
+8.7,
+6.9,
+5.3,
+5.5,
+7.4,
+7.0,
+10.0
+],
+"rain_days_key": "rain days",
+"rain_days_unit": "1 mm",
+"high_c": [
+29.1,
+28.9,
+28.0,
+26.1,
+23.6,
+21.5,
+21.1,
+22.3,
+24.3,
+25.7,
+27.3,
+28.4
+],
+"page": "Sunshine Coast, Queensland",
+"box_source": "Sunshine Coast, Queensland",
+"page_coord": [
+-26.654166666666665,
+153.09333333333333
+],
+"dist_km": 1,
+"validation": "coord"
 }
 }

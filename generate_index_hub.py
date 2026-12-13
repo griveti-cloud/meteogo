@@ -615,6 +615,22 @@ JS_TEMPLATE = """
      noRes=document.getElementById('dh-no-results');
 
  function norm(s){return s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase()}
+ // Distance d'édition (insertion, suppression, substitution, inversion de deux lettres) entre la saisie
+ // et le début du mot de même longueur ; tolère 1 faute jusqu'à 6 lettres, 2 au-delà
+ function dist(a,b){
+  var d=[],i,j;for(i=0;i<=a.length;i++){d[i]=[i]}for(j=0;j<=b.length;j++){d[0][j]=j}
+  for(i=1;i<=a.length;i++)for(j=1;j<=b.length;j++){
+   var c=a[i-1]===b[j-1]?0:1;d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);
+   if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);
+  }
+  return d[a.length][b.length];
+ }
+ function proche(q,m){
+  if(m.length<3)return false;
+  var lim=q.length<=6?1:2,best=99;
+  for(var k=Math.max(3,q.length-lim);k<=Math.min(m.length,q.length+lim);k++)best=Math.min(best,dist(q,m.slice(0,k)));
+  return best<=lim;
+ }
  var searching=false;
 
  function doSearch(){
@@ -637,6 +653,13 @@ JS_TEMPLATE = """
    if(t.indexOf(q)>-1||p.indexOf(q)>-1||al.indexOf(q)>-1){c.classList.remove('dh-hidden');n++}
    else{c.classList.add('dh-hidden')}
   });
+  // Aucun résultat exact : tolérance aux fautes de frappe (« lisbone » trouve Lisbonne)
+  if(!n&&q.length>=4){
+   cards.forEach(function(c){
+    var mots=(norm(c.getAttribute('data-name')||'')+' '+norm(c.getAttribute('data-aliases')||'')).split(/[^a-z0-9]+/);
+    if(mots.some(function(m){return proche(q,m)})){c.classList.remove('dh-hidden');n++}
+   });
+  }
   subs.forEach(function(s){
    var vis=s.querySelectorAll('.dh-card:not(.dh-hidden)');
    if(vis.length){s.classList.add('open','dh-sm');s.style.display=''}

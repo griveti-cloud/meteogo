@@ -1,0 +1,9 @@
+{
+ "_doc": [
+  "Intérêt touristique, séparé de la note météo (décision de Gilles du 13/12/2026). Le MeteoScore ne change pas.",
+  "Dans le moteur « où partir », les destinations ci-dessous passent après les autres dans chaque tri ; le tri « Note météo seule » les remet à leur rang climatique.",
+  "Critère : voyage d'agrément marginal (ville d'affaires ou administrative, offre touristique très limitée, accès difficile ou zone déconseillée). Liste éditoriale de Claude, à corriger par Gilles.",
+  "Pas de source chiffrée fiable gratuite : les vues Wikipédia et Wikivoyage mesurent la notoriété (Karachi devant Hampi) et ont été écartées (data/interet_touristique.json gardé pour mémoire). À remplacer par des volumes de recherche (Planificateur de mots clés ou Semrush) dès qu'ils sont disponibles."
+ ],
+ "peu_touristiques": ["luanda", "bujumbura", "bangui", "brazzaville", "kinshasa", "conakry", "bissau", "malabo", "maseru", "monrovia", "tripoli", "bamako", "nouakchott", "niamey", "mogadiscio", "khartoum", "djouba", "mbabane", "ndjamena", "lagos", "abuja", "douala", "harare", "lilongwe", "ouagadougou", "freetown", "annaba", "batna", "djibouti", "asmara", "libreville", "georgetown-guyana", "port-au-prince", "caracas", "rosario", "porto-alegre", "dacca", "bagdad", "islamabad", "karachi", "damas", "achgabat", "riyad", "koweit", "douchanbe", "astana", "minsk", "chisinau", "novossibirsk", "ekaterinbourg", "honiara", "tarawa", "palikir", "majuro", "funafuti"]
+}

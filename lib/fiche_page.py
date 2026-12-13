@@ -163,6 +163,12 @@ def section_carte(nom, rec, fond='', slug=None, mi=None):
 </section>"""
 
 
+def lien_pays(pays):
+    """Fil d'Ariane : le pays mène à sa page quand il en a une (au moins 3 destinations)."""
+    from lib.pays_page import pays_avec_page, url
+    return f'<a href="{url(pays)}">{esc(pays)}</a>' if pays in pays_avec_page() else esc(pays)
+
+
 def page(dest, clim, ci, head, faq_items=None):
     """Page complète. dest : ligne de destinations.csv ; clim : 12 mois (climate.csv) ;
     ci : informations du pays ; head : (titre, description, canonique, données structurées, balises en plus)."""
@@ -317,7 +323,7 @@ def page(dest, clim, ci, head, faq_items=None):
 <div class="mg-conteneur">
 {entete(0, 'destinations')}
 <main id="contenu">
-<p class="fi-fil"><a href="/destinations">Destinations</a> › {esc(pays)}</p>
+<p class="fi-fil"><a href="/destinations">Destinations</a> › {lien_pays(pays)}</p>
 <div class="fi-hero">
 <div>
 <h1 class="mg-titre mg-penche fi-titre">Quand partir {prep} {esc(nom)} ?</h1>
