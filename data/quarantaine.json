@@ -4,10 +4,12 @@
     "funafuti",
     "majuro",
     "palikir",
-    "palau"
+    "palau",
+    "santa-fe"
   ],
   "corrigees": {
     "loreto-mexique": "precip_mm stocké en mm par mois, recalculé en mm par jour depuis data/weekly (13/12/2026)",
     "palm-springs": "idem"
-  }
+  },
+  "_note_santa_fe": "santa-fe ajouté le 13/12/2026 : precip_mm stocké en mm par mois (24 à 37 mm/j pour une ville semi-aride ; 181 mm par jour de pluie), repéré en vérifiant le rapport de DeepSeek."
 }
