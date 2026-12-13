@@ -8,8 +8,9 @@ Source : réanalyse ERA5 par Open-Meteo (archive), comme le reste du catalogue.
 - Point de rosée : moyenne des valeurs horaires.
 - Note : MeteoScore M4 (scoring.meteoscore_m4).
 
-    python3 scripts/climat_nouvelles_destinations.py --controle 15   # ensoleillement ERA5 comparé aux stations
-    python3 scripts/climat_nouvelles_destinations.py                 # ajoute les lignes à climate.csv
+    python3 scripts/climat_nouvelles_destinations.py --reference 150  # soleil ERA5 des destinations à station
+    python3 scripts/climat_nouvelles_destinations.py                  # moyennes ERA5 brutes des nouvelles
+Les fichiers vont dans data/brut_era5/ ; le calcul de climate.csv se fait ensuite, après ajustement du soleil.
 """
 import argparse
 import csv
@@ -64,71 +65,71 @@ def jours_de_pluie(era5_pct, mm, lat, tropical):
     return 100 / (1 + math.exp(-z))
 
 
-def controle(n):
-    """Ensoleillement : ERA5 (Open-Meteo) contre les normales de stations stockées (sun_source observed)."""
+BRUT = os.path.join(ROOT, 'data', 'brut_era5')
+
+
+def _sauver(nom, obj):
+    os.makedirs(BRUT, exist_ok=True)
+    json.dump(obj, open(os.path.join(BRUT, nom), 'w', encoding='utf-8'), ensure_ascii=False)
+
+
+def reference_soleil(n):
+    """Ensoleillement ERA5 mensuel des destinations dont le soleil vient d'une station (sun_source observed),
+    pour ajuster la correction appliquée aux nouvelles destinations. Reprend là où il s'est arrêté."""
     dests = {r['slug_fr']: r for r in csv.DictReader(open(os.path.join(ROOT, 'data', 'destinations.csv'), encoding='utf-8-sig'))}
-    clim = defaultdict(dict)
+    obs = defaultdict(int)
     for r in csv.DictReader(open(os.path.join(ROOT, 'data', 'climate.csv'), encoding='utf-8')):
         if r['sun_source'] == 'observed':
-            clim[r['slug']][int(r['mois_num'])] = float(r['sun_h'])
-    slugs = sorted(s for s in clim if len(clim[s]) == 12 and s in dests)[::max(1, len(clim) // n)][:n]
-    rap = []
+            obs[r['slug']] += 1
+    slugs = sorted(s for s, k in obs.items() if k == 12 and s in dests)
+    slugs = slugs[::max(1, len(slugs) // n)][:n]
+    f = os.path.join(BRUT, 'soleil_reference.json')
+    ref = json.load(open(f)) if os.path.exists(f) else {}
     for s in slugs:
+        if s in ref:
+            continue
         d = dests[s]
-        j = get(URL.format(la=d['lat'], lo=d['lon'], d='sunshine_duration', h=''))
-        m = par_mois(j['daily']['time'], j['daily']['sunshine_duration'])
-        era = {k: statistics.mean(v) / 3600 for k, v in m.items()}
-        r = [clim[s][k] / era[k] for k in range(1, 13) if era[k] > 0.5]
-        rap += r
-        print(f'{s:22s} lat {float(d["lat"]):6.1f}  station/ERA5 médiane {statistics.median(r):.2f}  '
-              f'(min {min(r):.2f}, max {max(r):.2f})')
-        time.sleep(2)
-    print(f'TOUTES : médiane {statistics.median(rap):.2f}, quartiles {statistics.quantiles(rap, n=4)}')
-
-
-def ajouter():
-    dests = list(csv.DictReader(open(os.path.join(ROOT, 'data', 'destinations.csv'), encoding='utf-8-sig')))
-    path = os.path.join(ROOT, 'data', 'climate.csv')
-    with open(path, encoding='utf-8') as fh:
-        rd = csv.DictReader(fh)
-        champs, rows = rd.fieldnames, list(rd)
-    deja = {r['slug'] for r in rows}
-    nouv = [d for d in dests if d['slug_fr'] not in deja]
-    print(f'{len(nouv)} destination(s) sans climat')
-    for d in nouv:
-        s, la, lo = d['slug_fr'], float(d['lat']), float(d['lon'])
-        trop = str(d.get('tropical')).lower() in ('true', '1')
+        try:
+            j = get(URL.format(la=d['lat'], lo=d['lon'], d='sunshine_duration,daylight_duration,shortwave_radiation_sum', h=''))
+        except RuntimeError:
+            break
+        dy = j['daily']
+        ref[s] = {k: [round(statistics.mean(v), 2) for _, v in sorted(par_mois(dy['time'], dy[k]).items())]
+                  for k in ('sunshine_duration', 'daylight_duration', 'shortwave_radiation_sum')}
+        _sauver('soleil_reference.json', ref)
         print(s)
-        j = get(URL.format(la=la, lo=lo, d='temperature_2m_max,temperature_2m_min,precipitation_sum,sunshine_duration',
-                           h='&hourly=dew_point_2m'))
+        time.sleep(2)
+    print(f'{len(ref)} destinations de référence')
+
+
+def brut_nouvelles():
+    """Moyennes mensuelles ERA5 brutes des destinations sans climat (un fichier par destination)."""
+    dests = list(csv.DictReader(open(os.path.join(ROOT, 'data', 'destinations.csv'), encoding='utf-8-sig')))
+    deja = {r['slug'] for r in csv.DictReader(open(os.path.join(ROOT, 'data', 'climate.csv'), encoding='utf-8'))}
+    for d in dests:
+        s = d['slug_fr']
+        if s in deja or os.path.exists(os.path.join(BRUT, f'{s}.json')):
+            continue
+        try:
+            j = get(URL.format(la=d['lat'], lo=d['lon'],
+                               d='temperature_2m_max,temperature_2m_min,precipitation_sum,sunshine_duration,'
+                                 'daylight_duration,shortwave_radiation_sum', h='&hourly=dew_point_2m'))
+        except RuntimeError:
+            break
         dy, hr = j['daily'], j['hourly']
-        tx, tn = par_mois(dy['time'], dy['temperature_2m_max']), par_mois(dy['time'], dy['temperature_2m_min'])
-        pr, su = par_mois(dy['time'], dy['precipitation_sum']), par_mois(dy['time'], dy['sunshine_duration'])
-        dw = par_mois(hr['time'], hr['dew_point_2m'])
-        for m in range(1, 13):
-            mm = statistics.mean(pr[m])
-            era5 = 100 * sum(v >= 1.0 for v in pr[m]) / len(pr[m])
-            rain = jours_de_pluie(era5, mm, la, trop)
-            r = {k: '' for k in champs}
-            r.update(slug=s, mois=MOIS[m - 1], mois_num=str(m), tmin=str(round(statistics.mean(tn[m]))),
-                     tmax=str(round(statistics.mean(tx[m]))), rain_pct=str(round(rain)), precip_mm=f'{mm:.1f}',
-                     sun_h=f'{statistics.mean(su[m]) / 3600:.1f}', source='open-meteo-archive',
-                     dew_point_mean=f'{statistics.mean(dw[m]):.1f}', sun_source='era5',
-                     rain_pct_era5=str(round(era5)), rain_source='calibrated')
-            note = scoring.meteoscore_m4(float(r['tmax']), float(r['rain_pct']), float(r['sun_h']), mm,
-                                         float(r['dew_point_mean']), None)
-            r['score'], r['classe'] = f'{note:.1f}', scoring.classe_m4(note)
-            rows.append(r)
+        out = {k: [round(statistics.mean(v), 3) for _, v in sorted(par_mois(dy['time'], dy[k]).items())]
+               for k in ('temperature_2m_max', 'temperature_2m_min', 'precipitation_sum', 'sunshine_duration',
+                         'daylight_duration', 'shortwave_radiation_sum')}
+        pr = par_mois(dy['time'], dy['precipitation_sum'])
+        out['era5_jours_pluie_pct'] = [round(100 * sum(v >= 1.0 for v in pr[m]) / len(pr[m]), 1) for m in range(1, 13)]
+        out['dew_point_2m'] = [round(statistics.mean(v), 2) for _, v in sorted(par_mois(hr['time'], hr['dew_point_2m']).items())]
+        _sauver(f'{s}.json', out)
+        print(s)
         time.sleep(5)
-    with open(path, 'w', encoding='utf-8', newline='') as fh:
-        w = csv.DictWriter(fh, fieldnames=champs, lineterminator='\r\n')
-        w.writeheader()
-        w.writerows(rows)
-    print('climate.csv mis à jour')
 
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('--controle', type=int, default=0)
+    ap.add_argument('--reference', type=int, default=0)
     a = ap.parse_args()
-    controle(a.controle) if a.controle else ajouter()
+    reference_soleil(a.reference) if a.reference else brut_nouvelles()
