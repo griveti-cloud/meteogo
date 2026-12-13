@@ -59,6 +59,11 @@ jobs:
           python3 scripts/check_hardcoded_domains.py
           python3 apply_indexation.py --check
           python3 check_deploy.py
+          python3 scripts/check_liens.py
+          python3 scripts/check_donnees.py
+          pip install --quiet pytest
+          python3 tests/test_scoring.py
+          python3 -m pytest -q tests
           echo "Validation réussie : publication autorisée"
 
       - name: Install wrangler

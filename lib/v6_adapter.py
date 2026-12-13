@@ -1787,12 +1787,19 @@ def gen_monthly_v6(cfg, fn, dest, months, mi, all_dests=None,
             extra += '\n<meta name="robots" content="noindex,follow"/>'
         _ci = load_country_info().get(dest.get('pays', ''), {})
         # même note que la page (ski ou randonnée pour la montagne), écrite à la française
-        _n = fiche_mois_page.note_principale(dest, months, mi, _ci)
+        _n, _lib = fiche_mois_page.libelle_note(dest, months, mi, _ci)
         _old, _new = f'{this_score:.1f}/10', f'{_n:.1f}'.replace('.', ',') + '/10'
         _jl = [_json_bc.loads(b.replace(_old, _new)) for b in monthly_json_ld]
-        html = fiche_mois_page.page(dest, months, mi, _ci,
-                                    (page_title.replace(_old, _new), page_desc.replace(_old, _new), canonical, _jl, extra),
-                                    faq_items)
+        # Titre : mois en minuscule, année de la prochaine occurrence du mois (les requêtes datées
+        # ont un meilleur taux de clic, voir plus haut), libellé de la note (« note ski » en montagne)
+        _today = _dt.date.today()
+        _an = _today.year + (1 if mi + 1 < _today.month else 0)
+        _mois = mois_loc.lower()
+        _titre = f'{nom} en {_mois} {_an} : météo et {_lib} {_new}'
+        _pr = 'précipitations' if fiche_mois_page.neige_possible(dest, months, mi, _ci) else 'pluie'
+        _desc = (f'Météo à {nom} en {_mois} {_an} : {_tt.replace("°", " °")} en journée, {_r} % de jours '
+                 f'de {_pr}, {_lib} {_new}. Faut-il y aller ce mois-ci ?')
+        html = fiche_mois_page.page(dest, months, mi, _ci, (_titre, _desc, canonical, _jl, extra), faq_items)
         return _strip(html)
 
     head = render_v6_head(

@@ -70,7 +70,7 @@
     $('mg-reponse-tete').textContent = 'Réponse immédiate · ' + D.mois[mi] + ' · ' + e[2].toLowerCase();
     $('mg-top').innerHTML = rangs.map(function (r, i) {
       var d = D.d[r[0]];
-      return '<li><span class="mg-top-rang">' + (i + 1) + '</span><span class="mg-top-nom"><a href="' + (mi === 12 ? '/meilleure-periode-' + r[0] : '/' + r[0] + '-meteo-' + D.url[mi]) + '">' + esc(d[0]) +
+      return '<li><span class="mg-top-rang">' + (i + 1) + '</span><span class="mg-top-nom"><a href="' + (mi === 12 || d[4] ? '/meilleure-periode-' + r[0] : '/' + r[0] + '-meteo-' + D.url[mi]) + '">' + esc(d[0]) +
         '</a><span class="mg-top-sous">' + esc(d[1]) + ' · ' + r[2] + ' °C · ≈ ' + vol(dep, d[2], d[3]) + ' de vol</span></span><span class="mg-note">' + note10(r[1]) + '</span></li>';
     }).join('');
     $('mg-hors-saison').hidden = !(rangs.length === 0 || rangs[0][1] < D.bon);

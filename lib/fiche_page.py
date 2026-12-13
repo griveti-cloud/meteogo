@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 from lib import affiliates as AFF  # noqa: E402
 from lib import date_engine as E  # noqa: E402
-from lib.charte import (BON, bande_carte, entete, fiche_annuelle, fiche_mois, lire, maj, photo, pied, pilier, tete)  # noqa: E402
+from lib.charte import (BON, avertissement_donnees, bande_carte, entete, fiche_annuelle, fiche_mois, lire, maj, photo, pied, pilier, tete)  # noqa: E402
 from lib.engine_render import _EMOJI, R, esc  # noqa: E402
 from lib.koppen import climate_label  # noqa: E402
 from lib.moteur_page import css_page  # noqa: E402
@@ -105,11 +105,15 @@ def reserver(dest, rec, kind):
     kiwi, gyg = AFF.kiwi_url('fr', dest, kind), AFF.gyg('fr', dest, kind)
     cartes = []
     if kiwi:
-        cartes.append(f'<a href="{esc(kiwi)}" rel="sponsored nofollow noopener" target="_blank"><small class="fi-lp">Lien partenaire</small><strong>Vols</strong><span>≈ {RR.fmt_h(h)} de vol direct depuis Paris</span><em>Comparer sur Kiwi.com →</em></a>')
-    cartes.append(f'<a href="{esc(AFF.expedia_url("fr", dest))}" rel="sponsored nofollow noopener" target="_blank"><small class="fi-lp">Lien partenaire</small><strong>Hébergement</strong><span>Hôtels et locations {prep} {esc(nom)}</span><em>Voir sur Expedia →</em></a>')
+        cartes.append(f'<a href="{esc(kiwi)}" rel="sponsored nofollow noopener" target="_blank" data-clic="kiwi" data-d="{dest['slug_fr']}" data-t="{kind}"><small class="fi-lp">Lien partenaire</small><strong>Vols</strong><span>≈ {RR.fmt_h(h)} de vol direct depuis Paris</span><em>Comparer sur Kiwi.com →</em></a>')
+    cartes.append(f'<a href="{esc(AFF.expedia_url("fr", dest))}" rel="sponsored nofollow noopener" target="_blank" data-clic="expedia" data-d="{dest['slug_fr']}" data-t="{kind}"><small class="fi-lp">Lien partenaire</small><strong>Hébergement</strong><span>Hôtels et locations {prep} {esc(nom)}</span><em>Voir sur Expedia →</em></a>')
     if gyg:
-        cartes.append(f'<a href="{esc(gyg["url"])}" rel="sponsored nofollow noopener" target="_blank"><small class="fi-lp">Lien partenaire</small><strong>Activités</strong><span>Visites, excursions, billets</span><em>Voir sur GetYourGuide →</em></a>')
+        cartes.append(f'<a href="{esc(gyg["url"])}" rel="sponsored nofollow noopener" target="_blank" data-clic="getyourguide" data-d="{dest['slug_fr']}" data-t="{kind}"><small class="fi-lp">Lien partenaire</small><strong>Activités</strong><span>Visites, excursions, billets</span><em>Voir sur GetYourGuide →</em></a>')
     return cartes, h
+
+
+# Comptage des clics partenaires : signal envoyé au Worker (/api/clic), le lien reste direct
+_CLIC = ("<script>document.querySelector('.fi-reserver').addEventListener('click',function(e){var a=e.target.closest('a[data-clic]');if(a&&navigator.sendBeacon)navigator.sendBeacon('/api/clic?p='+a.dataset.clic+'&d='+encodeURIComponent(a.dataset.d)+'&t='+a.dataset.t);});</script>")
 
 
 def section_reserver(cartes):
@@ -118,6 +122,7 @@ def section_reserver(cartes):
 <h2 class="mg-titre mg-penche" id="t-reserver">Préparer le voyage</h2>
 <div class="fi-reserver">{''.join(cartes)}</div>
 </div>
+{_CLIC}
 </section>"""
 
 
@@ -334,7 +339,7 @@ def page(dest, clim, ci, head, faq_items=None):
 <div class="fi-tableau-cadre"><table class="fi-tableau">
 <thead><tr><th>Mois</th><th class="fi-n">{"Météo générale" if extra else "Note"}</th>{"".join(f'<th class="fi-n">{lib}</th>' for _, lib in extra)}<th class="{'fi-ordi' if extra else ''}">Après-midi</th><th class="fi-ordi">Nuit</th><th>Jours de pluie</th><th class="fi-ordi">Soleil par jour</th>{'<th class="fi-ordi">Mer</th>' if a_mer else ''}</tr></thead>
 <tbody>{lignes}</tbody></table></div>
-<p class="fi-note-tableau">Moyennes 2016 à 2025 (réanalyse ERA5, jours de pluie recalés sur les stations météo). Note MeteoGo sur 10 : confort, pluie et soleil du mois.</p>
+<p class="fi-note-tableau">Moyennes 2016 à 2025 (réanalyse ERA5, jours de pluie recalés sur les stations météo). Note MeteoGo sur 10 : confort, pluie et soleil du mois.</p>{avertissement_donnees(slug)}
 </div>
 </section>
 

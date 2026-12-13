@@ -129,6 +129,25 @@ async function handle(request, env) {
       return Response.redirect(`${url.protocol}//${url.hostname.slice(4)}${path}${url.search}`, 301);
     }
 
+    // ── Comptage des clics vers les partenaires (Workers Analytics Engine) ──
+    // La page envoie un signal (navigator.sendBeacon) au clic ; le lien partenaire,
+    // lui, reste direct. Aucun cookie, aucune adresse IP enregistrée.
+    if (path === '/api/clic') {
+      if (request.method === 'POST' && env.CLICS) {
+        const q = url.searchParams;
+        const court = (v, n) => (v || '').slice(0, n).replace(/[^a-z0-9/_-]/gi, '');
+        const partenaire = court(q.get('p'), 20);
+        if (partenaire) {
+          env.CLICS.writeDataPoint({
+            blobs: [partenaire, court(q.get('d'), 60), court(q.get('t'), 20), request.cf?.country || ''],
+            doubles: [1],
+            indexes: [partenaire],
+          });
+        }
+      }
+      return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
+    }
+
     // ══════════════════════════════════════════════════════════════════
     // .html → URL sans extension, en 301 PERMANENT
     // ══════════════════════════════════════════════════════════════════

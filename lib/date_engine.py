@@ -257,6 +257,7 @@ def build_dataset(dests, climate, country_info):
                   d.get('country_es') or d.get('pays', ''), d.get('country_de') or d.get('pays', '')],
             'reg': reg(d.get('pays', ''), slug), 'rl': int(ci.get('risk_level', 2)), 'bi': int(ci.get('budget_index', 3)),
             'm': 1 if mtn else 0, 'cc': (d.get('flag') or '').upper(),
+            **({'nm': 1} if str(d.get('monthly', 'True')).strip().lower() not in ('true', '1', 'yes', '') else {}),
             'la': round(float(d['lat']), 3), 'lo': round(float(d['lon']), 3), 'M': M,
         }
         if slug in REGION_CHILDREN and REGION_CHILDREN[slug]:
@@ -303,8 +304,11 @@ def window(date_from, date_to):
     if span > 62:
         return {'error': 'err_long'}
     f, t = date_from[5:], date_to[5:]
+    # Le 29 février est compté comme le 28 (le calendrier climatique a 365 jours).
+    # Le ramener au 1er mars pour le départ faisait d'un séjour du 29 au 29 février
+    # un séjour traversant l'année (364 jours).
     if f == '02-29':
-        f = '03-01'
+        f = '02-28'
     if t == '02-29':
         t = '02-28'
     a, b = _doy(f), _doy(t)

@@ -26,3 +26,9 @@ binding = "ASSETS"
 # adresses sans fichier) : trafic de lancement faible, bien sous la limite
 # gratuite de 100 000 requêtes par jour.
 run_worker_first = true
+
+# Clics vers les partenaires (voir /api/clic dans worker-assets.js). Gratuit jusqu'à
+# 100 000 points par jour sur l'offre Workers Free.
+[[analytics_engine_datasets]]
+binding = "CLICS"
+dataset = "meteogo_clics"
