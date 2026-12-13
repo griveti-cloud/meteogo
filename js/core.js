@@ -1340,6 +1340,7 @@ var TROPICAL_KEYS = {
  "-0.39,9.45": true, // Libreville
  "-0.95,-90.97": true, // Galápagos
  "-1.29,36.82": true, // Kenya
+ "-1.40,-78.42": true, // Baños
  "-1.46,-48.5": true, // Belém
  "-1.94,30.06": true, // Kigali
  "-11.7,43.25": true, // Moroni
@@ -1407,6 +1408,8 @@ var TROPICAL_KEYS = {
  "10.31,-84.82": true, // Monteverde
  "10.32,123.89": true, // Cebu
  "10.39,-75.51": true, // Carthagène des Indes
+ "10.47,-84.65": true, // La Fortuna
+ "10.48,119.25": true, // Port Barton
  "10.65,-61.5": true, // Trinité-et-Tobago
  "10.82,106.63": true, // Hô Chi Minh-Ville
  "10.85,76.27": true, // Kerala
@@ -1462,6 +1465,7 @@ var TROPICAL_KEYS = {
  "16.46,107.6": true, // Hué
  "16.73,-22.93": true, // Sal
  "16.87,96.2": true, // Yangon
+ "17.01,99.82": true, // Sukhothai
  "17.06,-96.73": true, // Oaxaca
  "17.1,121.55": true, // Luzon Nord
  "17.12,-61.85": true, // Antigua
@@ -1477,6 +1481,7 @@ var TROPICAL_KEYS = {
  "18.47,-69.9": true, // République Dominicaine
  "18.54,-72.34": true, // Port-au-Prince
  "18.58,-68.4": true, // Punta Cana
+ "18.68,-88.39": true, // Bacalar
  "18.79,98.98": true, // Chiang Mai
  "19.08,72.88": true, // Mumbai
  "19.31,-81.25": true, // Îles Caïmans
@@ -1486,6 +1491,7 @@ var TROPICAL_KEYS = {
  "2.05,45.34": true, // Mogadiscio
  "2.19,102.25": true, // Malacca
  "20.25,105.97": true, // Ninh Binh
+ "20.57,102.61": true, // Nong Khiaw
  "20.62,-87.08": true, // Riviera Maya
  "20.63,-87.08": true, // Playa del Carmen
  "20.65,-105.23": true, // Puerto Vallarta
@@ -1500,7 +1506,10 @@ var TROPICAL_KEYS = {
  "22.2,113.54": true, // Macao
  "22.32,114.17": true, // Hong Kong
  "22.63,120.3": true, // Kaohsiung
+ "22.67,106.26": true, // Cao Bang
+ "22.82,104.98": true, // Ha Giang
  "23.14,-82.36": true, // La Havane
+ "23.16,-81.24": true, // Varadero
  "23.72,90.41": true, // Dacca
  "24.86,67.01": true, // Karachi
  "25.03,121.57": true, // Taipei
