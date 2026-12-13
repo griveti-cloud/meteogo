@@ -16,7 +16,10 @@ import urllib.parse
 import urllib.request
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-UA = {'User-Agent': 'MeteoGo/1.0 (https://meteogo.fr/contact) photo-licensing-check'}
+sys.path.insert(0, ROOT)
+from lib.sites import site_url  # noqa: E402
+
+UA = {'User-Agent': f'MeteoGo/1.0 ({site_url()}/contact) photo-licensing-check'}
 API = 'https://commons.wikimedia.org/w/api.php'
 
 
