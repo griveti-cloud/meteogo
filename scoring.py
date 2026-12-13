@@ -1079,3 +1079,51 @@ def compute_mountain_scores(months: list, slug: str) -> list:
             'rando_score': rando_s,
         })
     return out
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+# MeteoScore M4 (décembre 2026)
+# ═══════════════════════════════════════════════════════════════════════════
+# Une seule courbe continue de l'indice brut vers la note, aux nœuds gelés :
+# la note d'un mois ne dépend que de ses propres données (pas du catalogue),
+# sans classes ni déclassements. Chaleur et chaleur humide deviennent des
+# pénalités progressives. Remplace classify_effective + GLOBAL_RAW_BOUNDS +
+# compute_scores pour la note publiée (scripts/recompute_scores_m4.py).
+# Réglages : au plus près des notes publiées jusqu'au 13/12/2026, sous
+# contraintes (saut max 0,3 point, aucune violation de monotonie). Voir
+# claude/propositions-lot2-13-decembre-2026.md dans le projet.
+M4 = {
+    'noeuds': ((0.00, 0.0), (0.10, 0.5), (0.35, 3.5), (0.55, 5.4), (0.75, 8.4), (0.95, 10.0)),
+    'chaleur_t': 33.0, 'chaleur_ecart': 5.0, 'chaleur_max': 0.20,
+    'humide_t': 26.0, 'humide_rosee': 20.0, 'humide_ecart': 4.0, 'humide_max': 0.10,
+}
+
+
+def _courbe_m4(v: float) -> float:
+    kn = M4['noeuds']
+    v = max(kn[0][0], min(kn[-1][0], v))
+    for (a, sa), (b, sb) in zip(kn, kn[1:]):
+        if v <= b:
+            return sa + (sb - sa) * (v - a) / (b - a)
+    return kn[-1][1]
+
+
+def penalite_chaleur_m4(tmax: float, dew_point: float = None) -> float:
+    p = 0.0
+    if tmax > M4['chaleur_t']:
+        p += min(M4['chaleur_max'], (tmax - M4['chaleur_t']) / M4['chaleur_ecart'] * M4['chaleur_max'])
+    if dew_point is not None and tmax >= M4['humide_t'] and dew_point > M4['humide_rosee']:
+        p += min(M4['humide_max'], (dew_point - M4['humide_rosee']) / M4['humide_ecart'] * M4['humide_max'])
+    return p
+
+
+def meteoscore_m4(tmax: float, rain_pct: float, sun_h: float, precip_mm: float = None,
+                  dew_point: float = None, aqi_mean: float = None) -> float:
+    """Note sur 10 (une décimale) d'un mois, à partir de ses seules données."""
+    v = raw_score(tmax, rain_pct, sun_h, precip_mm, dew_point) - penalite_chaleur_m4(tmax, dew_point)
+    return round(max(0.0, _courbe_m4(v) - aqi_penalty(aqi_mean) * 10), 1)
+
+
+def classe_m4(note: float) -> str:
+    """rec (7 et plus), mid (4 à 6,9), avoid (moins de 4)."""
+    return 'rec' if note >= 7.0 else ('mid' if note >= 4.0 else 'avoid')
