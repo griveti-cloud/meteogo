@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Contrôle bloquant des pages produites (à lancer après la construction).
 
-1. Liens internes : chaque lien <a href> vers meteogo.fr mène à une page qui existe
+1. Liens internes : chaque lien <a href> vers le site mène à une page qui existe
    (fichier, page .html, ou source de _redirects).
 2. Phrases fautives connues : un conseil « Mieux vaut viser » qui répète un mois.
 """
@@ -13,6 +13,11 @@ from collections import Counter
 from urllib.parse import unquote, urlsplit
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from lib.sites import site_url  # noqa: E402
+
+DOMAINE = urlsplit(site_url()).netloc
+HOTES = {DOMAINE, 'www.' + DOMAINE}
 EXCLUS = {'.git', 'node_modules', 'templates', 'design', 'data', 'tests', '__pycache__', 'scripts', 'maquettes', 'lib'}
 # Adresses servies par le Worker ou réécrites, sans fichier du même nom
 DYNAMIQUES = ('api/', 'cdn-cgi/')
@@ -47,7 +52,7 @@ for p in pages:
         if GABARIT.search(h):
             continue
         u = urlsplit(H.unescape(h))
-        if u.scheme in ('mailto', 'tel', 'javascript') or (u.scheme and u.netloc not in ('meteogo.fr', 'www.meteogo.fr')):
+        if u.scheme in ('mailto', 'tel', 'javascript') or (u.scheme and u.netloc not in HOTES):
             continue
         chemin = unquote(u.path).lstrip('/') or 'index'
         if chemin.endswith('/'):
