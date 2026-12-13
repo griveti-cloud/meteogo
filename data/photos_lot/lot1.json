@@ -1,0 +1,637 @@
+[
+ {
+  "slug": "luanda",
+  "nom": "Luanda",
+  "pays": "Angola",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Luanda_Marginal_at_night.jpg/960px-Luanda_Marginal_at_night.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ALuanda_Marginal_at_night.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "bujumbura",
+  "nom": "Bujumbura",
+  "pays": "Burundi",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Bujumbura_%26_Lake_Tanganyika.JPG/960px-Bujumbura_%26_Lake_Tanganyika.JPG",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ABujumbura_%26_Lake_Tanganyika.JPG"
+   }
+  ]
+ },
+ {
+  "slug": "bangui",
+  "nom": "Bangui",
+  "pays": "Centrafrique",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Bangui_Centre.jpg/960px-Bangui_Centre.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ABangui_Centre.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "moroni",
+  "nom": "Moroni",
+  "pays": "Comores",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Moroni_City_Comoros.JPG/960px-Moroni_City_Comoros.JPG",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AMoroni_City_Comoros.JPG"
+   }
+  ]
+ },
+ {
+  "slug": "brazzaville",
+  "nom": "Brazzaville",
+  "pays": "Congo",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Brazzaville_-_Basilique_Sainte-Anne-du-Congo.jpg/960px-Brazzaville_-_Basilique_Sainte-Anne-du-Congo.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ABrazzaville_-_Basilique_Sainte-Anne-du-Congo.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "kinshasa",
+  "nom": "Kinshasa",
+  "pays": "RD Congo",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/A_view_of_Congo_River_from_Kinshasa%2C_Democratic_Republic_of_the_Congo_%28DRC%29.jpg/960px-A_view_of_Congo_River_from_Kinshasa%2C_Democratic_Republic_of_the_Congo_%28DRC%29.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AA_view_of_Congo_River_from_Kinshasa%2C_Democratic_Republic_of_the_Congo_%28DRC%29.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "djibouti",
+  "nom": "Djibouti",
+  "pays": "Djibouti",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/An_aerial_view_of_Djibouti_City.jpg/960px-An_aerial_view_of_Djibouti_City.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AAn_aerial_view_of_Djibouti_City.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "asmara",
+  "nom": "Asmara",
+  "pays": "Érythrée",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Asmara_panorama%2C_Eritrea.jpg/1280px-Asmara_panorama%2C_Eritrea.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AAsmara_panorama%2C_Eritrea.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "conakry",
+  "nom": "Conakry",
+  "pays": "Guinée",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Conakry_city%2CGuinea.jpg/1280px-Conakry_city%2CGuinea.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AConakry_city%2CGuinea.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "bissau",
+  "nom": "Bissau",
+  "pays": "Guinée-Bissau",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Vue_du_ciel_de_Bissau.jpg/1280px-Vue_du_ciel_de_Bissau.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AVue_du_ciel_de_Bissau.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "malabo",
+  "nom": "Malabo",
+  "pays": "Guinée équatoriale",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Kathedrale_Santa_Isabel.jpg/960px-Kathedrale_Santa_Isabel.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AKathedrale_Santa_Isabel.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "maseru",
+  "nom": "Maseru",
+  "pays": "Lesotho",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Maseru%2C_Lesotho_-_panoramio.jpg/1280px-Maseru%2C_Lesotho_-_panoramio.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AMaseru%2C_Lesotho_-_panoramio.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "monrovia",
+  "nom": "Monrovia",
+  "pays": "Liberia",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Monrovia%2C_Liberia_-_panoramio.jpg/1280px-Monrovia%2C_Liberia_-_panoramio.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AMonrovia%2C_Liberia_-_panoramio.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "tripoli",
+  "nom": "Tripoli",
+  "pays": "Libye",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Red_Castle_of_Tripoli.jpg/960px-Red_Castle_of_Tripoli.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ARed_Castle_of_Tripoli.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "bamako",
+  "nom": "Bamako",
+  "pays": "Mali",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/288-panorama_de_Bamako.jpg/1280px-288-panorama_de_Bamako.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3A288-panorama_de_Bamako.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "nouakchott",
+  "nom": "Nouakchott",
+  "pays": "Mauritanie",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/P%C3%AAcheNouakchott.JPG/960px-P%C3%AAcheNouakchott.JPG",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AP%C3%AAcheNouakchott.JPG"
+   }
+  ]
+ },
+ {
+  "slug": "niamey",
+  "nom": "Niamey",
+  "pays": "Niger",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Le_Fleuve_Niger_vue_de_hauteur_depuis_niamey.jpg/960px-Le_Fleuve_Niger_vue_de_hauteur_depuis_niamey.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ALe_Fleuve_Niger_vue_de_hauteur_depuis_niamey.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "sao-tome",
+  "nom": "São Tomé",
+  "pays": "São Tomé-et-Príncipe",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Cidade_de_S%C3%A3o_Tom%C3%A9.jpg/960px-Cidade_de_S%C3%A3o_Tom%C3%A9.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ACidade_de_S%C3%A3o_Tom%C3%A9.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "mogadiscio",
+  "nom": "Mogadiscio",
+  "pays": "Somalie",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Mogadishu_Skyline_6th_picture.jpg/1280px-Mogadishu_Skyline_6th_picture.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AMogadishu_Skyline_6th_picture.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "khartoum",
+  "nom": "Khartoum",
+  "pays": "Soudan",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Khartoum_City_View.jpg/960px-Khartoum_City_View.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AKhartoum_City_View.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "djouba",
+  "nom": "Djouba",
+  "pays": "Soudan du Sud",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Juba_City.jpg/960px-Juba_City.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AJuba_City.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "mbabane",
+  "nom": "Mbabane",
+  "pays": "Eswatini",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Mbabane_Landscape.jpg/960px-Mbabane_Landscape.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AMbabane_Landscape.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "ndjamena",
+  "nom": "N'Djamena",
+  "pays": "Tchad",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/N%27Djamena_Tchad.jpg/960px-N%27Djamena_Tchad.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AN%27Djamena_Tchad.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "saint-georges-grenade",
+  "nom": "Saint-Georges",
+  "pays": "Grenade",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/The_Carenage,_St_George%27s,_Grenada.jpg/960px-The_Carenage,_St_George%27s,_Grenada.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AThe_Carenage%2C_St_George%27s%2C_Grenada.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "georgetown-guyana",
+  "nom": "Georgetown",
+  "pays": "Guyana",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Georgetown_City_Hall_-_Guyana.jpg/960px-Georgetown_City_Hall_-_Guyana.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AGeorgetown_City_Hall_-_Guyana.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "port-au-prince",
+  "nom": "Port-au-Prince",
+  "pays": "Haïti",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Port-au-Prince%2C_Haiti_-_panoramio.jpg/960px-Port-au-Prince%2C_Haiti_-_panoramio.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3APort-au-Prince%2C_Haiti_-_panoramio.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "basseterre",
+  "nom": "Basseterre",
+  "pays": "Saint-Kitts-et-Nevis",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Saint_Kitts_at_Dawn.JPG/960px-Saint_Kitts_at_Dawn.JPG",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ASaint_Kitts_at_Dawn.JPG"
+   }
+  ]
+ },
+ {
+  "slug": "san-salvador",
+  "nom": "San Salvador",
+  "pays": "Salvador",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/El_volcan_de_San_salvador._-_panoramio.jpg/1280px-El_volcan_de_San_salvador._-_panoramio.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AEl_volcan_de_San_salvador._-_panoramio.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "paramaribo",
+  "nom": "Paramaribo",
+  "pays": "Suriname",
+  "candidats": [
+   {
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Heritage_Buildings,_Waterkant,_Paramaribo.jpg/960px-Heritage_Buildings,_Waterkant,_Paramaribo.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AHeritage_Buildings%2C_Waterkant%2C_Paramaribo.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "caracas",
+  "nom": "Caracas",
+  "pays": "Venezuela",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Caracas_vista_desde_el_cerro_El_%C3%81vila.JPG/960px-Caracas_vista_desde_el_cerro_El_%C3%81vila.JPG",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ACaracas_vista_desde_el_cerro_El_%C3%81vila.JPG"
+   },
+   {
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Venezuela_-_Caracas_desde_el_%C3%81vila.jpg/960px-Venezuela_-_Caracas_desde_el_%C3%81vila.jpg",
+    "source_url": ""
+   }
+  ]
+ },
+ {
+  "slug": "dacca",
+  "nom": "Dacca",
+  "pays": "Bangladesh",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Lalbagh_fort%2C_Dhaka%2C_Bangladesh.jpg/960px-Lalbagh_fort%2C_Dhaka%2C_Bangladesh.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ALalbagh_fort%2C_Dhaka%2C_Bangladesh.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "bandar-seri-begawan",
+  "nom": "Bandar Seri Begawan",
+  "pays": "Brunéi",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Pusat_Bandar,_Brunei_skyline.jpg/960px-Pusat_Bandar,_Brunei_skyline.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3APusat_Bandar%2C_Brunei_skyline.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "bagdad",
+  "nom": "Bagdad",
+  "pays": "Irak",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Sunset_in_Baghdad%2C_Iraq.jpg/960px-Sunset_in_Baghdad%2C_Iraq.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ASunset_in_Baghdad%2C_Iraq.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "islamabad",
+  "nom": "Islamabad",
+  "pays": "Pakistan",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Islamabad_-_Faisal_Mosque.jpg/960px-Islamabad_-_Faisal_Mosque.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AIslamabad_-_Faisal_Mosque.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "karachi",
+  "nom": "Karachi",
+  "pays": "Pakistan",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Mazar-e-Quaid_Karachi.jpg/960px-Mazar-e-Quaid_Karachi.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AMazar-e-Quaid_Karachi.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "damas",
+  "nom": "Damas",
+  "pays": "Syrie",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Damascus_Panorama.jpg/960px-Damascus_Panorama.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ADamascus_Panorama.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "dili",
+  "nom": "Dili",
+  "pays": "Timor oriental",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Cristo_Rei_of_Dili.jpg/960px-Cristo_Rei_of_Dili.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ACristo_Rei_of_Dili.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "achgabat",
+  "nom": "Achgabat",
+  "pays": "Turkménistan",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Ashgabat_downtown.jpg/960px-Ashgabat_downtown.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AAshgabat_downtown.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "minsk",
+  "nom": "Minsk",
+  "pays": "Biélorussie",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Minsk._A_view_of_Svislach_river.jpg/1280px-Minsk._A_view_of_Svislach_river.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AMinsk._A_view_of_Svislach_river.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "pristina",
+  "nom": "Pristina",
+  "pays": "Kosovo",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Pristina_National_Library.jpg/960px-Pristina_National_Library.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3APristina_National_Library.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "luxembourg",
+  "nom": "Luxembourg",
+  "pays": "Luxembourg",
+  "candidats": [
+   {
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Luxembourg_Grund.jpg/960px-Luxembourg_Grund.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ALuxembourg_Grund.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "chisinau",
+  "nom": "Chisinau",
+  "pays": "Moldavie",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Arcul_de_Triumf_din_Chi%C8%99in%C4%83u.jpg/960px-Arcul_de_Triumf_din_Chi%C8%99in%C4%83u.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AArcul_de_Triumf_din_Chi%C8%99in%C4%83u.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "vaduz",
+  "nom": "Vaduz",
+  "pays": "Liechtenstein",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/583-SchlossVaduz.jpg/960px-583-SchlossVaduz.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3A583-SchlossVaduz.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "saint-marin",
+  "nom": "Saint-Marin",
+  "pays": "Saint-Marin",
+  "candidats": [
+   {
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Sanmarino5.jpg/960px-Sanmarino5.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ASanmarino5.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "honiara",
+  "nom": "Honiara",
+  "pays": "Îles Salomon",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Honiara_panorama.jpg/960px-Honiara_panorama.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AHoniara_panorama.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "tarawa",
+  "nom": "Tarawa",
+  "pays": "Kiribati",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Tarawa%2C_Kiribati.jpg/960px-Tarawa%2C_Kiribati.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ATarawa%2C_Kiribati.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "palikir",
+  "nom": "Palikir",
+  "pays": "Micronésie",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Palikir_Government_Buildings.jpg/960px-Palikir_Government_Buildings.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3APalikir_Government_Buildings.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "majuro",
+  "nom": "Majuro",
+  "pays": "Îles Marshall",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/The_Marshall_Islands_-_Majuro_-_Surroundings.jpg/960px-The_Marshall_Islands_-_Majuro_-_Surroundings.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AThe_Marshall_Islands_-_Majuro_-_Surroundings.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "funafuti",
+  "nom": "Funafuti",
+  "pays": "Tuvalu",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Northern_Funafuti.jpg/960px-Northern_Funafuti.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ANorthern_Funafuti.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "moscou",
+  "nom": "Moscou",
+  "pays": "Russie",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/St._Basil%E2%80%99s_Cathedral_on_Red_Square_in_Moscow.jpg/960px-St._Basil%E2%80%99s_Cathedral_on_Red_Square_in_Moscow.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ASt._Basil%E2%80%99s_Cathedral_on_Red_Square_in_Moscow.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "saint-petersbourg",
+  "nom": "Saint-Pétersbourg",
+  "pays": "Russie",
+  "candidats": [
+   {
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/0273Ca1._St._Petersburg._Church_of_Our_Savior_on_the_Spilled_Blood.jpg/960px-0273Ca1._St._Petersburg._Church_of_Our_Savior_on_the_Spilled_Blood.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3A0273Ca1._St._Petersburg._Church_of_Our_Savior_on_the_Spilled_Blood.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "sotchi",
+  "nom": "Sotchi",
+  "pays": "Russie",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Sochi_central.jpg/960px-Sochi_central.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ASochi_central.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "kazan",
+  "nom": "Kazan",
+  "pays": "Russie",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Qolsharif_Mosque.jpg/960px-Qolsharif_Mosque.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AQolsharif_Mosque.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "novossibirsk",
+  "nom": "Novossibirsk",
+  "pays": "Russie",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/%D0%9F%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%B0_%D0%9D%D0%BE%D0%B2%D0%BE%D1%81%D0%B8%D0%B1%D0%B8%D1%80%D1%81%D0%BA%D0%B0.jpg/330px-%D0%9F%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%B0_%D0%9D%D0%BE%D0%B2%D0%BE%D1%81%D0%B8%D0%B1%D0%B8%D1%80%D1%81%D0%BA%D0%B0.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3A%D0%9F%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%B0_%D0%9D%D0%BE%D0%B2%D0%BE%D1%81%D0%B8%D0%B1%D0%B8%D1%80%D1%81%D0%BA%D0%B0.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "ekaterinbourg",
+  "nom": "Ekaterinbourg",
+  "pays": "Russie",
+  "candidats": [
+   {
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Views_of_Yekaterinburg_(August_2022)_24.jpg/960px-Views_of_Yekaterinburg_(August_2022)_24.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AViews_of_Yekaterinburg_%28August_2022%29_24.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "vladivostok",
+  "nom": "Vladivostok",
+  "pays": "Russie",
+  "candidats": [
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/VladivostokGoldenHorn.jpg/960px-VladivostokGoldenHorn.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AVladivostokGoldenHorn.jpg"
+   },
+   {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D0%BE%D0%B9_%D0%BC%D0%BE%D1%81%D1%82..jpg/960px-%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D0%BE%D0%B9_%D0%BC%D0%BE%D1%81%D1%82..jpg",
+    "source_url": ""
+   }
+  ]
+ },
+ {
+  "slug": "irkoutsk",
+  "nom": "Irkoutsk",
+  "pays": "Russie",
+  "candidats": [
+   {
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/%D0%97%D0%BD%D0%B0%D0%BC%D0%B5%D0%BD%D1%81%D0%BA%D0%B0%D1%8F,_%D0%B7%D0%B0%D0%BA%D0%B0%D1%82.jpg/960px-%D0%97%D0%BD%D0%B0%D0%BC%D0%B5%D0%BD%D1%81%D0%BA%D0%B0%D1%8F,_%D0%B7%D0%B0%D0%BA%D0%B0%D1%82.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3A%D0%97%D0%BD%D0%B0%D0%BC%D0%B5%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%2C_%D0%B7%D0%B0%D0%BA%D0%B0%D1%82.jpg"
+   }
+  ]
+ }
+]
