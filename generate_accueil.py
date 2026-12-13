@@ -112,7 +112,7 @@ def donnees(ds, fm):
             tops[uc].append([[x['d']['s'], dixiemes(x['score']), js_round(x['tmax'])] for x in rows[:3]])
             for x in rows[:3]:
                 d = x['d']
-                infos[d['s']] = [d['n'][0], d['p'][0], d['la'], d['lo']]
+                infos[d['s']] = [d['n'][0], d['p'][0], d['la'], d['lo']] + ([1] if d.get('nm') else [])
             if uc == 'gen':
                 mois_top.append(rows[0])
         # 13e choix du menu des mois : toute l'année (classement de lib/annual_engine, températures mini et maxi des 12 mois)
@@ -122,7 +122,7 @@ def donnees(ds, fm):
         tops[uc].append([[x['d']['s'], dixiemes(x['score']), f"{js_round(x['t1'])} à {js_round(x['t2'])}"] for x in rows[:3]])
         for x in rows[:3]:
             d = x['d']
-            infos[d['s']] = [d['n'][0], d['p'][0], d['la'], d['lo']]
+            infos[d['s']] = [d['n'][0], d['p'][0], d['la'], d['lo']] + ([1] if d.get('nm') else [])
     par_slug = {d['s']: d for d in ds}
     manquantes = [s for s in POPULAIRES if s not in par_slug]
     if manquantes:
@@ -149,7 +149,7 @@ def vol(x):
 def items_top(rangs, infos, mi, dep):
     out = []
     for i, (slug, t, tmax) in enumerate(rangs):
-        nom, pays, la, lo = infos[slug]
+        nom, pays, la, lo = infos[slug][:4]
         h = E.flight_h(E._hav(dep[1], dep[2], la, lo))
         out.append(f'<li><span class="mg-top-rang">{i + 1}</span><span class="mg-top-nom">'
                    f'<a href="{fiche_mois(slug, mi)}">{esc(nom)}</a>'
@@ -234,7 +234,7 @@ def page_accueil(ds, fm, css, vers):
             else:
                 opt_vac.append((h['id'], h['chip']))
                 vac_mois[h['id']] = int(m)
-    secu = [('', 'Hors zones déconseillées'), ('1', 'Vigilance normale seulement'), ('4', 'Toutes, y compris zones déconseillées')]
+    secu = [('', 'Vigilance normale ou renforcée'), ('1', 'Vigilance normale seulement'), ('4', 'Toutes, y compris déconseillées')]
     budget = []
     for v, l in L['budget_opts']:   # « Jusqu’à 💛 Abordable » → « Jusqu’à abordable »
         l = re.sub(r'(Jusqu’à )(\w)', lambda m: m.group(1) + m.group(2).lower(), EMOJI.sub('', l).strip())

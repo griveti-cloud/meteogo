@@ -4,28 +4,37 @@
 # Sans ce délai, Googlebot le redemandait environ 42 fois par jour (12,6 % de
 # son exploration, journaux Cloudflare 28/10-27/11/2026).
 
+# Widgets : intégrables sur n'importe quel site. Les en-têtes généraux (/*) interdisent
+# l'intégration (X-Frame-Options SAMEORIGIN, frame-ancestors 'self') : on les détache
+# (« ! ») avant d'en poser d'autres, sinon le navigateur applique la règle la plus stricte.
 /widget/*
-  X-Frame-Options: ALLOWALL
+  ! X-Frame-Options
+  ! Content-Security-Policy
   Content-Security-Policy: frame-ancestors *
 
 /carte.html
-  X-Frame-Options: ALLOWALL
+  ! X-Frame-Options
+  ! Content-Security-Policy
   Content-Security-Policy: frame-ancestors *
 
 /en/map.html
-  X-Frame-Options: ALLOWALL
+  ! X-Frame-Options
+  ! Content-Security-Policy
   Content-Security-Policy: frame-ancestors *
 
 /us/map.html
-  X-Frame-Options: ALLOWALL
+  ! X-Frame-Options
+  ! Content-Security-Policy
   Content-Security-Policy: frame-ancestors *
 
 /es/mapa.html
-  X-Frame-Options: ALLOWALL
+  ! X-Frame-Options
+  ! Content-Security-Policy
   Content-Security-Policy: frame-ancestors *
 
 /de/karte.html
-  X-Frame-Options: ALLOWALL
+  ! X-Frame-Options
+  ! Content-Security-Policy
   Content-Security-Policy: frame-ancestors *
 
 /data/*.json

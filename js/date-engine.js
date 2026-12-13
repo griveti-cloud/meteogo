@@ -46,7 +46,7 @@
     if (span < 1) return { error: 'err_order' };
     if (span > 62) return { error: 'err_long' };
     var f = st.from.slice(5), t = st.to.slice(5);
-    if (f === '02-29') f = '03-01';
+    if (f === '02-29') f = '02-28'; // voir lib/date_engine.py
     if (t === '02-29') t = '02-28';
     var a = doy(f), b = doy(t), cross = a > b, days = [], i;
     if (!cross) { for (i = a; i <= b; i++) days.push([i, 0]); }
@@ -136,7 +136,7 @@
   var EUROS = ['', '€', '€€', '€€€', '€€€€', '€€€€€'];
   function sansEmoji(s) { return s.replace(EMO, '').trim(); }
   function nm(x) { return esc(x.d.n[NI]); }
-  function href(x) { return fmt(C.fm, { s: x.d.s, m: C.mu[D(st.from).getUTCMonth()] }); }
+  function href(x) { return x.d.nm ? fmt(C.fa, { s: x.d.s }) : fmt(C.fm, { s: x.d.s, m: C.mu[D(st.from).getUTCMonth()] }); }
   function where() { var h = holiday(); return st.preset === 'month' ? L.months[st.month] : (h ? (h.wh || h.chip.charAt(0).toLowerCase() + h.chip.slice(1)) : T.your_dates_where); }
   function dryTxt(x, w) { return x.daily ? fmt(T.dry_years, { k: x.dry, n: x.ns }) : (x.mean < 0.5 ? fmt(T.lt1, { n: w.n }) : fmt(T.approx_days, { x: f1(x.mean), n: w.n })); }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
@@ -234,7 +234,8 @@
       $('me-rank-title').textContent = X.list_0; $('me-more').hidden = true; return;
     }
     $('me-rank-title').textContent = titreListe(Math.min(st.shown, v.rows.length), v.rows.length);
-    $('me-count').textContent = fmt(X.count, { n: v.n_uc });
+    var meilleur = v.rows.reduce(function (m, r) { return Math.max(m, r.score); }, 0);
+    $('me-count').textContent = fmt(X.count, { n: v.n_uc }) + (v.rows.length && meilleur < 7.6 ? X.hors_saison : '');
     $('me-list').innerHTML = v.rows.length ? v.rows.slice(0, st.shown).map(function (x, i) { return ligne(x, i, w); }).join('') : '<li class="mo-vide">' + esc(T.empty) + '</li>';
     $('me-more').hidden = v.rows.length <= st.shown;
     $('me-legend').innerHTML = legende(w);

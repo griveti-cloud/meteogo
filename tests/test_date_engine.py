@@ -105,3 +105,37 @@ def test_textes_complets_dans_chaque_langue():
         assert set(L['t']) == set(ref['t']), (lang, set(ref['t']) ^ set(L['t']))
         assert len(L['months']) == len(L['ms']) == 12 and len(L['wd']) == 7
         assert set(L['regions']) == set(ref['regions']) and set(L['uc']) == set(ref['uc'])
+
+
+# ── 29 février : mêmes résultats dans lib/date_engine.py et js/date-engine.js ──
+CAS_29 = [('2028-02-29', '2028-02-29'), ('2028-02-29', '2028-03-05'), ('2028-02-20', '2028-02-29'),
+          ('2027-12-30', '2028-02-29'), ('2028-02-28', '2028-02-29')]
+
+
+def test_29_fevrier_ne_traverse_pas_l_annee():
+    w = E.window('2028-02-29', '2028-02-29')
+    assert w['n'] == 1 and not w['cross']
+    assert not E.window('2028-02-29', '2028-03-05')['cross']
+
+
+def test_29_fevrier_identique_en_javascript():
+    import json
+    import re
+    import shutil
+    import subprocess
+    if not shutil.which('node'):
+        import pytest
+        pytest.skip('node absent')
+    js = (Path(__file__).resolve().parent.parent / 'js/date-engine.js').read_text(encoding='utf-8')
+    morceaux = [re.search(r'  var CUM = .*?;\n', js), re.search(r'  function pad\(.*?\n', js),
+                re.search(r'  function D\(.*?\n', js), re.search(r'  function doy\(.*?\n', js),
+                re.search(r'  function windowOf\(\) \{.*?\n  \}\n', js, re.S)]
+    assert all(morceaux), 'fonctions introuvables dans js/date-engine.js'
+    code = ''.join(m.group(0) for m in morceaux) + (
+        'var st = {}; var out = ' + json.dumps(CAS_29) + '.map(function (c) { st.from = c[0]; st.to = c[1]; '
+        'var w = windowOf(); return [w.n, w.cross, w.days[0], w.days[w.days.length - 1]]; });'
+        'console.log(JSON.stringify(out));')
+    res = json.loads(subprocess.run(['node', '-e', code], capture_output=True, text=True, check=True).stdout)
+    for (a, b), (n, cross, d0, d1) in zip(CAS_29, res):
+        w = E.window(a, b)
+        assert (w['n'], w['cross'], list(w['days'][0]), list(w['days'][-1])) == (n, cross, d0, d1), (a, b)

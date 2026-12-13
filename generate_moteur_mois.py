@@ -31,7 +31,13 @@ from lib import annee_page as AP  # noqa: E402
 from lib.charte import ecrire_css, fiche_mois  # noqa: E402
 
 CONFIG = ROOT / 'data' / 'moteur_config.json'
-JS_VERSION = 5
+JS_VERSION = 5  # remplacé par l'empreinte du fichier (_vjs), gardé pour compatibilité
+
+
+def _vjs(nom):
+    """Version d'un script = empreinte de son contenu : le cache est invalidé à chaque modification."""
+    from lib.charte import version
+    return version(ROOT / 'js' / nom)
 DATA_URL = f'/engine/data-{E.DATA_VERSION}.json'
 
 
@@ -222,7 +228,7 @@ def generate(mi, lang, ds, meilleurs):
         return [crumb, itemlist, {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': items}]
 
     cfg = MP.config_client(st, DATA_URL, mi)
-    html = MP.page(ds, mi, view, st, meilleurs, (title, desc, canonical, jsonld, hl_tags), cfg, f'/js/date-engine.js?v={JS_VERSION}')
+    html = MP.page(ds, mi, view, st, meilleurs, (title, desc, canonical, jsonld, hl_tags), cfg, f'/js/date-engine.js?v={_vjs("date-engine.js")}')
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(strip_links(html), encoding='utf-8')
     return path, len(view['rows'])
@@ -324,7 +330,7 @@ def generate_annual(lang, ds):
         faq_items.append({'@type': 'Question', 'name': X['faq_q2'], 'acceptedAnswer': {'@type': 'Answer', 'text': fmt(X['faq_a2'], top=x['d']['n'][r.ni], g=x['good'], t1=r.t0(x['t1']), t2=r.t0(x['t2']))}})
     faq = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': faq_items}
     html = AP.page(view, st, (title, desc, canonical, [crumb, itemlist, faq], hl_tags), AP.config_client(st, DATA_URL),
-                   f'/js/annual-engine.js?v={JS_VERSION}')
+                   f'/js/annual-engine.js?v={_vjs("annual-engine.js")}')
     path.write_text(strip_links(html), encoding='utf-8')
     return path, len(view['rows'])
 

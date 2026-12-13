@@ -675,12 +675,17 @@ def test_v6_adapter_e2e():
         except Exception as e:
             check(f"adapter/{slug}: generates without exception", False, str(e))
             continue
-        check(f"adapter/{slug}: profile '{expected_profile}' detected",
-              profile_marker in html,
-              f"missing '{profile_marker}' in output")
-        check(f"adapter/{slug}: 12-month table rendered",
-              html.count('<tr class="row') == 12,
-              f"got {html.count('<tr class=\"row')} rows")
+        # Fiches françaises à la charte MeteoGo (lib/fiche_page.py, 8/12/2026) : plus de
+        # profils V6 (« Séjour citadin »…) ; tableau des 12 mois dans .fi-tableau.
+        import re as _re
+        _t = html[html.find('class="fi-tableau"'):]
+        _body = _re.search(r'<tbody>(.*?)</tbody>', _t, _re.S)
+        _rows = _body.group(1).count('<tr') if _body else 0
+        check(f"adapter/{slug}: verdict rendered", 'fi-verdict' in html, "missing fi-verdict")
+        check(f"adapter/{slug}: 12-month table rendered", _rows == 12, f"got {_rows} rows")
+        if expected_profile == 'mountain':
+            check(f"adapter/{slug}: ski column present", '>Ski<' in _t[:3000] or 'Ski</th>' in _t[:3000],
+                  "missing ski column")
 
     # Multi-language Chamonix (langues de lib/sites.py)
     from lib.sites import active_langs

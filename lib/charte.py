@@ -125,7 +125,31 @@ def pilier(mi):
     return f"/ou-partir-en-{loc()['month_url'][mi]}"
 
 
+def sans_mois():
+    """Destinations sans pages mensuelles (monthly=False dans destinations.csv)."""
+    if 'sans_mois' not in _cache:
+        import csv
+        with open(ROOT / 'data' / 'destinations.csv', encoding='utf-8') as f:
+            _cache['sans_mois'] = {r['slug_fr'] for r in csv.DictReader(f)
+                                   if str(r.get('monthly', 'True')).strip().lower() not in ('true', '1', 'yes', '')}
+    return _cache['sans_mois']
+
+
+def avertissement_donnees(slug):
+    """Avertissement pour une destination en quarantaine (data/quarantaine.json), sinon ''."""
+    if 'quarantaine' not in _cache:
+        _cache['quarantaine'] = set(json.loads((ROOT / 'data' / 'quarantaine.json').read_text(encoding='utf-8'))['precipitations'])
+    if slug not in _cache['quarantaine']:
+        return ''
+    return ('<p class="fi-note-tableau fi-verif"><strong>Données en cours de vérification :</strong> les quantités de pluie '
+            'de cette destination sont incohérentes avec l’historique jour par jour. Les jours de pluie, '
+            'les températures et le soleil ne sont pas concernés.</p>')
+
+
 def fiche_mois(slug, mi):
+    """Fiche mensuelle ; fiche annuelle pour une destination sans pages mensuelles (évite les liens morts)."""
+    if slug in sans_mois():
+        return fiche_annuelle(slug)
     return f"/{slug}{loc()['url']['monthly_sep']}{loc()['month_url'][mi]}"
 
 
@@ -243,7 +267,7 @@ def pied(credits=()):
     lo = loc()
     liens = [('Toutes les destinations', '/destinations'),
              ('Classements', '/' + lo['classement_pages']['mondial']['fr_file'][:-5]),
-             ('Carte du climat', '/' + lo['map']['map_filename'][:-5]), ('La météo à une date', '/app'),
+             ('Carte du climat', '/' + lo['map']['map_filename'][:-5]),
              ('Méthode', '/methodologie'), ('À propos', '/a-propos'), ('FAQ', '/faq'), ('Contact', '/contact'),
              ('Mentions légales', '/mentions-legales'), ('Confidentialité', '/confidentialite')]
     vus, noms = set(), []

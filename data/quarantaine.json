@@ -1,0 +1,4 @@
+{
+  "_note": "Destinations dont les précipitations stockées sont impossibles ou incohérentes avec l'historique jour par jour (audit du 13/12/2026). Elles restent publiées avec un avertissement ; la correction des données change les notes et sera proposée à part. scripts/check_donnees.py bloque toute autre valeur impossible.",
+  "precipitations": ["funafuti", "majuro", "palikir", "palau", "loreto-mexique", "palm-springs"]
+}

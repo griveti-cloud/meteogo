@@ -23,19 +23,20 @@ ENVIES = [('gen', 'le soleil'), ('plage', 'la plage'), ('rando', 'la randonnée'
 EUROS = ['', '€', '€€', '€€€', '€€€€', '€€€€€']
 PROJETS = {'plage': 'Plage et baignade', 'rando': 'Nature et randonnée', 'ski': 'Ski et neige'}
 VOLS = [(16, 'Indifférent'), (3, 'Moins de 3 h'), (4, 'Moins de 4 h'), (6, 'Moins de 6 h'), (9, 'Moins de 9 h'), (12, 'Moins de 12 h')]
-SECU_TXT = {4: 'Toutes, y compris déconseillées', 2: 'Hors zones déconseillées', 1: 'Vigilance normale seulement'}
+SECU_TXT = {4: 'Toutes, y compris déconseillées', 2: 'Vigilance normale ou renforcée', 1: 'Vigilance normale seulement'}
 _EMOJI = re.compile('[\U0001F000-\U0001FAFF☀-➿]️?\\s?')
 
 # Textes partagés avec js/date-engine.js (passés dans la configuration du client)
 TX = {
     'list_0': 'Aucune destination ne correspond',
     'list_1': 'Une seule destination possible',
-    'list_all': 'Les {k} destinations possibles',
-    'list_n': 'Les {n} meilleures sur {k} destinations possibles',
+    'list_all': 'Les {k} destinations compatibles avec vos critères',
+    'list_n': 'Les {n} meilleures sur {k} destinations compatibles avec vos critères',
     'count': '{n} destinations analysées, climat observé de 2016 à 2025.',
+    'hors_saison': ' Hors saison : aucune n’atteint 7,6 sur 10 avec ces critères.',
     'dry': 'Presque sec <b>{k} {u} sur {n}</b>', 'lt1': '<b>Moins d’un jour</b> de pluie sur {n}',
     'approx': '<b>≈ {x} j</b> de pluie sur {n}', 'temp': '<b>{t} °C</b> max.', 'temp_ski': '<b>{a} / {b} °C</b>',
-    'sea': ' · mer {t} °C', 'flight': '≈ {h} de vol', 'budget_t': 'Coût de la vie sur place : {b}',
+    'sea': ' · mer {t} °C', 'flight': '≈ {h} de vol direct (estimé)', 'budget_t': 'Coût de la vie sur place : {b}',
     'photo_t': 'Photo : {n}',
     'lg_dry': 'Une case par {u} : presque sec (au plus {l} j de pluie)', 'lg_mid': '{a} à {b} j', 'lg_wet': 'plus de {b} j',
     'lg_approx': 'Sans cases : moyenne du mois (historique jour par jour en cours de collecte)',
@@ -319,7 +320,7 @@ def page(ds, mi, view, st, meilleurs, tete_args, config_js, js_src):
 <section class="mg-section mo-resultats" id="me-classement" aria-labelledby="me-rank-title">
 <div class="mg-conteneur">
 <div class="mo-tete"><div><h2 id="me-rank-title">{esc(rd.titre_liste(min(st['shown'], len(rows)), len(rows)))}</h2>
-<p id="me-count">{esc(fmt(TX['count'], n=view['n_uc']))}</p></div>
+<p id="me-count">{esc(fmt(TX['count'], n=view['n_uc']) + (TX['hors_saison'] if rows and max(r['score'] for r in rows) < 7.6 else ''))}</p></div>
 <label class="mo-tri">Trier par <select id="me-sort">{sorts}</select></label></div>
 <ol class="mo-liste" id="me-list">{liste}</ol>
 <button type="button" class="mo-plus" id="me-more"{'' if len(rows) > st['shown'] else ' hidden'}>Afficher 25 de plus</button>
@@ -359,5 +360,5 @@ def config_client(st, data_url, mi):
     keep = {k: L[k] for k in ('months', 'ms', 'wd', 'uc', 'uc_t', 'regions', 'secu', 'budget', 'sorts', 'deps', 'holidays', 'zones', 't', 'nf')}
     lo = loc()
     return json.dumps({'lang': 'fr', 'state': st, 'data': data_url, 'annual': '/meilleure-periode-{s}', 'page': E.PAGE, 'i18n': keep,
-                       'tx': TX, 'proj': PROJETS, 'fm': '/{s}' + lo['url']['monthly_sep'] + '{m}', 'mu': lo['month_url'],
+                       'tx': TX, 'proj': PROJETS, 'fm': '/{s}' + lo['url']['monthly_sep'] + '{m}', 'fa': '/meilleure-periode-{s}', 'mu': lo['month_url'],
                        'vols': VOLS}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')

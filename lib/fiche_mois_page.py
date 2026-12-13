@@ -9,7 +9,7 @@ import json
 import math
 
 from lib import date_engine as E
-from lib.charte import BON, entete, fiche_annuelle, fiche_mois, lire, maj, photo, pied, pilier, tete
+from lib.charte import BON, avertissement_donnees, entete, fiche_annuelle, fiche_mois, lire, maj, photo, pied, pilier, tete
 from lib.engine_render import esc
 from lib.fiche_page import (INI, MOIS, MS, ROOT, _dataset, _f, bon_a_savoir, f1, hav, record, reserver,
                             section_carte, section_reserver, ton)
@@ -72,6 +72,22 @@ def note_principale(dest, clim, mi, ci):
     return max(rec['M']['k'][mi], rec['M']['hk'][mi])
 
 
+def neige_possible(dest, clim, mi, ci):
+    """Station de montagne, ou après-midi à 3 °C ou moins : une partie des précipitations tombe en neige."""
+    return bool(record(dest, clim, ci)['m']) or (_f(clim[mi]['tmax']) or 99) <= 3
+
+
+def libelle_note(dest, clim, mi, ci):
+    """(note, libellé) : « note ski » ou « note rando » quand la note affichée n'est pas la note générale."""
+    rec = record(dest, clim, ci)
+    if not rec['m']:
+        return rec['M']['s'][mi], 'note'
+    k, hk = rec['M']['k'][mi], rec['M']['hk'][mi]
+    if k is not None and (hk is None or k >= hk):
+        return k, 'note ski'
+    return hk, 'note rando'
+
+
 def page(dest, clim, mi, ci, head, faq_items=None):
     slug = dest['slug_fr']
     rec = record(dest, clim, ci)
@@ -90,14 +106,17 @@ def page(dest, clim, mi, ci, head, faq_items=None):
     tx, tn, pluie, soleil = round(_f(c['tmax'])), round(_f(c['tmin'])), round(_f(c['rain_pct'])), _f(c['sun_h'])
     jours = round(_f(c['rain_pct']) / 100 * [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][mi])
     mer = _f(c.get('sea_temp'))
+    # Par temps froid, une partie des précipitations tombe en neige
+    neige = bool(rec['m']) or tx <= 3
+    precip = 'de jours de précipitations' if neige else 'de jours de pluie'
     puces = (f'<span><b>{tx} °C</b> l’après-midi</span><span><b>{tn} °C</b> la nuit</span>'
-             f'<span><b>{pluie} %</b> de jours de pluie</span><span><b>{f1(soleil)} h</b> de soleil</span>'
+             f'<span><b>{pluie} %</b> {precip}</span><span><b>{f1(soleil)} h</b> de soleil</span>'
              + (f'<span>mer à <b>{round(mer)} °C</b></span>' if mer else ''))
     bande = ''.join(f'<a href="{fiche_mois(slug, m)}" class="{ton(vals[m])}"' + (' aria-current="page"' if m == mi else '')
                     + f' title="{esc(maj(MOIS[m]))} : {f1(vals[m])}/10">{INI[m]}<small>{f1(vals[m])}</small></a>' for m in range(12))
-    meilleurs = sorted(range(12), key=lambda m: (-vals[m], m))[:3]
-    conseil = ('' if mi in meilleurs else
-               f' Mieux vaut viser {", ".join(MOIS[m] for m in sorted(meilleurs[:-1]))} ou {MOIS[sorted(meilleurs)[-1]]}.')
+    meilleurs = sorted(sorted(range(12), key=lambda m: (-vals[m], m))[:3])   # 3 meilleurs, dans l'ordre de l'année
+    conseil = ('' if mi in meilleurs or note >= BON / 10 else
+               f' Mieux vaut viser {", ".join(MOIS[m] for m in meilleurs[:-1])} ou {MOIS[meilleurs[-1]]}.')
     ph = photo(slug, 900, 675)
     credits = [ph] if ph else []
     photo_html = (f'<figure class="fi-photo"><img src="{esc(ph[0])}" alt="{esc(nom)}" width="900" height="675" fetchpriority="high">'
@@ -113,7 +132,7 @@ def page(dest, clim, mi, ci, head, faq_items=None):
     compare = (f'Par rapport à {MOIS[prec]} : {signe(dt_, " °C")} l’après-midi, {signe(dp_, " point" if round(abs(dp_)) <= 1 else " points")} de jours de pluie, '
                f'{signe(ds_, " h", True)} de soleil par jour.')
     chiffres = [('Après-midi', f'{tx} °C', 'moyenne des maximales'), ('Nuit', f'{tn} °C', 'moyenne des minimales'),
-                ('Pluie', f'≈ {jours} j sur {[31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][mi]}', f'{pluie} % des jours'),
+                ('Précipitations' if neige else 'Pluie', f'≈ {jours} j sur {[31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][mi]}', f'{pluie} % des jours'),
                 ('Soleil', f'{f1(soleil)} h par jour', f'jour de {f1(duree_jour(rec["la"], mi))} h')]
     if mer:
         chiffres.append(('Mer', f'{round(mer)} °C', 'température de surface'))
@@ -197,7 +216,7 @@ def page(dest, clim, mi, ci, head, faq_items=None):
 <h2 class="mg-titre mg-penche" id="t-detail">{maj(m_nom)} en détail</h2>
 <p class="fi-cle">{esc(compare)}</p>
 <div class="fm-chiffres">{chiffres_html}</div>
-<p class="fi-note-tableau">Moyennes 2016 à 2025 (réanalyse ERA5, jours de pluie recalés sur les stations météo).</p>
+<p class="fi-note-tableau">Moyennes 2016 à 2025 (réanalyse ERA5, jours de pluie recalés sur les stations météo).</p>{avertissement_donnees(slug)}
 </div>
 </section>
 
