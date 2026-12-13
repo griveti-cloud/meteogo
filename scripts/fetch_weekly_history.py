@@ -201,6 +201,14 @@ def targets():
             [s for s in pol.get('destinations_forte_demande', [])]
     allowed = set(indexed_destinations())
     seen, out = set(), []
+    # Destinations en quarantaine (pluie non fiable) d'abord : leur historique sert à les corriger
+    try:
+        q = json.load(open(os.path.join(ROOT, 'data', 'quarantaine.json'), encoding='utf-8'))['precipitations']
+    except Exception:
+        q = []
+    for s in q:
+        seen.add(s)
+        out.append(s)
     for s in order:
         if s in allowed and s not in seen:
             seen.add(s)

@@ -9,6 +9,12 @@ WMO "bright sunshine" definition and aligns with station measurements.
 Affected destinations: ~12 high-lat, non-tropical coastal/temperate locations.
 Updates climate.csv sun_h + score + classe in place.
 """
+import sys as _sys  # noqa: E402
+if __name__ == '__main__' and '--ancien-moteur' not in _sys.argv:
+    _sys.exit("Ancien moteur de notes (avant le MeteoScore M4 de décembre 2026) : ce script réécrirait "
+              "climate.csv avec l'ancienne note. Utiliser scripts/recompute_scores_m4.py, ou ajouter "
+              "--ancien-moteur en connaissance de cause (la publication refusera des notes non M4).")
+
 
 import csv
 import json

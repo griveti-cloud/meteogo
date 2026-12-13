@@ -35,3 +35,30 @@ def test_chaleur_extreme_defavorable():
     # Ouagadougou en mars : 39 °C, air sec
     assert S.meteoscore_m4(39, 0, 9.0, 0.0, 3.0, 90) < 4
     assert S.classe_m4(3.9) == 'avoid' and S.classe_m4(4.0) == 'mid' and S.classe_m4(7.0) == 'rec'
+
+
+# ── Seuils franchis explicitement (constat SCI-001 / QA-001 du 13/12/2026) ──
+# La grille ci-dessus avance par pas de 1,5 °C et ne franchissait jamais 25 ni 26 °C par le bas :
+# un saut de 1,0 (air sec, 25 °C) et de 1,5 point (air lourd, 26 °C) était passé inaperçu.
+SEUILS_T = (5, 14, 22, 25, 26, 28, 31, 33, 34, 37, 38, 40, 42)
+
+
+def _ecart(f, x, eps=0.01):
+    return abs(f(x - eps) - f(x + eps))
+
+
+def test_seuils_de_temperature():
+    for thr in SEUILS_T:
+        for r, s, mm, dw, aqi in itertools.product((5, 38, 60), (5, 11), (0.5, 3, 18), (-5, 5, 16, 20, 24), (None, 90)):
+            if dw > thr:
+                continue
+            assert _ecart(lambda t: S.meteoscore_m4(t, r, s, mm, dw, aqi), thr) <= 0.11, (thr, r, s, mm, dw, aqi)
+
+
+def test_seuils_de_pluie_rosee_et_air():
+    for t, r, s in itertools.product((20, 27, 32, 36), (5, 40), (5, 10)):
+        for mm in (2, 5, 10, 15, 20, 25, 40):
+            assert _ecart(lambda x: S.meteoscore_m4(t, r, s, x, 10), mm) <= 0.11, (t, r, s, mm)
+        for d in (16, 20):
+            assert _ecart(lambda x: S.meteoscore_m4(t, r, s, 3, x), d) <= 0.11, (t, r, s, d)
+        assert _ecart(lambda a: S.meteoscore_m4(t, r, s, 3, 10, a), 60) <= 0.11, (t, r, s)
