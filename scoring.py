@@ -1096,6 +1096,7 @@ M4 = {
     'noeuds': ((0.00, 0.0), (0.10, 0.5), (0.35, 3.5), (0.55, 5.4), (0.75, 8.4), (0.95, 10.0)),
     'chaleur_t': 33.0, 'chaleur_ecart': 5.0, 'chaleur_max': 0.20,
     'humide_t': 26.0, 'humide_rosee': 20.0, 'humide_ecart': 4.0, 'humide_max': 0.10,
+    'rampe': 4.0,   # °C sur lesquels les retenues « air lourd » (26 °C) et « air très sec » (25 °C) se mettent en route
 }
 
 
@@ -1112,15 +1113,30 @@ def penalite_chaleur_m4(tmax: float, dew_point: float = None) -> float:
     p = 0.0
     if tmax > M4['chaleur_t']:
         p += min(M4['chaleur_max'], (tmax - M4['chaleur_t']) / M4['chaleur_ecart'] * M4['chaleur_max'])
-    if dew_point is not None and tmax >= M4['humide_t'] and dew_point > M4['humide_rosee']:
-        p += min(M4['humide_max'], (dew_point - M4['humide_rosee']) / M4['humide_ecart'] * M4['humide_max'])
+    if dew_point is not None and tmax > M4['humide_t'] and dew_point > M4['humide_rosee']:
+        # Mise en route progressive au-dessus de 26 °C (rampe de 4 °C) : pas de saut au seuil
+        rampe = min(1.0, (tmax - M4['humide_t']) / M4['rampe'])
+        p += rampe * min(M4['humide_max'], (dew_point - M4['humide_rosee']) / M4['humide_ecart'] * M4['humide_max'])
     return p
+
+
+def _brut_m4(tmax, rain_pct, sun_h, precip_mm, dew_point):
+    """Indice brut de raw_score rendu continu : la retenue « air très sec » monte progressivement de 25 à 29 °C
+    (dans raw_score elle s'applique d'un coup à 25 °C) et le confort ne chute plus d'un coup à 40 °C."""
+    eff_rain = effective_rain_pct(rain_pct, precip_mm)
+    # t_ideal tombe de 0,05 à 0 à 40 °C ; ici la baisse continue jusqu'à 42 °C
+    confort = t_ideal(tmax) if tmax <= 40 else max(0.0, 0.05 - (tmax - 40.0) / 2.0 * 0.05)
+    base = (0.40 * confort
+            + 0.35 * max(0.0, 1.0 - eff_rain / 100.0)
+            + 0.25 * min(1.0, sun_h / 15.0))
+    sec = dry_climate_penalty(tmax, dew_point) * min(1.0, max(0.0, (tmax - 25.0) / M4['rampe']))
+    return max(0.0, base - dew_point_penalty(tmax, dew_point) - sec - heavy_precip_penalty(precip_mm))
 
 
 def meteoscore_m4(tmax: float, rain_pct: float, sun_h: float, precip_mm: float = None,
                   dew_point: float = None, aqi_mean: float = None) -> float:
     """Note sur 10 (une décimale) d'un mois, à partir de ses seules données."""
-    v = raw_score(tmax, rain_pct, sun_h, precip_mm, dew_point) - penalite_chaleur_m4(tmax, dew_point)
+    v = _brut_m4(tmax, rain_pct, sun_h, precip_mm, dew_point) - penalite_chaleur_m4(tmax, dew_point)
     return round(max(0.0, _courbe_m4(v) - aqi_penalty(aqi_mean) * 10), 1)
 
 

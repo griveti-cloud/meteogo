@@ -64,6 +64,19 @@ def avis_reel_html(slug_fr: str, lang: str) -> str:
     return html_txt
 
 
+
+def _notes_publiees(scores, months):
+    """Remplace la note de l'ancien moteur (compute_scores) par la note publiée de climate.csv (MeteoScore M4).
+
+    Les textes générés ici (FAQ, données structurées, comparaisons) doivent citer la même note
+    que la fiche ; compute_scores ne sert plus qu'aux champs annexes qu'il fournit."""
+    for sc, m in zip(scores, months):
+        v = _safe_float(m.get('score'), None)
+        if v is not None:
+            sc['score_10'] = round(v, 1)
+            sc['score_100'] = int(round(v * 10))
+    return scores
+
 def _safe_float(v, default=0.0) -> float:
     try:
         return float(v) if v not in (None, '') else default
@@ -961,7 +974,7 @@ def gen_annual_v6(cfg: dict, fn, dest: dict, months: list,
     if is_mountain:
         scores = compute_mountain_scores(months_input, slug=slug_fr_canonical)
     else:
-        scores = compute_scores(months_input, slug=slug_fr_canonical)
+        scores = _notes_publiees(compute_scores(months_input, slug=slug_fr_canonical), months)
 
     # URL templates — sans .html pour les liens internes (worker sert sans extension)
     # 19 destinations ont monthly=False (exclusion volontaire, destinations.csv):
@@ -1465,7 +1478,7 @@ def gen_monthly_v6(cfg, fn, dest, months, mi, all_dests=None,
         'month': m.get('mois', ''),
     } for m in months]
     scores = (compute_mountain_scores(months_input, slug=slug_fr) if is_mountain
-              else compute_scores(months_input, slug=slug_fr))
+              else _notes_publiees(compute_scores(months_input, slug=slug_fr), months))
 
     monthly_url_tpl = f'{slug}{cfg["monthly_sep"]}{{mois_lower}}'
 
