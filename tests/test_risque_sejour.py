@@ -76,6 +76,11 @@ def test_rendu_identique_python_et_navigateur(tmp_path):
         D = R.donnees_destination(json.loads(f.read_text(encoding='utf-8')))
         for d, n in ((0, 7), (127, 7), (200, 14), (358, 10), (364, 31), (50, 2), (300, 21)):
             cas.append((D, d, n))
+    _, cache = R.ecrire_donnees()   # avec la température jour par jour
+    for slug in ('lisbonne', 'bangkok'):
+        assert 't' in cache[slug]
+        for d, n in ((127, 7), (358, 10), (200, 31)):
+            cas.append((cache[slug], d, n))
     assert cas
     (tmp_path / 'cas.json').write_text(
         json.dumps({'dest': dest, 'cas': [{'D': D, 'd': d, 'n': n} for D, d, n in cas]}), encoding='utf-8')
@@ -121,3 +126,16 @@ def test_comparateur_identique_python_et_navigateur(tmp_path):
                          capture_output=True, text=True, check=True).stdout
     for c, h in zip(cas, json.loads(out)):
         assert R.comparer(c['x'], c['D'], c['d'], c['n']) == h, (c['d'], c['n'])
+
+
+def test_temperatures_recalees_sur_la_moyenne_publiee():
+    import csv
+    import statistics as st
+    _, cache = R.ecrire_donnees()
+    tx = {int(r['mois_num']) - 1: float(r['tmax']) for r in csv.DictReader(open(ROOT / 'data' / 'climate.csv', encoding='utf-8'))
+          if r['slug'] == 'lisbonne'}
+    D = cache['lisbonne']
+    for m in range(12):
+        debut = R.doy(m, 1)
+        vals = [a[i] for a in D['t'] for i in range(debut, debut + R.JM[m])]
+        assert abs(st.mean(vals) - tx[m]) < 0.6, m   # arrondi au degré de chaque jour

@@ -43,6 +43,9 @@ jobs:
       - name: Récupérer l'historique (budget quotidien)
         run: python3 scripts/fetch_weekly_history.py --budget 9000
 
+      - name: Température jour par jour des nouvelles destinations (NASA POWER, outil de risque)
+        run: python3 scripts/fetch_tmax_power.py
+
       - name: Commit des données
         run: |
           git config user.name  "github-actions[bot]"
