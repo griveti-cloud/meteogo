@@ -254,6 +254,21 @@ if status == 200:
 else:
     err(f"version.json : HTTP {status}")
 
+# ── 9. Carte et widgets intégrables ailleurs (CSP : frame-ancestors *) ──────
+print("\n9. Pages intégrables")
+import urllib.request as _ur
+for _chemin in ('/carte', '/widget/paris-large'):
+    try:
+        _r = _ur.urlopen(_ur.Request(f'{BASE}{_chemin}', headers={'User-Agent': 'Mozilla/5.0 (smoke-test MeteoGo CI)'}), timeout=15)
+        _csp = _r.headers.get('Content-Security-Policy', '')
+        _xfo = _r.headers.get('X-Frame-Options', '')
+        if 'frame-ancestors *' in _csp and 'default-src' in _csp and not _xfo:
+            ok(f"{_chemin} : intégrable, CSP complète")
+        else:
+            err(f"{_chemin} : CSP « {_csp[:40]}… », X-Frame-Options « {_xfo} »")
+    except Exception as _e:
+        err(f"{_chemin} : {_e}")
+
 # ── Résumé ────────────────────────────────────────────────────────────────────
 print(f"\n{'='*55}")
 print(f"{OKS} checks OK")
