@@ -12,7 +12,7 @@ from lib import annual_engine as AE
 from lib.date_engine import I18N, PAGE, UC_MTN
 from lib.charte import BON, entete, fiche_annuelle, maj, photo, pied, pilier, tete, loc
 from lib.engine_render import R, esc, fmt
-from lib.moteur_page import CHEVRON, ENVIES, EUROS, PROJETS, SECU_TXT, VOLS, choix, css_page, options, sans_emoji
+from lib.moteur_page import CHEVRON, ENVIES, EUROS, PROJETS, REGIONS_PHRASE, SECU_TXT, VOLS, choix, css_page, options, sans_emoji
 
 INI = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D']
 BONS = [(0, 'Peu importe'), (6, '6 mois et plus'), (9, '9 mois et plus'), (12, 'Les 12 mois')]
@@ -124,7 +124,7 @@ def page(view, st, tete_args, config_js, js_src):
 <main id="contenu">
 <h1 class="mg-titre mg-penche mo-titre">Où partir au soleil toute l’année ?</h1>
 <form class="mo-outil" id="me-tool" action="" method="get" aria-label="Critères">
-<p class="mo-phrase mg-penche">Pour {choix('envie', 'Envie', options(ENVIES, st['uc']), 'me-uc')}, <span class="mg-choix"><select id="me-mois" aria-label="Période">{mois_choix}</select>{CHEVRON}</span>, depuis {choix('depart', 'Ville de départ', dep_opts, 'me-dep')}, {choix('region', 'Région', options([('all', 'monde entier')] + list(L['regions'].items()), st['reg']), 'me-reg')}.</p>
+<p class="mo-phrase mg-penche">Pour {choix('envie', 'Envie', options(ENVIES, st['uc']), 'me-uc')}, <span class="mg-choix"><select id="me-mois" aria-label="Période">{mois_choix}</select>{CHEVRON}</span>, depuis {choix('depart', 'Ville de départ', dep_opts, 'me-dep')}, vers {choix('region', 'Région', options(list(REGIONS_PHRASE.items()), st['reg']), 'me-reg')}.</p>
 <div class="mo-ville" id="me-city" hidden><input type="search" id="me-city-q" autocomplete="off" placeholder="{esc(L['t']['city_ph'])}" aria-label="{esc(L['t']['city_ph'])}"><div class="mo-ville-sug" id="me-city-sug" role="listbox"></div></div>
 <div class="mo-reglages">
 <details><summary>Filtres</summary><div class="mo-panneau">

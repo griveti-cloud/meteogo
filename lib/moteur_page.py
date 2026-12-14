@@ -48,6 +48,13 @@ TX = {
 }
 
 
+
+# Régions telles qu'elles se lisent dans la phrase « …, depuis Paris, vers l'Europe. »
+REGIONS_PHRASE = {'all': 'le monde entier', 'eu': 'l’Europe', 'af-nord': 'l’Afrique du Nord',
+                  'af': 'l’Afrique et l’océan Indien', 'atl': 'les îles atlantiques',
+                  'am-n': 'l’Amérique du Nord', 'car': 'les Caraïbes', 'am-s': 'l’Amérique du Sud',
+                  'as': 'l’Asie', 'me': 'le Moyen-Orient', 'oc': 'l’Océanie', 'other': 'les autres pays'}
+
 def sans_emoji(s):
     return _EMOJI.sub('', s).strip()
 
@@ -258,7 +265,7 @@ def page(ds, mi, view, st, meilleurs, tete_args, config_js, js_src):
     presets = [('month', fmt(T['all_month'], m=m))] + [(h['id'], h['chip']) for h in hs]
     mois_choix = ''.join(f'<option value="{pilier(i)}"' + (' selected' if i == mi else '') + f'>en {esc(L["months"][i])}</option>' for i in range(12)) \
         + f'<option value="/{lo["pilier"]["all_year_url"][:-5]}">n’importe quand</option>'
-    regions_opts = [('all', 'monde entier')] + [(k, v) for k, v in L['regions'].items()]
+    regions_opts = list(REGIONS_PHRASE.items())
     dep_opts = options([(i, d[0]) for i, d in enumerate(L['deps'])], st['dep']) + f'<option value="other">{esc(T["other_city"])}</option>'
     sorts = options([(k, L['sorts'][k]) for k in ('score', 'meteo', 'dry', 'hot', 'near', 'cheap')], st['sort'])
     vac = vacances(ds, mi, rd)
@@ -298,7 +305,7 @@ def page(ds, mi, view, st, meilleurs, tete_args, config_js, js_src):
 <main id="contenu">
 <h1 class="mg-titre mg-penche mo-titre" id="me-h1">Où partir en {esc(m)} ?</h1>
 <form class="mo-outil" id="me-tool" action="" method="get" aria-label="Critères">
-<p class="mo-phrase mg-penche">Pour {choix('envie', 'Envie', options(ENVIES, st['uc']), 'me-uc')}, <span class="mg-choix"><select id="me-mois" aria-label="Mois">{mois_choix}</select>{CHEVRON}</span>, depuis {choix('depart', 'Ville de départ', dep_opts, 'me-dep')}, {choix('region', 'Région', options(regions_opts, st['reg']), 'me-reg')}.</p>
+<p class="mo-phrase mg-penche">Pour {choix('envie', 'Envie', options(ENVIES, st['uc']), 'me-uc')}, <span class="mg-choix"><select id="me-mois" aria-label="Mois">{mois_choix}</select>{CHEVRON}</span>, depuis {choix('depart', 'Ville de départ', dep_opts, 'me-dep')}, vers {choix('region', 'Région', options(regions_opts, st['reg']), 'me-reg')}.</p>
 <div class="mo-ville" id="me-city" hidden><input type="search" id="me-city-q" autocomplete="off" placeholder="{esc(T['city_ph'])}" aria-label="{esc(T['city_ph'])}"><div class="mo-ville-sug" id="me-city-sug" role="listbox"></div></div>
 <div class="mo-reglages">
 <details><summary id="me-dates-lbl">{esc(date_courte(L, r, st['from'], st['to']))}</summary><div class="mo-panneau">
