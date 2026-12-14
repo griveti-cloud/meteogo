@@ -13,13 +13,14 @@ from lib import date_engine as E  # noqa: E402
 
 def test_fenetre_simple():
     w = E.window('2026-12-01', '2026-12-31')
-    assert w['n'] == 31 and not w['cross'] and w['limit'] == 4
+    # « plutôt sec » : au plus 2 jours de pluie sur 7 (décision du 14/12/2026) → 31 jours : 9
+    assert w['n'] == 31 and not w['cross'] and w['limit'] == 9
     assert w['days'][0] == (334, 0) and w['days'][-1] == (364, 0)
 
 
 def test_fenetre_a_cheval_sur_deux_annees():
     w = E.window('2026-12-19', '2027-01-03')
-    assert w['n'] == 16 and w['cross'] and w['limit'] == 2
+    assert w['n'] == 16 and w['cross'] and w['limit'] == 5
     assert w['days'][-1] == (2, 1)
 
 
@@ -139,3 +140,10 @@ def test_29_fevrier_identique_en_javascript():
     for (a, b), (n, cross, d0, d1) in zip(CAS_29, res):
         w = E.window(a, b)
         assert (w['n'], w['cross'], list(w['days'][0]), list(w['days'][-1])) == (n, cross, d0, d1), (a, b)
+
+
+def test_plutot_sec_deux_jours_sur_sept():
+    import datetime as dt
+    for n, attendu in ((2, 1), (3, 1), (7, 2), (10, 3), (14, 4), (21, 6)):
+        fin = (dt.date(2027, 3, 1) + dt.timedelta(days=n - 1)).isoformat()
+        assert E.window('2027-03-01', fin)['limit'] == attendu, n

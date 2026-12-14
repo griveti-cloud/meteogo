@@ -88,7 +88,7 @@ I18N = {
             'f_safe': 'La plus sûre', 'f_near': 'La plus proche au sec', 'f_cheap': 'La moins chère au sec',
             'f_trap': 'Bonne destination, mauvaises dates', 'f_trap_far': 'Plus loin, le piège',
             'f_best_ski': 'Le meilleur score ski', 'f_best_rando': 'Le meilleur score randonnée', 'f_near_m': 'La plus proche', 'f_cheap_m': 'La moins chère',
-            'dry_years': 'presque sèche {k} années sur {n}', 'lt1': 'moins d’un jour de pluie sur {n}', 'approx_days': '≈ {x} j de pluie sur {n}',
+            'dry_years': 'plutôt sèche {k} années sur {n}', 'lt1': 'moins d’un jour de pluie sur {n}', 'approx_days': '≈ {x} j de pluie sur {n}',
             'fd_safe': '{dry}, {t} °C, ≈ {h} de vol.', 'fd_near': '≈ {h} de vol depuis {dep}, {t} °C, {dry}.',
             'fd_cheap': 'Budget {b}, {t} °C, {dry}.', 'fd_trap': 'Excellente en {bm} ({bs}/10), mais {x} jours de pluie sur {n} à ces dates.',
             'fd_best_m': '{s}/10, {tn} à {tx} °C, ≈ {h} de vol.', 'fd_near_m': '≈ {h} de vol depuis {dep}, score {s}/10.', 'fd_cheap_m': 'Budget {b}, score {s}/10.',
@@ -96,7 +96,7 @@ I18N = {
             'dry_line': 'Presque sec <b>{k} années sur {n}</b> · {x} j de pluie sur {d}', 'approx_line': '{x} (moyenne du mois)',
             'approx_lt1': 'Moins d’un jour de pluie sur {n}', 'approx_n': '≈ {x} j de pluie sur {n}',
             'ski_line': 'Soleil {s} h/j · nuits à {tn} °C', 'season_title': '{y} : {r} jour{p} de pluie',
-            'lg_dry': 'Presque sec (au plus {l} j de pluie)', 'lg_mid': '{a} à {b} j', 'lg_wet': 'Plus de {b} j',
+            'lg_dry': 'Plutôt sec (au plus {l} j de pluie)', 'lg_mid': '{a} à {b} j', 'lg_wet': 'Plus de {b} j',
             'lg_one_y': 'Une case par année (2016 à 2025)', 'lg_one_s': 'Une case par saison (2016-17 à 2024-25)',
             'lg_approx': 'Sans cases : moyenne du mois (historique quotidien en cours de collecte)',
             'mini_rain': '{t} °C · {r} % pluie', 'see_all': 'Tout voir', 'see': 'Voir', 'none': 'Aucune destination avec ces critères',
@@ -145,7 +145,7 @@ I18N = {
             'f_safe': 'Safest bet', 'f_near': 'Closest dry option', 'f_cheap': 'Cheapest dry option',
             'f_trap': 'Great place, wrong dates', 'f_trap_far': 'Further away, the trap',
             'f_best_ski': 'Best skiing score', 'f_best_rando': 'Best hiking score', 'f_near_m': 'Closest', 'f_cheap_m': 'Cheapest',
-            'dry_years': 'nearly dry {k} years out of {n}', 'lt1': 'less than one rainy day out of {n}', 'approx_days': '≈ {x} rainy days out of {n}',
+            'dry_years': 'mostly dry {k} years out of {n}', 'lt1': 'less than one rainy day out of {n}', 'approx_days': '≈ {x} rainy days out of {n}',
             'fd_safe': '{dry}, {t} °C, ≈ {h} flight.', 'fd_near': '≈ {h} flight from {dep}, {t} °C, {dry}.',
             'fd_cheap': 'Cost of living: {b}, {t} °C, {dry}.', 'fd_trap': 'Excellent in {bm} ({bs}/10), but {x} rainy days out of {n} on these dates.',
             'fd_best_m': '{s}/10, {tn} to {tx} °C, ≈ {h} flight.', 'fd_near_m': '≈ {h} flight from {dep}, score {s}/10.', 'fd_cheap_m': 'Cost of living: {b}, score {s}/10.',
@@ -153,7 +153,7 @@ I18N = {
             'dry_line': 'Nearly dry <b>{k} years out of {n}</b> · {x} rainy days out of {d}', 'approx_line': '{x} (monthly average)',
             'approx_lt1': 'Less than one rainy day out of {n}', 'approx_n': '≈ {x} rainy days out of {n}',
             'ski_line': 'Sun {s} h/day · nights at {tn} °C', 'season_title': '{y}: {r} rainy day{p}',
-            'lg_dry': 'Nearly dry (at most {l} rainy days)', 'lg_mid': '{a} to {b} days', 'lg_wet': 'More than {b} days',
+            'lg_dry': 'Mostly dry (at most {l} rainy days)', 'lg_mid': '{a} to {b} days', 'lg_wet': 'More than {b} days',
             'lg_one_y': 'One square per year (2016 to 2025)', 'lg_one_s': 'One square per season (2016-17 to 2024-25)',
             'lg_approx': 'No squares: monthly average (daily records still being collected)',
             'mini_rain': '{t} °C · {r}% rain', 'see_all': 'See all', 'see': 'See', 'none': 'No destination with these criteria',
@@ -317,7 +317,9 @@ def window(date_from, date_to):
     cross = a > b
     days = [(i, 0) for i in range(a, b + 1)] if not cross else \
         [(i, 0) for i in range(a, 365)] + [(i, 1) for i in range(0, b + 1)]
-    return {'days': days, 'cross': cross, 'n': len(days), 'limit': max(1, round(len(days) / 7))}
+    # « Plutôt sec » : au plus 2 jours de pluie sur 7 (décision de Gilles du 14/12/2026 : même règle que les fiches
+    # et que le « séjour favorable », 5 bons jours sur 7). Même calcul dans js/date-engine.js et lib/risque_page.py.
+    return {'days': days, 'cross': cross, 'n': len(days), 'limit': max(1, round(2 * len(days) / 7))}
 
 
 def _hav(a, b, c, d):

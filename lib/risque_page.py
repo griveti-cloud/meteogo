@@ -10,7 +10,7 @@ Google) ; js/risque-sejour.js refait le même calcul dans le navigateur.
 tests/test_risque_sejour.py compare les deux sorties.
 
 Données : data/weekly/<slug>.json (précipitations quotidiennes ERA5 via Open-Meteo). Jour de pluie :
-seuil du mois recalé sur les stations, le même que lib/date_engine.py ; « presque sec » : même limite
+seuil du mois recalé sur les stations, le même que lib/date_engine.py ; « plutôt sec » : même limite
 que le moteur (au plus un jour de pluie par semaine de séjour, arrondi). Écrit donnees/risque/<slug>.json.
 """
 import csv
@@ -99,7 +99,8 @@ def _jours(n):
 
 
 def limite(n):
-    return max(1, _arr(n / 7))
+    """« Plutôt sec » : au plus 2 jours de pluie sur 7, la règle du moteur (lib/date_engine.window) et des fiches."""
+    return max(1, _arr(2 * n / 7))
 
 
 def _sejours(D, d, n):
@@ -181,7 +182,7 @@ def rendu(dest, D, d, n):
          f'{f1(R["moy"])} jour{"s" if R["moy"] >= 2 else ""} de pluie sur {n}</strong> au cours des {R["n"]} dernières années'
          + ('' if R['mn'] == R['mx'] else f' (de {R["mn"]} à {R["mx"]} selon les années)') + '.</p></div>'
          '<ul class="rs-chiffres">'
-         f'<li><strong>{_annees(R["secs"])} sur {R["n"]}</strong> : séjour presque sec (au plus {_jours(R["lim"])} de pluie)</li>'
+         f'<li><strong>{_annees(R["secs"])} sur {R["n"]}</strong> : séjour plutôt sec (au plus {_jours(R["lim"])} de pluie)</li>'
          f'<li><strong>{_annees(R["fortes"])} sur {R["n"]}</strong> : au moins une forte pluie (10 mm ou plus en une journée)</li>'
          f'<li>Plus longue série de jours de pluie : <strong>{_jours(R["pire"]["serie"])}</strong> ({_an(R["pire"]["annee"], croise)})</li>'
          f'<li>Après-midi vers <strong>{_arr(R["tx"])} °C</strong> en moyenne</li>'
@@ -201,7 +202,7 @@ def rendu(dest, D, d, n):
         h += f'</span><span class="rs-total">{_jours(b["pluie"])}</span></div>'
     h += ('</div><p class="rs-legende"><i class="rs-c0"></i> sec <i class="rs-c1"></i> pluie <i class="rs-c2"></i> forte pluie (10 mm ou plus)</p>'
           '<h2 class="rs-h2">En décalant le séjour</h2><table class="rs-decalage"><thead><tr><th>Arrivée</th><th>Jours de pluie (moyenne)</th>'
-          '<th>Années presque sèches</th>' + ('<th>Séjours favorables</th>' if R['temp'] else '') + '</tr></thead><tbody>')
+          '<th>Années plutôt sèches</th>' + ('<th>Séjours favorables</th>' if R['temp'] else '') + '</tr></thead><tbody>')
     for o in (-14, -7, 0, 7, 14):
         X = calcul(D, (d + o + 365) % 365, n)
         if not X:
@@ -248,7 +249,7 @@ def comparer(dests, Ds, d, n):
     h = (f'<p class="rc-periode">Du {libelle(d)} au {libelle(d + n - 1)}, {n} jours, '
          f'années {"2016-17 à 2024-25" if croise else "2016 à 2025"}.</p>'
          '<div class="rc-defil"><table class="rc-table"><thead><tr><th>Destination</th><th>Note MeteoGo</th>'
-         '<th>Après-midi</th><th>Jours de pluie</th><th>Séjours presque secs</th><th>Séjours favorables</th><th>Au moins une forte pluie</th>'
+         '<th>Après-midi</th><th>Jours de pluie</th><th>Séjours plutôt secs</th><th>Séjours favorables</th><th>Au moins une forte pluie</th>'
          '<th><span class="rc-cache">Détail</span></th></tr></thead><tbody>')
     for x, R, note in L:
         nv = niveau(R['moy'] / n)
@@ -256,14 +257,14 @@ def comparer(dests, Ds, d, n):
               f'<td data-l="Note MeteoGo"><span class="rc-note">{f1(note)}</span>/10</td>'
               f'<td data-l="Après-midi">{_arr(R["tx"])} °C</td>'
               f'<td data-l="Jours de pluie"><span class="rc-pastille {nv[1]}">{f1(R["moy"])} sur {n}</span></td>'
-              f'<td data-l="Séjours presque secs"><strong>{R["secs"]} sur {R["n"]}</strong> <small>({_arr(R["secs"] / R["n"] * 100)} %)</small></td>'
+              f'<td data-l="Séjours plutôt secs"><strong>{R["secs"]} sur {R["n"]}</strong> <small>({_arr(R["secs"] / R["n"] * 100)} %)</small></td>'
               + (f'<td data-l="Séjours favorables">{R["fav"]} sur {R["n"]}</td>' if R['temp']
                  else '<td data-l="Séjours favorables">–</td>')
               + f'<td data-l="Au moins une forte pluie">{R["fortes"]} sur {R["n"]}</td>'
               f'<td class="rc-detail"><a href="{URL}?d={x["s"]}&amp;a={_mmjj(d)}&amp;n={n}">Jour par jour</a></td></tr>')
     h += ('</tbody></table></div>'
           '<p class="rs-note">Note MeteoGo : moyenne des notes mensuelles sur les jours du séjour, comme dans « Où partir ». '
-          f'Séjour presque sec : au plus {_jours(limite(n))} de pluie, la même règle que le moteur. '
+          f'Séjour plutôt sec : au plus {_jours(limite(n))} de pluie, la même règle que le moteur. '
           f'Séjour favorable : au moins {-(-7 * n // 10)} journées agréables sur {n} (sans pluie, entre {AGREABLE[0]} et {AGREABLE[1]} °C). '
           'Ce n’est pas une prévision : c’est ce qu’ont donné les années 2016 à 2025 aux mêmes dates ; sur dix années, '
           'un écart d’une ou deux années ne veut pas dire grand-chose.</p>')
@@ -486,7 +487,7 @@ def page_comparer(liste, cache):
         for i in range(MAX_COMP))
     titre = 'Comparer des destinations aux mêmes dates : pluie et note météo sur 10 ans'
     desc = ('Canaries, Marrakech, Madère ou Malte ? Comparez jusqu’à quatre destinations pour vos dates exactes : '
-            'note MeteoGo, température, jours de pluie et séjours presque secs de 2016 à 2025.')
+            'note MeteoGo, température, jours de pluie et séjours plutôt secs de 2016 à 2025.')
     css = css_page() + '\n' + lire(ROOT / 'templates' / 'fiche' / 'fiche.css') + CSS
     liste_js = json.dumps(liste, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     corps = f"""<body>
