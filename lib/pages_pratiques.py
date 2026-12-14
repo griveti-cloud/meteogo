@@ -134,10 +134,11 @@ def methode():
 <h2 class="mg-titre mg-penche" id="note">La note sur 10</h2>
 <h3>1. Trois mesures pondérées</h3>
 <ul>
-<li><strong>La température maximale, 40 % de la note.</strong> Le confort est au plus haut entre 22 et 28 °C. Il baisse doucement en dessous, et plus vite au-dessus de 31 °C.</li>
+<li><strong>La température maximale, pondération de base 40 %.</strong> Le confort est au plus haut entre 22 et 28 °C. Il baisse doucement en dessous, et plus vite au-dessus de 31 °C.</li>
 <li><strong>La pluie, 35 %.</strong> On compte les jours de pluie, corrigés par l’intensité : une bruine gêne moins qu’un orage tropical.</li>
 <li><strong>L’ensoleillement, 25 %.</strong> En heures de soleil par jour.</li>
 </ul>
+<p>Ces pourcentages sont des pondérations de départ, pas le poids final de chaque critère : les retenues de l’étape suivante (chaleur, air lourd, froid) passent aussi par la température. Résultat, sur l’ensemble des mois notés, c’est la température qui fait le plus varier la note : un degré de plus ou de moins la déplace de 0,3 point en moyenne, contre 0,2 point pour une heure de soleil et 0,3 point pour dix jours de pluie sur cent.</p>
 <h3>2. Des retenues pour l’inconfort</h3>
 <ul>
 <li>la forte chaleur : retenue progressive au-delà de 33 °C de maximale moyenne ;</li>

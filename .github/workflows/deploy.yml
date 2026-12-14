@@ -63,6 +63,7 @@ jobs:
           python3 scripts/check_donnees.py
           python3 scripts/recompute_scores_m4.py
           python3 scripts/recompute_beach.py
+          python3 scripts/verifier_vraisemblance.py --controle
           pip install --quiet pytest
           python3 tests/test_scoring.py
           python3 -m pytest -q tests

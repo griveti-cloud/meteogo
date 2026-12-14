@@ -75,4 +75,5 @@ L'ancien moteur (`compute_scores`, classes, min-max) tourne encore dans `lib/v6_
 
 - `scripts/recompute_scores_m4.py` (bloquant avant publication) : les 9 492 notes publiées sont égales au recalcul.
 - `tests/test_m4_proprietes.py` (bloquant) : bornes, continuité, monotonie, indépendance du catalogue, arrondi, classes, complétude des données.
+- `scripts/verifier_vraisemblance.py --controle` (bloquant, depuis le 14/12/2026) : les destinations dont le point de rosée ou le soleil sort de l'ordinaire (humidité relative selon le climat, soleil selon la latitude, écart avec les voisines) doivent être confirmées par ERA5 ou justifiées (`data/vraisemblance.json`).
 - `scripts/qualification_m4.py` : distributions, sensibilité, interactions, attentes touristiques (rapport, non bloquant).
