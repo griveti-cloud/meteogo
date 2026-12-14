@@ -733,10 +733,10 @@ def _gpi_label(gpi: float, lang: str = 'fr') -> tuple:
 
 
 def _mae_label(risk_level: int, lang: str = 'fr') -> tuple:
-    """(libellé, classe, icône) d'un niveau d'avertissement du ministère allemand (voir lib/securite.py)."""
+    """(libellé, classe, icône) d'un niveau de conseil aux voyageurs du Canada (voir lib/securite.py)."""
     from lib.securite import libelle
-    lvl = 4 if risk_level >= 3 else max(1, risk_level)
-    return libelle(lvl, lang), f'mae-{lvl}', {1: '🟢', 2: '🟡', 4: '🔴'}[lvl]
+    lvl = min(4, max(1, int(risk_level or 1)))
+    return libelle(lvl, lang), f'mae-{lvl}', {1: '🟢', 2: '🟡', 3: '🟠', 4: '🔴'}[lvl]
 
 
 def get_risk_level(pays: str) -> int:

@@ -98,9 +98,11 @@ def _dataset():
 
 
 def _ligne_secu(pays, niveau):
-    """Ligne « Sécurité » : avertissement du ministère allemand, sa date, et la fiche France Diplomatie."""
-    from lib.securite import libelle, source, lien_france_diplomatie
-    return (f'<div><dt>Sécurité</dt><dd>{esc(libelle(niveau))}'
+    """Ligne « Sécurité » : conseil du gouvernement du Canada, sa date, et la fiche France Diplomatie."""
+    from lib.securite import libelle, source, lien_france_diplomatie, codes_pays, fiche_code
+    e = fiche_code(codes_pays().get(pays, ''))
+    txt = libelle(niveau, regional=bool(e and e['regional'])) if e else 'Sans objet (le Canada ne publie pas d’avis sur lui-même)'
+    return (f'<div><dt>Sécurité</dt><dd>{esc(txt)}'
             f'<small class="fi-secu-src">{esc(source())} · '
             f'<a href="{lien_france_diplomatie(pays)}" rel="noopener" target="_blank">avis de France Diplomatie</a></small></dd></div>')
 

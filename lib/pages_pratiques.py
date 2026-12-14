@@ -165,13 +165,15 @@ def methode():
 <p>Le moteur « Où partir » classe les destinations par note météo. Une cinquantaine de villes peu tournées vers le tourisme (capitales administratives, grandes villes industrielles) y sont placées après les autres, quelle que soit leur note : un beau temps à Karachi en janvier ne fait pas une destination de vacances. Ce choix est éditorial, il ne touche pas la note météo, qui reste affichée telle quelle. Le tri « Note météo seule » remet toutes les destinations au même rang.</p>
 
 <h2 class="mg-titre mg-penche" id="securite">La sécurité</h2>
-<p>Le niveau affiché vient des avertissements de voyage du ministère allemand des Affaires étrangères, publiés en données ouvertes et relevés régulièrement : la date du relevé est indiquée sur chaque fiche. Trois cas :</p>
+<p>Le niveau affiché vient des conseils aux voyageurs du gouvernement du Canada, publiés en données ouvertes et relevés chaque matin : la date est indiquée sur chaque fiche. Nous reprenons ses quatre niveaux, avec ses mots :</p>
 <ul>
-<li><strong>Aucun avertissement</strong> ;</li>
-<li><strong>Avertissement sur certaines zones</strong> : une partie du pays est déconseillée, le reste ne l’est pas (au Japon, la zone autour de la centrale de Fukushima) ;</li>
-<li><strong>Voyages déconseillés</strong> dans tout le pays. Ces pays sont exclus par défaut du moteur « Où partir ».</li>
+<li><strong>Mesures de sécurité normales</strong> ;</li>
+<li><strong>Grande prudence</strong> : c’est le cas de nombreux pays, dont la France et l’Espagne, à cause du risque terroriste ;</li>
+<li><strong>Éviter tout voyage non essentiel</strong> ;</li>
+<li><strong>Éviter tout voyage</strong>.</li>
 </ul>
-<p>Le ministère français publie ses propres conseils, sur une carte par zones que nous ne savons pas relire de façon fiable. Chaque fiche renvoie donc aussi à la page France Diplomatie du pays : c’est elle qui fait foi pour un voyageur français, et les deux avis peuvent différer.</p>
+<p>Les deux derniers niveaux sont exclus par défaut du moteur « Où partir ». Quand le Canada classe en plus certaines zones d’un pays plus sévèrement, la fiche l’indique (« avec avertissements régionaux »).</p>
+<p>Le ministère français publie ses propres conseils, sur une carte par zones que nous ne savons pas relire de façon fiable, et sans données ouvertes. Chaque fiche renvoie donc aussi à la page France Diplomatie du pays : c’est elle qui fait foi pour un voyageur français, et les deux avis peuvent différer.</p>
 
 <h2 class="mg-titre mg-penche" id="activites">Plage, ski, randonnée</h2>
 <p>Pour ces envies, la note change de critères :</p>

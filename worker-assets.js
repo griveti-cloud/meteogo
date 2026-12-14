@@ -59,17 +59,15 @@ let _advisoryCache = null;
 let _advisoryCacheAt = 0;
 const ADVISORY_TTL = 6 * 3600 * 1000; // 6h
 
-// Map ISO2 → risk level 1-4 from Auswärtiges Amt
+// ISO2 → niveau MeteoGo 1-4 depuis les conseils aux voyageurs du gouvernement du Canada
+// (même correspondance que lib/securite.py : état canadien + 1).
 function parseAdvisories(data) {
-  const resp = data.response || {};
-  const result = { _updated: new Date().toISOString().slice(0,10), _source: 'Auswärtiges Amt (DE)' };
-  for (const k of Object.keys(resp)) {
-    if (k === 'lastModified') continue;
-    const v = resp[k];
-    if (!v || typeof v !== 'object' || !v.countryCode) continue;
-    const w = v.warning, pw = v.partialWarning, sw = v.situationWarning, spw = v.situationPartWarning;
-    // Même correspondance que scripts/fetch_securite_aa.py : 4 = tout le pays, 2 = certaines zones.
-    result[v.countryCode] = (w || sw) ? 4 : (pw || spw) ? 2 : 1;
+  const resp = data.data || {};
+  const result = { _updated: new Date().toISOString().slice(0,10), _source: 'Gouvernement du Canada' };
+  for (const cc of Object.keys(resp)) {
+    const v = resp[cc];
+    if (!v || typeof v !== 'object' || v['advisory-state'] == null) continue;
+    result[cc.toUpperCase()] = Number(v['advisory-state']) + 1;
   }
   return result;
 }
@@ -85,7 +83,7 @@ async function handleAdvisories(request) {
     return new Response(JSON.stringify(_advisoryCache), { headers });
   }
   try {
-    const r = await fetch('https://www.auswaertiges-amt.de/opendata/travelwarning', {
+    const r = await fetch('https://data.international.gc.ca/travel-voyage/index-alpha-fra.json', {
       headers: { 'User-Agent': 'MeteoGo/1.0', 'Accept': 'application/json' },
       cf: { cacheTtl: 21600, cacheEverything: true },
     });

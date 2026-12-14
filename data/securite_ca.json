@@ -1,0 +1,1618 @@
+{
+ "_source": "Gouvernement du Canada, Conseils et avertissements aux voyageurs (données ouvertes)",
+ "_url": "https://data.international.gc.ca/travel-voyage/index-alpha-fra.json",
+ "_genere": "2026-12-09",
+ "_derniere_modification": "2026-12-09",
+ "pays": {
+  "AD": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Andorre",
+   "maj": "2026-11-30"
+  },
+  "AE": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Émirats arabes unis",
+   "maj": "2026-12-01"
+  },
+  "AF": {
+   "etat": 3,
+   "regional": false,
+   "texte": "Éviter tout voyage",
+   "nom": "Afghanistan",
+   "maj": "2026-12-01"
+  },
+  "AG": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Antigua-et-Barbuda",
+   "maj": "2026-11-30"
+  },
+  "AI": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Anguilla",
+   "maj": "2026-11-30"
+  },
+  "AL": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Albanie",
+   "maj": "2026-11-30"
+  },
+  "AM": {
+   "etat": 0,
+   "regional": true,
+   "texte": "Prendre des mesures de sécurité normales (avec avertissements régionaux)",
+   "nom": "Arménie",
+   "maj": "2026-11-30"
+  },
+  "AO": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Angola",
+   "maj": "2026-12-01"
+  },
+  "AQ": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Antarctique",
+   "maj": "2026-12-02"
+  },
+  "AR": {
+   "etat": 0,
+   "regional": true,
+   "texte": "Prendre des mesures de sécurité normales (avec avertissements régionaux)",
+   "nom": "Argentine",
+   "maj": "2026-12-08"
+  },
+  "AS": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Samoa américaines",
+   "maj": "2026-11-25"
+  },
+  "AT": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Autriche",
+   "maj": "2026-11-30"
+  },
+  "AU": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Australie",
+   "maj": "2026-12-07"
+  },
+  "AW": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Aruba",
+   "maj": "2026-11-30"
+  },
+  "AZ": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Azerbaïdjan",
+   "maj": "2026-11-30"
+  },
+  "BA": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Bosnie-Herzégovine",
+   "maj": "2026-10-26"
+  },
+  "BB": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Barbade",
+   "maj": "2026-11-13"
+  },
+  "BD": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Bangladesh",
+   "maj": "2026-12-02"
+  },
+  "BE": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Belgique",
+   "maj": "2026-10-26"
+  },
+  "BF": {
+   "etat": 3,
+   "regional": false,
+   "texte": "Éviter tout voyage",
+   "nom": "Burkina Faso",
+   "maj": "2026-11-26"
+  },
+  "BG": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Bulgarie",
+   "maj": "2026-11-02"
+  },
+  "BH": {
+   "etat": 2,
+   "regional": false,
+   "texte": "Éviter tout voyage non-essentiel",
+   "nom": "Bahreïn",
+   "maj": "2026-12-01"
+  },
+  "BI": {
+   "etat": 2,
+   "regional": true,
+   "texte": "Éviter tout voyage non-essentiel (avec avertissements régionaux)",
+   "nom": "Burundi",
+   "maj": "2026-12-01"
+  },
+  "BJ": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Bénin",
+   "maj": "2026-12-03"
+  },
+  "BL": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Saint-Barthélemy",
+   "maj": "2026-12-01"
+  },
+  "BM": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Bermudes",
+   "maj": "2026-11-13"
+  },
+  "BN": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Brunéi",
+   "maj": "2026-10-14"
+  },
+  "BO": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Bolivie",
+   "maj": "2026-10-14"
+  },
+  "BQ": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Bonaire",
+   "maj": "2026-10-14"
+  },
+  "BR": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Brésil",
+   "maj": "2026-11-30"
+  },
+  "BS": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Bahamas",
+   "maj": "2026-11-13"
+  },
+  "BT": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Bhoutan",
+   "maj": "2026-10-14"
+  },
+  "BW": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Botswana",
+   "maj": "2026-12-02"
+  },
+  "BY": {
+   "etat": 3,
+   "regional": false,
+   "texte": "Éviter tout voyage",
+   "nom": "Bélarus",
+   "maj": "2026-10-26"
+  },
+  "BZ": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Belize",
+   "maj": "2026-12-03"
+  },
+  "CD": {
+   "etat": 3,
+   "regional": false,
+   "texte": "Éviter tout voyage",
+   "nom": "République démocratique du Congo (Kinshasa)",
+   "maj": "2026-12-01"
+  },
+  "CF": {
+   "etat": 3,
+   "regional": false,
+   "texte": "Éviter tout voyage",
+   "nom": "République centrafricaine",
+   "maj": "2026-12-01"
+  },
+  "CG": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "République du Congo (Brazzaville)",
+   "maj": "2026-12-01"
+  },
+  "CH": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Suisse",
+   "maj": "2026-11-05"
+  },
+  "CI": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Côte d'Ivoire",
+   "maj": "2026-12-01"
+  },
+  "CK": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Îles Cook",
+   "maj": "2026-10-14"
+  },
+  "CL": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Chili",
+   "maj": "2026-11-13"
+  },
+  "CM": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Cameroun",
+   "maj": "2026-12-01"
+  },
+  "CN": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Chine",
+   "maj": "2026-12-07"
+  },
+  "CO": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Colombie",
+   "maj": "2026-12-09"
+  },
+  "CR": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Costa Rica",
+   "maj": "2026-12-02"
+  },
+  "CU": {
+   "etat": 2,
+   "regional": false,
+   "texte": "Éviter tout voyage non-essentiel",
+   "nom": "Cuba",
+   "maj": "2026-12-01"
+  },
+  "CV": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Cabo Verde",
+   "maj": "2026-12-01"
+  },
+  "CW": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Curaçao",
+   "maj": "2026-11-03"
+  },
+  "CY": {
+   "etat": 0,
+   "regional": true,
+   "texte": "Prendre des mesures de sécurité normales (avec avertissements régionaux)",
+   "nom": "Chypre",
+   "maj": "2026-12-01"
+  },
+  "CZ": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Tchéquie",
+   "maj": "2026-12-02"
+  },
+  "DE": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Allemagne",
+   "maj": "2026-12-01"
+  },
+  "DJ": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Djibouti",
+   "maj": "2026-12-01"
+  },
+  "DK": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Danemark",
+   "maj": "2026-12-01"
+  },
+  "DM": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Dominique",
+   "maj": "2026-12-01"
+  },
+  "DO": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "République dominicaine",
+   "maj": "2026-12-01"
+  },
+  "DZ": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Algérie",
+   "maj": "2026-12-02"
+  },
+  "EC": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Équateur",
+   "maj": "2026-11-09"
+  },
+  "EE": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Estonie",
+   "maj": "2026-12-01"
+  },
+  "EG": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Égypte",
+   "maj": "2026-12-01"
+  },
+  "ER": {
+   "etat": 2,
+   "regional": true,
+   "texte": "Éviter tout voyage non-essentiel (avec avertissements régionaux)",
+   "nom": "Érythrée",
+   "maj": "2026-10-21"
+  },
+  "ES": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Espagne",
+   "maj": "2026-12-01"
+  },
+  "ET": {
+   "etat": 2,
+   "regional": true,
+   "texte": "Éviter tout voyage non-essentiel (avec avertissements régionaux)",
+   "nom": "Éthiopie",
+   "maj": "2026-12-01"
+  },
+  "FI": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Finlande",
+   "maj": "2026-12-01"
+  },
+  "FJ": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Fidji",
+   "maj": "2026-11-23"
+  },
+  "FK": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Îles Falkland",
+   "maj": "2026-12-01"
+  },
+  "FM": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Micronésie (EFM)",
+   "maj": "2026-10-14"
+  },
+  "FR": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "France",
+   "maj": "2026-12-03"
+  },
+  "GA": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Gabon",
+   "maj": "2026-11-30"
+  },
+  "GB": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Royaume-Uni",
+   "maj": "2026-12-01"
+  },
+  "GD": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Grenade",
+   "maj": "2026-11-13"
+  },
+  "GE": {
+   "etat": 0,
+   "regional": true,
+   "texte": "Prendre des mesures de sécurité normales (avec avertissements régionaux)",
+   "nom": "Géorgie",
+   "maj": "2026-12-01"
+  },
+  "GF": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Guyane française",
+   "maj": "2026-12-01"
+  },
+  "GH": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Ghana",
+   "maj": "2026-12-08"
+  },
+  "GI": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Gibraltar",
+   "maj": "2026-10-13"
+  },
+  "GL": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Groenland",
+   "maj": "2026-10-13"
+  },
+  "GM": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Gambie",
+   "maj": "2026-12-09"
+  },
+  "GN": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Guinée",
+   "maj": "2026-12-01"
+  },
+  "GP": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Guadeloupe",
+   "maj": "2026-12-03"
+  },
+  "GQ": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Guinée équatoriale",
+   "maj": "2026-12-01"
+  },
+  "GR": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Grèce",
+   "maj": "2026-10-09"
+  },
+  "GT": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Guatemala",
+   "maj": "2026-12-05"
+  },
+  "GU": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Guam",
+   "maj": "2026-11-13"
+  },
+  "GW": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Guinée-Bissau",
+   "maj": "2026-12-03"
+  },
+  "GY": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Guyana",
+   "maj": "2026-11-26"
+  },
+  "HK": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Hong Kong",
+   "maj": "2026-10-14"
+  },
+  "HN": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Honduras",
+   "maj": "2026-12-07"
+  },
+  "HR": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Croatie",
+   "maj": "2026-12-01"
+  },
+  "HT": {
+   "etat": 3,
+   "regional": false,
+   "texte": "Éviter tout voyage",
+   "nom": "Haïti",
+   "maj": "2026-12-01"
+  },
+  "HU": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Hongrie",
+   "maj": "2026-12-01"
+  },
+  "IC": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Îles Canaries",
+   "maj": "2026-12-01"
+  },
+  "ID": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Indonésie",
+   "maj": "2026-12-04"
+  },
+  "IE": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Irlande",
+   "maj": "2026-12-01"
+  },
+  "IL": {
+   "etat": 2,
+   "regional": true,
+   "texte": "Éviter tout voyage non-essentiel (avec avertissements régionaux)",
+   "nom": "Israël et la Palestine",
+   "maj": "2026-12-01"
+  },
+  "IN": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Inde",
+   "maj": "2026-11-19"
+  },
+  "IQ": {
+   "etat": 3,
+   "regional": false,
+   "texte": "Éviter tout voyage",
+   "nom": "Iraq",
+   "maj": "2026-12-01"
+  },
+  "IR": {
+   "etat": 3,
+   "regional": false,
+   "texte": "Éviter tout voyage",
+   "nom": "Iran",
+   "maj": "2026-10-13"
+  },
+  "IS": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Islande",
+   "maj": "2026-12-07"
+  },
+  "IT": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Italie",
+   "maj": "2026-12-01"
+  },
+  "JM": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Jamaïque",
+   "maj": "2026-12-01"
+  },
+  "JO": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Jordanie",
+   "maj": "2026-12-01"
+  },
+  "JP": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Japon",
+   "maj": "2026-10-26"
+  },
+  "KE": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Kenya",
+   "maj": "2026-12-01"
+  },
+  "KG": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Kirghizistan",
+   "maj": "2026-11-20"
+  },
+  "KH": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Cambodge",
+   "maj": "2026-10-14"
+  },
+  "KI": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Kiribati",
+   "maj": "2026-10-15"
+  },
+  "KM": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Comores",
+   "maj": "2026-12-01"
+  },
+  "KN": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Saint-Kitts-et-Nevis",
+   "maj": "2026-12-01"
+  },
+  "KP": {
+   "etat": 3,
+   "regional": false,
+   "texte": "Éviter tout voyage",
+   "nom": "Corée du Nord",
+   "maj": "2026-10-15"
+  },
+  "KR": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Corée du Sud",
+   "maj": "2026-11-27"
+  },
+  "KW": {
+   "etat": 2,
+   "regional": true,
+   "texte": "Éviter tout voyage non-essentiel (avec avertissements régionaux)",
+   "nom": "Koweït",
+   "maj": "2026-12-01"
+  },
+  "KY": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Îles Caïmans",
+   "maj": "2026-12-01"
+  },
+  "KZ": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Kazakhstan",
+   "maj": "2026-11-20"
+  },
+  "LA": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Laos",
+   "maj": "2026-12-01"
+  },
+  "LB": {
+   "etat": 3,
+   "regional": false,
+   "texte": "Éviter tout voyage",
+   "nom": "Liban",
+   "maj": "2026-12-01"
+  },
+  "LC": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Sainte-Lucie",
+   "maj": "2026-12-01"
+  },
+  "LI": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Liechtenstein",
+   "maj": "2026-12-01"
+  },
+  "LK": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Sri Lanka",
+   "maj": "2026-12-08"
+  },
+  "LR": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Libéria",
+   "maj": "2026-12-01"
+  },
+  "LS": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Lesotho",
+   "maj": "2026-10-15"
+  },
+  "LT": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Lituanie",
+   "maj": "2026-12-01"
+  },
+  "LU": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Luxembourg",
+   "maj": "2026-10-09"
+  },
+  "LV": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Lettonie",
+   "maj": "2026-12-01"
+  },
+  "LY": {
+   "etat": 3,
+   "regional": false,
+   "texte": "Éviter tout voyage",
+   "nom": "Libye",
+   "maj": "2026-12-01"
+  },
+  "MA": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Maroc",
+   "maj": "2026-11-30"
+  },
+  "MC": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Monaco",
+   "maj": "2026-11-13"
+  },
+  "MD": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Moldova",
+   "maj": "2026-10-14"
+  },
+  "ME": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Monténégro",
+   "maj": "2026-10-09"
+  },
+  "MF": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Saint-Martin",
+   "maj": "2026-12-01"
+  },
+  "MG": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Madagascar",
+   "maj": "2026-12-01"
+  },
+  "MH": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Îles Marshall",
+   "maj": "2026-10-09"
+  },
+  "MK": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Macédoine du Nord",
+   "maj": "2026-12-01"
+  },
+  "ML": {
+   "etat": 3,
+   "regional": false,
+   "texte": "Éviter tout voyage",
+   "nom": "Mali",
+   "maj": "2026-12-01"
+  },
+  "MM": {
+   "etat": 3,
+   "regional": false,
+   "texte": "Éviter tout voyage",
+   "nom": "Myanmar",
+   "maj": "2026-11-06"
+  },
+  "MN": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Mongolie",
+   "maj": "2026-12-02"
+  },
+  "MO": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Macao",
+   "maj": "2026-10-09"
+  },
+  "MP": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Îles Mariannes du Nord",
+   "maj": "2026-11-13"
+  },
+  "MQ": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Martinique",
+   "maj": "2026-10-09"
+  },
+  "MR": {
+   "etat": 2,
+   "regional": true,
+   "texte": "Éviter tout voyage non-essentiel (avec avertissements régionaux)",
+   "nom": "Mauritanie",
+   "maj": "2026-10-20"
+  },
+  "MS": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Montserrat",
+   "maj": "2026-11-13"
+  },
+  "MT": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Malte",
+   "maj": "2026-11-18"
+  },
+  "MU": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Maurice",
+   "maj": "2026-11-03"
+  },
+  "MV": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Maldives",
+   "maj": "2026-12-09"
+  },
+  "MW": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Malawi",
+   "maj": "2026-12-01"
+  },
+  "MX": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Mexique",
+   "maj": "2026-12-09"
+  },
+  "MY": {
+   "etat": 0,
+   "regional": true,
+   "texte": "Prendre des mesures de sécurité normales (avec avertissements régionaux)",
+   "nom": "Malaisie",
+   "maj": "2026-10-09"
+  },
+  "MZ": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Mozambique",
+   "maj": "2026-12-01"
+  },
+  "NA": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Namibie",
+   "maj": "2026-12-01"
+  },
+  "NC": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Nouvelle-Calédonie",
+   "maj": "2026-10-15"
+  },
+  "NE": {
+   "etat": 3,
+   "regional": false,
+   "texte": "Éviter tout voyage",
+   "nom": "Niger",
+   "maj": "2026-12-01"
+  },
+  "NG": {
+   "etat": 2,
+   "regional": true,
+   "texte": "Éviter tout voyage non-essentiel (avec avertissements régionaux)",
+   "nom": "Nigéria",
+   "maj": "2026-12-08"
+  },
+  "NI": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Nicaragua",
+   "maj": "2026-12-04"
+  },
+  "NL": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Pays-Bas",
+   "maj": "2026-12-01"
+  },
+  "NO": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Norvège",
+   "maj": "2026-12-01"
+  },
+  "NP": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Népal",
+   "maj": "2026-12-07"
+  },
+  "NR": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Nauru",
+   "maj": "2026-09-24"
+  },
+  "NU": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Niue",
+   "maj": "2026-10-15"
+  },
+  "NZ": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Nouvelle-Zélande",
+   "maj": "2026-11-30"
+  },
+  "OM": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Oman",
+   "maj": "2026-12-07"
+  },
+  "PA": {
+   "etat": 0,
+   "regional": true,
+   "texte": "Prendre des mesures de sécurité normales (avec avertissements régionaux)",
+   "nom": "Panama",
+   "maj": "2026-12-02"
+  },
+  "PE": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Pérou",
+   "maj": "2026-11-30"
+  },
+  "PF": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Polynésie française",
+   "maj": "2026-10-15"
+  },
+  "PG": {
+   "etat": 2,
+   "regional": false,
+   "texte": "Éviter tout voyage non-essentiel",
+   "nom": "Papouasie-Nouvelle-Guinée",
+   "maj": "2026-12-01"
+  },
+  "PH": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Philippines",
+   "maj": "2026-10-29"
+  },
+  "PK": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Pakistan",
+   "maj": "2026-12-07"
+  },
+  "PL": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Pologne",
+   "maj": "2026-12-01"
+  },
+  "PM": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Saint-Pierre-et-Miquelon",
+   "maj": "2026-12-01"
+  },
+  "PR": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Porto Rico",
+   "maj": "2026-12-01"
+  },
+  "PT": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Portugal",
+   "maj": "2026-12-08"
+  },
+  "PT-20": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Açores",
+   "maj": "2026-11-30"
+  },
+  "PW": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Palaos",
+   "maj": "2026-10-15"
+  },
+  "PY": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Paraguay",
+   "maj": "2026-11-24"
+  },
+  "QA": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Qatar",
+   "maj": "2026-12-09"
+  },
+  "RE": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "La Réunion",
+   "maj": "2026-12-01"
+  },
+  "RO": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Roumanie",
+   "maj": "2026-12-01"
+  },
+  "RS": {
+   "etat": 0,
+   "regional": true,
+   "texte": "Prendre des mesures de sécurité normales (avec avertissements régionaux)",
+   "nom": "Serbie",
+   "maj": "2026-12-08"
+  },
+  "RU": {
+   "etat": 3,
+   "regional": false,
+   "texte": "Éviter tout voyage",
+   "nom": "Russie",
+   "maj": "2026-12-08"
+  },
+  "RW": {
+   "etat": 0,
+   "regional": true,
+   "texte": "Prendre des mesures de sécurité normales (avec avertissements régionaux)",
+   "nom": "Rwanda",
+   "maj": "2026-12-01"
+  },
+  "SA": {
+   "etat": 2,
+   "regional": true,
+   "texte": "Éviter tout voyage non-essentiel (avec avertissements régionaux)",
+   "nom": "Arabie saoudite",
+   "maj": "2026-12-07"
+  },
+  "SB": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Îles Salomon",
+   "maj": "2026-10-15"
+  },
+  "SC": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Seychelles",
+   "maj": "2026-12-01"
+  },
+  "SD": {
+   "etat": 3,
+   "regional": false,
+   "texte": "Éviter tout voyage",
+   "nom": "Soudan",
+   "maj": "2026-12-01"
+  },
+  "SE": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Suède",
+   "maj": "2026-12-07"
+  },
+  "SG": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Singapour",
+   "maj": "2026-12-01"
+  },
+  "SI": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Slovénie",
+   "maj": "2026-12-01"
+  },
+  "SK": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Slovaquie",
+   "maj": "2026-12-01"
+  },
+  "SL": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Sierra Leone",
+   "maj": "2026-12-01"
+  },
+  "SM": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Saint-Marin",
+   "maj": "2026-12-01"
+  },
+  "SN": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Sénégal",
+   "maj": "2026-10-15"
+  },
+  "SO": {
+   "etat": 3,
+   "regional": false,
+   "texte": "Éviter tout voyage",
+   "nom": "Somalie",
+   "maj": "2026-12-01"
+  },
+  "SR": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Suriname",
+   "maj": "2026-11-13"
+  },
+  "SS": {
+   "etat": 3,
+   "regional": false,
+   "texte": "Éviter tout voyage",
+   "nom": "Soudan du Sud",
+   "maj": "2026-12-01"
+  },
+  "ST": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Sao Tomé-et-Principe",
+   "maj": "2026-12-01"
+  },
+  "SV": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Salvador",
+   "maj": "2026-11-09"
+  },
+  "SX": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Sint Maarten",
+   "maj": "2026-12-01"
+  },
+  "SY": {
+   "etat": 3,
+   "regional": false,
+   "texte": "Éviter tout voyage",
+   "nom": "Syrie",
+   "maj": "2026-10-14"
+  },
+  "SZ": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Eswatini",
+   "maj": "2026-10-14"
+  },
+  "TC": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Îles Turks et Caicos",
+   "maj": "2026-11-13"
+  },
+  "TD": {
+   "etat": 2,
+   "regional": true,
+   "texte": "Éviter tout voyage non-essentiel (avec avertissements régionaux)",
+   "nom": "Tchad",
+   "maj": "2026-12-01"
+  },
+  "TG": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Togo",
+   "maj": "2026-12-01"
+  },
+  "TH": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Thaïlande",
+   "maj": "2026-12-03"
+  },
+  "TJ": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Tadjikistan",
+   "maj": "2026-10-14"
+  },
+  "TK": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Tokelau",
+   "maj": "2026-10-13"
+  },
+  "TL": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Timor-Leste (Timor oriental)",
+   "maj": "2026-10-13"
+  },
+  "TM": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Turkménistan",
+   "maj": "2026-10-14"
+  },
+  "TN": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Tunisie",
+   "maj": "2026-12-09"
+  },
+  "TO": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Tonga",
+   "maj": "2026-11-23"
+  },
+  "TR": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Türkiye",
+   "maj": "2026-12-08"
+  },
+  "TT": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Trinité-et-Tobago",
+   "maj": "2026-11-30"
+  },
+  "TV": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Tuvalu",
+   "maj": "2026-10-13"
+  },
+  "TW": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Taïwan",
+   "maj": "2026-11-06"
+  },
+  "TZ": {
+   "etat": 1,
+   "regional": true,
+   "texte": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+   "nom": "Tanzanie",
+   "maj": "2026-12-01"
+  },
+  "UA": {
+   "etat": 3,
+   "regional": false,
+   "texte": "Éviter tout voyage",
+   "nom": "Ukraine",
+   "maj": "2026-12-01"
+  },
+  "UG": {
+   "etat": 2,
+   "regional": true,
+   "texte": "Éviter tout voyage non-essentiel (avec avertissements régionaux)",
+   "nom": "Ouganda",
+   "maj": "2026-12-01"
+  },
+  "US": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "États-Unis",
+   "maj": "2026-12-02"
+  },
+  "UY": {
+   "etat": 0,
+   "regional": true,
+   "texte": "Prendre des mesures de sécurité normales (avec avertissements régionaux)",
+   "nom": "Uruguay",
+   "maj": "2026-12-03"
+  },
+  "UZ": {
+   "etat": 0,
+   "regional": true,
+   "texte": "Prendre des mesures de sécurité normales (avec avertissements régionaux)",
+   "nom": "Ouzbékistan",
+   "maj": "2026-10-14"
+  },
+  "VC": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Saint-Vincent-et-Grenadines",
+   "maj": "2026-12-01"
+  },
+  "VE": {
+   "etat": 3,
+   "regional": false,
+   "texte": "Éviter tout voyage",
+   "nom": "Venezuela",
+   "maj": "2026-10-13"
+  },
+  "VG": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Îles Vierges britanniques",
+   "maj": "2026-12-03"
+  },
+  "VI": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Îles Vierges américaines",
+   "maj": "2026-12-01"
+  },
+  "VN": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Vietnam",
+   "maj": "2026-11-18"
+  },
+  "VU": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Vanuatu",
+   "maj": "2026-10-13"
+  },
+  "WS": {
+   "etat": 0,
+   "regional": false,
+   "texte": "Prendre des mesures de sécurité normales",
+   "nom": "Samoa",
+   "maj": "2026-12-01"
+  },
+  "XK": {
+   "etat": 0,
+   "regional": true,
+   "texte": "Prendre des mesures de sécurité normales (avec avertissements régionaux)",
+   "nom": "Kosovo",
+   "maj": "2026-12-01"
+  },
+  "YE": {
+   "etat": 3,
+   "regional": false,
+   "texte": "Éviter tout voyage",
+   "nom": "Yémen",
+   "maj": "2026-12-01"
+  },
+  "YT": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Mayotte",
+   "maj": "2026-10-09"
+  },
+  "ZA": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Afrique du Sud",
+   "maj": "2026-11-23"
+  },
+  "ZM": {
+   "etat": 0,
+   "regional": true,
+   "texte": "Prendre des mesures de sécurité normales (avec avertissements régionaux)",
+   "nom": "Zambie",
+   "maj": "2026-12-01"
+  },
+  "ZW": {
+   "etat": 1,
+   "regional": false,
+   "texte": "Faire preuve d’une grande prudence",
+   "nom": "Zimbabwe",
+   "maj": "2026-12-01"
+  }
+ }
+}

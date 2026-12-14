@@ -13,20 +13,21 @@
  * aucun changement visuel si la valeur n'a pas bougé.
  */
 (function () {
-  // Mêmes libellés que lib/securite.py (rendu statique).
+  // Mêmes libellés que lib/securite.py (rendu statique) : conseils du gouvernement du Canada.
   var LABELS = {
-    fr:      {1:'Aucun avertissement', 2:'Avertissement sur certaines zones', 4:'Voyages déconseillés'},
-    en:      {1:'No travel warning', 2:'Warning for some areas', 4:'Travel advised against'},
-    'en-us': {1:'No travel warning', 2:'Warning for some areas', 4:'Travel advised against'},
-    es:      {1:'Sin advertencia', 2:'Advertencia en algunas zonas', 4:'Viajes desaconsejados'},
-    de:      {1:'Keine Reisewarnung', 2:'Teilreisewarnung', 4:'Reisewarnung'}
+    fr:      {1:'Mesures de sécurité normales', 2:'Grande prudence', 3:'Éviter tout voyage non essentiel', 4:'Éviter tout voyage'},
+    en:      {1:'Normal security precautions', 2:'High degree of caution', 3:'Avoid non-essential travel', 4:'Avoid all travel'},
+    'en-us': {1:'Normal security precautions', 2:'High degree of caution', 3:'Avoid non-essential travel', 4:'Avoid all travel'},
+    es:      {1:'Precauciones normales', 2:'Mucha precaución', 3:'Evitar viajes no esenciales', 4:'Evitar todo viaje'},
+    de:      {1:'Normale Vorsicht', 2:'Erhöhte Vorsicht', 3:'Nicht notwendige Reisen vermeiden', 4:'Alle Reisen vermeiden'}
   };
+
   var SRC = {
-    fr:      'Ministère allemand des Affaires étrangères, relevé du {d}',
-    en:      'German Federal Foreign Office, retrieved {d}',
-    'en-us': 'German Federal Foreign Office, retrieved {d}',
-    es:      'Ministerio alemán de Asuntos Exteriores, consultado el {d}',
-    de:      'Auswärtiges Amt, abgerufen am {d}'
+    fr:      'Gouvernement du Canada, relevé du {d}',
+    en:      'Government of Canada, retrieved {d}',
+    'en-us': 'Government of Canada, retrieved {d}',
+    es:      'Gobierno de Canadá, consultado el {d}',
+    de:      'Regierung von Kanada, abgerufen am {d}'
   };
 
   var items = document.querySelectorAll('[data-advisory-cc]');
@@ -49,7 +50,6 @@
         var val = item.querySelector('strong');
         if (!val) return;
         // Même source que la valeur statique : la plus récente l'emporte, dans les deux sens.
-        if (lvl === 3) lvl = 4;
         if (val.textContent.trim() === labels[lvl]) return;
         val.textContent = labels[lvl];
         var hint = item.querySelector('.signal-hint');

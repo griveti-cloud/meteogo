@@ -14,9 +14,9 @@
   "gpi": 2.095,
   "gpi_year": 2024,
   "budget_index": 2,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 37.1,
@@ -30,7 +30,9 @@
   "currency_name_en": "South African rand",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.2,
-  "risk_cc": "ZA"
+  "risk_cc": "ZA",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Albanie": {
   "currency": "ALL",
@@ -44,8 +46,8 @@
   "gpi_year": 2024,
   "budget_index": 2,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 45.9,
@@ -59,7 +61,9 @@
   "currency_name_en": "Albanian lek",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.2,
-  "risk_cc": "AL"
+  "risk_cc": "AL",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Algérie": {
   "currency": "DZD",
@@ -74,8 +78,8 @@
   "gpi_year": 2024,
   "budget_index": 1,
   "risk_level": 2,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 28.0,
@@ -89,7 +93,9 @@
   "currency_name_en": "Algerian dinar",
   "internet_tier": 3,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "DZ"
+  "risk_cc": "DZ",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Allemagne": {
   "currency": "EUR",
@@ -102,9 +108,9 @@
   "gpi": 1.363,
   "gpi_year": 2024,
   "budget_index": 4,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 68.7,
@@ -118,7 +124,9 @@
   "currency_name_en": "Euro",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.4,
-  "risk_cc": "DE"
+  "risk_cc": "DE",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Andorre": {
   "currency": "EUR",
@@ -132,8 +140,8 @@
   "gpi_year": 2024,
   "budget_index": 3,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 55.1,
@@ -147,7 +155,9 @@
   "currency_name_en": "Euro",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "AD"
+  "risk_cc": "AD",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Antigua-et-Barbuda": {
   "currency": "XCD",
@@ -161,8 +171,8 @@
   "gpi_year": 2024,
   "budget_index": 3,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "proxy",
   "budget_numbeo_col": 55,
@@ -179,7 +189,9 @@
   "currency_name_en": "East Caribbean dollar",
   "internet_tier": 3,
   "nomad_visa_bonus": 0.4,
-  "risk_cc": "AG"
+  "risk_cc": "AG",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Arabie Saoudite": {
   "currency": "SAR",
@@ -192,9 +204,9 @@
   "gpi": 2.195,
   "gpi_year": 2024,
   "budget_index": 2,
-  "risk_level": 4,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 3,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 44.0,
@@ -208,7 +220,9 @@
   "currency_name_en": "Saudi riyal",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.2,
-  "risk_cc": "SA"
+  "risk_cc": "SA",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Argentine": {
   "currency": "ARS",
@@ -222,8 +236,8 @@
   "gpi_year": 2024,
   "budget_index": 2,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 41.3,
@@ -237,7 +251,9 @@
   "currency_name_en": "Argentine peso",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.2,
-  "risk_cc": "AR"
+  "risk_cc": "AR",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Arménie": {
   "currency": "AMD",
@@ -250,9 +266,9 @@
   "gpi": 2.186,
   "gpi_year": 2024,
   "budget_index": 2,
-  "risk_level": 2,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 1,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 40.9,
@@ -266,7 +282,9 @@
   "currency_name_en": "Armenian dram",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.3,
-  "risk_cc": "AM"
+  "risk_cc": "AM",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Aruba": {
   "currency": "AWG",
@@ -281,8 +299,8 @@
   "gpi_year": 2024,
   "budget_index": 4,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "proxy",
   "budget_numbeo_col": 73,
@@ -299,7 +317,9 @@
   "currency_name_en": "Aruban florin",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "AW"
+  "risk_cc": "AW",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Australie": {
   "currency": "AUD",
@@ -313,8 +333,8 @@
   "gpi_year": 2024,
   "budget_index": 4,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 67.9,
@@ -328,7 +348,9 @@
   "currency_name_en": "Australian dollar",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "AU"
+  "risk_cc": "AU",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Autriche": {
   "currency": "EUR",
@@ -342,8 +364,8 @@
   "gpi_year": 2024,
   "budget_index": 4,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 71.2,
@@ -357,7 +379,9 @@
   "currency_name_en": "Euro",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "AT"
+  "risk_cc": "AT",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Azerbaïdjan": {
   "currency": "AZN",
@@ -371,8 +395,8 @@
   "gpi_year": 2024,
   "budget_index": 2,
   "risk_level": 2,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 30.7,
@@ -386,7 +410,9 @@
   "currency_name_en": "Azerbaijani manat",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "AZ"
+  "risk_cc": "AZ",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Bahamas": {
   "currency": "BSD",
@@ -399,9 +425,9 @@
   "gpi": 2.161,
   "gpi_year": 2024,
   "budget_index": 5,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 98.8,
@@ -415,7 +441,9 @@
   "currency_name_en": "Bahamian dollar",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "BS"
+  "risk_cc": "BS",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Bahreïn": {
   "currency": "BHD",
@@ -428,9 +456,9 @@
   "gpi": 1.893,
   "gpi_year": 2024,
   "budget_index": 2,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 3,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 47.6,
@@ -444,7 +472,9 @@
   "currency_name_en": "Bahraini dinar",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.4,
-  "risk_cc": "BH"
+  "risk_cc": "BH",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Barbade": {
   "currency": "BBD",
@@ -458,8 +488,8 @@
   "gpi_year": 2024,
   "budget_index": 3,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "proxy",
   "budget_numbeo_col": 55,
@@ -475,7 +505,9 @@
   "currency_name_en": "Barbadian dollar",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.4,
-  "risk_cc": "BB"
+  "risk_cc": "BB",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Belgique": {
   "currency": "EUR",
@@ -490,9 +522,9 @@
   "gpi": 1.444,
   "gpi_year": 2024,
   "budget_index": 4,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 68.6,
@@ -506,7 +538,9 @@
   "currency_name_en": "Euro",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "BE"
+  "risk_cc": "BE",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Belize": {
   "currency": "BZD",
@@ -519,9 +553,9 @@
   "gpi": 2.374,
   "gpi_year": 2024,
   "budget_index": 2,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 46.9,
@@ -535,7 +569,9 @@
   "currency_name_en": "Belize dollar",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "BZ"
+  "risk_cc": "BZ",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Bhoutan": {
   "currency": "BTN",
@@ -549,8 +585,8 @@
   "gpi_year": 2024,
   "budget_index": 1,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "proxy",
   "budget_numbeo_col": 23,
@@ -567,7 +603,9 @@
   "currency_name_en": "Bhutanese ngultrum",
   "internet_tier": 4,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "BT"
+  "risk_cc": "BT",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Bolivie": {
   "currency": "BOB",
@@ -582,9 +620,9 @@
   "gpi": 2.023,
   "gpi_year": 2024,
   "budget_index": 1,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 27.3,
@@ -598,7 +636,9 @@
   "currency_name_en": "Bolivian boliviano",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "BO"
+  "risk_cc": "BO",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Bosnie-Herzégovine": {
   "currency": "BAM",
@@ -613,9 +653,9 @@
   "gpi": 1.685,
   "gpi_year": 2024,
   "budget_index": 2,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 38.7,
@@ -629,7 +669,9 @@
   "currency_name_en": "Bosnia and Herzegovina convertible mark",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "BA"
+  "risk_cc": "BA",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Botswana": {
   "currency": "BWP",
@@ -643,9 +685,9 @@
   "gpi": 1.804,
   "gpi_year": 2024,
   "budget_index": 2,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 32.6,
@@ -659,7 +701,9 @@
   "currency_name_en": "Botswana pula",
   "internet_tier": 3,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "BW"
+  "risk_cc": "BW",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Brésil": {
   "currency": "BRL",
@@ -672,9 +716,9 @@
   "gpi": 2.147,
   "gpi_year": 2024,
   "budget_index": 2,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 30.1,
@@ -688,7 +732,9 @@
   "currency_name_en": "Brazilian real",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.3,
-  "risk_cc": "BR"
+  "risk_cc": "BR",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Bulgarie": {
   "currency": "BGN",
@@ -702,8 +748,8 @@
   "gpi_year": 2024,
   "budget_index": 2,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 41.6,
@@ -717,7 +763,9 @@
   "currency_name_en": "Bulgarian lev",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "BG"
+  "risk_cc": "BG",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Burkina Faso": {
   "currency": "XOF",
@@ -730,9 +778,9 @@
   "gpi": 2.952,
   "gpi_year": 2024,
   "budget_index": 1,
-  "risk_level": 2,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 4,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "proxy",
   "budget_numbeo_col": 25,
@@ -749,7 +797,9 @@
   "currency_name_en": "CFA franc",
   "internet_tier": 4,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "BF"
+  "risk_cc": "BF",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Bénin": {
   "currency": "XOF",
@@ -763,8 +813,8 @@
   "gpi_year": 2024,
   "budget_index": 1,
   "risk_level": 2,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "proxy",
   "budget_numbeo_col": 25,
@@ -781,7 +831,9 @@
   "currency_name_en": "CFA franc",
   "internet_tier": 3,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "BJ"
+  "risk_cc": "BJ",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Cambodge": {
   "currency": "KHR",
@@ -795,8 +847,8 @@
   "gpi_year": 2024,
   "budget_index": 2,
   "risk_level": 2,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 34.8,
@@ -810,7 +862,9 @@
   "currency_name_en": "Cambodian riel",
   "internet_tier": 3,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "KH"
+  "risk_cc": "KH",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Cameroun": {
   "currency": "XAF",
@@ -825,8 +879,8 @@
   "gpi_year": 2024,
   "budget_index": 2,
   "risk_level": 2,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 40.7,
@@ -840,7 +894,9 @@
   "currency_name_en": "CFA franc",
   "internet_tier": 3,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "CM"
+  "risk_cc": "CM",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Canada": {
   "currency": "CAD",
@@ -855,8 +911,8 @@
   "gpi_year": 2024,
   "budget_index": 3,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 63.0,
@@ -870,7 +926,9 @@
   "currency_name_en": "Canadian dollar",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "CA"
+  "risk_cc": "CA",
+  "risk_regional": false,
+  "risk_sans_objet": true
  },
  "Cap-Vert": {
   "currency": "CVE",
@@ -883,9 +941,9 @@
   "gpi": 1.685,
   "gpi_year": 2024,
   "budget_index": 2,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 46.3,
@@ -899,7 +957,9 @@
   "currency_name_en": "Cape Verdean escudo",
   "internet_tier": 3,
   "nomad_visa_bonus": 0.4,
-  "risk_cc": "CV"
+  "risk_cc": "CV",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Chili": {
   "currency": "CLP",
@@ -912,9 +972,9 @@
   "gpi": 1.762,
   "gpi_year": 2024,
   "budget_index": 2,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 39.0,
@@ -928,7 +988,9 @@
   "currency_name_en": "Chilean peso",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "CL"
+  "risk_cc": "CL",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Chine": {
   "currency": "CNY",
@@ -941,9 +1003,9 @@
   "gpi": 1.684,
   "gpi_year": 2024,
   "budget_index": 2,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 30.5,
@@ -957,7 +1019,9 @@
   "currency_name_en": "Chinese yuan",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "CN"
+  "risk_cc": "CN",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Chypre": {
   "currency": "EUR",
@@ -972,8 +1036,8 @@
   "gpi_year": 2024,
   "budget_index": 3,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 58.8,
@@ -987,7 +1051,9 @@
   "currency_name_en": "Euro",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.3,
-  "risk_cc": "CY"
+  "risk_cc": "CY",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Colombie": {
   "currency": "COP",
@@ -1001,8 +1067,8 @@
   "gpi_year": 2024,
   "budget_index": 2,
   "risk_level": 2,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 31.7,
@@ -1016,7 +1082,9 @@
   "currency_name_en": "Colombian peso",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.3,
-  "risk_cc": "CO"
+  "risk_cc": "CO",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Corée du Sud": {
   "currency": "KRW",
@@ -1030,8 +1098,8 @@
   "gpi_year": 2024,
   "budget_index": 3,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 61.6,
@@ -1045,7 +1113,9 @@
   "currency_name_en": "South Korean won",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.3,
-  "risk_cc": "KR"
+  "risk_cc": "KR",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Costa Rica": {
   "currency": "CRC",
@@ -1058,9 +1128,9 @@
   "gpi": 1.694,
   "gpi_year": 2024,
   "budget_index": 3,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 52.9,
@@ -1074,7 +1144,9 @@
   "currency_name_en": "Costa Rican colón",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.4,
-  "risk_cc": "CR"
+  "risk_cc": "CR",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Croatie": {
   "currency": "EUR",
@@ -1088,8 +1160,8 @@
   "gpi_year": 2024,
   "budget_index": 3,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 52.4,
@@ -1103,7 +1175,9 @@
   "currency_name_en": "Euro",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.4,
-  "risk_cc": "HR"
+  "risk_cc": "HR",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Cuba": {
   "currency": "CUP",
@@ -1116,9 +1190,9 @@
   "gpi": 1.958,
   "gpi_year": 2024,
   "budget_index": 2,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 3,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 41.8,
@@ -1132,7 +1206,9 @@
   "currency_name_en": "Cuban peso",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "CU"
+  "risk_cc": "CU",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Curaçao": {
   "currency": "ANG",
@@ -1147,8 +1223,8 @@
   "gpi_year": 2024,
   "budget_index": 4,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 73.4,
@@ -1162,7 +1238,9 @@
   "currency_name_en": "Netherlands Antillean guilder",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "CW"
+  "risk_cc": "CW",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Côte d'Ivoire": {
   "currency": "XOF",
@@ -1176,8 +1254,8 @@
   "gpi_year": 2024,
   "budget_index": 2,
   "risk_level": 2,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 44.8,
@@ -1191,7 +1269,9 @@
   "currency_name_en": "CFA franc",
   "internet_tier": 3,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "CI"
+  "risk_cc": "CI",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Danemark": {
   "currency": "DKK",
@@ -1204,9 +1284,9 @@
   "gpi": 1.296,
   "gpi_year": 2024,
   "budget_index": 4,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 78.9,
@@ -1220,7 +1300,9 @@
   "currency_name_en": "Danish krone",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "DK"
+  "risk_cc": "DK",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Dominique": {
   "currency": "XCD",
@@ -1234,8 +1316,8 @@
   "gpi_year": 2024,
   "budget_index": 3,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "proxy",
   "budget_numbeo_col": 50,
@@ -1252,7 +1334,9 @@
   "currency_name_en": "East Caribbean dollar",
   "internet_tier": 3,
   "nomad_visa_bonus": 0.4,
-  "risk_cc": "DM"
+  "risk_cc": "DM",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Espagne": {
   "currency": "EUR",
@@ -1265,9 +1349,9 @@
   "gpi": 1.441,
   "gpi_year": 2024,
   "budget_index": 3,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 51.6,
@@ -1281,7 +1365,9 @@
   "currency_name_en": "Euro",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.4,
-  "risk_cc": "ES"
+  "risk_cc": "ES",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Estonie": {
   "currency": "EUR",
@@ -1295,8 +1381,8 @@
   "gpi_year": 2024,
   "budget_index": 3,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 59.7,
@@ -1310,7 +1396,9 @@
   "currency_name_en": "Euro",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.4,
-  "risk_cc": "EE"
+  "risk_cc": "EE",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Fidji": {
   "currency": "FJD",
@@ -1325,8 +1413,8 @@
   "gpi_year": 2024,
   "budget_index": 2,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 34.3,
@@ -1340,7 +1428,9 @@
   "currency_name_en": "Fijian dollar",
   "internet_tier": 3,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "FJ"
+  "risk_cc": "FJ",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Finlande": {
   "currency": "EUR",
@@ -1355,8 +1445,8 @@
   "gpi_year": 2024,
   "budget_index": 4,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 69.0,
@@ -1370,7 +1460,9 @@
   "currency_name_en": "Euro",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "FI"
+  "risk_cc": "FI",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "France": {
   "currency": "EUR",
@@ -1383,9 +1475,9 @@
   "gpi": 1.614,
   "gpi_year": 2024,
   "budget_index": 4,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 67.7,
@@ -1399,7 +1491,9 @@
   "currency_name_en": "Euro",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "FR"
+  "risk_cc": "FR",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Gabon": {
   "currency": "XAF",
@@ -1412,9 +1506,9 @@
   "gpi": 2.102,
   "gpi_year": 2024,
   "budget_index": 2,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "proxy",
   "budget_numbeo_col": 35,
@@ -1431,7 +1525,9 @@
   "currency_name_en": "CFA franc",
   "internet_tier": 3,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "GA"
+  "risk_cc": "GA",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Gambie": {
   "currency": "GMD",
@@ -1444,9 +1540,9 @@
   "gpi": 1.899,
   "gpi_year": 2024,
   "budget_index": 1,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "proxy",
   "budget_numbeo_col": 22,
@@ -1463,7 +1559,9 @@
   "currency_name_en": "Gambian dalasi",
   "internet_tier": 4,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "GM"
+  "risk_cc": "GM",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Ghana": {
   "currency": "GHS",
@@ -1477,8 +1575,8 @@
   "gpi_year": 2024,
   "budget_index": 2,
   "risk_level": 2,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 33.9,
@@ -1492,7 +1590,9 @@
   "currency_name_en": "Ghanaian cedi",
   "internet_tier": 3,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "GH"
+  "risk_cc": "GH",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Gibraltar": {
   "currency": "GIP",
@@ -1506,8 +1606,8 @@
   "gpi_year": 2024,
   "budget_index": 4,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 70.2,
@@ -1521,7 +1621,9 @@
   "currency_name_en": "Gibraltar pound",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "GI"
+  "risk_cc": "GI",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Grèce": {
   "currency": "EUR",
@@ -1535,8 +1637,8 @@
   "gpi_year": 2024,
   "budget_index": 3,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 54.0,
@@ -1550,7 +1652,9 @@
   "currency_name_en": "Euro",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.4,
-  "risk_cc": "GR"
+  "risk_cc": "GR",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Guatemala": {
   "currency": "GTQ",
@@ -1563,9 +1667,9 @@
   "gpi": 2.306,
   "gpi_year": 2024,
   "budget_index": 2,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 40.4,
@@ -1579,7 +1683,9 @@
   "currency_name_en": "Guatemalan quetzal",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "GT"
+  "risk_cc": "GT",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Géorgie": {
   "currency": "GEL",
@@ -1593,8 +1699,8 @@
   "gpi_year": 2024,
   "budget_index": 2,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 33.1,
@@ -1608,7 +1714,9 @@
   "currency_name_en": "Georgian lari",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.4,
-  "risk_cc": "GE"
+  "risk_cc": "GE",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Honduras": {
   "currency": "HNL",
@@ -1621,9 +1729,9 @@
   "gpi": 2.394,
   "gpi_year": 2024,
   "budget_index": 2,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 36.6,
@@ -1637,7 +1745,9 @@
   "currency_name_en": "Honduran lempira",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "HN"
+  "risk_cc": "HN",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Hongrie": {
   "currency": "HUF",
@@ -1651,8 +1761,8 @@
   "gpi_year": 2024,
   "budget_index": 2,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 46.9,
@@ -1666,7 +1776,9 @@
   "currency_name_en": "Hungarian forint",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.3,
-  "risk_cc": "HU"
+  "risk_cc": "HU",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Inde": {
   "currency": "INR",
@@ -1681,8 +1793,8 @@
   "gpi_year": 2024,
   "budget_index": 1,
   "risk_level": 2,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 18.9,
@@ -1696,7 +1808,9 @@
   "currency_name_en": "Indian rupee",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "IN"
+  "risk_cc": "IN",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Indonésie": {
   "currency": "IDR",
@@ -1709,9 +1823,9 @@
   "gpi": 1.717,
   "gpi_year": 2024,
   "budget_index": 1,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 26.1,
@@ -1725,7 +1839,9 @@
   "currency_name_en": "Indonesian rupiah",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.4,
-  "risk_cc": "ID"
+  "risk_cc": "ID",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Iran": {
   "currency": "IRR",
@@ -1739,8 +1855,8 @@
   "gpi_year": 2024,
   "budget_index": 1,
   "risk_level": 4,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 22.8,
@@ -1754,7 +1870,9 @@
   "currency_name_en": "Iranian rial",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "IR"
+  "risk_cc": "IR",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Irlande": {
   "currency": "EUR",
@@ -1769,8 +1887,8 @@
   "gpi_year": 2024,
   "budget_index": 4,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 70.6,
@@ -1784,7 +1902,9 @@
   "currency_name_en": "Euro",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "IE"
+  "risk_cc": "IE",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Islande": {
   "currency": "ISK",
@@ -1798,8 +1918,8 @@
   "gpi_year": 2024,
   "budget_index": 5,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 97.2,
@@ -1813,7 +1933,9 @@
   "currency_name_en": "Icelandic króna",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.4,
-  "risk_cc": "IS"
+  "risk_cc": "IS",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Israël": {
   "currency": "ILS",
@@ -1827,9 +1949,9 @@
   "gpi": 2.954,
   "gpi_year": 2024,
   "budget_index": 4,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 3,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 79.7,
@@ -1843,7 +1965,9 @@
   "currency_name_en": "Israeli new shekel",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "IL"
+  "risk_cc": "IL",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Italie": {
   "currency": "EUR",
@@ -1856,9 +1980,9 @@
   "gpi": 1.674,
   "gpi_year": 2024,
   "budget_index": 3,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 61.4,
@@ -1872,7 +1996,9 @@
   "currency_name_en": "Euro",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.4,
-  "risk_cc": "IT"
+  "risk_cc": "IT",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Jamaïque": {
   "currency": "JMD",
@@ -1885,9 +2011,9 @@
   "gpi": 2.374,
   "gpi_year": 2024,
   "budget_index": 3,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 54.5,
@@ -1901,7 +2027,9 @@
   "currency_name_en": "Jamaican dollar",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.3,
-  "risk_cc": "JM"
+  "risk_cc": "JM",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Japon": {
   "currency": "JPY",
@@ -1914,9 +2042,9 @@
   "gpi": 1.336,
   "gpi_year": 2024,
   "budget_index": 3,
-  "risk_level": 2,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 1,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "override",
   "budget_numbeo_col": 47.5,
@@ -1932,7 +2060,9 @@
   "currency_name_en": "Japanese yen",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.2,
-  "risk_cc": "JP"
+  "risk_cc": "JP",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Jordanie": {
   "currency": "JOD",
@@ -1945,9 +2075,9 @@
   "gpi": 1.828,
   "gpi_year": 2024,
   "budget_index": 2,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 39.4,
@@ -1961,7 +2091,9 @@
   "currency_name_en": "Jordanian dinar",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "JO"
+  "risk_cc": "JO",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Kazakhstan": {
   "currency": "KZT",
@@ -1976,8 +2108,8 @@
   "gpi_year": 2024,
   "budget_index": 1,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 29.8,
@@ -1991,7 +2123,9 @@
   "currency_name_en": "Kazakhstani tenge",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "KZ"
+  "risk_cc": "KZ",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Kenya": {
   "currency": "KES",
@@ -2006,8 +2140,8 @@
   "gpi_year": 2024,
   "budget_index": 1,
   "risk_level": 2,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 28.9,
@@ -2021,7 +2155,9 @@
   "currency_name_en": "Kenyan shilling",
   "internet_tier": 3,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "KE"
+  "risk_cc": "KE",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Kirghizistan": {
   "currency": "KGS",
@@ -2035,9 +2171,9 @@
   "gpi": 1.952,
   "gpi_year": 2024,
   "budget_index": 1,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 27.2,
@@ -2051,7 +2187,9 @@
   "currency_name_en": "Kyrgyzstani som",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "KG"
+  "risk_cc": "KG",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Koweït": {
   "currency": "KWD",
@@ -2064,9 +2202,9 @@
   "gpi": 1.958,
   "gpi_year": 2024,
   "budget_index": 2,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 3,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 42.5,
@@ -2080,7 +2218,9 @@
   "currency_name_en": "Kuwaiti dinar",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "KW"
+  "risk_cc": "KW",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Laos": {
   "currency": "LAK",
@@ -2093,9 +2233,9 @@
   "gpi": 1.908,
   "gpi_year": 2024,
   "budget_index": 1,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "proxy",
   "budget_numbeo_col": 26,
@@ -2112,7 +2252,9 @@
   "currency_name_en": "Lao kip",
   "internet_tier": 3,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "LA"
+  "risk_cc": "LA",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Lettonie": {
   "currency": "EUR",
@@ -2126,8 +2268,8 @@
   "gpi_year": 2024,
   "budget_index": 3,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 52.3,
@@ -2141,7 +2283,9 @@
   "currency_name_en": "Euro",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.3,
-  "risk_cc": "LV"
+  "risk_cc": "LV",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Liban": {
   "currency": "LBP",
@@ -2154,9 +2298,9 @@
   "gpi": 2.871,
   "gpi_year": 2024,
   "budget_index": 2,
-  "risk_level": 2,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 4,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 41.7,
@@ -2170,7 +2314,9 @@
   "currency_name_en": "Lebanese pound",
   "internet_tier": 3,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "LB"
+  "risk_cc": "LB",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Lituanie": {
   "currency": "EUR",
@@ -2184,8 +2330,8 @@
   "gpi_year": 2024,
   "budget_index": 3,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 51.2,
@@ -2199,7 +2345,9 @@
   "currency_name_en": "Euro",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "LT"
+  "risk_cc": "LT",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Macédoine du Nord": {
   "currency": "MKD",
@@ -2214,8 +2362,8 @@
   "gpi_year": 2024,
   "budget_index": 2,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 35.5,
@@ -2229,7 +2377,9 @@
   "currency_name_en": "Macedonian denar",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "MK"
+  "risk_cc": "MK",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Madagascar": {
   "currency": "MGA",
@@ -2243,9 +2393,9 @@
   "gpi": 2.254,
   "gpi_year": 2024,
   "budget_index": 1,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 22.5,
@@ -2259,7 +2409,9 @@
   "currency_name_en": "Malagasy ariary",
   "internet_tier": 3,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "MG"
+  "risk_cc": "MG",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Malaisie": {
   "currency": "MYR",
@@ -2273,8 +2425,8 @@
   "gpi_year": 2024,
   "budget_index": 2,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 34.0,
@@ -2288,7 +2440,9 @@
   "currency_name_en": "Malaysian ringgit",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.4,
-  "risk_cc": "MY"
+  "risk_cc": "MY",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Malawi": {
   "currency": "MWK",
@@ -2302,9 +2456,9 @@
   "gpi": 1.944,
   "gpi_year": 2024,
   "budget_index": 1,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "proxy",
   "budget_numbeo_col": 22,
@@ -2321,7 +2475,9 @@
   "currency_name_en": "Malawian kwacha",
   "internet_tier": 4,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "MW"
+  "risk_cc": "MW",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Maldives": {
   "currency": "MVR",
@@ -2334,9 +2490,9 @@
   "gpi": 1.662,
   "gpi_year": 2024,
   "budget_index": 5,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "override",
   "budget_numbeo_col": 48.9,
@@ -2352,7 +2508,9 @@
   "currency_name_en": "Maldivian rufiyaa",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "MV"
+  "risk_cc": "MV",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Malte": {
   "currency": "EUR",
@@ -2367,8 +2525,8 @@
   "gpi_year": 2024,
   "budget_index": 3,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 56.8,
@@ -2382,7 +2540,9 @@
   "currency_name_en": "Euro",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.4,
-  "risk_cc": "MT"
+  "risk_cc": "MT",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Maroc": {
   "currency": "MAD",
@@ -2396,9 +2556,9 @@
   "gpi": 1.837,
   "gpi_year": 2024,
   "budget_index": 2,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 31.4,
@@ -2412,7 +2572,9 @@
   "currency_name_en": "Moroccan dirham",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "MA"
+  "risk_cc": "MA",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Maurice": {
   "currency": "MUR",
@@ -2427,8 +2589,8 @@
   "gpi_year": 2024,
   "budget_index": 2,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 38.3,
@@ -2442,7 +2604,9 @@
   "currency_name_en": "Mauritian rupee",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.4,
-  "risk_cc": "MU"
+  "risk_cc": "MU",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Mexique": {
   "currency": "MXN",
@@ -2455,9 +2619,9 @@
   "gpi": 2.486,
   "gpi_year": 2024,
   "budget_index": 2,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 42.6,
@@ -2471,7 +2635,9 @@
   "currency_name_en": "Mexican peso",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.3,
-  "risk_cc": "MX"
+  "risk_cc": "MX",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Monaco": {
   "currency": "EUR",
@@ -2485,8 +2651,8 @@
   "gpi_year": 2024,
   "budget_index": 5,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "proxy",
   "budget_numbeo_col": 88.0,
@@ -2503,7 +2669,9 @@
   "currency_name_en": "Euro",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "MC"
+  "risk_cc": "MC",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Mongolie": {
   "currency": "MNT",
@@ -2517,8 +2685,8 @@
   "gpi_year": 2024,
   "budget_index": 2,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 31.4,
@@ -2532,7 +2700,9 @@
   "currency_name_en": "Mongolian tögrög",
   "internet_tier": 3,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "MN"
+  "risk_cc": "MN",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Monténégro": {
   "currency": "EUR",
@@ -2546,8 +2716,8 @@
   "gpi_year": 2024,
   "budget_index": 2,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 42.7,
@@ -2561,7 +2731,9 @@
   "currency_name_en": "Euro",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.2,
-  "risk_cc": "ME"
+  "risk_cc": "ME",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Mozambique": {
   "currency": "MZN",
@@ -2575,8 +2747,8 @@
   "gpi_year": 2024,
   "budget_index": 2,
   "risk_level": 2,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 36.9,
@@ -2590,7 +2762,9 @@
   "currency_name_en": "Mozambican metical",
   "internet_tier": 3,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "MZ"
+  "risk_cc": "MZ",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Myanmar": {
   "currency": "MMK",
@@ -2604,8 +2778,8 @@
   "gpi_year": 2024,
   "budget_index": 2,
   "risk_level": 4,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 38.0,
@@ -2619,7 +2793,9 @@
   "currency_name_en": "Burmese kyat",
   "internet_tier": 4,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "MM"
+  "risk_cc": "MM",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Namibie": {
   "currency": "NAD",
@@ -2632,9 +2808,9 @@
   "gpi": 1.858,
   "gpi_year": 2024,
   "budget_index": 2,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 36.3,
@@ -2648,7 +2824,9 @@
   "currency_name_en": "Namibian dollar",
   "internet_tier": 3,
   "nomad_visa_bonus": 0.2,
-  "risk_cc": "NA"
+  "risk_cc": "NA",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Nicaragua": {
   "currency": "NIO",
@@ -2661,9 +2839,9 @@
   "gpi": 2.078,
   "gpi_year": 2024,
   "budget_index": 2,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 34.2,
@@ -2677,7 +2855,9 @@
   "currency_name_en": "Nicaraguan córdoba",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "NI"
+  "risk_cc": "NI",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Nigeria": {
   "currency": "NGN",
@@ -2690,9 +2870,9 @@
   "gpi": 2.852,
   "gpi_year": 2024,
   "budget_index": 1,
-  "risk_level": 2,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 3,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 27.7,
@@ -2706,7 +2886,9 @@
   "currency_name_en": "Nigerian naira",
   "internet_tier": 3,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "NG"
+  "risk_cc": "NG",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Norvège": {
   "currency": "NOK",
@@ -2720,8 +2902,8 @@
   "gpi_year": 2024,
   "budget_index": 5,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 83.7,
@@ -2735,7 +2917,9 @@
   "currency_name_en": "Norwegian krone",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.3,
-  "risk_cc": "NO"
+  "risk_cc": "NO",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Nouvelle-Calédonie": {
   "currency": "XPF",
@@ -2748,9 +2932,9 @@
   "gpi": 1.6,
   "gpi_year": 2024,
   "budget_index": 5,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "override",
   "budget_numbeo_col": 67.7,
@@ -2766,7 +2950,9 @@
   "currency_name_en": "CFP franc",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "NC"
+  "risk_cc": "NC",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Nouvelle-Zélande": {
   "currency": "NZD",
@@ -2781,8 +2967,8 @@
   "gpi_year": 2024,
   "budget_index": 3,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 60.2,
@@ -2796,7 +2982,9 @@
   "currency_name_en": "New Zealand dollar",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "NZ"
+  "risk_cc": "NZ",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Népal": {
   "currency": "NPR",
@@ -2809,9 +2997,9 @@
   "gpi": 1.887,
   "gpi_year": 2024,
   "budget_index": 1,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 22.6,
@@ -2825,7 +3013,9 @@
   "currency_name_en": "Nepalese rupee",
   "internet_tier": 3,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "NP"
+  "risk_cc": "NP",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Oman": {
   "currency": "OMR",
@@ -2838,9 +3028,9 @@
   "gpi": 1.578,
   "gpi_year": 2024,
   "budget_index": 2,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 43.6,
@@ -2854,7 +3044,9 @@
   "currency_name_en": "Omani rial",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.3,
-  "risk_cc": "OM"
+  "risk_cc": "OM",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Ouganda": {
   "currency": "UGX",
@@ -2868,9 +3060,9 @@
   "gpi": 2.201,
   "gpi_year": 2024,
   "budget_index": 1,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 3,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 27.0,
@@ -2884,7 +3076,9 @@
   "currency_name_en": "Ugandan shilling",
   "internet_tier": 3,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "UG"
+  "risk_cc": "UG",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Ouzbékistan": {
   "currency": "UZS",
@@ -2898,8 +3092,8 @@
   "gpi_year": 2024,
   "budget_index": 1,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 27.3,
@@ -2913,7 +3107,9 @@
   "currency_name_en": "Uzbekistani sum",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "UZ"
+  "risk_cc": "UZ",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Palaos": {
   "currency": "USD",
@@ -2928,8 +3124,8 @@
   "gpi_year": 2024,
   "budget_index": 3,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "proxy",
   "budget_numbeo_col": 60,
@@ -2946,7 +3142,9 @@
   "currency_name_en": "United States dollar",
   "internet_tier": 3,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "PW"
+  "risk_cc": "PW",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Panama": {
   "currency": "PAB",
@@ -2960,8 +3158,8 @@
   "gpi_year": 2024,
   "budget_index": 2,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 45.5,
@@ -2975,7 +3173,9 @@
   "currency_name_en": "Panamanian balboa",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.4,
-  "risk_cc": "PA"
+  "risk_cc": "PA",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Papouasie-Nouvelle-Guinée": {
   "currency": "PGK",
@@ -2989,9 +3189,9 @@
   "gpi": 2.459,
   "gpi_year": 2024,
   "budget_index": 2,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 3,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 47.5,
@@ -3005,7 +3205,9 @@
   "currency_name_en": "Papua New Guinean kina",
   "internet_tier": 4,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "PG"
+  "risk_cc": "PG",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Paraguay": {
   "currency": "PYG",
@@ -3019,9 +3221,9 @@
   "gpi": 1.868,
   "gpi_year": 2024,
   "budget_index": 1,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 28.4,
@@ -3035,7 +3237,9 @@
   "currency_name_en": "Paraguayan guaraní",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "PY"
+  "risk_cc": "PY",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Pays-Bas": {
   "currency": "EUR",
@@ -3048,9 +3252,9 @@
   "gpi": 1.521,
   "gpi_year": 2024,
   "budget_index": 4,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 73.4,
@@ -3064,7 +3268,9 @@
   "currency_name_en": "Euro",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.4,
-  "risk_cc": "NL"
+  "risk_cc": "NL",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Pays-Bas caribéens": {
   "currency": "USD",
@@ -3079,8 +3285,8 @@
   "gpi_year": 2024,
   "budget_index": 4,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 73.4,
@@ -3095,7 +3301,9 @@
   "internet_tier": 2,
   "internet_tier_estimated": true,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "BQ"
+  "risk_cc": "BQ",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Philippines": {
   "currency": "PHP",
@@ -3110,8 +3318,8 @@
   "gpi_year": 2024,
   "budget_index": 2,
   "risk_level": 2,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 30.1,
@@ -3125,7 +3333,9 @@
   "currency_name_en": "Philippine peso",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "PH"
+  "risk_cc": "PH",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Pologne": {
   "currency": "PLN",
@@ -3139,8 +3349,8 @@
   "gpi_year": 2024,
   "budget_index": 2,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 47.3,
@@ -3154,7 +3364,9 @@
   "currency_name_en": "Polish złoty",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "PL"
+  "risk_cc": "PL",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Polynésie française": {
   "currency": "XPF",
@@ -3169,8 +3381,8 @@
   "gpi_year": 2024,
   "budget_index": 5,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "override",
   "budget_numbeo_col": 67.7,
@@ -3186,7 +3398,9 @@
   "currency_name_en": "CFP franc",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "PF"
+  "risk_cc": "PF",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Porto Rico": {
   "currency": "USD",
@@ -3201,8 +3415,8 @@
   "gpi_year": 2024,
   "budget_index": 4,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 68.8,
@@ -3216,7 +3430,9 @@
   "currency_name_en": "United States dollar",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "PR"
+  "risk_cc": "PR",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Portugal": {
   "currency": "EUR",
@@ -3230,8 +3446,8 @@
   "gpi_year": 2024,
   "budget_index": 2,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "override",
   "budget_numbeo_col": 48.8,
@@ -3247,7 +3463,9 @@
   "currency_name_en": "Euro",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.4,
-  "risk_cc": "PT"
+  "risk_cc": "PT",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Pérou": {
   "currency": "PEN",
@@ -3261,9 +3479,9 @@
   "gpi": 2.006,
   "gpi_year": 2024,
   "budget_index": 2,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 33.5,
@@ -3277,7 +3495,9 @@
   "currency_name_en": "Peruvian sol",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "PE"
+  "risk_cc": "PE",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Qatar": {
   "currency": "QAR",
@@ -3290,9 +3510,9 @@
   "gpi": 1.657,
   "gpi_year": 2024,
   "budget_index": 4,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "override",
   "budget_numbeo_col": 50.4,
@@ -3308,7 +3528,9 @@
   "currency_name_en": "Qatari riyal",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "QA"
+  "risk_cc": "QA",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Roumanie": {
   "currency": "RON",
@@ -3322,8 +3544,8 @@
   "gpi_year": 2024,
   "budget_index": 2,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 40.6,
@@ -3337,7 +3559,9 @@
   "currency_name_en": "Romanian leu",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.3,
-  "risk_cc": "RO"
+  "risk_cc": "RO",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Royaume-Uni": {
   "currency": "GBP",
@@ -3350,9 +3574,9 @@
   "gpi": 1.701,
   "gpi_year": 2024,
   "budget_index": 4,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 67.8,
@@ -3366,7 +3590,9 @@
   "currency_name_en": "Pound sterling",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "GB"
+  "risk_cc": "GB",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Russie": {
   "currency": "RUB",
@@ -3380,8 +3606,8 @@
   "gpi_year": 2024,
   "budget_index": 2,
   "risk_level": 4,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 36.5,
@@ -3395,7 +3621,9 @@
   "currency_name_en": "Russian ruble",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "RU"
+  "risk_cc": "RU",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Rwanda": {
   "currency": "RWF",
@@ -3411,8 +3639,8 @@
   "gpi_year": 2024,
   "budget_index": 1,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 25.0,
@@ -3426,7 +3654,9 @@
   "currency_name_en": "Rwandan franc",
   "internet_tier": 3,
   "nomad_visa_bonus": 0.3,
-  "risk_cc": "RW"
+  "risk_cc": "RW",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "République Dominicaine": {
   "currency": "DOP",
@@ -3439,9 +3669,9 @@
   "gpi": 2.136,
   "gpi_year": 2024,
   "budget_index": 2,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 38.2,
@@ -3455,7 +3685,9 @@
   "currency_name_en": "Dominican peso",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "DO"
+  "risk_cc": "DO",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Saint-Vincent-et-les-Grenadines": {
   "currency": "XCD",
@@ -3469,8 +3701,8 @@
   "gpi_year": 2024,
   "budget_index": 3,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "proxy",
   "budget_numbeo_col": 48,
@@ -3487,7 +3719,9 @@
   "currency_name_en": "East Caribbean dollar",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "VC"
+  "risk_cc": "VC",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Sainte-Lucie": {
   "currency": "XCD",
@@ -3501,8 +3735,8 @@
   "gpi_year": 2024,
   "budget_index": 3,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "proxy",
   "budget_numbeo_col": 52,
@@ -3519,7 +3753,9 @@
   "currency_name_en": "East Caribbean dollar",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.4,
-  "risk_cc": "LC"
+  "risk_cc": "LC",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Samoa": {
   "currency": "WST",
@@ -3534,8 +3770,8 @@
   "gpi_year": 2024,
   "budget_index": 2,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "proxy",
   "budget_numbeo_col": 45,
@@ -3552,7 +3788,9 @@
   "currency_name_en": "Samoan tālā",
   "internet_tier": 3,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "WS"
+  "risk_cc": "WS",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Serbie": {
   "currency": "RSD",
@@ -3566,8 +3804,8 @@
   "gpi_year": 2024,
   "budget_index": 2,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 42.6,
@@ -3581,7 +3819,9 @@
   "currency_name_en": "Serbian dinar",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.2,
-  "risk_cc": "RS"
+  "risk_cc": "RS",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Seychelles": {
   "currency": "SCR",
@@ -3597,8 +3837,8 @@
   "gpi_year": 2024,
   "budget_index": 3,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 64.5,
@@ -3612,7 +3852,9 @@
   "currency_name_en": "Seychellois rupee",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.3,
-  "risk_cc": "SC"
+  "risk_cc": "SC",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Sierra Leone": {
   "currency": "SLL",
@@ -3625,9 +3867,9 @@
   "gpi": 2.067,
   "gpi_year": 2024,
   "budget_index": 1,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "proxy",
   "budget_numbeo_col": 22,
@@ -3644,7 +3886,9 @@
   "currency_name_en": "Sierra Leonean leone",
   "internet_tier": 4,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "SL"
+  "risk_cc": "SL",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Singapour": {
   "currency": "SGD",
@@ -3661,8 +3905,8 @@
   "gpi_year": 2024,
   "budget_index": 5,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 87.7,
@@ -3676,7 +3920,9 @@
   "currency_name_en": "Singapore dollar",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.3,
-  "risk_cc": "SG"
+  "risk_cc": "SG",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Slovaquie": {
   "currency": "EUR",
@@ -3690,8 +3936,8 @@
   "gpi_year": 2024,
   "budget_index": 3,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 49.6,
@@ -3705,7 +3951,9 @@
   "currency_name_en": "Euro",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "SK"
+  "risk_cc": "SK",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Slovénie": {
   "currency": "EUR",
@@ -3719,8 +3967,8 @@
   "gpi_year": 2024,
   "budget_index": 3,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 54.1,
@@ -3734,7 +3982,9 @@
   "currency_name_en": "Euro",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "SI"
+  "risk_cc": "SI",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Sri Lanka": {
   "currency": "LKR",
@@ -3748,9 +3998,9 @@
   "gpi": 1.956,
   "gpi_year": 2024,
   "budget_index": 2,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 33.9,
@@ -3764,7 +4014,9 @@
   "currency_name_en": "Sri Lankan rupee",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "LK"
+  "risk_cc": "LK",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Suisse": {
   "currency": "CHF",
@@ -3780,8 +4032,8 @@
   "gpi_year": 2024,
   "budget_index": 5,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 110.7,
@@ -3795,7 +4047,9 @@
   "currency_name_en": "Swiss franc",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "CH"
+  "risk_cc": "CH",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Suède": {
   "currency": "SEK",
@@ -3808,9 +4062,9 @@
   "gpi": 1.411,
   "gpi_year": 2024,
   "budget_index": 4,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 68.0,
@@ -3824,7 +4078,9 @@
   "currency_name_en": "Swedish krona",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "SE"
+  "risk_cc": "SE",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Sénégal": {
   "currency": "XOF",
@@ -3838,9 +4094,9 @@
   "gpi": 1.93,
   "gpi_year": 2024,
   "budget_index": 3,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 48.5,
@@ -3854,7 +4110,9 @@
   "currency_name_en": "CFA franc",
   "internet_tier": 3,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "SN"
+  "risk_cc": "SN",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Tadjikistan": {
   "currency": "TJS",
@@ -3867,9 +4125,9 @@
   "gpi": 1.817,
   "gpi_year": 2024,
   "budget_index": 1,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 27.9,
@@ -3883,7 +4141,9 @@
   "currency_name_en": "Tajikistani somoni",
   "internet_tier": 3,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "TJ"
+  "risk_cc": "TJ",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Tanzanie": {
   "currency": "TZS",
@@ -3897,9 +4157,9 @@
   "gpi": 2.05,
   "gpi_year": 2024,
   "budget_index": 1,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 26.6,
@@ -3913,7 +4173,9 @@
   "currency_name_en": "Tanzanian shilling",
   "internet_tier": 3,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "TZ"
+  "risk_cc": "TZ",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Taïwan": {
   "currency": "TWD",
@@ -3927,8 +4189,8 @@
   "gpi_year": 2024,
   "budget_index": 3,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 49.7,
@@ -3942,7 +4204,9 @@
   "currency_name_en": "New Taiwan dollar",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.3,
-  "risk_cc": "TW"
+  "risk_cc": "TW",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Tchéquie": {
   "currency": "CZK",
@@ -3956,8 +4220,8 @@
   "gpi_year": 2024,
   "budget_index": 3,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 53.0,
@@ -3971,7 +4235,9 @@
   "currency_name_en": "Czech koruna",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.3,
-  "risk_cc": "CZ"
+  "risk_cc": "CZ",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Thaïlande": {
   "currency": "THB",
@@ -3985,8 +4251,8 @@
   "gpi_year": 2024,
   "budget_index": 2,
   "risk_level": 2,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 38.0,
@@ -4000,7 +4266,9 @@
   "currency_name_en": "Thai baht",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.4,
-  "risk_cc": "TH"
+  "risk_cc": "TH",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Togo": {
   "currency": "XOF",
@@ -4014,8 +4282,8 @@
   "gpi_year": 2024,
   "budget_index": 1,
   "risk_level": 2,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "proxy",
   "budget_numbeo_col": 24,
@@ -4032,7 +4300,9 @@
   "currency_name_en": "CFA franc",
   "internet_tier": 3,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "TG"
+  "risk_cc": "TG",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Tonga": {
   "currency": "TOP",
@@ -4047,8 +4317,8 @@
   "gpi_year": 2024,
   "budget_index": 2,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "proxy",
   "budget_numbeo_col": 45,
@@ -4065,7 +4335,9 @@
   "currency_name_en": "Tongan paʻanga",
   "internet_tier": 3,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "TO"
+  "risk_cc": "TO",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Trinité-et-Tobago": {
   "currency": "TTD",
@@ -4078,9 +4350,9 @@
   "gpi": 2.183,
   "gpi_year": 2024,
   "budget_index": 3,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 52.0,
@@ -4094,7 +4366,9 @@
   "currency_name_en": "Trinidad and Tobago dollar",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "TT"
+  "risk_cc": "TT",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Tunisie": {
   "currency": "TND",
@@ -4107,9 +4381,9 @@
   "gpi": 1.862,
   "gpi_year": 2024,
   "budget_index": 1,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 29.1,
@@ -4123,7 +4397,9 @@
   "currency_name_en": "Tunisian dinar",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "TN"
+  "risk_cc": "TN",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Turks-et-Caïcos": {
   "currency": "USD",
@@ -4136,9 +4412,9 @@
   "gpi": 1.5,
   "gpi_year": 2024,
   "budget_index": 4,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 67.8,
@@ -4152,7 +4428,9 @@
   "currency_name_en": "United States dollar",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "TC"
+  "risk_cc": "TC",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Turquie": {
   "currency": "TRY",
@@ -4165,9 +4443,9 @@
   "gpi": 2.245,
   "gpi_year": 2024,
   "budget_index": 2,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 39.2,
@@ -4181,7 +4459,9 @@
   "currency_name_en": "Turkish lira",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "TR"
+  "risk_cc": "TR",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Ukraine": {
   "currency": "UAH",
@@ -4195,8 +4475,8 @@
   "gpi_year": 2024,
   "budget_index": 1,
   "risk_level": 4,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 28.2,
@@ -4210,7 +4490,9 @@
   "currency_name_en": "Ukrainian hryvnia",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "UA"
+  "risk_cc": "UA",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Uruguay": {
   "currency": "UYU",
@@ -4224,8 +4506,8 @@
   "gpi_year": 2024,
   "budget_index": 3,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 55.6,
@@ -4239,7 +4521,9 @@
   "currency_name_en": "Uruguayan peso",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.3,
-  "risk_cc": "UY"
+  "risk_cc": "UY",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Vanuatu": {
   "currency": "VUV",
@@ -4255,8 +4539,8 @@
   "gpi_year": 2024,
   "budget_index": 3,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "proxy",
   "budget_numbeo_col": 48,
@@ -4273,7 +4557,9 @@
   "currency_name_en": "Vanuatu vatu",
   "internet_tier": 3,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "VU"
+  "risk_cc": "VU",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Viêt Nam": {
   "currency": "VND",
@@ -4287,8 +4573,8 @@
   "gpi_year": 2024,
   "budget_index": 1,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 26.4,
@@ -4302,7 +4588,9 @@
   "currency_name_en": "Vietnamese dong",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.2,
-  "risk_cc": "VN"
+  "risk_cc": "VN",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Vietnam": {
   "currency": "VND",
@@ -4316,8 +4604,8 @@
   "gpi_year": 2024,
   "budget_index": 1,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 26.4,
@@ -4331,7 +4619,9 @@
   "currency_name_en": "Vietnamese dong",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.2,
-  "risk_cc": "VN"
+  "risk_cc": "VN",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Yémen": {
   "currency": "YER",
@@ -4345,8 +4635,8 @@
   "gpi_year": 2024,
   "budget_index": 3,
   "risk_level": 4,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 53.1,
@@ -4360,7 +4650,9 @@
   "currency_name_en": "Yemeni rial",
   "internet_tier": 4,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "YE"
+  "risk_cc": "YE",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Zambie": {
   "currency": "ZMW",
@@ -4374,8 +4666,8 @@
   "gpi_year": 2024,
   "budget_index": 1,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 29.9,
@@ -4389,7 +4681,9 @@
   "currency_name_en": "Zambian kwacha",
   "internet_tier": 3,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "ZM"
+  "risk_cc": "ZM",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Zimbabwe": {
   "currency": "ZWL",
@@ -4404,9 +4698,9 @@
   "gpi": 2.191,
   "gpi_year": 2024,
   "budget_index": 2,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 35.9,
@@ -4420,7 +4714,9 @@
   "currency_name_en": "Zimbabwean dollar",
   "internet_tier": 3,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "ZW"
+  "risk_cc": "ZW",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Écosse": {
   "currency": "GBP",
@@ -4434,9 +4730,9 @@
   "gpi": 1.701,
   "gpi_year": 2024,
   "budget_index": 4,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 67.8,
@@ -4450,7 +4746,9 @@
   "currency_name_en": "Pound sterling",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "GB"
+  "risk_cc": "GB",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Égypte": {
   "currency": "EGP",
@@ -4464,8 +4762,8 @@
   "gpi_year": 2024,
   "budget_index": 1,
   "risk_level": 2,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 21.6,
@@ -4479,7 +4777,9 @@
   "currency_name_en": "Egyptian pound",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "EG"
+  "risk_cc": "EG",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Émirats Arabes Unis": {
   "currency": "AED",
@@ -4492,9 +4792,9 @@
   "gpi": 1.655,
   "gpi_year": 2024,
   "budget_index": 4,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "override",
   "budget_numbeo_col": 55.2,
@@ -4510,7 +4810,9 @@
   "currency_name_en": "UAE dirham",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.4,
-  "risk_cc": "AE"
+  "risk_cc": "AE",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Émirats arabes unis": {
   "currency": "AED",
@@ -4523,9 +4825,9 @@
   "gpi": 1.655,
   "gpi_year": 2024,
   "budget_index": 4,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "override",
   "budget_numbeo_col": 55.2,
@@ -4541,7 +4843,9 @@
   "currency_name_en": "UAE dirham",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.4,
-  "risk_cc": "AE"
+  "risk_cc": "AE",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Équateur": {
   "currency": "USD",
@@ -4554,9 +4858,9 @@
   "gpi": 2.354,
   "gpi_year": 2024,
   "budget_index": 2,
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 30.9,
@@ -4570,7 +4874,9 @@
   "currency_name_en": "United States dollar",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.3,
-  "risk_cc": "EC"
+  "risk_cc": "EC",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "États-Unis": {
   "currency": "USD",
@@ -4584,8 +4890,8 @@
   "gpi_year": 2024,
   "budget_index": 4,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 68.8,
@@ -4599,7 +4905,9 @@
   "currency_name_en": "United States dollar",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "US"
+  "risk_cc": "US",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Éthiopie": {
   "currency": "ETB",
@@ -4612,9 +4920,9 @@
   "gpi": 2.739,
   "gpi_year": 2024,
   "budget_index": 2,
-  "risk_level": 2,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 3,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 41.8,
@@ -4628,7 +4936,9 @@
   "currency_name_en": "Ethiopian birr",
   "internet_tier": 4,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "ET"
+  "risk_cc": "ET",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Îles Caïmans": {
   "currency": "KYD",
@@ -4642,8 +4952,8 @@
   "gpi_year": 2024,
   "budget_index": 5,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 115.6,
@@ -4657,7 +4967,9 @@
   "currency_name_en": "Cayman Islands dollar",
   "internet_tier": 2,
   "nomad_visa_bonus": 0.3,
-  "risk_cc": "KY"
+  "risk_cc": "KY",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Îles Cook": {
   "currency": "NZD",
@@ -4672,8 +4984,8 @@
   "gpi_year": 2024,
   "budget_index": 3,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "proxy",
   "budget_numbeo_col": 60,
@@ -4690,7 +5002,9 @@
   "currency_name_en": "New Zealand dollar",
   "internet_tier": 3,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "CK"
+  "risk_cc": "CK",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Îles Vierges américaines": {
   "currency": "USD",
@@ -4704,8 +5018,8 @@
   "gpi_year": 2024,
   "budget_index": 5,
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_source": "Numbeo Cost of Living Index 2026",
   "budget_method": "numbeo",
   "budget_numbeo_col": 111.3,
@@ -4719,7 +5033,9 @@
   "currency_name_en": "United States dollar",
   "internet_tier": 1,
   "nomad_visa_bonus": 0.0,
-  "risk_cc": "VI"
+  "risk_cc": "VI",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Angola": {
   "currency": "AOA",
@@ -4741,10 +5057,12 @@
    65,
    82
   ],
-  "risk_level": 1,
-  "risk_source": "Auswärtiges Amt (DE)",
-  "risk_updated": "2026-12-11",
-  "risk_cc": "AO"
+  "risk_level": 2,
+  "risk_source": "Gouvernement du Canada",
+  "risk_updated": "2026-12-09",
+  "risk_cc": "AO",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Bangladesh": {
   "currency": "BDT",
@@ -4755,9 +5073,9 @@
   "languages": [
    "Bengali"
   ],
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_index": 1,
   "budget_numbeo_col": 22.82,
   "budget_method": "numbeo",
@@ -4769,7 +5087,9 @@
    65,
    82
   ],
-  "risk_cc": "BD"
+  "risk_cc": "BD",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Biélorussie": {
   "currency": "BYN",
@@ -4782,8 +5102,8 @@
    "Russe"
   ],
   "risk_level": 4,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_index": 2,
   "budget_numbeo_col": 30.55,
   "budget_method": "numbeo",
@@ -4795,7 +5115,9 @@
    65,
    82
   ],
-  "risk_cc": "BY"
+  "risk_cc": "BY",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Brunéi": {
   "currency": "BND",
@@ -4807,8 +5129,8 @@
    "Malais"
   ],
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_index": 3,
   "budget_numbeo_col": 48.16,
   "budget_method": "numbeo",
@@ -4820,7 +5142,9 @@
    65,
    82
   ],
-  "risk_cc": "BN"
+  "risk_cc": "BN",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Burundi": {
   "currency": "BIF",
@@ -4846,10 +5170,12 @@
    65,
    82
   ],
-  "risk_level": 2,
-  "risk_source": "Auswärtiges Amt (DE)",
-  "risk_updated": "2026-12-11",
-  "risk_cc": "BI"
+  "risk_level": 3,
+  "risk_source": "Gouvernement du Canada",
+  "risk_updated": "2026-12-09",
+  "risk_cc": "BI",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Centrafrique": {
   "currency": "XAF",
@@ -4862,8 +5188,8 @@
    "Sango"
   ],
   "risk_level": 4,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_index": 2,
   "budget_numbeo_col": 40.0,
   "budget_method": "proxy",
@@ -4878,7 +5204,9 @@
    65,
    82
   ],
-  "risk_cc": "CF"
+  "risk_cc": "CF",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Comores": {
   "currency": "KMF",
@@ -4905,10 +5233,12 @@
    65,
    82
   ],
-  "risk_level": 1,
-  "risk_source": "Auswärtiges Amt (DE)",
-  "risk_updated": "2026-12-11",
-  "risk_cc": "KM"
+  "risk_level": 2,
+  "risk_source": "Gouvernement du Canada",
+  "risk_updated": "2026-12-09",
+  "risk_cc": "KM",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Congo": {
   "currency": "XAF",
@@ -4933,10 +5263,12 @@
    65,
    82
   ],
-  "risk_level": 1,
-  "risk_source": "Auswärtiges Amt (DE)",
-  "risk_updated": "2026-12-11",
-  "risk_cc": "CG"
+  "risk_level": 2,
+  "risk_source": "Gouvernement du Canada",
+  "risk_updated": "2026-12-09",
+  "risk_cc": "CG",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Djibouti": {
   "currency": "DJF",
@@ -4962,10 +5294,12 @@
    65,
    82
   ],
-  "risk_level": 1,
-  "risk_source": "Auswärtiges Amt (DE)",
-  "risk_updated": "2026-12-11",
-  "risk_cc": "DJ"
+  "risk_level": 2,
+  "risk_source": "Gouvernement du Canada",
+  "risk_updated": "2026-12-09",
+  "risk_cc": "DJ",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Eswatini": {
   "currency": "SZL",
@@ -4977,9 +5311,9 @@
    "Swati",
    "Anglais"
   ],
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_index": 2,
   "budget_numbeo_col": 37.0,
   "budget_method": "proxy",
@@ -4994,7 +5328,9 @@
    65,
    82
   ],
-  "risk_cc": "SZ"
+  "risk_cc": "SZ",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Grenade": {
   "currency": "XCD",
@@ -5006,8 +5342,8 @@
    "Anglais"
   ],
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_index": 4,
   "budget_numbeo_col": 76.44,
   "budget_method": "numbeo",
@@ -5019,7 +5355,9 @@
    65,
    82
   ],
-  "risk_cc": "GD"
+  "risk_cc": "GD",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Guinée": {
   "currency": "GNF",
@@ -5044,10 +5382,12 @@
    65,
    82
   ],
-  "risk_level": 1,
-  "risk_source": "Auswärtiges Amt (DE)",
-  "risk_updated": "2026-12-11",
-  "risk_cc": "GN"
+  "risk_level": 2,
+  "risk_source": "Gouvernement du Canada",
+  "risk_updated": "2026-12-09",
+  "risk_cc": "GN",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Guinée équatoriale": {
   "currency": "XAF",
@@ -5074,10 +5414,12 @@
    65,
    82
   ],
-  "risk_level": 1,
-  "risk_source": "Auswärtiges Amt (DE)",
-  "risk_updated": "2026-12-11",
-  "risk_cc": "GQ"
+  "risk_level": 2,
+  "risk_source": "Gouvernement du Canada",
+  "risk_updated": "2026-12-09",
+  "risk_cc": "GQ",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Guinée-Bissau": {
   "currency": "XOF",
@@ -5102,10 +5444,12 @@
    65,
    82
   ],
-  "risk_level": 1,
-  "risk_source": "Auswärtiges Amt (DE)",
-  "risk_updated": "2026-12-11",
-  "risk_cc": "GW"
+  "risk_level": 2,
+  "risk_source": "Gouvernement du Canada",
+  "risk_updated": "2026-12-09",
+  "risk_cc": "GW",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Guyana": {
   "currency": "GYD",
@@ -5127,10 +5471,12 @@
    65,
    82
   ],
-  "risk_level": 1,
-  "risk_source": "Auswärtiges Amt (DE)",
-  "risk_updated": "2026-12-11",
-  "risk_cc": "GY"
+  "risk_level": 2,
+  "risk_source": "Gouvernement du Canada",
+  "risk_updated": "2026-12-09",
+  "risk_cc": "GY",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Haïti": {
   "currency": "HTG",
@@ -5143,8 +5489,8 @@
    "Créole haïtien"
   ],
   "risk_level": 4,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_index": 2,
   "budget_numbeo_col": 38.0,
   "budget_method": "proxy",
@@ -5159,7 +5505,9 @@
    65,
    82
   ],
-  "risk_cc": "HT"
+  "risk_cc": "HT",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Irak": {
   "currency": "IQD",
@@ -5183,9 +5531,11 @@
    82
   ],
   "risk_level": 4,
-  "risk_source": "Auswärtiges Amt (DE)",
-  "risk_updated": "2026-12-11",
-  "risk_cc": "IQ"
+  "risk_source": "Gouvernement du Canada",
+  "risk_updated": "2026-12-09",
+  "risk_cc": "IQ",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Kiribati": {
   "currency": "AUD",
@@ -5212,9 +5562,11 @@
    82
   ],
   "risk_level": 1,
-  "risk_source": "Auswärtiges Amt (DE)",
-  "risk_updated": "2026-12-11",
-  "risk_cc": "KI"
+  "risk_source": "Gouvernement du Canada",
+  "risk_updated": "2026-12-09",
+  "risk_cc": "KI",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Kosovo": {
   "currency": "EUR",
@@ -5241,9 +5593,11 @@
    82
   ],
   "risk_level": 1,
-  "risk_source": "Auswärtiges Amt (DE)",
-  "risk_updated": "2026-12-11",
-  "risk_cc": "XK"
+  "risk_source": "Gouvernement du Canada",
+  "risk_updated": "2026-12-09",
+  "risk_cc": "XK",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Lesotho": {
   "currency": "LSL",
@@ -5255,9 +5609,9 @@
    "Sesotho",
    "Anglais"
   ],
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_index": 2,
   "budget_numbeo_col": 37.0,
   "budget_method": "proxy",
@@ -5272,7 +5626,9 @@
    65,
    82
   ],
-  "risk_cc": "LS"
+  "risk_cc": "LS",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Liberia": {
   "currency": "LRD",
@@ -5297,10 +5653,12 @@
    65,
    82
   ],
-  "risk_level": 1,
-  "risk_source": "Auswärtiges Amt (DE)",
-  "risk_updated": "2026-12-11",
-  "risk_cc": "LR"
+  "risk_level": 2,
+  "risk_source": "Gouvernement du Canada",
+  "risk_updated": "2026-12-09",
+  "risk_cc": "LR",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Libye": {
   "currency": "LYD",
@@ -5312,8 +5670,8 @@
    "Arabe"
   ],
   "risk_level": 4,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_index": 1,
   "budget_numbeo_col": 18.35,
   "budget_method": "numbeo",
@@ -5325,7 +5683,9 @@
    65,
    82
   ],
-  "risk_cc": "LY"
+  "risk_cc": "LY",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Liechtenstein": {
   "currency": "CHF",
@@ -5351,9 +5711,11 @@
    82
   ],
   "risk_level": 1,
-  "risk_source": "Auswärtiges Amt (DE)",
-  "risk_updated": "2026-12-11",
-  "risk_cc": "LI"
+  "risk_source": "Gouvernement du Canada",
+  "risk_updated": "2026-12-09",
+  "risk_cc": "LI",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Luxembourg": {
   "currency": "EUR",
@@ -5367,8 +5729,8 @@
    "Allemand"
   ],
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_index": 4,
   "budget_numbeo_col": 78.02,
   "budget_method": "numbeo",
@@ -5380,7 +5742,9 @@
    65,
    82
   ],
-  "risk_cc": "LU"
+  "risk_cc": "LU",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Mali": {
   "currency": "XOF",
@@ -5393,8 +5757,8 @@
    "Bambara"
   ],
   "risk_level": 4,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_index": 2,
   "budget_numbeo_col": 44.0,
   "budget_method": "proxy",
@@ -5409,7 +5773,9 @@
    65,
    82
   ],
-  "risk_cc": "ML"
+  "risk_cc": "ML",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Mauritanie": {
   "currency": "MRU",
@@ -5434,10 +5800,12 @@
    65,
    82
   ],
-  "risk_level": 2,
-  "risk_source": "Auswärtiges Amt (DE)",
-  "risk_updated": "2026-12-11",
-  "risk_cc": "MR"
+  "risk_level": 3,
+  "risk_source": "Gouvernement du Canada",
+  "risk_updated": "2026-12-09",
+  "risk_cc": "MR",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Micronésie": {
   "currency": "USD",
@@ -5463,9 +5831,11 @@
    82
   ],
   "risk_level": 1,
-  "risk_source": "Auswärtiges Amt (DE)",
-  "risk_updated": "2026-12-11",
-  "risk_cc": "FM"
+  "risk_source": "Gouvernement du Canada",
+  "risk_updated": "2026-12-09",
+  "risk_cc": "FM",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Moldavie": {
   "currency": "MDL",
@@ -5487,10 +5857,12 @@
    65,
    82
   ],
-  "risk_level": 1,
-  "risk_source": "Auswärtiges Amt (DE)",
-  "risk_updated": "2026-12-11",
-  "risk_cc": "MD"
+  "risk_level": 2,
+  "risk_source": "Gouvernement du Canada",
+  "risk_updated": "2026-12-09",
+  "risk_cc": "MD",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Niger": {
   "currency": "XOF",
@@ -5502,8 +5874,8 @@
    "Français"
   ],
   "risk_level": 4,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_index": 2,
   "budget_numbeo_col": 44.0,
   "budget_method": "proxy",
@@ -5518,7 +5890,9 @@
    65,
    82
   ],
-  "risk_cc": "NE"
+  "risk_cc": "NE",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Pakistan": {
   "currency": "PKR",
@@ -5542,9 +5916,11 @@
    82
   ],
   "risk_level": 2,
-  "risk_source": "Auswärtiges Amt (DE)",
-  "risk_updated": "2026-12-11",
-  "risk_cc": "PK"
+  "risk_source": "Gouvernement du Canada",
+  "risk_updated": "2026-12-09",
+  "risk_cc": "PK",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "RD Congo": {
   "currency": "CDF",
@@ -5569,10 +5945,12 @@
    65,
    82
   ],
-  "risk_level": 2,
-  "risk_source": "Auswärtiges Amt (DE)",
-  "risk_updated": "2026-12-11",
-  "risk_cc": "CD"
+  "risk_level": 4,
+  "risk_source": "Gouvernement du Canada",
+  "risk_updated": "2026-12-09",
+  "risk_cc": "CD",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Saint-Kitts-et-Nevis": {
   "currency": "XCD",
@@ -5598,9 +5976,11 @@
    82
   ],
   "risk_level": 1,
-  "risk_source": "Auswärtiges Amt (DE)",
-  "risk_updated": "2026-12-11",
-  "risk_cc": "KN"
+  "risk_source": "Gouvernement du Canada",
+  "risk_updated": "2026-12-09",
+  "risk_cc": "KN",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Saint-Marin": {
   "currency": "EUR",
@@ -5626,9 +6006,11 @@
    82
   ],
   "risk_level": 1,
-  "risk_source": "Auswärtiges Amt (DE)",
-  "risk_updated": "2026-12-11",
-  "risk_cc": "SM"
+  "risk_source": "Gouvernement du Canada",
+  "risk_updated": "2026-12-09",
+  "risk_cc": "SM",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Salvador": {
   "currency": "USD",
@@ -5639,9 +6021,9 @@
   "languages": [
    "Espagnol"
   ],
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_index": 2,
   "budget_numbeo_col": 39.65,
   "budget_method": "numbeo",
@@ -5653,7 +6035,9 @@
    65,
    82
   ],
-  "risk_cc": "SV"
+  "risk_cc": "SV",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Somalie": {
   "currency": "SOS",
@@ -5680,9 +6064,11 @@
    82
   ],
   "risk_level": 4,
-  "risk_source": "Auswärtiges Amt (DE)",
-  "risk_updated": "2026-12-11",
-  "risk_cc": "SO"
+  "risk_source": "Gouvernement du Canada",
+  "risk_updated": "2026-12-09",
+  "risk_cc": "SO",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Soudan": {
   "currency": "SDG",
@@ -5695,8 +6081,8 @@
    "Anglais"
   ],
   "risk_level": 4,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_index": 1,
   "budget_numbeo_col": 28.0,
   "budget_method": "proxy",
@@ -5711,7 +6097,9 @@
    65,
    82
   ],
-  "risk_cc": "SD"
+  "risk_cc": "SD",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Soudan du Sud": {
   "currency": "SSP",
@@ -5723,8 +6111,8 @@
    "Anglais"
   ],
   "risk_level": 4,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_index": 2,
   "budget_numbeo_col": 42.0,
   "budget_method": "proxy",
@@ -5739,7 +6127,9 @@
    65,
    82
   ],
-  "risk_cc": "SS"
+  "risk_cc": "SS",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Suriname": {
   "currency": "SRD",
@@ -5751,8 +6141,8 @@
    "Néerlandais"
   ],
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_index": 2,
   "budget_numbeo_col": 42.27,
   "budget_method": "numbeo",
@@ -5764,7 +6154,9 @@
    65,
    82
   ],
-  "risk_cc": "SR"
+  "risk_cc": "SR",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Syrie": {
   "currency": "SYP",
@@ -5776,8 +6168,8 @@
    "Arabe"
   ],
   "risk_level": 4,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_index": 1,
   "budget_numbeo_col": 25.05,
   "budget_method": "numbeo",
@@ -5789,7 +6181,9 @@
    65,
    82
   ],
-  "risk_cc": "SY"
+  "risk_cc": "SY",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "São Tomé-et-Príncipe": {
   "currency": "STN",
@@ -5815,9 +6209,11 @@
    82
   ],
   "risk_level": 1,
-  "risk_source": "Auswärtiges Amt (DE)",
-  "risk_updated": "2026-12-11",
-  "risk_cc": "ST"
+  "risk_source": "Gouvernement du Canada",
+  "risk_updated": "2026-12-09",
+  "risk_cc": "ST",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Tchad": {
   "currency": "XAF",
@@ -5829,9 +6225,9 @@
    "Français",
    "Arabe"
   ],
-  "risk_level": 2,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 3,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_index": 2,
   "budget_numbeo_col": 40.0,
   "budget_method": "proxy",
@@ -5846,7 +6242,9 @@
    65,
    82
   ],
-  "risk_cc": "TD"
+  "risk_cc": "TD",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Timor oriental": {
   "currency": "USD",
@@ -5858,9 +6256,9 @@
    "Portugais",
    "Tétoum"
   ],
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_index": 2,
   "budget_numbeo_col": 32.0,
   "budget_method": "proxy",
@@ -5875,7 +6273,9 @@
    65,
    82
   ],
-  "risk_cc": "TL"
+  "risk_cc": "TL",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Turkménistan": {
   "currency": "TMT",
@@ -5886,9 +6286,9 @@
   "languages": [
    "Turkmène"
   ],
-  "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_level": 2,
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_index": 1,
   "budget_numbeo_col": 28.0,
   "budget_method": "proxy",
@@ -5903,7 +6303,9 @@
    65,
    82
   ],
-  "risk_cc": "TM"
+  "risk_cc": "TM",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Tuvalu": {
   "currency": "AUD",
@@ -5930,9 +6332,11 @@
    82
   ],
   "risk_level": 1,
-  "risk_source": "Auswärtiges Amt (DE)",
-  "risk_updated": "2026-12-11",
-  "risk_cc": "TV"
+  "risk_source": "Gouvernement du Canada",
+  "risk_updated": "2026-12-09",
+  "risk_cc": "TV",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Venezuela": {
   "currency": "VES",
@@ -5954,10 +6358,12 @@
    65,
    82
   ],
-  "risk_level": 2,
-  "risk_source": "Auswärtiges Amt (DE)",
-  "risk_updated": "2026-12-11",
-  "risk_cc": "VE"
+  "risk_level": 4,
+  "risk_source": "Gouvernement du Canada",
+  "risk_updated": "2026-12-09",
+  "risk_cc": "VE",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Érythrée": {
   "currency": "ERN",
@@ -5984,10 +6390,12 @@
    65,
    82
   ],
-  "risk_level": 2,
-  "risk_source": "Auswärtiges Amt (DE)",
-  "risk_updated": "2026-12-11",
-  "risk_cc": "ER"
+  "risk_level": 3,
+  "risk_source": "Gouvernement du Canada",
+  "risk_updated": "2026-12-09",
+  "risk_cc": "ER",
+  "risk_regional": true,
+  "risk_sans_objet": false
  },
  "Îles Marshall": {
   "currency": "USD",
@@ -6014,9 +6422,11 @@
    82
   ],
   "risk_level": 1,
-  "risk_source": "Auswärtiges Amt (DE)",
-  "risk_updated": "2026-12-11",
-  "risk_cc": "MH"
+  "risk_source": "Gouvernement du Canada",
+  "risk_updated": "2026-12-09",
+  "risk_cc": "MH",
+  "risk_regional": false,
+  "risk_sans_objet": false
  },
  "Îles Salomon": {
   "currency": "SBD",
@@ -6028,8 +6438,8 @@
    "Anglais"
   ],
   "risk_level": 1,
-  "risk_updated": "2026-12-11",
-  "risk_source": "Auswärtiges Amt (DE)",
+  "risk_updated": "2026-12-09",
+  "risk_source": "Gouvernement du Canada",
   "budget_index": 5,
   "budget_numbeo_col": 102.34,
   "budget_method": "numbeo",
@@ -6041,6 +6451,8 @@
    65,
    82
   ],
-  "risk_cc": "SB"
+  "risk_cc": "SB",
+  "risk_regional": false,
+  "risk_sans_objet": false
  }
 }

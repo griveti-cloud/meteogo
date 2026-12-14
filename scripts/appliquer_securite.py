@@ -18,5 +18,5 @@ avant = {k: v.get('risk_level') for k, v in info.items()}
 appliquer(info)
 p.write_text(json.dumps(info, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 chg = sorted(k for k, v in info.items() if v['risk_level'] != avant[k])
-print(f"Sécurité : données du ministère allemand au {donnees().get('_derniere_modification')} ; "
+print(f"Sécurité : conseils du gouvernement du Canada au {donnees().get('_genere')} ; "
       f"{len(chg)} pays changent de niveau")

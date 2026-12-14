@@ -222,14 +222,14 @@ if status == 200 and 'id="mg-form-ou"' in body and 'id="mg-donnees"' in body:
 else:
     err(f"accueil : HTTP {status} ou formulaire absent")
 
-# ── 7. Sécurité : libellés du ministère allemand (source unique depuis le 13/12/2026) ──
+# ── 7. Sécurité : libellés des conseils du Canada (source unique depuis le 14/12/2026) ──
 print("\n7. Cohérence sécurité (classement)")
 status, _, body = fetch(f'{BASE}/ou-partir-en-mai')
 if status == 200:
     m = re.search(r'src="(/js/date-engine\.js[^"]*)"', body)
     js_status, _, js = fetch(f'{BASE}{m.group(1)}') if m else (0, None, '')
     n_rows = body.count('class="mo-ligne"')
-    anciens = [t for t in ('Vigilance renforcée', 'Formellement déconseillé') if t in body]
+    anciens = [t for t in ('Vigilance renforcée', 'Formellement déconseillé', 'Avertissement sur certaines zones') if t in body]
     if js_status == 200 and n_rows >= 10 and not anciens:
         ok(f"classement (moteur par dates): script chargé, {n_rows} lignes, libellés à jour")
     else:

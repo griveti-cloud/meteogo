@@ -23,7 +23,7 @@ ENVIES = [('gen', 'le soleil'), ('plage', 'la plage'), ('rando', 'la randonnée'
 EUROS = ['', '€', '€€', '€€€', '€€€€', '€€€€€']
 PROJETS = {'plage': 'Plage et baignade', 'rando': 'Nature et randonnée', 'ski': 'Ski et neige'}
 VOLS = [(16, 'Indifférent'), (3, 'Moins de 3 h'), (4, 'Moins de 4 h'), (6, 'Moins de 6 h'), (9, 'Moins de 9 h'), (12, 'Moins de 12 h')]
-SECU_TXT = {4: 'Toutes, y compris déconseillées', 2: 'Sauf pays déconseillés', 1: 'Sans aucun avertissement'}
+SECU_TXT = {4: 'Toutes, y compris déconseillées', 2: 'Sauf voyages à éviter', 1: 'Mesures normales seulement'}
 _EMOJI = re.compile('[\U0001F000-\U0001FAFF☀-➿]️?\\s?')
 
 # Textes partagés avec js/date-engine.js (passés dans la configuration du client)
@@ -349,7 +349,7 @@ def page(ds, mi, view, st, meilleurs, tete_args, config_js, js_src):
 <div><h3>Ce qu’il faut savoir</h3><ul>
 <li>Dix saisons, c’est un historique court : « 8 ans sur 10 » veut dire « le plus souvent », pas « garanti ».</li>
 <li>Temps de vol estimé d’après la distance (45 min plus la distance à 850 km/h), pour un vol direct.</li>
-<li>Pays où le ministère allemand des Affaires étrangères déconseille les voyages exclus par défaut ; les pays avec un avertissement sur certaines zones restent affichés, avec la mention.</li>
+<li>Pays où le gouvernement du Canada conseille d’éviter les voyages (tous, ou non essentiels) exclus par défaut ; les pays où il demande une grande prudence restent affichés, avec la mention.</li>
 <li>Températures de la réanalyse ERA5, en moyenne un peu sous les relevés des stations ; recalées sur la station la plus proche quand l’écart propre au lieu dépasse 1,5 °C (îles montagneuses, côtes).</li></ul></div>
 </div>
 </section>
