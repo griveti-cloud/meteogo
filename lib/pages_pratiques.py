@@ -134,7 +134,7 @@ def methode():
 <h2 class="mg-titre mg-penche" id="note">La note sur 10</h2>
 <h3>1. Trois mesures pondérées</h3>
 <ul>
-<li><strong>La température maximale, pondération de base 40 %.</strong> Le confort est au plus haut entre 22 et 28 °C. Il baisse doucement en dessous, et plus vite au-dessus de 31 °C.</li>
+<li><strong>La température maximale, pondération de base 40 %.</strong> Le confort atteint son maximum à 28 °C ; à 22 °C, il en vaut déjà 80 %. Il baisse ensuite en dessous de 22 °C, doucement de 28 à 31 °C, puis plus vite.</li>
 <li><strong>La pluie, 35 %.</strong> On compte les jours de pluie, corrigés par l’intensité : une bruine gêne moins qu’un orage tropical.</li>
 <li><strong>L’ensoleillement, 25 %.</strong> En heures de soleil par jour.</li>
 </ul>

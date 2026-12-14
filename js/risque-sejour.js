@@ -9,6 +9,7 @@
   'use strict';
   var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   var JM = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  var AGR = [20, 31], CHAUD = 33;   // mêmes valeurs que lib/risque_page.py (AGREABLE, CHAUD)
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function arr(x) { return Math.floor(x + 0.5 + 1e-9); }
@@ -17,7 +18,7 @@
   function libelle(n) { var m = 0; n = ((n % 365) + 365) % 365; while (n >= JM[m]) { n -= JM[m]; m++; } return (n + 1) + ' ' + MOIS[m]; }
   function annees(n) { return n + (n > 1 ? ' années' : ' année'); }
   function jours(n) { return n + ' jour' + (n > 1 ? 's' : ''); }
-  function limite(N) { return Math.max(1, arr(N / 7)); }  // même règle que le moteur (lib/date_engine.window)
+  function limite(N) { return Math.max(1, arr(2 * N / 7)); }  // même règle que le moteur (lib/date_engine.window)
 
   function sejours(D, d, N) {
     var r = [], nA = D.j.length;
@@ -30,7 +31,11 @@
         if (c === '.') { ok = false; break; }
         s += c;
       }
-      if (ok) r.push({ annee: D.y0 + a, j: s });
+      if (ok) {
+        var t = null;
+        if (D.t) { t = []; for (var q = 0; q < N; q++) t.push(D.t[a + Math.floor((d + q) / 365)][(d + q) % 365]); }
+        r.push({ annee: D.y0 + a, j: s, t: t });
+      }
     }
     return r;
   }
@@ -43,7 +48,15 @@
         if (c !== '0') { p++; serie++; if (serie > max) max = serie; } else serie = 0;
         if (c === '2') f++;
       }
-      return { annee: s.annee, j: s.j, pluie: p, forte: f, serie: max };
+      var o = { annee: s.annee, j: s.j, t: s.t, pluie: p, forte: f, serie: max };
+      if (s.t) {
+        o.agr = 0; o.chaud = 0;
+        for (var k = 0; k < s.j.length; k++) {
+          if (s.j.charAt(k) === '0' && s.t[k] >= AGR[0] && s.t[k] <= AGR[1]) o.agr++;
+          if (s.t[k] >= CHAUD) o.chaud++;
+        }
+      }
+      return o;
     });
     if (B.length < 6) return null;
     var tot = 0, mn = N, mx = 0, lim = limite(N), secs = 0, fortes = 0, pire = B[0];
@@ -55,7 +68,14 @@
     });
     var tx = 0;
     for (var i = 0; i < N; i++) tx += D.tx[Math.min(51, Math.floor(((d + i) % 365) / 7))];
-    return { B: B, n: B.length, moy: tot / B.length, mn: mn, mx: mx, lim: lim, secs: secs, fortes: fortes, pire: pire, tx: tx / N };
+    var R = { B: B, n: B.length, moy: tot / B.length, mn: mn, mx: mx, lim: lim, secs: secs, fortes: fortes, pire: pire, tx: tx / N, temp: B[0].t !== null };
+    if (R.temp) {
+      R.favMin = Math.ceil(7 * N / 10);
+      var ag = 0, ch = 0, fv = 0;
+      B.forEach(function (b) { ag += b.agr; ch += b.chaud; if (b.agr >= R.favMin) fv++; });
+      R.agr = ag / B.length; R.chaud = ch / B.length; R.fav = fv;
+    }
+    return R;
   }
 
   function niveau(part) {
@@ -73,32 +93,38 @@
       + f1(R.moy) + ' jour' + (R.moy >= 2 ? 's' : '') + ' de pluie sur ' + N + '</strong> au cours des ' + R.n + ' dernières années'
       + (R.mn === R.mx ? '' : ' (de ' + R.mn + ' à ' + R.mx + ' selon les années)') + '.</p></div>'
       + '<ul class="rs-chiffres">'
-      + '<li><strong>' + annees(R.secs) + ' sur ' + R.n + '</strong> : séjour presque sec (au plus ' + jours(R.lim) + ' de pluie)</li>'
+      + '<li><strong>' + annees(R.secs) + ' sur ' + R.n + '</strong> : séjour plutôt sec (au plus ' + jours(R.lim) + ' de pluie)</li>'
       + '<li><strong>' + annees(R.fortes) + ' sur ' + R.n + '</strong> : au moins une forte pluie (10 mm ou plus en une journée)</li>'
       + '<li>Plus longue série de jours de pluie : <strong>' + jours(R.pire.serie) + '</strong> (' + an(R.pire.annee, croise) + ')</li>'
       + '<li>Après-midi vers <strong>' + arr(R.tx) + ' °C</strong> en moyenne</li>'
+      + (R.temp ? '<li><strong>' + f1(R.agr) + ' journée' + (R.agr >= 2 ? 's' : '') + ' agréable' + (R.agr >= 2 ? 's' : '') + ' sur ' + N + '</strong> '
+          + 'en moyenne (sans pluie, entre ' + AGR[0] + ' et ' + AGR[1] + ' °C l’après-midi)</li>'
+          + '<li><strong>' + annees(R.fav) + ' sur ' + R.n + '</strong> : séjour favorable (au moins ' + R.favMin + ' journées agréables sur ' + N + ')</li>'
+          + (R.chaud > 0 ? '<li>Fortes chaleurs (' + CHAUD + ' °C ou plus) : <strong>' + f1(R.chaud) + ' jour' + (R.chaud >= 2 ? 's' : '') + '</strong> en moyenne</li>' : '') : '')
       + '</ul>'
       + '<h2 class="rs-h2">Année par année</h2><div class="rs-grille">';
     R.B.forEach(function (b) {
       h += '<div class="rs-ligne"><span class="rs-an">' + an(b.annee, croise) + '</span><span class="rs-cases">';
       for (var i = 0; i < b.j.length; i++) {
         var c = b.j.charAt(i), t = c === '2' ? 'forte pluie' : (c === '1' ? 'pluie' : 'sec');
-        h += '<i class="rs-c' + c + '" title="' + libelle(d + i) + ' ' + (b.annee + Math.floor((d + i) / 365)) + ' : ' + t + '"></i>';
+        h += '<i class="rs-c' + c + '" title="' + libelle(d + i) + ' ' + (b.annee + Math.floor((d + i) / 365)) + ' : ' + t + (b.t ? ', ' + b.t[i] + ' °C' : '') + '"></i>';
       }
       h += '</span><span class="rs-total">' + jours(b.pluie) + '</span></div>';
     });
     h += '</div><p class="rs-legende"><i class="rs-c0"></i> sec <i class="rs-c1"></i> pluie <i class="rs-c2"></i> forte pluie (10 mm ou plus)</p>'
-      + '<h2 class="rs-h2">En décalant le séjour</h2><table class="rs-decalage"><thead><tr><th>Arrivée</th><th>Jours de pluie (moyenne)</th><th>Années presque sèches</th></tr></thead><tbody>';
+      + '<h2 class="rs-h2">En décalant le séjour</h2><table class="rs-decalage"><thead><tr><th>Arrivée</th><th>Jours de pluie (moyenne)</th><th>Années plutôt sèches</th>' + (R.temp ? '<th>Séjours favorables</th>' : '') + '</tr></thead><tbody>';
     [-14, -7, 0, 7, 14].forEach(function (o) {
       var X = calcul(D, (d + o + 365) % 365, N);
       if (!X) return;
       var nom = o === 0 ? 'vos dates' : (o > 0 ? '+' : '−') + Math.abs(o / 7) + ' semaine' + (Math.abs(o) > 7 ? 's' : '');
       h += '<tr' + (o === 0 ? ' class="rs-vous"' : '') + '><td>' + libelle(d + o) + ' <small>(' + nom + ')</small></td><td>'
-        + f1(X.moy) + ' sur ' + N + '</td><td>' + X.secs + ' sur ' + X.n + '</td></tr>';
+        + f1(X.moy) + ' sur ' + N + '</td><td>' + X.secs + ' sur ' + X.n + '</td>' + (R.temp ? '<td>' + X.fav + ' sur ' + X.n + '</td>' : '') + '</tr>';
     });
     h += '</tbody></table>'
       + '<p class="rs-note">Ce n’est pas une prévision : c’est ce qu’ont donné les années 2016 à 2025 aux mêmes dates. Sur dix années, un écart d’une ou deux années entre deux périodes ne veut pas dire grand-chose. '
-      + 'Jour de pluie : même seuil que le reste du site, recalé mois par mois sur les stations météo. Voir aussi <a href="' + esc(dest.u) + '">la fiche complète</a>.</p>';
+      + 'Jour de pluie : même seuil que le reste du site, recalé mois par mois sur les stations météo. '
+      + (R.temp ? 'Température jour par jour : réanalyse MERRA-2 (NASA POWER), recalée sur les moyennes mensuelles du site. ' : '')
+      + 'Voir aussi <a href="' + esc(dest.u) + '">la fiche complète</a>.</p>';
     return h;
   }
   function moisDuJour(i) { var m = 0; while (i >= JM[m]) { i -= JM[m]; m++; } return m; }
@@ -114,7 +140,7 @@
     var croise = d + N - 1 >= 365;
     var h = '<p class="rc-periode">Du ' + libelle(d) + ' au ' + libelle(d + N - 1) + ', ' + N + ' jours, années ' + (croise ? '2016-17 à 2024-25' : '2016 à 2025') + '.</p>'
       + '<div class="rc-defil"><table class="rc-table"><thead><tr><th>Destination</th><th>Note MeteoGo</th>'
-      + '<th>Après-midi</th><th>Jours de pluie</th><th>Séjours presque secs</th><th>Au moins une forte pluie</th>'
+      + '<th>Après-midi</th><th>Jours de pluie</th><th>Séjours plutôt secs</th><th>Séjours favorables</th><th>Au moins une forte pluie</th>'
       + '<th><span class="rc-cache">Détail</span></th></tr></thead><tbody>';
     L.forEach(function (t) {
       var x = t.x, R = t.R, nv = niveau(R.moy / N);
@@ -122,13 +148,15 @@
         + '<td data-l="Note MeteoGo"><span class="rc-note">' + f1(t.note) + '</span>/10</td>'
         + '<td data-l="Après-midi">' + arr(R.tx) + ' °C</td>'
         + '<td data-l="Jours de pluie"><span class="rc-pastille ' + nv[1] + '">' + f1(R.moy) + ' sur ' + N + '</span></td>'
-        + '<td data-l="Séjours presque secs"><strong>' + R.secs + ' sur ' + R.n + '</strong> <small>(' + arr(R.secs / R.n * 100) + ' %)</small></td>'
+        + '<td data-l="Séjours plutôt secs"><strong>' + R.secs + ' sur ' + R.n + '</strong> <small>(' + arr(R.secs / R.n * 100) + ' %)</small></td>'
+        + (R.temp ? '<td data-l="Séjours favorables">' + R.fav + ' sur ' + R.n + '</td>' : '<td data-l="Séjours favorables">–</td>')
         + '<td data-l="Au moins une forte pluie">' + R.fortes + ' sur ' + R.n + '</td>'
         + '<td class="rc-detail"><a href="/risque-meteo-sejour?d=' + x.s + '&amp;a=' + mmjj(d) + '&amp;n=' + N + '">Jour par jour</a></td></tr>';
     });
     h += '</tbody></table></div>'
       + '<p class="rs-note">Note MeteoGo : moyenne des notes mensuelles sur les jours du séjour, comme dans « Où partir ». '
-      + 'Séjour presque sec : au plus ' + jours(limite(N)) + ' de pluie, la même règle que le moteur. '
+      + 'Séjour plutôt sec : au plus ' + jours(limite(N)) + ' de pluie, la même règle que le moteur. '
+      + 'Séjour favorable : au moins ' + Math.ceil(7 * N / 10) + ' journées agréables sur ' + N + ' (sans pluie, entre ' + AGR[0] + ' et ' + AGR[1] + ' °C). '
       + 'Ce n’est pas une prévision : c’est ce qu’ont donné les années 2016 à 2025 aux mêmes dates ; sur dix années, '
       + 'un écart d’une ou deux années ne veut pas dire grand-chose.</p>';
     return h;

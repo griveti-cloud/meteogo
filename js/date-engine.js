@@ -51,7 +51,7 @@
     var a = doy(f), b = doy(t), cross = a > b, days = [], i;
     if (!cross) { for (i = a; i <= b; i++) days.push([i, 0]); }
     else { for (i = a; i <= 364; i++) days.push([i, 0]); for (i = 0; i <= b; i++) days.push([i, 1]); }
-    return { days: days, cross: cross, n: days.length, limit: Math.max(1, Math.round(days.length / 7)) };
+    return { days: days, cross: cross, n: days.length, limit: Math.max(1, Math.round(2 * days.length / 7)) };  // « plutôt sec » : 2 jours de pluie sur 7 (lib/date_engine.window)
   }
   var BYTES = {};
   function bit(b64, i) { var by = BYTES[b64]; if (!by) { var s = atob(b64); by = BYTES[b64] = []; for (var j = 0; j < s.length; j++) by.push(s.charCodeAt(j)); } return (by[i >> 3] >> (7 - (i & 7))) & 1; }
