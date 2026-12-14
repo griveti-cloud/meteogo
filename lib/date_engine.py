@@ -440,7 +440,12 @@ def compute_view(dataset, st, lang):
     def ok_heat(x): return mtn or x['tmax'] >= st['heat']
     def ok_reg(x): return st['reg'] == 'all' or x['d']['reg'] == st['reg']
 
-    rows = drop_parents([x for x in ev[st['uc']] if ok_base(x) and ok_fly(x) and ok_heat(x) and ok_reg(x)])
+    pre = [x for x in ev[st['uc']] if ok_base(x) and ok_fly(x) and ok_heat(x) and ok_reg(x)]
+    rows = drop_parents(pre)
+    # Ce qui explique l'écart entre « analysées » et « compatibles » (affiché sous le titre)
+    n_secu = sum(1 for x in ev[st['uc']] if x['rl'] > st['rl'] and x['d']['bi'] <= st['budget']
+                 and ok_fly(x) and ok_heat(x) and ok_reg(x))
+    n_par = len(pre) - len(rows)
     rows.sort(key=SORTERS[st['sort']])
 
     facts, used = [], set()
@@ -487,4 +492,5 @@ def compute_view(dataset, st, lang):
             regions[r] = top
     avoid = sorted(drop_parents([x for x in ev['gen'] if not x['d']['m']]), key=lambda x: (x['score'], x['d']['s']))[:8]
     return {'w': w, 'rows': rows, 'n_uc': len(ev[st['uc']]), 'n_gen': len(ev['gen']), 'facts': facts,
+            'n_secu': n_secu, 'n_par': n_par,
             'projects': projects, 'regions': regions, 'avoid': avoid}
