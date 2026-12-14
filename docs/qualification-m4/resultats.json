@@ -10,33 +10,33 @@
   "histogramme_pas_0_5": {
    "0.0-0.5": 0,
    "0.5-1.0": 1,
-   "1.0-1.5": 262,
-   "1.5-2.0": 109,
-   "2.0-2.5": 153,
-   "2.5-3.0": 224,
-   "3.0-3.5": 320,
-   "3.5-4.0": 421,
-   "4.0-4.5": 550,
-   "4.5-5.0": 688,
-   "5.0-5.5": 740,
+   "1.0-1.5": 260,
+   "1.5-2.0": 112,
+   "2.0-2.5": 146,
+   "2.5-3.0": 226,
+   "3.0-3.5": 317,
+   "3.5-4.0": 417,
+   "4.0-4.5": 552,
+   "4.5-5.0": 692,
+   "5.0-5.5": 738,
    "5.5-6.0": 568,
-   "6.0-6.5": 568,
-   "6.5-7.0": 621,
-   "7.0-7.5": 591,
-   "7.5-8.0": 664,
-   "8.0-8.5": 735,
-   "8.5-9.0": 1248,
-   "9.0-9.5": 845,
+   "6.0-6.5": 564,
+   "6.5-7.0": 619,
+   "7.0-7.5": 589,
+   "7.5-8.0": 662,
+   "8.0-8.5": 740,
+   "8.5-9.0": 1252,
+   "9.0-9.5": 853,
    "9.5-10.0": 184
   },
-  "moyenne": 6.33,
+  "moyenne": 6.34,
   "mediane": 6.6,
   "classes": {
-   "rec": 4267,
-   "avoid": 1490,
-   "mid": 3735
+   "rec": 4280,
+   "avoid": 1479,
+   "mid": 3733
   },
-  "bons_mois_7_6": 3537,
+  "bons_mois_7_6": 3553,
   "saturation": {
    "note_0": 0,
    "note_10": 1,
@@ -75,10 +75,10 @@
   },
   "as": {
    "n": 1668,
-   "moyenne": 6.17,
+   "moyenne": 6.19,
    "p10": 4.1,
    "p90": 8.6,
-   "bons_mois_pct": 25.1
+   "bons_mois_pct": 25.7
   },
   "atl": {
    "n": 144,
@@ -96,10 +96,10 @@
   },
   "eu": {
    "n": 3264,
-   "moyenne": 5.57,
+   "moyenne": 5.58,
    "p10": 2.7,
    "p90": 9.0,
-   "bons_mois_pct": 25.7
+   "bons_mois_pct": 25.9
   },
   "me": {
    "n": 468,
@@ -126,10 +126,10 @@
  "par_koppen": {
   "A": {
    "n": 2532,
-   "moyenne": 7.08,
+   "moyenne": 7.09,
    "p10": 5.0,
    "p90": 8.9,
-   "bons_mois_pct": 44.9
+   "bons_mois_pct": 45.1
   },
   "B": {
    "n": 1392,
@@ -140,10 +140,10 @@
   },
   "C": {
    "n": 3636,
-   "moyenne": 6.42,
+   "moyenne": 6.43,
    "p10": 3.8,
    "p90": 9.0,
-   "bons_mois_pct": 35.3
+   "bons_mois_pct": 35.5
   },
   "D": {
    "n": 588,
@@ -161,52 +161,52 @@
   },
   "H (montagne)": {
    "n": 1332,
-   "moyenne": 4.41,
+   "moyenne": 4.42,
    "p10": 1.0,
    "p90": 7.7,
-   "bons_mois_pct": 11.0
+   "bons_mois_pct": 11.1
   }
  },
  "par_saison": {
   "automne": {
    "n": 1569,
-   "moyenne": 6.21,
+   "moyenne": 6.22,
    "p10": 3.3,
    "p90": 8.9,
-   "bons_mois_pct": 35.4
+   "bons_mois_pct": 35.6
   },
   "hiver": {
    "n": 1569,
    "moyenne": 4.23,
    "p10": 1.0,
    "p90": 7.7,
-   "bons_mois_pct": 10.5
+   "bons_mois_pct": 10.6
   },
   "printemps": {
    "n": 1569,
-   "moyenne": 5.94,
+   "moyenne": 5.95,
    "p10": 3.4,
    "p90": 8.8,
-   "bons_mois_pct": 27.5
+   "bons_mois_pct": 27.6
   },
   "tropiques": {
    "n": 3216,
    "moyenne": 7.07,
    "p10": 4.9,
    "p90": 9.0,
-   "bons_mois_pct": 46.1
+   "bons_mois_pct": 46.3
   },
   "été": {
    "n": 1569,
-   "moyenne": 7.44,
+   "moyenne": 7.45,
    "p10": 4.6,
    "p90": 9.4,
-   "bons_mois_pct": 57.5
+   "bons_mois_pct": 57.7
   }
  },
  "decomposition": {
   "p_sec": {
-   "mois_concernes": 449,
+   "mois_concernes": 444,
    "pct": 4.7,
    "effet_moyen_si_active": 0.44,
    "effet_max": 1.18
@@ -221,12 +221,12 @@
    "mois_concernes": 430,
    "pct": 4.5,
    "effet_moyen_si_active": 1.32,
-   "effet_max": 2.22
+   "effet_max": 2.27
   },
   "p_chaleur_humide": {
-   "mois_concernes": 2136,
+   "mois_concernes": 2140,
    "pct": 22.5,
-   "effet_moyen_si_active": 0.77,
+   "effet_moyen_si_active": 0.78,
    "effet_max": 1.5
   },
   "p_air_note": {
@@ -236,7 +236,7 @@
    "effet_max": 0.8
   },
   "plafond_froid": {
-   "mois_concernes": 466,
+   "mois_concernes": 467,
    "pct": 4.9,
    "effet_moyen_si_active": 1.55,
    "effet_max": 3.45
@@ -293,6 +293,15 @@
     ]
    },
    {
+    "dest": "varanasi",
+    "de": "mars",
+    "a": "avr.",
+    "notes": [
+     8.3,
+     2.8
+    ]
+   },
+   {
     "dest": "las-vegas",
     "de": "mai",
     "a": "juin",
@@ -317,15 +326,6 @@
     "notes": [
      7.6,
      2.2
-    ]
-   },
-   {
-    "dest": "varanasi",
-    "de": "mars",
-    "a": "avr.",
-    "notes": [
-     8.1,
-     2.8
     ]
    },
    {
@@ -385,10 +385,10 @@
   },
   "sun": {
    "neutralise_a": 6.6,
-   "spearman_moyen": 0.988,
-   "top20_communs": 0.65,
+   "spearman_moyen": 0.989,
+   "top20_communs": 0.66,
    "top50_communs": 0.79,
-   "ecart_moyen_note": 0.28
+   "ecart_moyen_note": 0.27
   },
   "precip": {
    "neutralise_a": null,
@@ -402,7 +402,7 @@
    "spearman_moyen": 0.983,
    "top20_communs": 0.82,
    "top50_communs": 0.85,
-   "ecart_moyen_note": 0.19
+   "ecart_moyen_note": 0.2
   },
   "aqi": {
    "neutralise_a": null,
@@ -433,7 +433,7 @@
    "ecart_moyen": 0.275,
    "p95": 0.6,
    "max": 1.4,
-   "classe_change_pct": 7.5,
+   "classe_change_pct": 7.4,
    "bon_mois_change_pct": 4.6,
    "top20_communs": 0.68
   },
@@ -443,14 +443,14 @@
    "max": 2.8,
    "classe_change_pct": 15.6,
    "bon_mois_change_pct": 9.9,
-   "top20_communs": 0.46
+   "top20_communs": 0.45
   },
   "dew -2": {
    "ecart_moyen": 0.104,
    "p95": 0.7,
    "max": 0.8,
    "classe_change_pct": 3.0,
-   "bon_mois_change_pct": 2.5,
+   "bon_mois_change_pct": 2.6,
    "top20_communs": 0.89
   },
   "dew -1": {
@@ -470,7 +470,7 @@
    "top20_communs": 0.93
   },
   "dew +2": {
-   "ecart_moyen": 0.068,
+   "ecart_moyen": 0.067,
    "p95": 0.4,
    "max": 0.8,
    "classe_change_pct": 1.5,
@@ -481,7 +481,7 @@
    "ecart_moyen": 0.305,
    "p95": 0.5,
    "max": 0.6,
-   "classe_change_pct": 8.9,
+   "classe_change_pct": 8.8,
    "bon_mois_change_pct": 5.8,
    "top20_communs": 0.77
   },
@@ -490,7 +490,7 @@
    "p95": 0.3,
    "max": 0.3,
    "classe_change_pct": 4.5,
-   "bon_mois_change_pct": 3.1,
+   "bon_mois_change_pct": 3.0,
    "top20_communs": 0.88
   },
   "rain +5": {
@@ -502,12 +502,12 @@
    "top20_communs": 0.95
   },
   "rain +10": {
-   "ecart_moyen": 0.334,
+   "ecart_moyen": 0.333,
    "p95": 0.5,
    "max": 0.6,
-   "classe_change_pct": 8.9,
+   "classe_change_pct": 9.0,
    "bon_mois_change_pct": 6.0,
-   "top20_communs": 0.91
+   "top20_communs": 0.92
   },
   "precip_rel -0.2": {
    "ecart_moyen": 0.031,
@@ -545,9 +545,9 @@
    "ecart_moyen": 0.184,
    "p95": 0.3,
    "max": 0.3,
-   "classe_change_pct": 4.5,
+   "classe_change_pct": 4.6,
    "bon_mois_change_pct": 3.4,
-   "top20_communs": 0.89
+   "top20_communs": 0.88
   },
   "sun -0.5": {
    "ecart_moyen": 0.092,
@@ -555,7 +555,7 @@
    "max": 0.2,
    "classe_change_pct": 2.3,
    "bon_mois_change_pct": 1.9,
-   "top20_communs": 0.86
+   "top20_communs": 0.87
   },
   "sun +0.5": {
    "ecart_moyen": 0.09,
@@ -563,7 +563,7 @@
    "max": 0.2,
    "classe_change_pct": 2.5,
    "bon_mois_change_pct": 1.8,
-   "top20_communs": 0.89
+   "top20_communs": 0.88
   },
   "sun +1": {
    "ecart_moyen": 0.18,
@@ -571,7 +571,7 @@
    "max": 0.3,
    "classe_change_pct": 4.8,
    "bon_mois_change_pct": 3.4,
-   "top20_communs": 0.86
+   "top20_communs": 0.87
   },
   "aqi -20": {
    "ecart_moyen": 0.01,
@@ -595,7 +595,7 @@
    "max": 0.2,
    "classe_change_pct": 0.3,
    "bon_mois_change_pct": 0.1,
-   "top20_communs": 0.95
+   "top20_communs": 0.94
   },
   "aqi +20": {
    "ecart_moyen": 0.03,
@@ -609,15 +609,15 @@
  "interactions": {
   "chaleur_x_humidite": {
    "note": "une seule pénalité d'humidité depuis le 14/12/2026 (chaleur humide)",
-   "mois_concernes": 2136,
-   "effet_moyen": 0.77
+   "mois_concernes": 2140,
+   "effet_moyen": 0.78
   },
   "frequence_x_quantite_pluie": {
    "mois_ou_la_quantite_compte_deux_fois": 100,
    "effet_moyen_double_compte": 0.62
   },
   "pluie_x_soleil": {
-   "spearman_jours_de_pluie_soleil_donnees": -0.598
+   "spearman_jours_de_pluie_soleil_donnees": -0.601
   },
   "chaleur_x_soleil": {
    "mois_a_35_degres_ou_plus": 292,
@@ -626,9 +626,9 @@
   },
   "arrondi_x_seuils": {
    "mois_a_moins_de_0_05_d_un_seuil": {
-    "4.0": 136,
+    "4.0": 137,
     "7.0": 193,
-    "7.6": 206
+    "7.6": 204
    }
   }
  },
