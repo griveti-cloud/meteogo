@@ -11,6 +11,7 @@ coordonnées, à 30 km au plus), on compare la moyenne annuelle des maximales :
   change pas le classement et le MeteoScore M4 a été réglé sur l'échelle ERA5 : il est
   gardé. Seul l'écart PROPRE à la destination (écart moins l'écart médian) est corrigé ;
 - écart propre de moins de 1,5 °C : rien ne change ;
+- une station à 0 km est valable (bug corrigé le 14/12/2026 : « dist_km or 999 » l'écartait) ;
 - 1,5 °C ou plus : maximales et minimales de chaque mois décalées de l'écart propre DE CE MOIS
   (station du mois − ERA5 du mois − écart médian) : la courbe saisonnière devient celle de la station
   (au Caire, ERA5 est trop chaud l'été mais juste l'hiver).
@@ -28,6 +29,11 @@ from collections import defaultdict
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SEUIL, DIST_MAX = 1.5, 30
+# Stations écartées : pas représentatives de la destination (décision de Gilles du 14/12/2026)
+EXCLUES = {'elba': 'Monte Calamita, station de colline'}
+# Distance maximale élargie quand le point de la destination tombe sur le relief et que la station de
+# référence est le pôle touristique de l'île (décision de Gilles du 14/12/2026)
+DIST_SPECIFIQUE = {'fidji': 70}   # Nadi (aéroport, Denarau), à 62 km du point au centre de Viti Levu (754 m)
 
 
 def main():
@@ -46,8 +52,8 @@ def main():
     retenues = {}
     for s, ms in par.items():
         d, n = dests.get(s), st.get(s, {})
-        if not d or str(d.get('mountain')).lower() == 'true' or n.get('validation') != 'coord' \
-                or (n.get('dist_km') or 999) > DIST_MAX or len(n.get('high_c') or []) != 12 or None in n['high_c']:
+        if s in EXCLUES or not d or str(d.get('mountain')).lower() == 'true' or n.get('validation') != 'coord' \
+                or n.get('dist_km') is None or n['dist_km'] > DIST_SPECIFIQUE.get(s, DIST_MAX) or len(n.get('high_c') or []) != 12 or None in n['high_c']:
             continue
         era5 = {int(r['mois_num']): float(r.get('tmax_era5') or r['tmax']) for r in ms}
         if len(era5) == 12:
@@ -57,8 +63,8 @@ def main():
     rapport = []
     for s, ms in par.items():
         d, n = dests.get(s), st.get(s, {})
-        if not d or str(d.get('mountain')).lower() == 'true' or n.get('validation') != 'coord' \
-                or (n.get('dist_km') or 999) > DIST_MAX or len(n.get('high_c') or []) != 12 or None in n['high_c']:
+        if s in EXCLUES or not d or str(d.get('mountain')).lower() == 'true' or n.get('validation') != 'coord' \
+                or n.get('dist_km') is None or n['dist_km'] > DIST_SPECIFIQUE.get(s, DIST_MAX) or len(n.get('high_c') or []) != 12 or None in n['high_c']:
             continue
         if s not in retenues:
             continue
