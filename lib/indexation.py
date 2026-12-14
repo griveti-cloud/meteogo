@@ -34,7 +34,7 @@ _STATIC_FR = ['', 'app', 'destinations', 'carte', 'a-propos', 'methodologie', 'f
               'integrer-widget',
               # Outil « Risque météo de votre séjour » (lib/risque_page.py) : une seule page,
               # exemple calculé dans le HTML ; pas de page par destination
-              'risque-meteo-sejour']
+              'risque-meteo-sejour', 'comparer-destinations-meteo']
 _STATIC_EN = ['en/app', 'en/map', 'en/about', 'en/methodology', 'en/faq',
               'en/contact', 'en/legal', 'en/privacy']
 

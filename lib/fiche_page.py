@@ -151,15 +151,15 @@ def bon_a_savoir(dest, clim, ci, rec, h):
     pluvieux = max(range(12), key=lambda m: float(clim[m]['rain_pct']))
     seas = [(m, float(clim[m]['sea_temp'])) for m in range(12) if clim[m].get('sea_temp')]
     langues = ', '.join(ci.get('languages', [])[:2])
-    savoir = (f'<dl><h3>{esc(pays)}</h3>{ligne("Langue", langues)}{ligne("Monnaie", ci.get("currency_name", ""))}'
-              f'{ligne("Conduite", "à droite" if ci.get("drive") == "right" else ("à gauche" if ci.get("drive") == "left" else ""))}</dl>'
-              f'<dl><h3>Sur place</h3>{_ligne_secu(pays, rec["rl"])}'
-              f'{ligne("Coût de la vie", _EMOJI.sub("", L["budget"][str(rec["bi"])]).strip())}{ligne("Vol depuis Paris", "≈ " + RR.fmt_h(h) + " (direct)")}</dl>'
-              f'<dl><h3>Climat</h3>{ligne("Type", climat)}{ligne("Mois le plus chaud", f"{MOIS[chaud]} ({round(float(clim[chaud]["tmax"]))} °C)")}'
+    savoir = (f'<div class="fi-boite"><h3>{esc(pays)}</h3><dl>{ligne("Langue", langues)}{ligne("Monnaie", ci.get("currency_name", ""))}'
+              f'{ligne("Conduite", "à droite" if ci.get("drive") == "right" else ("à gauche" if ci.get("drive") == "left" else ""))}</dl></div>'
+              f'<div class="fi-boite"><h3>Sur place</h3><dl>{_ligne_secu(pays, rec["rl"])}'
+              f'{ligne("Coût de la vie", _EMOJI.sub("", L["budget"][str(rec["bi"])]).strip())}{ligne("Vol depuis Paris", "≈ " + RR.fmt_h(h) + " (direct)")}</dl></div>'
+              f'<div class="fi-boite"><h3>Climat</h3><dl>{ligne("Type", climat)}{ligne("Mois le plus chaud", f"{MOIS[chaud]} ({round(float(clim[chaud]["tmax"]))} °C)")}'
               f'{ligne("Mois le plus frais", f"{MOIS[frais]} ({round(float(clim[frais]["tmax"]))} °C)")}'
               f'{ligne("Mois le plus pluvieux", f"{MOIS[pluvieux]} ({round(float(clim[pluvieux]["rain_pct"]))} % de jours de pluie)")}'
               + (ligne('Mer la plus chaude', f'{MOIS[max(seas, key=lambda s: s[1])[0]]} ({round(max(s[1] for s in seas))} °C)') if seas else '')
-              + '</dl>')
+              + '</dl></div>')
     return climat, savoir
 
 

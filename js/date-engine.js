@@ -240,7 +240,8 @@
       $('me-list').innerHTML = '<li class="mo-vide">' + esc(T[v.error]) + '</li>';
       ['me-facts', 'me-piege', 'me-projects', 'me-regions', 'me-avoid', 'me-legend'].forEach(function (id) { $(id).innerHTML = ''; });
       $('me-rank-title').textContent = X.list_0; $('me-more').hidden = true;
-      var o = $('me-outil'); if (o) o.setAttribute('href', lienOutil(w)); return;
+      var o = $('me-outil'); if (o) o.setAttribute('href', lienOutil(w));
+      var oc = $('me-comparer'); if (oc) oc.setAttribute('href', lienOutil(w).replace('/risque-meteo-sejour', '/comparer-destinations-meteo')); return;
     }
     $('me-rank-title').textContent = titreListe(Math.min(st.shown, v.rows.length), v.rows.length);
     var meilleur = v.rows.reduce(function (m, r) { return Math.max(m, r.score); }, 0);
@@ -254,6 +255,7 @@
     $('me-more').hidden = v.rows.length <= st.shown;
     $('me-legend').innerHTML = legende(w);
     var outil = $('me-outil'); if (outil) outil.setAttribute('href', lienOutil(w));
+    var comp = $('me-comparer'); if (comp) comp.setAttribute('href', lienOutil(w).replace('/risque-meteo-sejour', '/comparer-destinations-meteo'));
     $('me-facts').innerHTML = v.facts.filter(function (f) { return f.cls !== 'warn'; }).map(function (f) { return carte(f, w); }).join('');
     $('me-piege').innerHTML = v.facts.filter(function (f) { return f.cls === 'warn'; }).map(function (f) { return carte(f, w); }).join('');
     $('me-projects').innerHTML = ['plage', 'rando', 'ski'].map(function (k) {

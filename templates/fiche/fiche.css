@@ -33,6 +33,7 @@
 .fm-autres{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px!important}
 .fm-puces{display:flex;flex-wrap:wrap;gap:6px!important;margin-top:10px!important}
 .fm-puces span{background:var(--surface);border-radius:999px;padding:4px 10px;font-size:13px}
+.fm-pourquoi{margin:10px 0 0;font-size:14px;line-height:1.5}.fm-pourquoi span{color:var(--gris,#5b6478)}
 .fi-bande a[aria-current]{outline:3px solid var(--marine);outline-offset:2px}
 .fm-chiffres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
 .fm-chiffres div{border:1px solid var(--bord);border-radius:14px;padding:12px 14px}
@@ -79,10 +80,11 @@
 
 /* À savoir */
 .fi-savoir{display:grid;gap:12px;margin-top:16px}
-.fi-savoir dl{margin:0;border:1px solid var(--bord);border-radius:14px;padding:6px 14px;background:#fff}
+.fi-savoir .fi-boite{border:1px solid var(--bord);border-radius:14px;padding:6px 14px;background:#fff}
+.fi-savoir dl{margin:0}
 .fi-savoir h3{margin:8px 0 4px;font-family:var(--titre);font-weight:800;font-size:20px}
-.fi-savoir div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--bord);font-size:14px}
-.fi-savoir h3+div{border-top:0}
+.fi-savoir dl>div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--bord);font-size:14px}
+.fi-savoir dl>div:first-child{border-top:0}
 .fi-savoir dd .fi-secu-src{display:block;margin-top:2px;font-weight:400;font-size:12px;color:var(--gris,#5b6478)}
 .fi-savoir dd .fi-secu-src a{color:inherit}
 .fi-savoir dt{color:var(--gris)}

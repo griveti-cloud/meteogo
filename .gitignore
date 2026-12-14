@@ -40,6 +40,7 @@ out/
 /carte.html
 # Outil « Risque météo de votre séjour » (generate_pratiques.py)
 /risque-meteo-sejour.html
+/comparer-destinations-meteo.html
 # Données servies par le Worker, copiées par scripts/build_site.sh
 /donnees/
 /css/meteogo.css

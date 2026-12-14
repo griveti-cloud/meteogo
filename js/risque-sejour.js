@@ -1,4 +1,4 @@
-/* Risque météo d'un séjour (/risque-meteo-sejour).
+/* Risque météo d'un séjour (/risque-meteo-sejour) et comparateur (/comparer-destinations-meteo).
  * Calcul et rendu identiques à lib/risque_page.py (calcul() et rendu()) : la page est
  * écrite par Python avec un exemple, ce script refait le calcul quand le visiteur change
  * de destination ou de dates. tests/test_risque_sejour.py compare les deux sorties.
@@ -78,7 +78,7 @@
       + '<li>Plus longue série de jours de pluie : <strong>' + jours(R.pire.serie) + '</strong> (' + an(R.pire.annee, croise) + ')</li>'
       + '<li>Après-midi vers <strong>' + arr(R.tx) + ' °C</strong> en moyenne</li>'
       + '</ul>'
-      + '<h3>Année par année</h3><div class="rs-grille">';
+      + '<h2 class="rs-h2">Année par année</h2><div class="rs-grille">';
     R.B.forEach(function (b) {
       h += '<div class="rs-ligne"><span class="rs-an">' + an(b.annee, croise) + '</span><span class="rs-cases">';
       for (var i = 0; i < b.j.length; i++) {
@@ -88,7 +88,7 @@
       h += '</span><span class="rs-total">' + jours(b.pluie) + '</span></div>';
     });
     h += '</div><p class="rs-legende"><i class="rs-c0"></i> sec <i class="rs-c1"></i> pluie <i class="rs-c2"></i> forte pluie (10 mm ou plus)</p>'
-      + '<h3>En décalant le séjour</h3><table class="rs-decalage"><thead><tr><th>Arrivée</th><th>Jours de pluie (moyenne)</th><th>Années presque sèches</th></tr></thead><tbody>';
+      + '<h2 class="rs-h2">En décalant le séjour</h2><table class="rs-decalage"><thead><tr><th>Arrivée</th><th>Jours de pluie (moyenne)</th><th>Années presque sèches</th></tr></thead><tbody>';
     [-14, -7, 0, 7, 14].forEach(function (o) {
       var X = calcul(D, (d + o + 365) % 365, N);
       if (!X) return;
@@ -101,9 +101,41 @@
       + 'Jour de pluie : même seuil que le reste du site, recalé mois par mois sur les stations météo. Voir aussi <a href="' + esc(dest.u) + '">la fiche complète</a>.</p>';
     return h;
   }
+  function moisDuJour(i) { var m = 0; while (i >= JM[m]) { i -= JM[m]; m++; } return m; }
+  function notePeriode(D, d, N) { var s = 0; for (var i = 0; i < N; i++) s += D.s[moisDuJour((d + i) % 365)]; return s / N; }
+  function mmjj(d) { d = d % 365; var m = moisDuJour(d), c = 0; for (var i = 0; i < m; i++) c += JM[i]; return (m < 9 ? '0' : '') + (m + 1) + '-' + (d - c + 1 < 10 ? '0' : '') + (d - c + 1); }
+  function cmp(a, b) { for (var i = 0; i < a.length; i++) { if (a[i] < b[i]) return -1; if (a[i] > b[i]) return 1; } return 0; }
+
+  function comparer(dests, Ds, d, N) {
+    var L = [];
+    dests.forEach(function (x, k) { var R = calcul(Ds[k], d, N); if (R) L.push({ x: x, R: R, note: notePeriode(Ds[k], d, N) }); });
+    if (!L.length) return '<p>Pas assez d’années complètes pour ces dates.</p>';
+    L.sort(function (p, q) { return cmp([-Math.floor(p.note * 10 + 0.5 + 1e-9), p.R.moy, p.x.s], [-Math.floor(q.note * 10 + 0.5 + 1e-9), q.R.moy, q.x.s]); });
+    var croise = d + N - 1 >= 365;
+    var h = '<p class="rc-periode">Du ' + libelle(d) + ' au ' + libelle(d + N - 1) + ', ' + N + ' jours, années ' + (croise ? '2016-17 à 2024-25' : '2016 à 2025') + '.</p>'
+      + '<div class="rc-defil"><table class="rc-table"><thead><tr><th>Destination</th><th>Note MeteoGo</th>'
+      + '<th>Après-midi</th><th>Jours de pluie</th><th>Séjours presque secs</th><th>Au moins une forte pluie</th>'
+      + '<th><span class="rc-cache">Détail</span></th></tr></thead><tbody>';
+    L.forEach(function (t) {
+      var x = t.x, R = t.R, nv = niveau(R.moy / N);
+      h += '<tr><th scope="row"><a href="' + esc(x.u) + '">' + esc(x.n) + '</a></th>'
+        + '<td data-l="Note MeteoGo"><span class="rc-note">' + f1(t.note) + '</span>/10</td>'
+        + '<td data-l="Après-midi">' + arr(R.tx) + ' °C</td>'
+        + '<td data-l="Jours de pluie"><span class="rc-pastille ' + nv[1] + '">' + f1(R.moy) + ' sur ' + N + '</span></td>'
+        + '<td data-l="Séjours presque secs"><strong>' + R.secs + ' sur ' + R.n + '</strong> <small>(' + arr(R.secs / R.n * 100) + ' %)</small></td>'
+        + '<td data-l="Au moins une forte pluie">' + R.fortes + ' sur ' + R.n + '</td>'
+        + '<td class="rc-detail"><a href="/risque-meteo-sejour?d=' + x.s + '&amp;a=' + mmjj(d) + '&amp;n=' + N + '">Jour par jour</a></td></tr>';
+    });
+    h += '</tbody></table></div>'
+      + '<p class="rs-note">Note MeteoGo : moyenne des notes mensuelles sur les jours du séjour, comme dans « Où partir ». '
+      + 'Séjour presque sec : au plus ' + jours(limite(N)) + ' de pluie, la même règle que le moteur. '
+      + 'Ce n’est pas une prévision : c’est ce qu’ont donné les années 2016 à 2025 aux mêmes dates ; sur dix années, '
+      + 'un écart d’une ou deux années ne veut pas dire grand-chose.</p>';
+    return h;
+  }
   function an(a, croise) { return croise ? a + '-' + String(a + 1).slice(2) : String(a); }
 
-  if (typeof module === 'object' && module.exports) { module.exports = { rendu: rendu, doy: doy }; return; }
+  if (typeof module === 'object' && module.exports) { module.exports = { rendu: rendu, comparer: comparer, doy: doy }; return; }
 
   // ── Page ──
   var $ = function (id) { return document.getElementById(id); };
@@ -116,27 +148,66 @@
     if (m - 1 < t.getMonth() || (m - 1 === t.getMonth() && j < t.getDate())) y++;
     return y + '-' + mmdd;
   }
+  function charger(slug) {
+    if (cache[slug]) return Promise.resolve(cache[slug]);
+    return fetch('/donnees/risque/' + slug + '.json').then(function (r) { if (!r.ok) throw r; return r.json(); })
+      .then(function (D) { cache[slug] = D; return D; });
+  }
+  function dates() {
+    var dv = $('rs-date').value.split('-');
+    return dv.length < 3 ? null : { d: doy(+dv[1] - 1, +dv[2]), a: dv[1] + '-' + dv[2], n: +$('rs-duree').value };
+  }
+  function adresse(q) { try { history.replaceState(null, '', q); } catch (e) { /* adresse inchangée */ } }
+  var COMP = !!$('rc-form');
+
   function lancer(compter) {
+    var t = dates();
+    if (!t) return;
+    if (COMP) {
+      var ds = [], vus = {};
+      for (var i = 0; i < 4; i++) {
+        var v = $('rc-d' + i).value.trim();
+        if (!v) continue;
+        var x = parCle[v.toLowerCase()];
+        if (!x) { $('rs-resultat').innerHTML = '<p>« ' + esc(v) + ' » : choisissez une destination dans la liste.</p>'; return; }
+        if (!vus[x.s]) { vus[x.s] = 1; ds.push(x); }
+      }
+      if (ds.length < 2) { $('rs-resultat').innerHTML = '<p>Choisissez au moins deux destinations.</p>'; return; }
+      adresse('?c=' + ds.map(function (x) { return x.s; }).join(',') + '&a=' + t.a + '&n=' + t.n);
+      if (compter && navigator.sendBeacon) navigator.sendBeacon('/api/clic?p=comparer&d=' + encodeURIComponent(ds.map(function (x) { return x.s; }).join('_')) + '&t=' + t.n);
+      $('rs-resultat').innerHTML = '<p>Calcul…</p>';
+      Promise.all(ds.map(function (x) { return charger(x.s); }))
+        .then(function (Ds) { $('rs-resultat').innerHTML = comparer(ds, Ds, t.d, t.n); })
+        .catch(function () { $('rs-resultat').innerHTML = '<p>Données introuvables pour une des destinations.</p>'; });
+      return;
+    }
     var dest = parCle[$('rs-dest').value.trim().toLowerCase()];
-    var dv = $('rs-date').value.split('-'), N = +$('rs-duree').value;
     if (!dest) { $('rs-resultat').innerHTML = '<p>Choisissez une destination dans la liste.</p>'; return; }
-    if (dv.length < 3) return;
-    var d = doy(+dv[1] - 1, +dv[2]);
-    try { history.replaceState(null, '', '?d=' + dest.s + '&a=' + dv[1] + '-' + dv[2] + '&n=' + N); } catch (e) { /* adresse inchangée */ }
-    if (compter && navigator.sendBeacon) navigator.sendBeacon('/api/clic?p=risque&d=' + encodeURIComponent(dest.s) + '&t=' + N);
-    function montrer(D) { $('rs-resultat').innerHTML = rendu(dest, D, d, N); }
-    if (cache[dest.s]) return montrer(cache[dest.s]);
+    adresse('?d=' + dest.s + '&a=' + t.a + '&n=' + t.n);
+    $('rs-comparer').setAttribute('href', '/comparer-destinations-meteo?c=' + dest.s + '&a=' + t.a + '&n=' + t.n);
+    if (compter && navigator.sendBeacon) navigator.sendBeacon('/api/clic?p=risque&d=' + encodeURIComponent(dest.s) + '&t=' + t.n);
     $('rs-resultat').innerHTML = '<p>Calcul…</p>';
-    fetch('/donnees/risque/' + dest.s + '.json').then(function (r) { if (!r.ok) throw r; return r.json(); })
-      .then(function (D) { cache[dest.s] = D; montrer(D); })
+    charger(dest.s).then(function (D) { $('rs-resultat').innerHTML = rendu(dest, D, t.d, t.n); })
       .catch(function () { $('rs-resultat').innerHTML = '<p>Données introuvables pour cette destination.</p>'; });
   }
-  $('rs-form').addEventListener('submit', function (e) { e.preventDefault(); lancer(true); });
+  $(COMP ? 'rc-form' : 'rs-form').addEventListener('submit', function (e) { e.preventDefault(); lancer(true); });
 
-  // Destination et dates passées dans l'adresse (liens des fiches et du moteur).
-  var q = new URLSearchParams(location.search), qd = parSlug[q.get('d')], qa = q.get('a'), qn = +q.get('n');
-  if (qd) $('rs-dest').value = qd.l;
-  if (qa && /^\d\d-\d\d$/.test(qa)) $('rs-date').value = dateIso(qa);
-  if (qn >= 2 && qn <= 31) $('rs-duree').value = String(qn);
-  if (qd || qa || qn) lancer(false);
+  // Destinations et dates passées dans l'adresse (liens des fiches, du moteur et de l'outil).
+  var q = new URLSearchParams(location.search), qa = q.get('a'), qn = +q.get('n'), change = false;
+  if (COMP && q.get('c')) {
+    var cs = q.get('c').split(',').filter(function (s) { return parSlug[s]; }).slice(0, 4);
+    for (var k = 0; k < 4; k++) $('rc-d' + k).value = cs[k] ? parSlug[cs[k]].l : '';
+    change = cs.length > 0;
+    if (cs.length === 1) {   // venu de l'outil de risque : une destination, le visiteur ajoute les autres
+      if (qa && /^\d\d-\d\d$/.test(qa)) $('rs-date').value = dateIso(qa);
+      if (qn >= 2 && qn <= 31) $('rs-duree').value = String(qn);
+      $('rs-resultat').innerHTML = '<p>Ajoutez une à trois destinations à comparer avec ' + esc(parSlug[cs[0]].n) + ', puis « Comparer ».</p>';
+      $('rc-d1').focus();
+      change = false; qa = null; qn = 0;
+    }
+  }
+  if (!COMP && parSlug[q.get('d')]) { $('rs-dest').value = parSlug[q.get('d')].l; change = true; }
+  if (qa && /^\d\d-\d\d$/.test(qa)) { $('rs-date').value = dateIso(qa); change = true; }
+  if (qn >= 2 && qn <= 31) { $('rs-duree').value = String(qn); change = true; }
+  if (change) lancer(false);
 })();

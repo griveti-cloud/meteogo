@@ -360,7 +360,7 @@ def page(ds, mi, view, st, meilleurs, tete_args, config_js, js_src):
 <ol class="mo-liste" id="me-list">{liste}</ol>
 <button type="button" class="mo-plus" id="me-more"{'' if len(rows) > st['shown'] else ' hidden'}>Afficher 25 de plus</button>
 <div class="mo-legende" id="me-legend">{rd.legende(st, w)}</div>
-<p class="mo-risque">Une destination en tête ? <a id="me-outil" href="{lien_outil(st, w)}">Voyez le risque de pluie à vos dates, jour par jour sur 10 ans</a>.</p>
+<p class="mo-risque">Une destination en tête ? <a id="me-outil" href="{lien_outil(st, w)}">Voyez le risque de pluie à vos dates, jour par jour sur 10 ans</a>. Plusieurs ? <a id="me-comparer" href="{lien_outil(st, w).replace('/risque-meteo-sejour', '/comparer-destinations-meteo')}">Comparez-les aux mêmes dates</a>.</p>
 <h3 class="mo-sous-titre">Autres façons de choisir</h3>
 <div class="mo-faits mo-trois" id="me-facts">{faits}</div>
 </div>
