@@ -9,7 +9,7 @@ import json
 import math
 
 from lib import date_engine as E
-from lib.charte import BON, avertissement_donnees, entete, fiche_annuelle, fiche_mois, lire, maj, photo, pied, pilier, tete
+from lib.charte import BON, avertissement_donnees, entete, fiche_annuelle, fiche_mois, lire, maj, photo, pied, pilier, tete, versions
 from lib.engine_render import esc
 from lib.fiche_page import (INI, MOIS, MS, ROOT, _dataset, _f, bon_a_savoir, f1, hav, record, reserver,
                             section_carte, section_reserver, ton)
@@ -253,7 +253,7 @@ def page(dest, clim, mi, ci, head, faq_items=None):
 </div>
 </section>''' if faq_html else ''}
 {pied(credits)}
-<script src="/js/dest-map.js" defer></script>
+<script src="/js/dest-map.js?v={versions()['destmap']}" defer></script>
 </body>
 </html>"""
     titre, desc, canonical, jsonld, extra_head = head

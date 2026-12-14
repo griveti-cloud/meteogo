@@ -1812,6 +1812,10 @@ def gen_monthly_v6(cfg, fn, dest, months, mi, all_dests=None,
         _pr = 'précipitations' if fiche_mois_page.neige_possible(dest, months, mi, _ci) else 'pluie'
         _desc = (f'Météo à {nom} en {_mois} {_an} : {_tt.replace("°", " °")} en journée, {_r} % de jours '
                  f'de {_pr}, {_lib} {_new}. Faut-il y aller ce mois-ci ?')
+        # Données structurées : même titre et même description que la page (année du titre, « note »)
+        for _b in _jl:
+            if isinstance(_b, dict) and _b.get('@type') == 'Article':
+                _b['headline'], _b['description'] = _titre, _desc
         html = fiche_mois_page.page(dest, months, mi, _ci, (_titre, _desc, canonical, _jl, extra), faq_items)
         return _strip(html)
 

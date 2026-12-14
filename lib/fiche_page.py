@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 from lib import affiliates as AFF  # noqa: E402
 from lib import date_engine as E  # noqa: E402
-from lib.charte import (BON, avertissement_donnees, bande_carte, entete, fiche_annuelle, fiche_mois, lire, maj, photo, pied, pilier, tete)  # noqa: E402
+from lib.charte import (BON, avertissement_donnees, bande_carte, entete, fiche_annuelle, fiche_mois, lire, maj, photo, pied, pilier, tete, versions)  # noqa: E402
 from lib.engine_render import _EMOJI, R, esc  # noqa: E402
 from lib.koppen import climate_label  # noqa: E402
 from lib.moteur_page import css_page  # noqa: E402
@@ -386,7 +386,7 @@ def page(dest, clim, ci, head, faq_items=None):
 </div>
 </section>
 {pied(credits)}
-<script src="/js/dest-map.js" defer></script>
+<script src="/js/dest-map.js?v={versions()['destmap']}" defer></script>
 </body>
 </html>"""
     titre, desc, canonical, jsonld, extra_head = head

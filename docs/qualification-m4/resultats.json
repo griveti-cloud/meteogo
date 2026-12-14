@@ -1,0 +1,1337 @@
+{
+ "catalogue": {
+  "mois": 9492,
+  "destinations": 791
+ },
+ "reproductibilite": {
+  "notes_identiques": 9492
+ },
+ "distribution": {
+  "histogramme_pas_0_5": {
+   "0.0-0.5": 9,
+   "0.5-1.0": 10,
+   "1.0-1.5": 25,
+   "1.5-2.0": 61,
+   "2.0-2.5": 134,
+   "2.5-3.0": 282,
+   "3.0-3.5": 417,
+   "3.5-4.0": 620,
+   "4.0-4.5": 661,
+   "4.5-5.0": 810,
+   "5.0-5.5": 796,
+   "5.5-6.0": 524,
+   "6.0-6.5": 552,
+   "6.5-7.0": 565,
+   "7.0-7.5": 568,
+   "7.5-8.0": 637,
+   "8.0-8.5": 696,
+   "8.5-9.0": 1196,
+   "9.0-9.5": 770,
+   "9.5-10.0": 159
+  },
+  "moyenne": 6.27,
+  "mediane": 6.3,
+  "classes": {
+   "rec": 4026,
+   "avoid": 1558,
+   "mid": 3908
+  },
+  "bons_mois_7_6": 3330,
+  "saturation": {
+   "note_0": 7,
+   "note_10": 0,
+   "soleil_plafonne_15h": 0,
+   "pluie_effective_100": 7
+  }
+ },
+ "par_region": {
+  "af": {
+   "n": 624,
+   "moyenne": 7.5,
+   "p10": 5.1,
+   "p90": 9.1,
+   "bons_mois_pct": 59.1
+  },
+  "af-nord": {
+   "n": 312,
+   "moyenne": 7.52,
+   "p10": 4.8,
+   "p90": 9.4,
+   "bons_mois_pct": 61.2
+  },
+  "am-n": {
+   "n": 948,
+   "moyenne": 6.38,
+   "p10": 3.3,
+   "p90": 9.0,
+   "bons_mois_pct": 42.7
+  },
+  "am-s": {
+   "n": 672,
+   "moyenne": 6.72,
+   "p10": 4.6,
+   "p90": 8.8,
+   "bons_mois_pct": 37.4
+  },
+  "as": {
+   "n": 1668,
+   "moyenne": 5.87,
+   "p10": 3.8,
+   "p90": 8.5,
+   "bons_mois_pct": 21.5
+  },
+  "atl": {
+   "n": 144,
+   "moyenne": 8.47,
+   "p10": 7.2,
+   "p90": 9.4,
+   "bons_mois_pct": 81.9
+  },
+  "car": {
+   "n": 348,
+   "moyenne": 7.49,
+   "p10": 5.4,
+   "p90": 8.8,
+   "bons_mois_pct": 55.5
+  },
+  "eu": {
+   "n": 3264,
+   "moyenne": 5.69,
+   "p10": 3.1,
+   "p90": 8.9,
+   "bons_mois_pct": 25.7
+  },
+  "me": {
+   "n": 468,
+   "moyenne": 6.45,
+   "p10": 2.8,
+   "p90": 9.2,
+   "bons_mois_pct": 46.2
+  },
+  "oc": {
+   "n": 456,
+   "moyenne": 6.52,
+   "p10": 3.8,
+   "p90": 8.6,
+   "bons_mois_pct": 39.5
+  },
+  "other": {
+   "n": 588,
+   "moyenne": 6.33,
+   "p10": 3.6,
+   "p90": 8.8,
+   "bons_mois_pct": 35.4
+  }
+ },
+ "par_koppen": {
+  "A": {
+   "n": 2532,
+   "moyenne": 6.69,
+   "p10": 4.5,
+   "p90": 8.8,
+   "bons_mois_pct": 38.7
+  },
+  "B": {
+   "n": 1380,
+   "moyenne": 7.16,
+   "p10": 3.4,
+   "p90": 9.3,
+   "bons_mois_pct": 58.5
+  },
+  "C": {
+   "n": 3636,
+   "moyenne": 6.39,
+   "p10": 3.8,
+   "p90": 9.0,
+   "bons_mois_pct": 34.9
+  },
+  "D": {
+   "n": 600,
+   "moyenne": 5.12,
+   "p10": 2.7,
+   "p90": 8.4,
+   "bons_mois_pct": 21.3
+  },
+  "E": {
+   "n": 12,
+   "moyenne": 2.87,
+   "p10": 2.0,
+   "p90": 3.8,
+   "bons_mois_pct": 0.0
+  },
+  "H (montagne)": {
+   "n": 1332,
+   "moyenne": 4.75,
+   "p10": 2.9,
+   "p90": 7.7,
+   "bons_mois_pct": 10.9
+  }
+ },
+ "par_saison": {
+  "automne": {
+   "n": 1569,
+   "moyenne": 6.22,
+   "p10": 3.4,
+   "p90": 8.9,
+   "bons_mois_pct": 34.7
+  },
+  "hiver": {
+   "n": 1569,
+   "moyenne": 4.56,
+   "p10": 2.7,
+   "p90": 7.7,
+   "bons_mois_pct": 10.5
+  },
+  "printemps": {
+   "n": 1569,
+   "moyenne": 6.02,
+   "p10": 3.6,
+   "p90": 8.8,
+   "bons_mois_pct": 27.5
+  },
+  "tropiques": {
+   "n": 3216,
+   "moyenne": 6.73,
+   "p10": 4.4,
+   "p90": 8.9,
+   "bons_mois_pct": 40.5
+  },
+  "été": {
+   "n": 1569,
+   "moyenne": 7.32,
+   "p10": 4.4,
+   "p90": 9.4,
+   "bons_mois_pct": 56.6
+  }
+ },
+ "decomposition": {
+  "p_rosee": {
+   "mois_concernes": 2835,
+   "pct": 29.9,
+   "effet_moyen_si_active": 0.47,
+   "effet_max": 1.87
+  },
+  "p_sec": {
+   "mois_concernes": 449,
+   "pct": 4.7,
+   "effet_moyen_si_active": 0.44,
+   "effet_max": 1.18
+  },
+  "p_fortes_pluies": {
+   "mois_concernes": 91,
+   "pct": 1.0,
+   "effet_moyen_si_active": 0.37,
+   "effet_max": 1.82
+  },
+  "p_chaleur": {
+   "mois_concernes": 430,
+   "pct": 4.5,
+   "effet_moyen_si_active": 1.32,
+   "effet_max": 2.4
+  },
+  "p_chaleur_humide": {
+   "mois_concernes": 2136,
+   "pct": 22.5,
+   "effet_moyen_si_active": 0.74,
+   "effet_max": 1.5
+  },
+  "p_air_note": {
+   "mois_concernes": 684,
+   "pct": 7.2,
+   "effet_moyen_si_active": 0.28,
+   "effet_max": 0.8
+  },
+  "_termes_moyens_indice": {
+   "confort": 0.256,
+   "pluie": 0.266,
+   "soleil": 0.109
+  },
+  "quantite_de_pluie_sur_jours_de_pluie": {
+   "mois_ou_la_quantite_aggrave": 429,
+   "mois_ou_elle_allege": 7431
+  }
+ },
+ "variations_mensuelles": {
+  "p50": 0.6,
+  "p95": 2.2,
+  "max": 6.3,
+  "plus_grands": [
+   {
+    "dest": "agra",
+    "de": "mars",
+    "a": "avr.",
+    "notes": [
+     8.5,
+     2.2
+    ]
+   },
+   {
+    "dest": "lalibela",
+    "de": "juin",
+    "a": "juil.",
+    "notes": [
+     8.2,
+     2.2
+    ]
+   },
+   {
+    "dest": "koweit",
+    "de": "avr.",
+    "a": "mai",
+    "notes": [
+     8.2,
+     2.3
+    ]
+   },
+   {
+    "dest": "marrakech",
+    "de": "juin",
+    "a": "juil.",
+    "notes": [
+     8.9,
+     3.2
+    ]
+   },
+   {
+    "dest": "las-vegas",
+    "de": "mai",
+    "a": "juin",
+    "notes": [
+     8.8,
+     3.3
+    ]
+   },
+   {
+    "dest": "jodhpur",
+    "de": "mars",
+    "a": "avr.",
+    "notes": [
+     8.0,
+     2.5
+    ]
+   },
+   {
+    "dest": "bahrein",
+    "de": "sept.",
+    "a": "oct.",
+    "notes": [
+     0.0,
+     5.5
+    ]
+   },
+   {
+    "dest": "jaisalmer",
+    "de": "mars",
+    "a": "avr.",
+    "notes": [
+     7.6,
+     2.2
+    ]
+   },
+   {
+    "dest": "varanasi",
+    "de": "mars",
+    "a": "avr.",
+    "notes": [
+     8.1,
+     2.8
+    ]
+   },
+   {
+    "dest": "jaipur",
+    "de": "mars",
+    "a": "avr.",
+    "notes": [
+     8.7,
+     3.4
+    ]
+   },
+   {
+    "dest": "phoenix",
+    "de": "sept.",
+    "a": "oct.",
+    "notes": [
+     3.3,
+     8.5
+    ]
+   },
+   {
+    "dest": "rajasthan",
+    "de": "mars",
+    "a": "avr.",
+    "notes": [
+     8.6,
+     3.4
+    ]
+   }
+  ]
+ },
+ "cas_atypiques": [],
+ "cas_atypiques_total": 0,
+ "sans_chaque_variable": {
+  "tmax": {
+   "neutralise_a": 25.0,
+   "spearman_moyen": 0.697,
+   "top20_communs": 0.38,
+   "top50_communs": 0.48,
+   "ecart_moyen_note": 1.75
+  },
+  "rain": {
+   "neutralise_a": 25.0,
+   "spearman_moyen": 0.966,
+   "top20_communs": 0.79,
+   "top50_communs": 0.8,
+   "ecart_moyen_note": 0.44
+  },
+  "sun": {
+   "neutralise_a": 6.6,
+   "spearman_moyen": 0.988,
+   "top20_communs": 0.67,
+   "top50_communs": 0.79,
+   "ecart_moyen_note": 0.31
+  },
+  "precip": {
+   "neutralise_a": null,
+   "spearman_moyen": 0.999,
+   "top20_communs": 0.88,
+   "top50_communs": 0.93,
+   "ecart_moyen_note": 0.09
+  },
+  "dew": {
+   "neutralise_a": null,
+   "spearman_moyen": 0.959,
+   "top20_communs": 0.77,
+   "top50_communs": 0.79,
+   "ecart_moyen_note": 0.34
+  },
+  "aqi": {
+   "neutralise_a": null,
+   "spearman_moyen": 0.999,
+   "top20_communs": 0.89,
+   "top50_communs": 0.93,
+   "ecart_moyen_note": 0.02
+  }
+ },
+ "sensibilite": {
+  "tmax -2": {
+   "ecart_moyen": 0.518,
+   "p95": 1.4,
+   "max": 2.7,
+   "classe_change_pct": 14.6,
+   "bon_mois_change_pct": 10.1,
+   "top20_communs": 0.53
+  },
+  "tmax -1": {
+   "ecart_moyen": 0.271,
+   "p95": 0.7,
+   "max": 1.4,
+   "classe_change_pct": 7.3,
+   "bon_mois_change_pct": 5.0,
+   "top20_communs": 0.73
+  },
+  "tmax +1": {
+   "ecart_moyen": 0.287,
+   "p95": 0.8,
+   "max": 1.4,
+   "classe_change_pct": 8.2,
+   "bon_mois_change_pct": 4.5,
+   "top20_communs": 0.68
+  },
+  "tmax +2": {
+   "ecart_moyen": 0.598,
+   "p95": 1.7,
+   "max": 2.8,
+   "classe_change_pct": 18.0,
+   "bon_mois_change_pct": 9.8,
+   "top20_communs": 0.46
+  },
+  "dew -2": {
+   "ecart_moyen": 0.146,
+   "p95": 0.8,
+   "max": 1.1,
+   "classe_change_pct": 4.0,
+   "bon_mois_change_pct": 2.7,
+   "top20_communs": 0.88
+  },
+  "dew -1": {
+   "ecart_moyen": 0.073,
+   "p95": 0.4,
+   "max": 0.6,
+   "classe_change_pct": 2.1,
+   "bon_mois_change_pct": 1.4,
+   "top20_communs": 0.94
+  },
+  "dew +1": {
+   "ecart_moyen": 0.062,
+   "p95": 0.4,
+   "max": 0.6,
+   "classe_change_pct": 1.7,
+   "bon_mois_change_pct": 1.1,
+   "top20_communs": 0.9
+  },
+  "dew +2": {
+   "ecart_moyen": 0.113,
+   "p95": 0.7,
+   "max": 1.1,
+   "classe_change_pct": 2.9,
+   "bon_mois_change_pct": 2.2,
+   "top20_communs": 0.83
+  },
+  "rain -10": {
+   "ecart_moyen": 0.319,
+   "p95": 0.5,
+   "max": 0.6,
+   "classe_change_pct": 9.3,
+   "bon_mois_change_pct": 5.4,
+   "top20_communs": 0.8
+  },
+  "rain -5": {
+   "ecart_moyen": 0.164,
+   "p95": 0.3,
+   "max": 0.3,
+   "classe_change_pct": 4.6,
+   "bon_mois_change_pct": 2.9,
+   "top20_communs": 0.89
+  },
+  "rain +5": {
+   "ecart_moyen": 0.173,
+   "p95": 0.3,
+   "max": 0.3,
+   "classe_change_pct": 4.6,
+   "bon_mois_change_pct": 3.2,
+   "top20_communs": 0.95
+  },
+  "rain +10": {
+   "ecart_moyen": 0.346,
+   "p95": 0.5,
+   "max": 0.6,
+   "classe_change_pct": 9.4,
+   "bon_mois_change_pct": 5.7,
+   "top20_communs": 0.92
+  },
+  "precip_rel -0.2": {
+   "ecart_moyen": 0.033,
+   "p95": 0.1,
+   "max": 0.8,
+   "classe_change_pct": 0.8,
+   "bon_mois_change_pct": 0.5,
+   "top20_communs": 0.98
+  },
+  "precip_rel -0.1": {
+   "ecart_moyen": 0.016,
+   "p95": 0.1,
+   "max": 0.4,
+   "classe_change_pct": 0.5,
+   "bon_mois_change_pct": 0.2,
+   "top20_communs": 0.99
+  },
+  "precip_rel +0.1": {
+   "ecart_moyen": 0.015,
+   "p95": 0.1,
+   "max": 0.4,
+   "classe_change_pct": 0.5,
+   "bon_mois_change_pct": 0.2,
+   "top20_communs": 0.99
+  },
+  "precip_rel +0.2": {
+   "ecart_moyen": 0.03,
+   "p95": 0.1,
+   "max": 0.8,
+   "classe_change_pct": 0.9,
+   "bon_mois_change_pct": 0.4,
+   "top20_communs": 0.98
+  },
+  "sun -1": {
+   "ecart_moyen": 0.19,
+   "p95": 0.3,
+   "max": 0.3,
+   "classe_change_pct": 4.8,
+   "bon_mois_change_pct": 3.4,
+   "top20_communs": 0.88
+  },
+  "sun -0.5": {
+   "ecart_moyen": 0.095,
+   "p95": 0.2,
+   "max": 0.2,
+   "classe_change_pct": 2.5,
+   "bon_mois_change_pct": 1.8,
+   "top20_communs": 0.86
+  },
+  "sun +0.5": {
+   "ecart_moyen": 0.095,
+   "p95": 0.2,
+   "max": 0.2,
+   "classe_change_pct": 2.5,
+   "bon_mois_change_pct": 1.6,
+   "top20_communs": 0.88
+  },
+  "sun +1": {
+   "ecart_moyen": 0.188,
+   "p95": 0.3,
+   "max": 0.3,
+   "classe_change_pct": 4.9,
+   "bon_mois_change_pct": 3.1,
+   "top20_communs": 0.86
+  },
+  "aqi -20": {
+   "ecart_moyen": 0.011,
+   "p95": 0.1,
+   "max": 0.3,
+   "classe_change_pct": 0.2,
+   "bon_mois_change_pct": 0.2,
+   "top20_communs": 0.94
+  },
+  "aqi -10": {
+   "ecart_moyen": 0.007,
+   "p95": 0.1,
+   "max": 0.2,
+   "classe_change_pct": 0.1,
+   "bon_mois_change_pct": 0.1,
+   "top20_communs": 0.96
+  },
+  "aqi +10": {
+   "ecart_moyen": 0.012,
+   "p95": 0.1,
+   "max": 0.2,
+   "classe_change_pct": 0.4,
+   "bon_mois_change_pct": 0.2,
+   "top20_communs": 0.95
+  },
+  "aqi +20": {
+   "ecart_moyen": 0.031,
+   "p95": 0.2,
+   "max": 0.3,
+   "classe_change_pct": 0.9,
+   "bon_mois_change_pct": 0.6,
+   "top20_communs": 0.87
+  }
+ },
+ "interactions": {
+  "chaleur_x_humidite": {
+   "mois_avec_les_deux_penalites": 2136,
+   "effet_moyen_rosee": 0.58,
+   "effet_moyen_chaleur_humide": 0.74,
+   "mois_ou_le_confort_baisse_aussi": 1675
+  },
+  "frequence_x_quantite_pluie": {
+   "mois_ou_la_quantite_compte_deux_fois": 96,
+   "effet_moyen_double_compte": 0.63
+  },
+  "pluie_x_soleil": {
+   "spearman_jours_de_pluie_soleil_donnees": -0.598
+  },
+  "chaleur_x_soleil": {
+   "mois_a_35_degres_ou_plus": 292,
+   "gain_moyen_d_une_heure_de_soleil_en_plus": 0.187,
+   "gain_moyen_d_une_heure_de_soleil_en_plus_a_25_degres": 0.177
+  },
+  "arrondi_x_seuils": {
+   "mois_a_moins_de_0_05_d_un_seuil": {
+    "4.0": 172,
+    "7.6": 187,
+    "7.0": 174
+   }
+  }
+ },
+ "qualite_air_manquante": {
+  "reference": "b6de5c0",
+  "destinations_sans_valeur_avant": 94,
+  "par_region": {
+   "other": 49,
+   "eu": 23,
+   "am-s": 6,
+   "am-n": 3,
+   "oc": 2,
+   "as": 7,
+   "me": 1,
+   "af-nord": 2,
+   "car": 1
+  },
+  "par_region_part_du_catalogue_pct": {
+   "af": 0.0,
+   "af-nord": 7.7,
+   "am-n": 3.8,
+   "am-s": 10.7,
+   "as": 5.0,
+   "atl": 0.0,
+   "car": 3.4,
+   "eu": 8.5,
+   "me": 2.6,
+   "oc": 5.3,
+   "other": 100.0
+  },
+  "par_koppen": {
+   "B": 19,
+   "C": 23,
+   "H (montagne)": 5,
+   "A": 32,
+   "D": 15
+  },
+  "eaqi_mediane_deja_renseignes": 30.0,
+  "eaqi_mediane_nouveaux": 33.0,
+  "mois_au_dessus_du_seuil_60_nouveaux": 51,
+  "notes_qui_baissent": 37,
+  "baisse_max": -0.8,
+  "plus_fortes_baisses": [
+   [
+    -0.8,
+    "nouakchott",
+    5
+   ],
+   [
+    -0.8,
+    "nouakchott",
+    12
+   ],
+   [
+    -0.7,
+    "ndjamena",
+    2
+   ],
+   [
+    -0.7,
+    "nouakchott",
+    4
+   ],
+   [
+    -0.6,
+    "nouakchott",
+    2
+   ],
+   [
+    -0.6,
+    "nouakchott",
+    6
+   ],
+   [
+    -0.4,
+    "ndjamena",
+    1
+   ],
+   [
+    -0.4,
+    "ndjamena",
+    12
+   ],
+   [
+    -0.4,
+    "nouakchott",
+    1
+   ],
+   [
+    -0.4,
+    "nouakchott",
+    3
+   ]
+  ],
+  "bons_mois_perdus": 0
+ },
+ "validation_temperature_stations": {
+  "tous": {
+   "era5_brut_moins_station": {
+    "n_mois": 6216,
+    "biais": -0.75,
+    "mae": 1.35,
+    "rmse": 1.82,
+    "p95_abs": 3.4
+   },
+   "publie_moins_station": {
+    "n_mois": 6216,
+    "biais": -0.66,
+    "mae": 1.15,
+    "rmse": 1.47,
+    "p95_abs": 2.7
+   },
+   "destinations": 518
+  },
+  "côtier": {
+   "era5_brut_moins_station": {
+    "n_mois": 3384,
+    "biais": -0.96,
+    "mae": 1.37,
+    "rmse": 1.88,
+    "p95_abs": 3.4
+   },
+   "publie_moins_station": {
+    "n_mois": 3384,
+    "biais": -0.79,
+    "mae": 1.09,
+    "rmse": 1.36,
+    "p95_abs": 2.5
+   },
+   "destinations": 282
+  },
+  "aride (Köppen B)": {
+   "era5_brut_moins_station": {
+    "n_mois": 1080,
+    "biais": -0.65,
+    "mae": 1.19,
+    "rmse": 1.57,
+    "p95_abs": 3.0
+   },
+   "publie_moins_station": {
+    "n_mois": 1080,
+    "biais": -0.63,
+    "mae": 0.98,
+    "rmse": 1.2,
+    "p95_abs": 2.4
+   },
+   "destinations": 90
+  },
+  "tropical": {
+   "era5_brut_moins_station": {
+    "n_mois": 2064,
+    "biais": -1.48,
+    "mae": 1.66,
+    "rmse": 2.12,
+    "p95_abs": 3.5
+   },
+   "publie_moins_station": {
+    "n_mois": 2064,
+    "biais": -1.13,
+    "mae": 1.3,
+    "rmse": 1.55,
+    "p95_abs": 2.7
+   },
+   "destinations": 172
+  },
+  "intérieur": {
+   "era5_brut_moins_station": {
+    "n_mois": 2208,
+    "biais": -0.61,
+    "mae": 1.22,
+    "rmse": 1.55,
+    "p95_abs": 3.0
+   },
+   "publie_moins_station": {
+    "n_mois": 2208,
+    "biais": -0.6,
+    "mae": 1.09,
+    "rmse": 1.36,
+    "p95_abs": 2.6
+   },
+   "destinations": 184
+  },
+  "polaire et subpolaire (≥ 60°)": {
+   "era5_brut_moins_station": {
+    "n_mois": 84,
+    "biais": -1.21,
+    "mae": 1.39,
+    "rmse": 1.89,
+    "p95_abs": 4.22
+   },
+   "publie_moins_station": {
+    "n_mois": 84,
+    "biais": -1.21,
+    "mae": 1.39,
+    "rmse": 1.89,
+    "p95_abs": 4.22
+   },
+   "destinations": 7
+  },
+  "montagne": {
+   "era5_brut_moins_station": {
+    "n_mois": 624,
+    "biais": -0.11,
+    "mae": 1.69,
+    "rmse": 2.25,
+    "p95_abs": 4.4
+   },
+   "publie_moins_station": {
+    "n_mois": 624,
+    "biais": -0.11,
+    "mae": 1.69,
+    "rmse": 2.25,
+    "p95_abs": 4.4
+   },
+   "destinations": 52
+  }
+ },
+ "validation_temperature_stations_note": "Normales de stations 1991-2020 (encadrés climatiques de Wikipédia), ERA5 2016-2025 : périodes différentes (réchauffement entre les deux, de l’ordre de 0,5 °C selon les régions). Le « publié » a été recalé sur ces mêmes stations quand l’écart dépassait 1,5 °C : sa comparaison n’est pas une validation indépendante.",
+ "attentes_touristiques": {
+  "conformes": 40,
+  "non_conformes": 4,
+  "detail": [
+   {
+    "dest": "ouagadougou",
+    "type": "ordre",
+    "attente": {
+     "a": 1,
+     "b": 4
+    },
+    "observe": "janv. 7.3 contre avr. 1.9",
+    "conforme": true,
+    "pourquoi": "janvier sec et chaud (~33 °C) ; avril, mois le plus chaud (~39-40 °C)"
+   },
+   {
+    "dest": "ouagadougou",
+    "type": "ordre",
+    "attente": {
+     "a": 2,
+     "b": 4
+    },
+    "observe": "févr. 3.9 contre avr. 1.9",
+    "conforme": true,
+    "pourquoi": "la chaleur monte de février à avril"
+   },
+   {
+    "dest": "ouagadougou",
+    "type": "max",
+    "attente": {
+     "mois": 4,
+     "note": 5.0
+    },
+    "observe": "avr. 1.9",
+    "conforme": true,
+    "pourquoi": "canicule sahélienne"
+   },
+   {
+    "dest": "dubai",
+    "type": "ordre",
+    "attente": {
+     "a": 1,
+     "b": 8
+    },
+    "observe": "janv. 8.9 contre août 0.0",
+    "conforme": true,
+    "pourquoi": "hiver doux contre été extrême (~41 °C, très humide)"
+   },
+   {
+    "dest": "dubai",
+    "type": "max",
+    "attente": {
+     "mois": 8,
+     "note": 3.5
+    },
+    "observe": "août 0.0",
+    "conforme": true,
+    "pourquoi": "chaleur extrême et humide"
+   },
+   {
+    "dest": "dubai",
+    "type": "min",
+    "attente": {
+     "mois": 1,
+     "note": 7.0
+    },
+    "observe": "janv. 8.9",
+    "conforme": true,
+    "pourquoi": "haute saison touristique"
+   },
+   {
+    "dest": "phuket",
+    "type": "ordre",
+    "attente": {
+     "a": 2,
+     "b": 9
+    },
+    "observe": "févr. 6.4 contre sept. 4.4",
+    "conforme": true,
+    "pourquoi": "saison sèche contre mousson du sud-ouest"
+   },
+   {
+    "dest": "phuket",
+    "type": "min",
+    "attente": {
+     "mois": 2,
+     "note": 7.0
+    },
+    "observe": "févr. 6.4",
+    "conforme": false,
+    "pourquoi": "haute saison sèche"
+   },
+   {
+    "dest": "phuket",
+    "type": "max",
+    "attente": {
+     "mois": 9,
+     "note": 5.5
+    },
+    "observe": "sept. 4.4",
+    "conforme": true,
+    "pourquoi": "mois parmi les plus pluvieux"
+   },
+   {
+    "dest": "singapour",
+    "type": "amplitude_max",
+    "attente": {
+     "note": 2.5
+    },
+    "observe": "de 4.2 à 6.4",
+    "conforme": true,
+    "pourquoi": "climat équatorial sans vraie saison"
+   },
+   {
+    "dest": "singapour",
+    "type": "max_annuel",
+    "attente": {
+     "note": 7.5
+    },
+    "observe": "meilleur mois 6.4",
+    "conforme": true,
+    "pourquoi": "chaleur humide et averses toute l'année"
+   },
+   {
+    "dest": "seville",
+    "type": "ordre",
+    "attente": {
+     "a": 5,
+     "b": 8
+    },
+    "observe": "mai 9.4 contre août 4.5",
+    "conforme": true,
+    "pourquoi": "printemps doux contre canicule (~36 °C)"
+   },
+   {
+    "dest": "seville",
+    "type": "ordre",
+    "attente": {
+     "a": 4,
+     "b": 7
+    },
+    "observe": "avr. 8.5 contre juil. 4.6",
+    "conforme": true,
+    "pourquoi": "idem"
+   },
+   {
+    "dest": "montreal",
+    "type": "ordre",
+    "attente": {
+     "a": 6,
+     "b": 1
+    },
+    "observe": "juin 8.0 contre janv. 3.1",
+    "conforme": true,
+    "pourquoi": "été doux contre hiver très froid"
+   },
+   {
+    "dest": "montreal",
+    "type": "max",
+    "attente": {
+     "mois": 1,
+     "note": 2.0
+    },
+    "observe": "janv. 3.1",
+    "conforme": false,
+    "pourquoi": "−6 °C en moyenne en journée (note générale, hors ski)"
+   },
+   {
+    "dest": "lima",
+    "type": "ordre",
+    "attente": {
+     "a": 2,
+     "b": 8
+    },
+    "observe": "févr. 8.9 contre août 5.9",
+    "conforme": true,
+    "pourquoi": "été ensoleillé contre hiver gris (garúa), presque sans pluie"
+   },
+   {
+    "dest": "lima",
+    "type": "max",
+    "attente": {
+     "mois": 8,
+     "note": 6.0
+    },
+    "observe": "août 5.9",
+    "conforme": true,
+    "pourquoi": "ciel couvert des semaines durant malgré l'absence de pluie"
+   },
+   {
+    "dest": "batoumi",
+    "type": "ordre",
+    "attente": {
+     "a": 6,
+     "b": 10
+    },
+    "observe": "juin 7.3 contre oct. 6.0",
+    "conforme": true,
+    "pourquoi": "juin chaud et moins pluvieux ; octobre, pic des pluies"
+   },
+   {
+    "dest": "la-paz",
+    "type": "max_annuel",
+    "attente": {
+     "note": 6.5
+    },
+    "observe": "meilleur mois 6.8",
+    "conforme": false,
+    "pourquoi": "3 600 m : journées fraîches (~15 °C) toute l'année"
+   },
+   {
+    "dest": "la-paz",
+    "type": "ordre",
+    "attente": {
+     "a": 7,
+     "b": 1
+    },
+    "observe": "juil. 6.4 contre janv. 4.6",
+    "conforme": true,
+    "pourquoi": "saison sèche ensoleillée contre saison des pluies"
+   },
+   {
+    "dest": "tromso",
+    "type": "ordre",
+    "attente": {
+     "a": 7,
+     "b": 1
+    },
+    "observe": "juil. 5.3 contre janv. 1.4",
+    "conforme": true,
+    "pourquoi": "été doux et jour permanent contre nuit polaire"
+   },
+   {
+    "dest": "tromso",
+    "type": "max",
+    "attente": {
+     "mois": 1,
+     "note": 1.5
+    },
+    "observe": "janv. 1.4",
+    "conforme": true,
+    "pourquoi": "nuit polaire et froid"
+   },
+   {
+    "dest": "chamonix",
+    "type": "ordre",
+    "attente": {
+     "a": 7,
+     "b": 1
+    },
+    "observe": "juil. 7.5 contre janv. 3.0",
+    "conforme": true,
+    "pourquoi": "note générale : été doux contre hiver froid (le ski est noté à part)"
+   },
+   {
+    "dest": "goa",
+    "type": "ordre",
+    "attente": {
+     "a": 1,
+     "b": 7
+    },
+    "observe": "janv. 9.2 contre juil. 2.2",
+    "conforme": true,
+    "pourquoi": "saison sèche contre mousson"
+   },
+   {
+    "dest": "goa",
+    "type": "max",
+    "attente": {
+     "mois": 7,
+     "note": 4.0
+    },
+    "observe": "juil. 2.2",
+    "conforme": true,
+    "pourquoi": "mousson parmi les plus fortes d'Inde"
+   },
+   {
+    "dest": "zanzibar",
+    "type": "ordre",
+    "attente": {
+     "a": 8,
+     "b": 4
+    },
+    "observe": "août 8.8 contre avr. 4.8",
+    "conforme": true,
+    "pourquoi": "saison sèche fraîche contre grandes pluies d'avril"
+   },
+   {
+    "dest": "bangkok",
+    "type": "ordre",
+    "attente": {
+     "a": 12,
+     "b": 9
+    },
+    "observe": "déc. 8.8 contre sept. 4.0",
+    "conforme": true,
+    "pourquoi": "saison fraîche et sèche contre fin de mousson"
+   },
+   {
+    "dest": "delhi",
+    "type": "ordre",
+    "attente": {
+     "a": 11,
+     "b": 6
+    },
+    "observe": "nov. 8.5 contre juin 1.0",
+    "conforme": true,
+    "pourquoi": "automne sec contre canicule pré-mousson (~39 °C)"
+   },
+   {
+    "dest": "delhi",
+    "type": "max",
+    "attente": {
+     "mois": 6,
+     "note": 4.5
+    },
+    "observe": "juin 1.0",
+    "conforme": true,
+    "pourquoi": "canicule et pollution"
+   },
+   {
+    "dest": "marrakech",
+    "type": "ordre",
+    "attente": {
+     "a": 4,
+     "b": 7
+    },
+    "observe": "avr. 9.2 contre juil. 3.2",
+    "conforme": true,
+    "pourquoi": "printemps contre été très chaud (~37 °C)"
+   },
+   {
+    "dest": "le-caire",
+    "type": "ordre",
+    "attente": {
+     "a": 3,
+     "b": 7
+    },
+    "observe": "mars 9.0 contre juil. 8.3",
+    "conforme": true,
+    "pourquoi": "printemps contre été chaud"
+   },
+   {
+    "dest": "reykjavik",
+    "type": "ordre",
+    "attente": {
+     "a": 7,
+     "b": 1
+    },
+    "observe": "juil. 4.5 contre janv. 1.6",
+    "conforme": true,
+    "pourquoi": "été frais contre hiver sombre et venteux"
+   },
+   {
+    "dest": "reykjavik",
+    "type": "max",
+    "attente": {
+     "mois": 1,
+     "note": 2.0
+    },
+    "observe": "janv. 1.6",
+    "conforme": true,
+    "pourquoi": "très peu de jour, froid, pluie et neige"
+   },
+   {
+    "dest": "londres",
+    "type": "ordre",
+    "attente": {
+     "a": 7,
+     "b": 12
+    },
+    "observe": "juil. 7.9 contre déc. 3.2",
+    "conforme": true,
+    "pourquoi": "été tempéré contre hiver gris"
+   },
+   {
+    "dest": "paris",
+    "type": "ordre",
+    "attente": {
+     "a": 6,
+     "b": 1
+    },
+    "observe": "juin 7.8 contre janv. 3.0",
+    "conforme": true,
+    "pourquoi": "idem"
+   },
+   {
+    "dest": "athenes",
+    "type": "ordre",
+    "attente": {
+     "a": 5,
+     "b": 1
+    },
+    "observe": "mai 9.1 contre janv. 4.6",
+    "conforme": true,
+    "pourquoi": "printemps doux et sec contre hiver frais et plus pluvieux"
+   },
+   {
+    "dest": "athenes",
+    "type": "min",
+    "attente": {
+     "mois": 5,
+     "note": 7.5
+    },
+    "observe": "mai 9.1",
+    "conforme": true,
+    "pourquoi": "mois de référence pour la Grèce"
+   },
+   {
+    "dest": "lisbonne",
+    "type": "min",
+    "attente": {
+     "mois": 6,
+     "note": 7.5
+    },
+    "observe": "juin 9.3",
+    "conforme": true,
+    "pourquoi": "été chaud, sec, ensoleillé, tempéré par l'océan"
+   },
+   {
+    "dest": "cancun",
+    "type": "ordre",
+    "attente": {
+     "a": 3,
+     "b": 9
+    },
+    "observe": "mars 9.2 contre sept. 5.3",
+    "conforme": true,
+    "pourquoi": "saison sèche contre pic cyclonique et pluvieux"
+   },
+   {
+    "dest": "maldives",
+    "type": "ordre",
+    "attente": {
+     "a": 2,
+     "b": 6
+    },
+    "observe": "févr. 8.9 contre juin 6.2",
+    "conforme": true,
+    "pourquoi": "mousson du nord-est sèche contre mousson du sud-ouest"
+   },
+   {
+    "dest": "tenerife",
+    "type": "min_annuel_min",
+    "attente": {
+     "note": 5.0
+    },
+    "observe": "moins bon mois 7.5",
+    "conforme": true,
+    "pourquoi": "printemps éternel : aucun mois vraiment mauvais"
+   },
+   {
+    "dest": "mumbai",
+    "type": "max",
+    "attente": {
+     "mois": 7,
+     "note": 3.0
+    },
+    "observe": "juil. 2.3",
+    "conforme": true,
+    "pourquoi": "mousson : plus de 600 mm en juillet"
+   },
+   {
+    "dest": "astana",
+    "type": "max",
+    "attente": {
+     "mois": 1,
+     "note": 1.0
+    },
+    "observe": "janv. 3.6",
+    "conforme": false,
+    "pourquoi": "−10 à −15 °C en journée"
+   },
+   {
+    "dest": "bali",
+    "type": "ordre",
+    "attente": {
+     "a": 7,
+     "b": 1
+    },
+    "observe": "juil. 8.4 contre janv. 5.0",
+    "conforme": true,
+    "pourquoi": "saison sèche contre saison des pluies"
+   }
+  ]
+ }
+}

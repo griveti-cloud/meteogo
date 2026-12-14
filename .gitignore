@@ -46,3 +46,6 @@ out/
 
 # Maquettes : générées seulement par deploy-staging.yml
 /maquettes/
+
+# Généré par scripts/ecrire_version.py à chaque construction
+version.json

@@ -1,51 +1,37 @@
 """
-BESTDATEWEATHER — Algorithme de scoring climatique
-===================================================
-Version : 1.0 — 2026-02-25
-Auteur  : BestDateWeather EI micro
+METEOGO — Notes climatiques
+===========================
 
-SOURCE DE VÉRITÉ pour tous les scores mensuels des fiches destination.
+NOTE PUBLIÉE : MeteoScore M4 (depuis le 13/12/2026)
+───────────────────────────────────────────────────
+La note sur 10 de chaque mois (colonne score de data/climate.csv, affichée partout)
+est calculée par meteoscore_m4() (fin de ce fichier), à partir des seules données
+du mois : pas de classes, pas de normalisation par destination, pas d'exception
+tropicale. Écriture : scripts/recompute_scores_m4.py --apply ; contrôle bloquant
+de reproductibilité : scripts/recompute_scores_m4.py (sans option) avant chaque
+publication. Documentation complète de la formule, de ses propriétés et de sa
+qualification : docs/qualification-m4/.
 
-Ce fichier est importé par :
-  - regenerate_scores.py   → recalcule et réécrit les scores des pages existantes
-  - generate_destination.py → génère une nouvelle fiche avec scores cohérents
+  indice brut = 0,40 × confort(tmax) + 0,35 × (1 − pluie effective/100) + 0,25 × min(1, soleil/15)
+                − pénalité point de rosée − retenue air très sec (rampe 25→29 °C)
+                − pénalité fortes précipitations − pénalité chaleur (> 33 °C) − chaleur humide
+  note        = courbe à nœuds fixes (indice → 0..10) − pénalité qualité de l'air, arrondie à 0,1
+  classe      = classe_m4(note) : rec ≥ 7, mid ≥ 4, avoid sinon
 
-PRINCIPE : scoring ancré sur classes
-─────────────────────────────────────
-Chaque mois reçoit d'abord une classe éditoriale : rec | mid | avoid
-(classement manuel, reflète la réalité locale au-delà des seules données numériques)
+AUTRES NOTES (activités, distinctes de la note générale)
+────────────────────────────────────────────────────────
+  plage       : raw_beach_score() → colonne beach_score (scripts/fetch_sea_temps_mass.py)
+  ski         : compute_ski_score(), calculée à la construction
+  randonnée   : compute_hiking_score(), calculée à la construction
 
-Le score numérique est ensuite calculé PAR CLASSE :
-  avoid  →  0.5 – 3.9 / 10
-  mid    →  4.0 – 6.9 / 10
-  rec    →  7.0 – 10.0 / 10
-
-Dans chaque classe, les mois sont rangés par raw_score (temp + pluie + soleil)
-et la plage est distribuée par normalisation min-max.
-→ Le meilleur mois d'une classe atteint la borne haute,
-  le moins bon atteint la borne basse.
-→ Si la classe ne contient qu'un seul mois, il prend le milieu de la plage.
-
-EXCEPTIONS TROPICALES / MOUSSON
-─────────────────────────────────
-Pour certaines destinations, les mois "avoid" restent voyageables malgré
-la pluie intense (averses courtes, infrastructure adaptée, température stable).
-Correction : la plage avoid est remontée sur la plage mid (4.0 – 6.9).
-Les classes mid et rec ne sont pas affectées.
-
-Voir TROPICAL_DESTINATIONS ci-dessous.
-
-DONNÉES D'ENTRÉE (colonnes du tableau climatique des fiches)
-─────────────────────────────────────────────────────────────
-  tmax      : température maximale moyenne du mois (°C)       — colonne "T° max"
-  rain_pct  : pourcentage de jours avec précipitations (%)    — colonne "Pluie %"
-  sun_h     : ensoleillement moyen journalier (heures/jour)   — colonne "Soleil h/j"
-
-TRAÇABILITÉ DANS LES PAGES HTML
-─────────────────────────────────
-Chaque <tr> du tableau climatique porte les attributs data-* :
-  data-tmax="26" data-rain="29" data-sun="11.2"
-permettant de recalculer n'importe quel score directement depuis le DOM.
+ANCIEN MOTEUR (bestdateweather, jusqu'au 13/12/2026) — conservé, n'écrit plus la note
+─────────────────────────────────────────────────────────────────────────────────────
+classify_effective(), compute_scores(), compute_mountain_scores(), SCORE_RANGES,
+correction tropicale : notes par classes rec/mid/avoid normalisées min-max par
+destination. Ne sert plus qu'à des champs annexes de lib/v6_adapter.py, dont la note
+est remplacée par celle de climate.csv (_notes_publiees). Les scripts qui
+l'utilisaient pour écrire les notes sont archivés ou refusent de tourner
+(option --ancien-moteur).
 """
 
 # ── PLAGES DE SCORE PAR CLASSE ─────────────────────────────────────────────

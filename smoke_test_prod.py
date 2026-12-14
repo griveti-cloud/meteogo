@@ -237,6 +237,23 @@ if status == 200:
 else:
     warn(f"ou-partir-en-mai: HTTP {status}")
 
+# ── 8. Version en ligne (version.json) ───────────────────────────────────────
+print("\n8. Version en ligne")
+import os as _os, json as _json
+status, _, body = fetch(f'{BASE}/version.json')
+if status == 200:
+    try:
+        _v = _json.loads(body)
+        attendu = _os.environ.get('COMMIT_ATTENDU', '')
+        if attendu and _v.get('commit') != attendu:
+            err(f"version.json : commit en ligne {_v.get('commit', '')[:8]}, attendu {attendu[:8]}")
+        else:
+            ok(f"version.json : commit {_v.get('commit', '')[:8]}, données {_v.get('donnees')}, moteur {_v.get('moteur')}")
+    except ValueError:
+        err("version.json illisible")
+else:
+    err(f"version.json : HTTP {status}")
+
 # ── Résumé ────────────────────────────────────────────────────────────────────
 print(f"\n{'='*55}")
 print(f"{OKS} checks OK")

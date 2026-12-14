@@ -22,6 +22,7 @@ def load_data():
     # avec les fiches destination (idem decision_card_html). Sinon les widgets
     # affichent 4.8/10 pour Dolomites (score été classique) au lieu de 9.4.
     from scoring import compute_ski_score, compute_hiking_score
+    from lib.common import _ski_kwargs
     for slug, dest in dests.items():
         if dest.get('mountain', 'False').strip() != 'True': continue
         if slug not in climate: continue
@@ -32,8 +33,10 @@ def load_data():
                 sun  = float(row.get('sun_h') or 0)
                 pp   = row.get('precip_mm')
                 pp   = float(pp) if pp not in (None, '', 'None') else None
-                ski_s  = compute_ski_score(tmax, rain, sun)
-                hike_s = compute_hiking_score(tmax, rain, sun, pp)
+                # mêmes paramètres que la fiche mensuelle (altitude, glacier, saison de ski) :
+                # sinon le widget affichait une autre note que la fiche (audit GPT, lot 6)
+                ski_s  = round(compute_ski_score(tmax, rain, sun, **_ski_kwargs(slug, month=int(row['mois_num']))), 1)
+                hike_s = round(compute_hiking_score(tmax, rain, sun, pp), 1)
                 row['score'] = f'{max(ski_s, hike_s):.1f}'
             except (ValueError, TypeError):
                 pass

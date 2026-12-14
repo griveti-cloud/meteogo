@@ -1,0 +1,5459 @@
+{
+ "_source": "Open-Meteo Air Quality API (CAMS), indice européen EAQI, horaire 2024, moyenne mensuelle",
+ "_url": "https://air-quality-api.open-meteo.com/v1/air-quality",
+ "destinations": {
+  "achgabat": {
+   "lat": "37.94",
+   "lon": "58.38",
+   "grille": [
+    37.9,
+    58.40001
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 45,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 45,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 45,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 42,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 45,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 45,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 42,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 42,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 36,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 41,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 48,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 50,
+     "heures": 744
+    }
+   }
+  },
+  "alesund": {
+   "lat": "62.47",
+   "lon": "6.15",
+   "grille": [
+    62.5,
+    6.200001
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 25,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 25,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 26,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 30,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 28,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 25,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 21,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 21,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 24,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 23,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 24,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 27,
+     "heures": 744
+    }
+   }
+  },
+  "arica": {
+   "lat": "-18.48",
+   "lon": "-70.30",
+   "grille": [
+    -18.5,
+    -70.299995
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 21,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 21,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 22,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 22,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 30,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 29,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 33,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 32,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 32,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 27,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 32,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 37,
+     "heures": 744
+    }
+   }
+  },
+  "asmara": {
+   "lat": "15.33",
+   "lon": "38.93",
+   "grille": [
+    15.300003,
+    38.90001
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 29,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 31,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 33,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 41,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 43,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 43,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 36,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 22,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 34,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 36,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 37,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 37,
+     "heures": 744
+    }
+   }
+  },
+  "bacalar": {
+   "lat": "18.68",
+   "lon": "-88.39",
+   "grille": [
+    18.700005,
+    -88.4
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 22,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 26,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 28,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 28,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 30,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 29,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 34,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 28,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 19,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 21,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 23,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 22,
+     "heures": 744
+    }
+   }
+  },
+  "bagdad": {
+   "lat": "33.34",
+   "lon": "44.4",
+   "grille": [
+    33.3,
+    44.4
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 63,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 61,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 62,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 65,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 62,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 56,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 59,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 58,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 55,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 64,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 58,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 61,
+     "heures": 744
+    }
+   }
+  },
+  "bamako": {
+   "lat": "12.65",
+   "lon": "-8.0",
+   "grille": [
+    12.700005,
+    -8.0
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 59,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 65,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 58,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 56,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 48,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 47,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 35,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 24,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 24,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 35,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 44,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 64,
+     "heures": 744
+    }
+   }
+  },
+  "bandar-seri-begawan": {
+   "lat": "4.94",
+   "lon": "114.95",
+   "grille": [
+    4.9000015,
+    115.0
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 32,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 36,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 43,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 37,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 38,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 36,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 40,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 34,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 37,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 33,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 37,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 35,
+     "heures": 744
+    }
+   }
+  },
+  "bangui": {
+   "lat": "4.36",
+   "lon": "18.56",
+   "grille": [
+    4.4000015,
+    18.600006
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 59,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 57,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 47,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 36,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 38,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 42,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 36,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 37,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 34,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 29,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 44,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 59,
+     "heures": 744
+    }
+   }
+  },
+  "banos": {
+   "lat": "-1.40",
+   "lon": "-78.42",
+   "grille": [
+    -1.4000015,
+    -78.4
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 22,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 22,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 24,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 22,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 18,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 18,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 19,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 25,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 29,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 22,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 30,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 26,
+     "heures": 744
+    }
+   }
+  },
+  "basseterre": {
+   "lat": "17.3",
+   "lon": "-62.72",
+   "grille": [
+    17.300003,
+    -62.699997
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 27,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 30,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 24,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 28,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 28,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 33,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 34,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 29,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 22,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 28,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 23,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 29,
+     "heures": 744
+    }
+   }
+  },
+  "batoumi": {
+   "lat": "41.64",
+   "lon": "41.63",
+   "grille": [
+    41.6,
+    41.6
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 25,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 31,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 31,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 35,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 29,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 30,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 28,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 30,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 28,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 24,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 25,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 28,
+     "heures": 744
+    }
+   }
+  },
+  "benicassim": {
+   "lat": "40.05",
+   "lon": "0.07",
+   "grille": [
+    40.0,
+    0.10000038
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 26,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 29,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 29,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 32,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 31,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 31,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 31,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 34,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 27,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 25,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 26,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 24,
+     "heures": 744
+    }
+   }
+  },
+  "bissau": {
+   "lat": "11.86",
+   "lon": "-15.6",
+   "grille": [
+    11.900002,
+    -15.599991
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 55,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 59,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 49,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 51,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 51,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 47,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 26,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 26,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 25,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 36,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 47,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 62,
+     "heures": 744
+    }
+   }
+  },
+  "bourgas": {
+   "lat": "42.51",
+   "lon": "27.47",
+   "grille": [
+    42.5,
+    27.5
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 33,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 33,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 37,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 35,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 32,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 34,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 35,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 33,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 31,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 30,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 32,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 31,
+     "heures": 744
+    }
+   }
+  },
+  "brazzaville": {
+   "lat": "-4.27",
+   "lon": "15.27",
+   "grille": [
+    -4.2999954,
+    15.300003
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 39,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 40,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 40,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 41,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 49,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 50,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 50,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 48,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 48,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 40,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 41,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 49,
+     "heures": 744
+    }
+   }
+  },
+  "brighton": {
+   "lat": "50.83",
+   "lon": "-0.14",
+   "grille": [
+    50.800003,
+    -0.10000038
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 29,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 28,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 31,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 31,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 33,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 29,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 26,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 28,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 29,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 26,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 33,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 27,
+     "heures": 744
+    }
+   }
+  },
+  "bujumbura": {
+   "lat": "-3.38",
+   "lon": "29.36",
+   "grille": [
+    -3.4000015,
+    29.40001
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 46,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 39,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 36,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 30,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 32,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 40,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 49,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 47,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 47,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 41,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 38,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 44,
+     "heures": 744
+    }
+   }
+  },
+  "byron-bay": {
+   "lat": "-28.65",
+   "lon": "153.61",
+   "grille": [
+    -28.599998,
+    153.6
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 27,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 25,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 28,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 23,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 23,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 19,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 22,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 27,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 29,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 29,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 26,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 25,
+     "heures": 744
+    }
+   }
+  },
+  "cabo-frio": {
+   "lat": "-22.89",
+   "lon": "-42.03",
+   "grille": [
+    -22.900002,
+    -42.0
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 36,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 38,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 33,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 30,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 38,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 32,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 40,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 35,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 34,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 36,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 33,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 41,
+     "heures": 744
+    }
+   }
+  },
+  "cao-bang": {
+   "lat": "22.67",
+   "lon": "106.26",
+   "grille": [
+    22.700005,
+    106.30002
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 37,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 37,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 45,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 54,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 44,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 38,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 37,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 42,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 39,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 40,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 46,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 53,
+     "heures": 744
+    }
+   }
+  },
+  "caracas": {
+   "lat": "10.49",
+   "lon": "-66.88",
+   "grille": [
+    10.5,
+    -66.9
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 24,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 36,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 30,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 31,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 37,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 32,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 34,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 33,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 34,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 33,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 33,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 30,
+     "heures": 744
+    }
+   }
+  },
+  "cesky-krumlov": {
+   "lat": "48.81",
+   "lon": "14.32",
+   "grille": [
+    48.800003,
+    14.299999
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 28,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 28,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 32,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 30,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 28,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 28,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 27,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 30,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 28,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 27,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 31,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 28,
+     "heures": 744
+    }
+   }
+  },
+  "chisinau": {
+   "lat": "47.01",
+   "lon": "28.86",
+   "grille": [
+    47.0,
+    28.900002
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 40,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 39,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 39,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 35,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 31,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 31,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 34,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 33,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 34,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 34,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 39,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 39,
+     "heures": 744
+    }
+   }
+  },
+  "conakry": {
+   "lat": "9.54",
+   "lon": "-13.68",
+   "grille": [
+    9.5,
+    -13.699997
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 54,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 58,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 55,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 51,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 45,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 31,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 28,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 28,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 24,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 30,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 48,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 54,
+     "heures": 744
+    }
+   }
+  },
+  "dacca": {
+   "lat": "23.72",
+   "lon": "90.41",
+   "grille": [
+    23.700005,
+    90.399994
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 74,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 75,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 73,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 73,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 57,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 47,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 35,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 37,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 52,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 67,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 81,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 81,
+     "heures": 744
+    }
+   }
+  },
+  "damas": {
+   "lat": "33.51",
+   "lon": "36.29",
+   "grille": [
+    33.5,
+    36.3
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 32,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 38,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 40,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 43,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 42,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 42,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 41,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 41,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 38,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 41,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 37,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 38,
+     "heures": 744
+    }
+   }
+  },
+  "dili": {
+   "lat": "-8.56",
+   "lon": "125.58",
+   "grille": [
+    -8.599998,
+    125.600006
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 21,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 20,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 21,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 15,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 17,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 21,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 22,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 21,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 18,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 23,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 21,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 22,
+     "heures": 744
+    }
+   }
+  },
+  "djibouti": {
+   "lat": "11.59",
+   "lon": "43.15",
+   "grille": [
+    11.599998,
+    43.199997
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 44,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 41,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 42,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 34,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 38,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 42,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 51,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 43,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 49,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 38,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 40,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 51,
+     "heures": 744
+    }
+   }
+  },
+  "djouba": {
+   "lat": "4.85",
+   "lon": "31.6",
+   "grille": [
+    4.9000015,
+    31.600006
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 57,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 43,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 33,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 30,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 29,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 40,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 38,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 36,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 31,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 29,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 36,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 52,
+     "heures": 744
+    }
+   }
+  },
+  "ekaterinbourg": {
+   "lat": "56.85",
+   "lon": "60.61",
+   "grille": [
+    56.90001,
+    60.600006
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 24,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 29,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 35,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 33,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 31,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 32,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 30,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 32,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 26,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 27,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 25,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 24,
+     "heures": 744
+    }
+   }
+  },
+  "funafuti": {
+   "lat": "-8.52",
+   "lon": "179.2",
+   "grille": [
+    -8.5,
+    179.20001
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 21,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 23,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 19,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 15,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 17,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 21,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 28,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 29,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 24,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 24,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 20,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 20,
+     "heures": 744
+    }
+   }
+  },
+  "georgetown-guyana": {
+   "lat": "6.8",
+   "lon": "-58.16",
+   "grille": [
+    6.800003,
+    -58.199997
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 37,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 44,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 37,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 39,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 36,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 28,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 28,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 30,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 30,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 31,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 26,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 31,
+     "heures": 744
+    }
+   }
+  },
+  "gyeongju": {
+   "lat": "35.84",
+   "lon": "129.21",
+   "grille": [
+    35.800003,
+    129.20001
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 48,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 45,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 48,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 52,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 50,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 58,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 49,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 51,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 47,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 46,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 46,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 47,
+     "heures": 744
+    }
+   }
+  },
+  "ha-giang": {
+   "lat": "22.82",
+   "lon": "104.98",
+   "grille": [
+    22.800003,
+    105.0
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 33,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 38,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 44,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 53,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 44,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 32,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 33,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 35,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 34,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 39,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 47,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 53,
+     "heures": 744
+    }
+   }
+  },
+  "heidelberg": {
+   "lat": "49.41",
+   "lon": "8.69",
+   "grille": [
+    49.4,
+    8.700001
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 33,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 31,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 34,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 31,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 29,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 30,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 31,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 34,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 30,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 31,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 36,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 35,
+     "heures": 744
+    }
+   }
+  },
+  "honiara": {
+   "lat": "-9.43",
+   "lon": "160.03",
+   "grille": [
+    -9.400002,
+    160.0
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 10,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 11,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 9,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 8,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 12,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 10,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 13,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 14,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 14,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 10,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 10,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 12,
+     "heures": 744
+    }
+   }
+  },
+  "irkoutsk": {
+   "lat": "52.29",
+   "lon": "104.3",
+   "grille": [
+    52.300003,
+    104.30002
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 27,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 29,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 34,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 36,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 34,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 33,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 34,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 29,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 23,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 23,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 25,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 29,
+     "heures": 744
+    }
+   }
+  },
+  "islamabad": {
+   "lat": "33.73",
+   "lon": "73.09",
+   "grille": [
+    33.700005,
+    73.100006
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 72,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 56,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 56,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 56,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 64,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 72,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 78,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 63,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 75,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 64,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 66,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 64,
+     "heures": 744
+    }
+   }
+  },
+  "karachi": {
+   "lat": "24.86",
+   "lon": "67.01",
+   "grille": [
+    24.900002,
+    67.0
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 65,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 57,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 55,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 50,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 45,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 52,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 59,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 48,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 46,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 52,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 56,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 60,
+     "heures": 744
+    }
+   }
+  },
+  "karakol": {
+   "lat": "42.49",
+   "lon": "78.39",
+   "grille": [
+    42.5,
+    78.399994
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 38,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 43,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 49,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 45,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 41,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 41,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 41,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 38,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 35,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 37,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 41,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 40,
+     "heures": 744
+    }
+   }
+  },
+  "kazan": {
+   "lat": "55.8",
+   "lon": "49.11",
+   "grille": [
+    55.800003,
+    49.100006
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 23,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 28,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 37,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 32,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 30,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 32,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 30,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 31,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 27,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 24,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 23,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 24,
+     "heures": 744
+    }
+   }
+  },
+  "khartoum": {
+   "lat": "15.55",
+   "lon": "32.53",
+   "grille": [
+    15.599998,
+    32.5
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 66,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 76,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 67,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 62,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 66,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 57,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 45,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 34,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 44,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 59,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 62,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 60,
+     "heures": 744
+    }
+   }
+  },
+  "kinshasa": {
+   "lat": "-4.32",
+   "lon": "15.32",
+   "grille": [
+    -4.2999954,
+    15.300003
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 39,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 40,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 40,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 41,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 49,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 50,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 50,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 48,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 48,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 40,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 41,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 49,
+     "heures": 744
+    }
+   }
+  },
+  "kranjska-gora": {
+   "lat": "46.46",
+   "lon": "13.78",
+   "grille": [
+    46.5,
+    13.799999
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 24,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 26,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 29,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 31,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 27,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 29,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 29,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 30,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 26,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 23,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 27,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 25,
+     "heures": 744
+    }
+   }
+  },
+  "la-fortuna": {
+   "lat": "10.47",
+   "lon": "-84.65",
+   "grille": [
+    10.5,
+    -84.6
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 17,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 20,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 24,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 22,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 25,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 14,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 15,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 17,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 15,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 13,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 14,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 16,
+     "heures": 744
+    }
+   }
+  },
+  "luanda": {
+   "lat": "-8.84",
+   "lon": "13.23",
+   "grille": [
+    -8.799995,
+    13.199997
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 37,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 43,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 41,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 39,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 45,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 45,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 48,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 48,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 41,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 39,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 37,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 38,
+     "heures": 744
+    }
+   }
+  },
+  "luxembourg": {
+   "lat": "49.61",
+   "lon": "6.13",
+   "grille": [
+    49.6,
+    6.1000004
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 31,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 30,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 32,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 29,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 29,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 28,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 27,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 30,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 28,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 28,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 34,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 33,
+     "heures": 744
+    }
+   }
+  },
+  "majuro": {
+   "lat": "7.09",
+   "lon": "171.38",
+   "grille": [
+    7.0999985,
+    171.4
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 31,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 33,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 34,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 31,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 25,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 23,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 23,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 17,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 16,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 17,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 16,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 24,
+     "heures": 744
+    }
+   }
+  },
+  "malabo": {
+   "lat": "3.75",
+   "lon": "8.78",
+   "grille": [
+    3.800003,
+    8.800003
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 48,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 49,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 32,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 24,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 24,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 24,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 23,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 22,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 15,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 16,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 28,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 43,
+     "heures": 744
+    }
+   }
+  },
+  "maseru": {
+   "lat": "-29.31",
+   "lon": "27.48",
+   "grille": [
+    -29.3,
+    27.5
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 29,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 30,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 29,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 28,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 37,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 38,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 34,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 37,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 36,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 37,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 38,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 39,
+     "heures": 744
+    }
+   }
+  },
+  "mbabane": {
+   "lat": "-26.32",
+   "lon": "31.13",
+   "grille": [
+    -26.3,
+    31.100006
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 28,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 27,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 25,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 28,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 34,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 30,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 34,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 35,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 32,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 32,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 35,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 35,
+     "heures": 744
+    }
+   }
+  },
+  "minsk": {
+   "lat": "53.9",
+   "lon": "27.57",
+   "grille": [
+    53.9,
+    27.600002
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 32,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 34,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 36,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 30,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 28,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 27,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 28,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 29,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 30,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 31,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 32,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 35,
+     "heures": 744
+    }
+   }
+  },
+  "mogadiscio": {
+   "lat": "2.05",
+   "lon": "45.34",
+   "grille": [
+    2.0999985,
+    45.300003
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 30,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 33,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 31,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 20,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 27,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 32,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 31,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 30,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 28,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 27,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 28,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 36,
+     "heures": 744
+    }
+   }
+  },
+  "monrovia": {
+   "lat": "6.3",
+   "lon": "-10.8",
+   "grille": [
+    6.300003,
+    -10.800003
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 42,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 52,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 51,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 43,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 33,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 30,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 35,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 31,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 27,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 25,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 36,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 48,
+     "heures": 744
+    }
+   }
+  },
+  "moroni": {
+   "lat": "-11.7",
+   "lon": "43.25",
+   "grille": [
+    -11.699997,
+    43.300003
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 30,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 25,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 18,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 21,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 26,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 26,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 26,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 27,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 24,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 25,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 23,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 24,
+     "heures": 744
+    }
+   }
+  },
+  "moscou": {
+   "lat": "55.75",
+   "lon": "37.62",
+   "grille": [
+    55.800003,
+    37.600002
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 51,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 49,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 60,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 44,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 43,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 45,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 48,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 48,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 47,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 46,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 49,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 51,
+     "heures": 744
+    }
+   }
+  },
+  "mostar": {
+   "lat": "43.34",
+   "lon": "17.81",
+   "grille": [
+    43.3,
+    17.8
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 35,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 38,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 37,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 35,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 32,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 32,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 32,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 33,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 29,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 33,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 36,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 37,
+     "heures": 744
+    }
+   }
+  },
+  "nazare": {
+   "lat": "39.60",
+   "lon": "-9.07",
+   "grille": [
+    39.6,
+    -9.099999
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 30,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 34,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 34,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 34,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 31,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 29,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 27,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 27,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 30,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 25,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 29,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 31,
+     "heures": 744
+    }
+   }
+  },
+  "ndjamena": {
+   "lat": "12.1",
+   "lon": "15.04",
+   "grille": [
+    12.099998,
+    15.0
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 90,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 112,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 88,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 69,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 59,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 52,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 39,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 34,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 32,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 38,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 55,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 88,
+     "heures": 744
+    }
+   }
+  },
+  "niagara-falls": {
+   "lat": "43.10",
+   "lon": "-79.07",
+   "grille": [
+    43.100006,
+    -79.1
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 28,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 32,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 33,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 34,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 40,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 43,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 50,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 40,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 36,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 29,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 26,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 27,
+     "heures": 744
+    }
+   }
+  },
+  "niamey": {
+   "lat": "13.51",
+   "lon": "2.12",
+   "grille": [
+    13.5,
+    2.100006
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 47,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 52,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 54,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 61,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 59,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 51,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 36,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 29,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 26,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 36,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 45,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 45,
+     "heures": 744
+    }
+   }
+  },
+  "nong-khiaw": {
+   "lat": "20.57",
+   "lon": "102.61",
+   "grille": [
+    20.599998,
+    102.600006
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 28,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 34,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 45,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 71,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 40,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 22,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 21,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 19,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 25,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 29,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 36,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 38,
+     "heures": 744
+    }
+   }
+  },
+  "nouakchott": {
+   "lat": "18.08",
+   "lon": "-15.97",
+   "grille": [
+    18.099998,
+    -16.0
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 88,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 108,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 91,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 108,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 121,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 102,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 69,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 59,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 67,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 74,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 62,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 135,
+     "heures": 744
+    }
+   }
+  },
+  "novossibirsk": {
+   "lat": "55.02",
+   "lon": "82.93",
+   "grille": [
+    55.0,
+    82.899994
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 28,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 29,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 35,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 34,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 31,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 32,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 32,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 30,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 23,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 22,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 27,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 26,
+     "heures": 744
+    }
+   }
+  },
+  "ottawa": {
+   "lat": "45.41",
+   "lon": "-75.70",
+   "grille": [
+    45.40001,
+    -75.7
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 26,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 32,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 32,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 33,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 33,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 34,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 35,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 32,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 30,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 26,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 25,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 29,
+     "heures": 744
+    }
+   }
+  },
+  "palikir": {
+   "lat": "6.92",
+   "lon": "158.16",
+   "grille": [
+    6.9000015,
+    158.20001
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 30,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 30,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 31,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 26,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 25,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 20,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 19,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 14,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 16,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 18,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 16,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 21,
+     "heures": 744
+    }
+   }
+  },
+  "paramaribo": {
+   "lat": "5.85",
+   "lon": "-55.2",
+   "grille": [
+    5.9000015,
+    -55.199997
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 35,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 42,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 33,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 38,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 30,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 23,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 25,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 27,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 25,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 25,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 21,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 28,
+     "heures": 744
+    }
+   }
+  },
+  "paraty": {
+   "lat": "-23.22",
+   "lon": "-44.71",
+   "grille": [
+    -23.199997,
+    -44.699997
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 33,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 37,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 36,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 43,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 31,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 31,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 34,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 41,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 53,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 37,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 36,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 31,
+     "heures": 744
+    }
+   }
+  },
+  "perros-guirec": {
+   "lat": "48.81",
+   "lon": "-3.44",
+   "grille": [
+    48.800003,
+    -3.3999996
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 28,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 28,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 30,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 33,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 32,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 28,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 25,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 27,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 30,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 25,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 31,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 30,
+     "heures": 744
+    }
+   }
+  },
+  "port-au-prince": {
+   "lat": "18.54",
+   "lon": "-72.34",
+   "grille": [
+    18.5,
+    -72.299995
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 48,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 48,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 51,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 57,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 52,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 46,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 51,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 57,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 53,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 50,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 50,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 57,
+     "heures": 744
+    }
+   }
+  },
+  "port-barton": {
+   "lat": "10.48",
+   "lon": "119.25",
+   "grille": [
+    10.5,
+    119.30002
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 25,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 23,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 26,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 26,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 25,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 20,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 23,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 20,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 22,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 21,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 21,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 18,
+     "heures": 744
+    }
+   }
+  },
+  "pristina": {
+   "lat": "42.67",
+   "lon": "21.17",
+   "grille": [
+    42.7,
+    21.2
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 45,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 46,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 42,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 39,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 33,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 37,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 36,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 37,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 33,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 40,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 45,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 49,
+     "heures": 744
+    }
+   }
+  },
+  "pula": {
+   "lat": "44.87",
+   "lon": "13.85",
+   "grille": [
+    44.9,
+    13.799999
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 32,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 37,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 36,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 37,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 36,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 40,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 43,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 45,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 33,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 28,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 31,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 30,
+     "heures": 744
+    }
+   }
+  },
+  "rabat": {
+   "lat": "34.01",
+   "lon": "-6.83",
+   "grille": [
+    34.0,
+    -6.799999
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 35,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 36,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 36,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 39,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 37,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 33,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 34,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 37,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 35,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 30,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 37,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 34,
+     "heures": 744
+    }
+   }
+  },
+  "saint-georges-grenade": {
+   "lat": "12.05",
+   "lon": "-61.75",
+   "grille": [
+    12.099998,
+    -61.699997
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 37,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 42,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 33,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 38,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 41,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 40,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 39,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 30,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 26,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 31,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 25,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 29,
+     "heures": 744
+    }
+   }
+  },
+  "saint-marin": {
+   "lat": "43.94",
+   "lon": "12.45",
+   "grille": [
+    43.9,
+    12.5
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 35,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 39,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 34,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 34,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 31,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 32,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 37,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 39,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 28,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 28,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 37,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 34,
+     "heures": 744
+    }
+   }
+  },
+  "saint-petersbourg": {
+   "lat": "59.95",
+   "lon": "30.32",
+   "grille": [
+    60.0,
+    30.3
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 43,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 43,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 44,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 34,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 35,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 34,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 37,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 37,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 37,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 36,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 39,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 40,
+     "heures": 744
+    }
+   }
+  },
+  "san-pedro-de-atacama": {
+   "lat": "-22.91",
+   "lon": "-68.20",
+   "grille": [
+    -22.900002,
+    -68.2
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 35,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 29,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 25,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 25,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 28,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 38,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 42,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 40,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 38,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 38,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 38,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 39,
+     "heures": 744
+    }
+   }
+  },
+  "san-salvador": {
+   "lat": "13.69",
+   "lon": "-89.19",
+   "grille": [
+    13.700005,
+    -89.2
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 32,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 35,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 38,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 42,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 43,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 27,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 39,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 38,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 35,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 32,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 36,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 33,
+     "heures": 744
+    }
+   }
+  },
+  "sao-tome": {
+   "lat": "0.34",
+   "lon": "6.73",
+   "grille": [
+    0.30000305,
+    6.699997
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 32,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 35,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 25,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 22,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 30,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 36,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 35,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 33,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 28,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 27,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 24,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 27,
+     "heures": 744
+    }
+   }
+  },
+  "sotchi": {
+   "lat": "43.6",
+   "lon": "39.73",
+   "grille": [
+    43.6,
+    39.700005
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 27,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 30,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 31,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 35,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 30,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 31,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 31,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 33,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 30,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 29,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 27,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 28,
+     "heures": 744
+    }
+   }
+  },
+  "sousse": {
+   "lat": "35.83",
+   "lon": "10.64",
+   "grille": [
+    35.8,
+    10.600002
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 31,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 34,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 37,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 40,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 38,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 36,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 34,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 35,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 34,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 30,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 33,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 30,
+     "heures": 744
+    }
+   }
+  },
+  "sukhothai": {
+   "lat": "17.01",
+   "lon": "99.82",
+   "grille": [
+    17.0,
+    99.80002
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 47,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 52,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 55,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 55,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 44,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 28,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 27,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 28,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 32,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 41,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 49,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 49,
+     "heures": 744
+    }
+   }
+  },
+  "sunshine-coast": {
+   "lat": "-26.66",
+   "lon": "153.08",
+   "grille": [
+    -26.7,
+    153.1
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 26,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 26,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 28,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 24,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 24,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 21,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 22,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 26,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 27,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 29,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 26,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 24,
+     "heures": 744
+    }
+   }
+  },
+  "takayama": {
+   "lat": "36.13",
+   "lon": "137.25",
+   "grille": [
+    36.1,
+    137.30002
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 30,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 35,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 43,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 45,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 39,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 41,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 28,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 29,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 29,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 27,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 29,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 31,
+     "heures": 744
+    }
+   }
+  },
+  "tarawa": {
+   "lat": "1.33",
+   "lon": "172.98",
+   "grille": [
+    1.300003,
+    173.0
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 24,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 27,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 25,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 21,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 24,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 24,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 25,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 25,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 24,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 25,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 22,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 26,
+     "heures": 744
+    }
+   }
+  },
+  "tarragone": {
+   "lat": "41.12",
+   "lon": "1.25",
+   "grille": [
+    41.1,
+    1.3000011
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 33,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 33,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 33,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 33,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 33,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 33,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 34,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 36,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 29,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 28,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 33,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 31,
+     "heures": 744
+    }
+   }
+  },
+  "tihany": {
+   "lat": "46.91",
+   "lon": "17.89",
+   "grille": [
+    46.9,
+    17.900002
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 34,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 34,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 35,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 32,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 30,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 31,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 35,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 36,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 30,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 30,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 35,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 36,
+     "heures": 744
+    }
+   }
+  },
+  "tripoli": {
+   "lat": "32.89",
+   "lon": "13.18",
+   "grille": [
+    32.9,
+    13.200001
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 38,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 39,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 48,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 42,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 44,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 40,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 39,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 37,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 38,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 34,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 36,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 34,
+     "heures": 744
+    }
+   }
+  },
+  "vaduz": {
+   "lat": "47.14",
+   "lon": "9.52",
+   "grille": [
+    47.1,
+    9.5
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 25,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 25,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 26,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 28,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 26,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 26,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 25,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 28,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 23,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 20,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 26,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 25,
+     "heures": 744
+    }
+   }
+  },
+  "varadero": {
+   "lat": "23.16",
+   "lon": "-81.24",
+   "grille": [
+    23.200005,
+    -81.2
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 28,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 35,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 32,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 36,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 28,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 29,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 32,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 28,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 22,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 26,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 30,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 32,
+     "heures": 744
+    }
+   }
+  },
+  "varna": {
+   "lat": "43.22",
+   "lon": "27.91",
+   "grille": [
+    43.2,
+    27.900002
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 31,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 33,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 36,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 35,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 32,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 34,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 35,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 34,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 31,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 30,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 30,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 30,
+     "heures": 744
+    }
+   }
+  },
+  "vladivostok": {
+   "lat": "43.12",
+   "lon": "131.9",
+   "grille": [
+    43.100006,
+    131.9
+   ],
+   "mois": {
+    "1": {
+     "moyenne": 29,
+     "heures": 744
+    },
+    "2": {
+     "moyenne": 36,
+     "heures": 696
+    },
+    "3": {
+     "moyenne": 39,
+     "heures": 744
+    },
+    "4": {
+     "moyenne": 42,
+     "heures": 720
+    },
+    "5": {
+     "moyenne": 38,
+     "heures": 744
+    },
+    "6": {
+     "moyenne": 35,
+     "heures": 720
+    },
+    "7": {
+     "moyenne": 40,
+     "heures": 744
+    },
+    "8": {
+     "moyenne": 30,
+     "heures": 744
+    },
+    "9": {
+     "moyenne": 28,
+     "heures": 720
+    },
+    "10": {
+     "moyenne": 31,
+     "heures": 744
+    },
+    "11": {
+     "moyenne": 33,
+     "heures": 720
+    },
+    "12": {
+     "moyenne": 31,
+     "heures": 744
+    }
+   }
+  }
+ },
+ "_releve": "2026-12-14"
+}

@@ -86,6 +86,8 @@ jobs:
 
       - name: Vérifier le site de test
         if: steps.publier.outputs.url != ''
+        env:
+          COMMIT_ATTENDU: ${{ github.sha }}
         run: |
           sleep 20
           python3 smoke_test_prod.py "${{ steps.publier.outputs.url }}"
