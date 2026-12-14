@@ -222,23 +222,18 @@ if status == 200 and 'id="mg-form-ou"' in body and 'id="mg-donnees"' in body:
 else:
     err(f"accueil : HTTP {status} ou formulaire absent")
 
-# ── 7. Sécurité : badge cohérent (Jordanie rl=4 → pas vert) ──────────────────
+# ── 7. Sécurité : libellés du ministère allemand (source unique depuis le 13/12/2026) ──
 print("\n7. Cohérence sécurité (classement)")
 status, _, body = fetch(f'{BASE}/ou-partir-en-mai')
 if status == 200:
-    if 'window.BDW_ENGINE=' in body:
-        # Page du moteur par dates : la règle est dans js/date-engine.js
-        m = re.search(r'src="(/js/date-engine\.js[^"]*)"', body)
-        js_status, _, js = fetch(f'{BASE}{m.group(1)}') if m else (0, None, '')
-        n_rows = body.count('class="mo-ligne"')
-        if js_status == 200 and 'Math.max(v, ADV[d.cc])' in js and n_rows >= 10:
-            ok(f"classement (moteur par dates): Math.max sur advisories, {n_rows} lignes dans le HTML")
-        else:
-            err(f"classement (moteur par dates): script {js_status}, règle Math.max {'présente' if 'Math.max(v, ADV[d.cc])' in js else 'absente'}, {n_rows} lignes")
-    elif 'Math.max(POOL' in body:
-        ok("classement: Math.max sur advisories (FR/DE combinés)")
+    m = re.search(r'src="(/js/date-engine\.js[^"]*)"', body)
+    js_status, _, js = fetch(f'{BASE}{m.group(1)}') if m else (0, None, '')
+    n_rows = body.count('class="mo-ligne"')
+    anciens = [t for t in ('Vigilance renforcée', 'Formellement déconseillé') if t in body]
+    if js_status == 200 and n_rows >= 10 and not anciens:
+        ok(f"classement (moteur par dates): script chargé, {n_rows} lignes, libellés à jour")
     else:
-        err("classement: pas de Math.max → risque badge sécu erroné")
+        err(f"classement (moteur par dates): script {js_status}, {n_rows} lignes, anciens libellés {anciens}")
 else:
     warn(f"ou-partir-en-mai: HTTP {status}")
 

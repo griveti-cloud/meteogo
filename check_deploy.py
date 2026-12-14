@@ -501,7 +501,7 @@ except FileNotFoundError:
     pass
 
 # ── 13. SÉCURITÉ : cohérence classement vs fiche (anti-contradiction) ─────────
-print("\n13. Cohérence sécurité (classement utilise Math.max FR/DE)")
+print("\n13. Sécurité (avertissements du ministère allemand)")
 # Source unique depuis le 13/12/2026 : avertissements du ministère allemand (lib/securite.py).
 secu_issues = 0
 try:
