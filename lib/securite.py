@@ -1,16 +1,18 @@
-"""Niveau de sécurité affiché par MeteoGo : avertissements du ministère allemand des Affaires étrangères.
+"""Niveau de sécurité affiché par MeteoGo : conseils aux voyageurs du gouvernement du Canada.
 
-Source unique : data/securite_aa.json (scripts/fetch_securite_aa.py, données ouvertes de
-l'Auswärtiges Amt). Choix de Gilles du 13/12/2026 : l'ancien niveau, déduit par recherche de mots
-dans les pages France Diplomatie et figé au 3 août 2026, n'était pas fiable.
+Source unique : data/securite_ca.json (scripts/fetch_securite_ca.py, données ouvertes
+d'Affaires mondiales Canada, relevées chaque matin par .github/workflows/securite.yml).
 
-Niveaux (le chiffre sert aux filtres, 3 n'est plus utilisé) :
-  1 = aucun avertissement de voyage
-  2 = avertissement pour certaines zones du pays
-  4 = voyages déconseillés dans tout le pays
+Historique : jusqu'au 13/12/2026, niveau déduit par recherche de mots dans France Diplomatie
+(peu fiable, figé au 3/08/2026) ; le 13/12, ministère allemand ; le 14/12, Canada, parce que le
+site allemand filtre les robots (pas de mise à jour automatique possible). Choix de Gilles.
 
-Conditions de reprise de l'Auswärtiges Amt : information tenue à jour par l'interface et
-clairement attribuée au ministère allemand. Chaque affichage nomme donc la source et la date.
+Niveaux MeteoGo (chiffre utilisé par les filtres) = état canadien + 1 :
+  1 = Prendre des mesures de sécurité normales
+  2 = Faire preuve d'une grande prudence
+  3 = Éviter tout voyage non essentiel   (exclu par défaut de « Où partir »)
+  4 = Éviter tout voyage                 (exclu par défaut de « Où partir »)
+Le Canada ne publie pas d'avis sur lui-même : ses destinations ont le niveau 1, libellé « sans objet ».
 """
 import csv
 import json
@@ -20,31 +22,38 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# Territoires sans fiche propre à l'Auswärtiges Amt : fiche de l'État dont ils dépendent.
+# Territoires sans fiche canadienne propre : fiche de l'État dont ils dépendent.
 SOUVERAIN = {'CW': 'NL', 'AW': 'NL', 'BQ': 'NL', 'SX': 'NL', 'PR': 'US', 'VI': 'US', 'GU': 'US',
              'TC': 'GB', 'KY': 'GB', 'GI': 'GB', 'BM': 'GB', 'VG': 'GB', 'AI': 'GB',
              'NC': 'FR', 'PF': 'FR', 'GP': 'FR', 'MQ': 'FR', 'GF': 'FR', 'RE': 'FR', 'YT': 'FR',
              'PM': 'FR', 'BL': 'FR', 'MF': 'FR', 'WF': 'FR', 'CK': 'NZ'}
 
 LIBELLES = {
-    'fr': {1: 'Aucun avertissement', 2: 'Avertissement sur certaines zones', 4: 'Voyages déconseillés'},
-    'en': {1: 'No travel warning', 2: 'Warning for some areas', 4: 'Travel advised against'},
-    'es': {1: 'Sin advertencia', 2: 'Advertencia en algunas zonas', 4: 'Viajes desaconsejados'},
-    'de': {1: 'Keine Reisewarnung', 2: 'Teilreisewarnung', 4: 'Reisewarnung'},
+    'fr': {1: 'Mesures de sécurité normales', 2: 'Grande prudence',
+           3: 'Éviter tout voyage non essentiel', 4: 'Éviter tout voyage'},
+    'en': {1: 'Normal security precautions', 2: 'High degree of caution',
+           3: 'Avoid non-essential travel', 4: 'Avoid all travel'},
+    'es': {1: 'Precauciones normales', 2: 'Mucha precaución',
+           3: 'Evitar viajes no esenciales', 4: 'Evitar todo viaje'},
+    'de': {1: 'Normale Vorsicht', 2: 'Erhöhte Vorsicht',
+           3: 'Nicht notwendige Reisen vermeiden', 4: 'Alle Reisen vermeiden'},
 }
+REGIONAL = {'fr': 'avec avertissements régionaux', 'en': 'with regional advisories',
+            'es': 'con advertencias regionales', 'de': 'mit regionalen Warnungen'}
 SOURCE = {
-    'fr': 'Ministère allemand des Affaires étrangères, au {d}',
-    'en': 'German Federal Foreign Office, as of {d}',
-    'es': 'Ministerio alemán de Asuntos Exteriores, a {d}',
-    'de': 'Auswärtiges Amt, Stand {d}',
+    'fr': 'Gouvernement du Canada, au {d}',
+    'en': 'Government of Canada, as of {d}',
+    'es': 'Gobierno de Canadá, a {d}',
+    'de': 'Regierung von Kanada, Stand {d}',
 }
 MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre',
         'octobre', 'novembre', 'décembre']
 
 
-def libelle(niveau: int, lang: str = 'fr') -> str:
-    n = 4 if niveau >= 3 else max(1, niveau)
-    return LIBELLES.get(lang, LIBELLES['en'])[n]
+def libelle(niveau: int, lang: str = 'fr', regional: bool = False) -> str:
+    n = min(4, max(1, int(niveau or 1)))
+    txt = LIBELLES.get(lang, LIBELLES['en'])[n]
+    return f'{txt} ({REGIONAL.get(lang, REGIONAL["en"])})' if regional else txt
 
 
 def date_fr(iso: str) -> str:
@@ -54,14 +63,19 @@ def date_fr(iso: str) -> str:
     return f'{int(j)}{"er" if j == "01" else ""} {MOIS[int(m) - 1]} {a}'
 
 
+def date_releve() -> str:
+    d = donnees()
+    return max(d.get('_genere', ''), d.get('_derniere_modification', ''))
+
+
 def source(lang: str = 'fr') -> str:
-    d = donnees().get('_derniere_modification', '')
+    d = date_releve()
     return SOURCE.get(lang, SOURCE['en']).format(d=date_fr(d) if lang == 'fr' else d)
 
 
 @lru_cache(maxsize=1)
 def donnees() -> dict:
-    p = ROOT / 'data' / 'securite_aa.json'
+    p = ROOT / 'data' / 'securite_ca.json'
     return json.loads(p.read_text(encoding='utf-8')) if p.exists() else {}
 
 
@@ -76,29 +90,35 @@ def codes_pays() -> dict:
     return {p: c.most_common(1)[0][0] for p, c in m.items()}
 
 
-def niveau_code(cc: str):
-    """Niveau pour un code ISO2, ou None si l'Auswärtiges Amt n'a pas de fiche (Allemagne…)."""
+def fiche_code(cc: str):
     pays = donnees().get('pays', {})
     cc = (cc or '').upper()
-    e = pays.get(cc) or pays.get(SOUVERAIN.get(cc, ''))
-    return e['niveau'] if e else None
+    return pays.get(cc) or pays.get(SOUVERAIN.get(cc, ''))
+
+
+def niveau_code(cc: str):
+    """Niveau MeteoGo (1 à 4) pour un code ISO2, ou None si le Canada n'a pas de fiche (Canada)."""
+    e = fiche_code(cc)
+    return e['etat'] + 1 if e else None
 
 
 def niveau_pays(nom: str) -> int:
-    n = niveau_code(codes_pays().get(nom, ''))
-    return n if n else 1
+    return niveau_code(codes_pays().get(nom, '')) or 1
 
 
 def appliquer(country_info: dict) -> dict:
-    """Remplace risk_level, risk_updated et risk_source de chaque pays par les données allemandes."""
+    """Remplace risk_level, risk_regional, risk_updated et risk_source de chaque pays."""
     if not donnees().get('pays'):
-        raise SystemExit('data/securite_aa.json absent ou vide : lancer scripts/fetch_securite_aa.py')
-    maj = donnees().get('_derniere_modification', '')
+        raise SystemExit('data/securite_ca.json absent ou vide : lancer scripts/fetch_securite_ca.py')
+    maj = date_releve()
     for nom, info in country_info.items():
         cc = codes_pays().get(nom, '')
-        info['risk_level'] = niveau_code(cc) or 1
+        e = fiche_code(cc)
+        info['risk_level'] = e['etat'] + 1 if e else 1
+        info['risk_regional'] = bool(e and e['regional'])
+        info['risk_sans_objet'] = not e
         info['risk_updated'] = maj
-        info['risk_source'] = 'Auswärtiges Amt (DE)'
+        info['risk_source'] = 'Gouvernement du Canada'
         info['risk_cc'] = cc
     return country_info
 

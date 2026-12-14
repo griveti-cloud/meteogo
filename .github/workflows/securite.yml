@@ -1,9 +1,9 @@
-name: Avertissements de voyage (ministère allemand)
+name: Conseils aux voyageurs (gouvernement du Canada)
 
-# Chaque jour : relit les données ouvertes de l'Auswärtiges Amt et commite
-# data/securite_aa.json sur preprod (le site de test se republie seul).
+# Chaque jour : relit les données ouvertes d'Affaires mondiales Canada et commite
+# data/securite_ca.json sur preprod (le site de test se republie seul).
 # La production reprend le fichier à la mise en production suivante ; entre-temps,
-# le Worker (/api/advisories) actualise l'affichage à partir de la même source.
+# le Worker (/api/advisories) actualise l'affichage des fiches à partir de la même source.
 # Un envoi sur une branche donnees-securite* lance aussi le workflow sur cette branche.
 on:
   schedule:
@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['donnees-securite*']
-    paths: ['scripts/fetch_securite_aa.py', '.github/workflows/securite.yml']
+    paths: ['scripts/fetch_securite_ca.py', '.github/workflows/securite.yml']
 
 permissions:
   contents: write
@@ -28,12 +28,12 @@ jobs:
         with:
           python-version: '3.12'
       - name: Lire les avertissements
-        run: python3 scripts/fetch_securite_aa.py
+        run: python3 scripts/fetch_securite_ca.py
       - name: Commit
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/securite_aa.json
+          git add data/securite_ca.json
           git diff --cached --quiet && exit 0
-          git commit -m "Auto : avertissements de voyage (ministère allemand)"
+          git commit -m "Auto : conseils aux voyageurs (gouvernement du Canada)"
           for i in 1 2 3; do git pull --rebase && git push && break; sleep 10; done

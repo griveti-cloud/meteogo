@@ -23,7 +23,7 @@ ENVIES = [('gen', 'le soleil'), ('plage', 'la plage'), ('rando', 'la randonnée'
 EUROS = ['', '€', '€€', '€€€', '€€€€', '€€€€€']
 PROJETS = {'plage': 'Plage et baignade', 'rando': 'Nature et randonnée', 'ski': 'Ski et neige'}
 VOLS = [(16, 'Indifférent'), (3, 'Moins de 3 h'), (4, 'Moins de 4 h'), (6, 'Moins de 6 h'), (9, 'Moins de 9 h'), (12, 'Moins de 12 h')]
-SECU_TXT = {4: 'Toutes, y compris déconseillées', 2: 'Sauf pays déconseillés', 1: 'Sans aucun avertissement'}
+SECU_TXT = {4: 'Toutes, y compris déconseillées', 2: 'Sauf voyages à éviter', 1: 'Mesures normales seulement'}
 _EMOJI = re.compile('[\U0001F000-\U0001FAFF☀-➿]️?\\s?')
 
 # Textes partagés avec js/date-engine.js (passés dans la configuration du client)
@@ -33,6 +33,12 @@ TX = {
     'list_all': 'Les {k} destinations compatibles avec vos critères',
     'list_n': 'Les {n} meilleures sur {k} destinations compatibles avec vos critères',
     'count': '{n} destinations analysées, climat observé de 2016 à 2025.',
+    'count_secu': ' {s} écartées pour la sécurité (modifiable dans Filtres).',
+    'count_secu1': ' Une écartée pour la sécurité (modifiable dans Filtres).',
+    'count_par': ' {p} régions regroupées avec leurs villes.',
+    'count_par1': ' Une région regroupée avec ses villes.',
+    'count_autres': ' {f} hors de vos autres critères.',
+    'count_autres1': ' Une hors de vos autres critères.',
     'hors_saison': ' Hors saison : aucune n’atteint 7,6 sur 10 avec ces critères.',
     'dry': 'Presque sec <b>{k} {u} sur {n}</b>', 'lt1': '<b>Moins d’un jour</b> de pluie sur {n}',
     'approx': '<b>≈ {x} j</b> de pluie sur {n}', 'temp': '<b>{t} °C</b> max.', 'temp_ski': '<b>{a} / {b} °C</b>',
@@ -54,6 +60,20 @@ REGIONS_PHRASE = {'all': 'le monde entier', 'eu': 'l’Europe', 'af-nord': 'l’
                   'af': 'l’Afrique et l’océan Indien', 'atl': 'les îles atlantiques',
                   'am-n': 'l’Amérique du Nord', 'car': 'les Caraïbes', 'am-s': 'l’Amérique du Sud',
                   'as': 'l’Asie', 'me': 'le Moyen-Orient', 'oc': 'l’Océanie', 'other': 'les autres pays'}
+
+
+def compte(view):
+    """« 723 destinations analysées… », puis ce qui explique l'écart avec les compatibles (miroir de js/date-engine.js)."""
+    t = fmt(TX['count'], n=view['n_uc'])
+    s, p = view.get('n_secu', 0), view.get('n_par', 0)
+    if s:
+        t += TX['count_secu1'] if s == 1 else fmt(TX['count_secu'], s=s)
+    if p:
+        t += TX['count_par1'] if p == 1 else fmt(TX['count_par'], p=p)
+    f = view['n_uc'] - len(view['rows']) - s - p
+    if f > 0:
+        t += TX['count_autres1'] if f == 1 else fmt(TX['count_autres'], f=f)
+    return t
 
 def sans_emoji(s):
     return _EMOJI.sub('', s).strip()
@@ -327,7 +347,7 @@ def page(ds, mi, view, st, meilleurs, tete_args, config_js, js_src):
 <section class="mg-section mo-resultats" id="me-classement" aria-labelledby="me-rank-title">
 <div class="mg-conteneur">
 <div class="mo-tete"><div><h2 id="me-rank-title">{esc(rd.titre_liste(min(st['shown'], len(rows)), len(rows)))}</h2>
-<p id="me-count">{esc(fmt(TX['count'], n=view['n_uc']) + (TX['hors_saison'] if rows and max(r['score'] for r in rows) < 7.6 else ''))}</p></div>
+<p id="me-count">{esc(compte(view) + (TX['hors_saison'] if rows and max(r['score'] for r in rows) < 7.6 else ''))}</p></div>
 <label class="mo-tri"><span>Trier par</span> <select id="me-sort">{sorts}</select></label></div>
 <ol class="mo-liste" id="me-list">{liste}</ol>
 <button type="button" class="mo-plus" id="me-more"{'' if len(rows) > st['shown'] else ' hidden'}>Afficher 25 de plus</button>
@@ -349,7 +369,7 @@ def page(ds, mi, view, st, meilleurs, tete_args, config_js, js_src):
 <div><h3>Ce qu’il faut savoir</h3><ul>
 <li>Dix saisons, c’est un historique court : « 8 ans sur 10 » veut dire « le plus souvent », pas « garanti ».</li>
 <li>Temps de vol estimé d’après la distance (45 min plus la distance à 850 km/h), pour un vol direct.</li>
-<li>Pays où le ministère allemand des Affaires étrangères déconseille les voyages exclus par défaut ; les pays avec un avertissement sur certaines zones restent affichés, avec la mention.</li>
+<li>Pays où le gouvernement du Canada conseille d’éviter les voyages (tous, ou non essentiels) exclus par défaut ; les pays où il demande une grande prudence restent affichés, avec la mention.</li>
 <li>Températures de la réanalyse ERA5, en moyenne un peu sous les relevés des stations ; recalées sur la station la plus proche quand l’écart propre au lieu dépasse 1,5 °C (îles montagneuses, côtes).</li></ul></div>
 </div>
 </section>

@@ -48,10 +48,10 @@ I18N = {
         'regions': {'eu': 'Europe', 'af-nord': 'Afrique du Nord', 'af': 'Afrique et océan Indien', 'atl': 'Îles atlantiques',
                     'am-n': 'Amérique du Nord', 'car': 'Caraïbes', 'am-s': 'Amérique du Sud', 'as': 'Asie',
                     'me': 'Moyen-Orient', 'oc': 'Océanie', 'other': 'Autres pays'},
-        'secu': {'1': '🟢 Aucun avertissement', '2': '🟡 Avertissement sur certaines zones', '3': '🔴 Voyages déconseillés', '4': '🔴 Voyages déconseillés'},
+        'secu': {'1': '🟢 Mesures de sécurité normales', '2': '🟡 Grande prudence', '3': '🟠 Éviter tout voyage non essentiel', '4': '🔴 Éviter tout voyage'},
         'budget': {'1': '💚 Économique', '2': '💛 Abordable', '3': '🟡 Modéré', '4': '🟠 Coûteux', '5': '🔴 Très coûteux'},
         'budget_opts': [[5, 'Tous budgets'], [2, 'Jusqu’à 💛 Abordable'], [3, 'Jusqu’à 🟡 Modéré'], [4, 'Jusqu’à 🟠 Coûteux']],
-        'secu_opts': [[4, 'Toutes destinations'], [2, 'Sauf pays déconseillés'], [1, 'Sans aucun avertissement']],
+        'secu_opts': [[4, 'Toutes destinations'], [2, 'Sauf voyages à éviter'], [1, 'Mesures normales seulement']],
         'heat_opts': [[-99, 'Peu importe'], [16, '16 °C et plus'], [20, '20 °C et plus'], [24, '24 °C et plus']],
         'sorts': {'score': 'Score ' + _S_BRAND, 'meteo': 'Note météo seule',
                   'dry': 'Les plus sûres (moins de pluie)', 'hot': 'Les plus chaudes',
@@ -115,10 +115,10 @@ I18N = {
         'regions': {'eu': 'Europe', 'af-nord': 'North Africa', 'af': 'Africa and Indian Ocean', 'atl': 'Atlantic islands',
                     'am-n': 'North America', 'car': 'Caribbean', 'am-s': 'South America', 'as': 'Asia',
                     'me': 'Middle East', 'oc': 'Oceania', 'other': 'Other countries'},
-        'secu': {'1': '🟢 No travel warning', '2': '🟡 Warning for some areas', '3': '🔴 Travel advised against', '4': '🔴 Travel advised against'},
+        'secu': {'1': '🟢 Normal precautions', '2': '🟡 High degree of caution', '3': '🟠 Avoid non-essential travel', '4': '🔴 Avoid all travel'},
         'budget': {'1': '💚 Budget', '2': '💛 Affordable', '3': '🟡 Moderate', '4': '🟠 Expensive', '5': '🔴 Very expensive'},
         'budget_opts': [[5, 'All budgets'], [2, 'Up to 💛 Affordable'], [3, 'Up to 🟡 Moderate'], [4, 'Up to 🟠 Expensive']],
-        'secu_opts': [[4, 'All destinations'], [2, 'Except countries advised against'], [1, 'No warning at all']],
+        'secu_opts': [[4, 'All destinations'], [2, 'Except travel to avoid'], [1, 'Normal precautions only']],
         'heat_opts': [[-99, 'Any'], [16, '16 °C and above'], [20, '20 °C and above'], [24, '24 °C and above']],
         'sorts': {'score': _S_BRAND + ' score', 'meteo': 'Weather score only', 'dry': 'Safest (least rain)', 'hot': 'Warmest',
                   'near': 'Closest', 'cheap': 'Cheapest on the ground'},
@@ -440,7 +440,12 @@ def compute_view(dataset, st, lang):
     def ok_heat(x): return mtn or x['tmax'] >= st['heat']
     def ok_reg(x): return st['reg'] == 'all' or x['d']['reg'] == st['reg']
 
-    rows = drop_parents([x for x in ev[st['uc']] if ok_base(x) and ok_fly(x) and ok_heat(x) and ok_reg(x)])
+    pre = [x for x in ev[st['uc']] if ok_base(x) and ok_fly(x) and ok_heat(x) and ok_reg(x)]
+    rows = drop_parents(pre)
+    # Ce qui explique l'écart entre « analysées » et « compatibles » (affiché sous le titre)
+    n_secu = sum(1 for x in ev[st['uc']] if x['rl'] > st['rl'] and x['d']['bi'] <= st['budget']
+                 and ok_fly(x) and ok_heat(x) and ok_reg(x))
+    n_par = len(pre) - len(rows)
     rows.sort(key=SORTERS[st['sort']])
 
     facts, used = [], set()
@@ -487,4 +492,5 @@ def compute_view(dataset, st, lang):
             regions[r] = top
     avoid = sorted(drop_parents([x for x in ev['gen'] if not x['d']['m']]), key=lambda x: (x['score'], x['d']['s']))[:8]
     return {'w': w, 'rows': rows, 'n_uc': len(ev[st['uc']]), 'n_gen': len(ev['gen']), 'facts': facts,
+            'n_secu': n_secu, 'n_par': n_par,
             'projects': projects, 'regions': regions, 'avoid': avoid}

@@ -737,8 +737,8 @@ def gen_annual(cfg, fn, dest, months, dest_cards, all_dests, similarities, compa
     _qf_rl   = max(1, min(4, _ci_data.get(_qf_pays, {}).get('risk_level', 1)))
     _qf_bi   = max(1, min(5, _ci_data.get(_qf_pays, {}).get('budget_index', 3)))
     _qf_lang = C.get('lang', 'fr')
-    _secu_icons = {1:'🟢',2:'🟡',3:'🔴',4:'🔴'}
-    _secu_lbls  = {'fr':{1:'Aucun avertissement',2:'Avertissement sur certaines zones',3:'Voyages déconseillés',4:'Voyages déconseillés'},'en':{1:'No travel warning',2:'Warning for some areas',3:'Travel advised against',4:'Travel advised against'},'es':{1:'Sin advertencia',2:'Advertencia en algunas zonas',3:'Viajes desaconsejados',4:'Viajes desaconsejados'},'de':{1:'Keine Reisewarnung',2:'Teilreisewarnung',3:'Reisewarnung',4:'Reisewarnung'}}
+    _secu_icons = {1:'🟢',2:'🟡',3:'🟠',4:'🔴'}
+    _secu_lbls  = {'fr':{1:'Mesures de sécurité normales',2:'Grande prudence',3:'Éviter tout voyage non essentiel',4:'Éviter tout voyage'},'en':{1:'Normal security precautions',2:'High degree of caution',3:'Avoid non-essential travel',4:'Avoid all travel'},'es':{1:'Precauciones normales',2:'Mucha precaución',3:'Evitar viajes no esenciales',4:'Evitar todo viaje'},'de':{1:'Normale Vorsicht',2:'Erhöhte Vorsicht',3:'Nicht notwendige Reisen vermeiden',4:'Alle Reisen vermeiden'}}
     _budget_icons= {1:'💚',2:'💛',3:'🟡',4:'🟠',5:'🔴'}
     _budget_lbls = {'fr':{1:'Économique',2:'Abordable',3:'Modéré',4:'Coûteux',5:'Très coûteux'},'en':{1:'Economy',2:'Affordable',3:'Moderate',4:'Expensive',5:'Very expensive'},'es':{1:'Económico',2:'Asequible',3:'Moderado',4:'Caro',5:'Muy caro'},'de':{1:'Günstig',2:'Erschwinglich',3:'Mittelklasse',4:'Teuer',5:'Sehr teuer'}}
     _qf_secu_icon = _secu_icons[_qf_rl]

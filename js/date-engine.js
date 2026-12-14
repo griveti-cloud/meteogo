@@ -106,7 +106,11 @@
     function okFly(x) { return st.fly >= 16 || x.h <= st.fly; }
     function okHeat(x) { return mtn || x.tmax >= st.heat; }
     function okReg(x) { return st.reg === 'all' || x.d.reg === st.reg; }
-    var rows = sortBy(dropParents(ev[st.uc].filter(function (x) { return okBase(x) && okFly(x) && okHeat(x) && okReg(x); })), st.sort);
+    var pre = ev[st.uc].filter(function (x) { return okBase(x) && okFly(x) && okHeat(x) && okReg(x); });
+    var rows = sortBy(dropParents(pre), st.sort);
+    // Ce qui explique l'écart entre « analysées » et « compatibles » (même calcul que lib/date_engine.py)
+    var n_secu = ev[st.uc].filter(function (x) { return x.rl > st.rl && x.d.bi <= st.budget && okFly(x) && okHeat(x) && okReg(x); }).length;
+    var n_par = pre.length - rows.length;
     var facts = [], used = {};
     function pick(arr, key, fn, cls) { for (var i = 0; i < arr.length; i++) { if (!used[arr[i].d.s]) { used[arr[i].d.s] = 1; facts.push({ k: key, x: arr[i], cls: cls || '', fn: fn }); return; } } }
     if (!mtn) {
@@ -129,7 +133,7 @@
     var g = dropParents(ev.gen.filter(okBase)), regions = {};
     Object.keys(L.regions).forEach(function (r) { if (r === 'other') return; var top = sortBy(g.filter(function (x) { return x.d.reg === r; }), 'score').slice(0, 4); if (top.length) regions[r] = top; });
     var avoid = dropParents(ev.gen.filter(function (x) { return !x.d.m; })).sort(function (a, b) { return cmpKeys([a.score, a.d.s], [b.score, b.d.s]); }).slice(0, 8);
-    return { w: w, rows: rows, n_uc: ev[st.uc].length, n_gen: ev.gen.length, facts: facts, projects: projects, regions: regions, avoid: avoid };
+    return { w: w, rows: rows, n_uc: ev[st.uc].length, n_gen: ev.gen.length, n_secu: n_secu, n_par: n_par, facts: facts, projects: projects, regions: regions, avoid: avoid };
   }
 
   // ── rendu (miroir de lib/moteur_page.py et lib/engine_render.py) ──
@@ -237,7 +241,12 @@
     }
     $('me-rank-title').textContent = titreListe(Math.min(st.shown, v.rows.length), v.rows.length);
     var meilleur = v.rows.reduce(function (m, r) { return Math.max(m, r.score); }, 0);
-    $('me-count').textContent = fmt(X.count, { n: v.n_uc }) + (v.rows.length && meilleur < 7.6 ? X.hors_saison : '');
+    var cpt = fmt(X.count, { n: v.n_uc });
+    if (v.n_secu) cpt += v.n_secu === 1 ? X.count_secu1 : fmt(X.count_secu, { s: v.n_secu });
+    if (v.n_par) cpt += v.n_par === 1 ? X.count_par1 : fmt(X.count_par, { p: v.n_par });
+    var nf = v.n_uc - v.rows.length - v.n_secu - v.n_par;
+    if (nf > 0) cpt += nf === 1 ? X.count_autres1 : fmt(X.count_autres, { f: nf });
+    $('me-count').textContent = cpt + (v.rows.length && meilleur < 7.6 ? X.hors_saison : '');
     $('me-list').innerHTML = v.rows.length ? v.rows.slice(0, st.shown).map(function (x, i) { return ligne(x, i, w); }).join('') : '<li class="mo-vide">' + esc(T.empty) + '</li>';
     $('me-more').hidden = v.rows.length <= st.shown;
     $('me-legend').innerHTML = legende(w);

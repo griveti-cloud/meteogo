@@ -501,26 +501,26 @@ except FileNotFoundError:
     pass
 
 # ── 13. SÉCURITÉ : cohérence classement vs fiche (anti-contradiction) ─────────
-print("\n13. Sécurité (avertissements du ministère allemand)")
-# Source unique depuis le 13/12/2026 : avertissements du ministère allemand (lib/securite.py).
+print("\n13. Sécurité (conseils du gouvernement du Canada)")
+# Source unique depuis le 14/12/2026 : conseils aux voyageurs du gouvernement du Canada (lib/securite.py).
 secu_issues = 0
 try:
     import datetime as _dt
-    _sa = json.load(open('data/securite_aa.json', encoding='utf-8'))
+    _sa = json.load(open('data/securite_ca.json', encoding='utf-8'))
     _ci = json.load(open('data/country_info.json', encoding='utf-8'))
-    _maj = _sa.get('_recupere', '')
+    _maj = max(_sa.get('_genere', ''), _sa.get('_derniere_modification', ''))
     _age = (_dt.date.today() - _dt.date.fromisoformat(_maj)).days if _maj else 999
-    _autres = [p for p, v in _ci.items() if isinstance(v, dict) and v.get('risk_source') != 'Auswärtiges Amt (DE)']
+    _autres = [p for p, v in _ci.items() if isinstance(v, dict) and v.get('risk_source') != 'Gouvernement du Canada']
     if _autres:
         secu_issues += 1
-        err(f"Sécurité : {len(_autres)} pays sans le niveau du ministère allemand ({', '.join(_autres[:5])})")
+        err(f"Sécurité : {len(_autres)} pays sans le niveau canadien ({', '.join(_autres[:5])})")
     if _age > 21:
-        warn(f"Sécurité : avertissements relevés il y a {_age} jours (data/securite_aa.json) : les relire")
+        warn(f"Sécurité : fichier canadien daté d'il y a {_age} jours (data/securite_ca.json) : vérifier le relevé quotidien")
 except FileNotFoundError:
     secu_issues += 1
-    err("Sécurité : data/securite_aa.json absent")
+    err("Sécurité : data/securite_ca.json absent")
 if secu_issues == 0:
-    ok("Sécurité : niveaux du ministère allemand appliqués à tous les pays")
+    ok("Sécurité : conseils du gouvernement du Canada appliqués à tous les pays")
 
 # ── 14. MONÉTISATION : formats de liens suivis (audit du 9 oct. 2026) ─────────
 print("\n14. Liens de monétisation (Expedia, Kiwi, GetYourGuide)")
