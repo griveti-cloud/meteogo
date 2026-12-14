@@ -24,7 +24,7 @@ button,select,summary{cursor:pointer}
 .mg-surtitre{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
 
 /* En-tête */
-.mg-haut{background:var(--jaune);padding-bottom:24px}
+.mg-haut{background:var(--jaune);padding-bottom:24px;overflow-x:clip}
 .mg-entete{display:flex;align-items:center;gap:10px;padding:12px 0}
 .mg-logo{display:flex}
 .mg-logo img{display:block;width:76px;height:50px}
