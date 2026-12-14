@@ -25,8 +25,7 @@ EPS = 1e-9
 
 def brute(tmax, rain, sun, precip=None, dew=None, aqi=None):
     """Note M4 avant arrondi (pour tester la forme de la fonction, pas l'arrondi)."""
-    v = S._brut_m4(tmax, rain, sun, precip, dew) - S.penalite_chaleur_m4(tmax, dew)
-    return max(0.0, S._courbe_m4(v) - S.aqi_penalty(aqi) * 10)
+    return S.note_m4_brute(tmax, rain, sun, precip, dew, aqi)
 
 
 def grille(n=400, graine=1):
@@ -116,9 +115,9 @@ def test_froid_en_dessous_de_22_degres_ne_monte_jamais_la_note():
     assert not _monotone('tmax', -30, 22, +1)[:3]
 
 
-@pytest.mark.xfail(reason='Constat docs/qualification-m4 : entre 26 et 28 °C, avec un point de rosée '
-                          'très élevé, la pénalité d\'humidité croît plus vite que le confort : '
-                          'l\'optimum thermique descend sous 28 °C (effet voulu ou non : à arbitrer).',
+@pytest.mark.xfail(reason='Comportement accepté par Gilles le 14/12/2026 : entre 26 et 28 °C, avec un '
+                          'point de rosée très élevé, la pénalité « chaleur humide » croît plus vite que le '
+                          'confort ; l\'optimum thermique descend sous 28 °C par air lourd.',
                    strict=True)
 def test_optimum_thermique_22_28_croissant_quel_que_soit_l_air():
     assert not _monotone('tmax', 22, 28, +1)[:3]
@@ -198,3 +197,19 @@ def test_catalogue_complet_douze_mois_sans_doublon():
     assert all(v == set(range(1, 13)) for v in par.values())
     dest = {r['slug_fr'] for r in csv.DictReader(open(ROOT / 'data' / 'destinations.csv', encoding='utf-8-sig'))}
     assert dest == set(par)
+
+
+# ── Plafond de froid (décision du 14/12/2026) ────────────────────────────────
+
+def test_un_mois_glacial_ne_depasse_jamais_1_sur_10():
+    for g in grille(300, graine=7):
+        t = min(g['tmax'], 0.0)
+        assert M4(t, g['rain'], g['sun'], g['precip'], min(g['dew'], t), g['aqi']) <= 1.0
+
+
+def test_le_plafond_de_froid_ne_touche_pas_les_mois_doux():
+    for g in grille(300, graine=8):
+        t = max(g['tmax'], 15.0)
+        p = dict(tmax=t, rain_pct=g['rain'], sun_h=g['sun'], precip_mm=g['precip'], dew_point=min(g['dew'], t), aqi_mean=g['aqi'])
+        v = S._brut_m4(t, g['rain'], g['sun'], g['precip'], p['dew_point']) - S.penalite_chaleur_m4(t, p['dew_point'])
+        assert M4(**p) == round(max(0.0, S._courbe_m4(v) - S.aqi_penalty(g['aqi']) * 10), 1)

@@ -1,0 +1,23 @@
+diff --git a/lib/fiche_mois_page.py b/lib/fiche_mois_page.py
+index 8b2c8a2..8d6cc86 100644
+--- a/lib/fiche_mois_page.py
++++ b/lib/fiche_mois_page.py
+@@ -208,7 +208,7 @@ def page(dest, clim, mi, ci, head, faq_items=None):
+ <p><strong>{verdict(note)}{pour}.</strong> {maj(m_nom)} est {rang_txt(vals, mi)}{pour}.{conseil}</p></div>
+ {f'<p class="fm-autres">{autres_notes}</p>' if autres_notes else ''}
+ <p class="fm-puces">{puces}</p>
+-<div class="mg-bande fi-bande" aria-label="Note de chaque mois">{bande}</div>
++{('<p class="fm-bande-titre">' + ('Note de ski' if principal == 'k' else 'Note de randonnée') + ', mois par mois</p>') if principal != 's' else ''}<div class="mg-bande fi-bande" aria-label="{'Note de chaque mois' if principal == 's' else ('Note de ski' if principal == 'k' else 'Note de randonnée') + ' de chaque mois'}">{bande}</div>
+ </div>
+ </div>
+ {photo_html}
+diff --git a/templates/fiche/fiche.css b/templates/fiche/fiche.css
+index d98cbe9..bf77f42 100644
+--- a/templates/fiche/fiche.css
++++ b/templates/fiche/fiche.css
+@@ -117,3 +117,5 @@
+ @media (min-width:1000px){
+  .fi-hero{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px;align-items:center}
+ }
++
++.fm-bande-titre{margin:14px 0 6px;font-size:13px;font-weight:700;color:var(--marine,#011A48)}
