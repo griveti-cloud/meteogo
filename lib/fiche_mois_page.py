@@ -125,7 +125,7 @@ def page(dest, clim, mi, ci, head, faq_items=None):
     if principal == 's':
         fs = facteurs_m4(slug, mi)
         pourquoi = ('<p class="fm-pourquoi"><b>Ce qui retient la note :</b> '
-                    + ' ; '.join(f'{esc(lib)} <span>(sans cela : {f1(n)})</span>' for _, lib, n, _ in fs)
+                    + ' ; '.join(f'{esc(lib)} <span>({cond} : {f1(n)})</span>' for _, lib, n, _, cond in fs)
                     + '. <a href="/methodologie">Comment la note est calculée</a></p>') if fs else \
                    '<p class="fm-pourquoi"><b>Rien ne retient vraiment la note ce mois-ci.</b></p>'
     bande = ''.join(f'<a href="{fiche_mois(slug, m)}" class="{ton(vals[m])}"' + (' aria-current="page"' if m == mi else '')

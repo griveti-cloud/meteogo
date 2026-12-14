@@ -32,6 +32,14 @@ def test_neutraliser_ne_baisse_jamais_la_note():
 def test_exemples():
     par = {(r['slug'], int(r['mois_num'])): r for r in _lignes()}
     cles = [k for k, *_ in X.facteurs(par[('bangkok', 8)])]
-    assert 'pluie' in cles
+    assert 'pluie' in cles and 'soleil' in cles
     cles = [k for k, *_ in X.facteurs(par[('reykjavik', 1)])]
     assert cles[0] == 'temperature'
+
+
+def test_soleil_cite_seulement_s_il_manque_vraiment():
+    lignes = _lignes()
+    cite = sum(1 for r in lignes if any(k == 'soleil' for k, *_ in X.facteurs(r)))
+    assert cite / len(lignes) < 0.8
+    par = {(r['slug'], int(r['mois_num'])): r for r in lignes}
+    assert not any(k == 'soleil' for k, *_ in X.facteurs(par[('dubai', 1)]))
