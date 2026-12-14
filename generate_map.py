@@ -7,6 +7,7 @@ from pathlib import Path
 from lib.sites import apply_to_locale, url, is_active
 from lib.sites import BRAND_NAME as _S_BRAND, brand_logo_html as _s_logo
 from scoring import compute_ski_score, compute_hiking_score, profile_score
+from lib.ski_data import ski_pertinent
 from generate_piliers import load_destinations, load_climate, load_country_info
 from generate_classements import compute_nomad
 from lib.common import profile_translations
@@ -85,7 +86,8 @@ def build_map_data():
                 except: pp = None
                 s    = round(float(row['score']), 1)
                 b    = round(float(row['beach_score']), 1) if row.get('beach_score','').strip() else None
-                k    = round(compute_ski_score(tmax, rain, sun, **_ski_kwargs(slug, month=mi + 1)), 1)
+                k    = (round(compute_ski_score(tmax, rain, sun, **_ski_kwargs(slug, month=mi + 1)), 1)
+                        if ski_pertinent(slug) else None)   # pas de note de ski sans station
                 hk   = round(compute_hiking_score(tmax, rain, sun, pp), 1)
                 sc   = round(profile_score(tmax, rain, sun, dew, 'cool') * 10, 1)
                 sw   = round(profile_score(tmax, rain, sun, dew, 'warm') * 10, 1)

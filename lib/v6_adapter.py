@@ -1188,7 +1188,9 @@ def _build_faq_items(cfg: dict, dest: dict, months: list, scores: list,
     sorted_idxs = sorted(score_by_idx, key=score_by_idx.get, reverse=True)
     bests = [MONTHS[i] for i in sorted_idxs[:3] if score_by_idx[i] >= 7]
 
-    if is_mountain:
+    # Questions sur le ski seulement là où l'on skie (lib/ski_data.ski_pertinent, décision du 14/12/2026)
+    from lib.ski_data import ski_pertinent
+    if is_mountain and ski_pertinent(slug_fr):
         # Best ski month
         best_ski_idx = max(range(12), key=lambda i: compute_ski_score(
             _safe_float(months[i]['tmax']),

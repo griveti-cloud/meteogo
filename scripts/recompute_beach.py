@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Note plage : contrôle de reproductibilité et recalcul (décision de Gilles du 14/12/2026).
 
-Formule : round(raw_beach_score(tmax, rain_pct, sun_h, sea_temp, hauteur des vagues) × 10, 1),
+Formule : round(raw_beach_score(tmax, rain_pct, sun_h, sea_temp, hauteur des vagues, precip_mm) × 10, 1),
+la quantité de pluie étant ignorée pour les destinations en quarantaine (même règle que recompute_scores_m4),
 vagues comprises quand wave_height_mean est renseignée : c'est la variante la plus proche des valeurs
 publiées jusqu'ici (écart moyen 0,23 contre 0,70 sans les vagues ; scripts/fetch_sea_temps_mass.py,
 qui ne passe pas les vagues, n'était donc plus l'auteur des valeurs en ligne).
@@ -13,6 +14,7 @@ Sans option : vérifie (code 1 si une note plage ne se recalcule pas à l'identi
 """
 import csv
 import io
+import json
 import sys
 from pathlib import Path
 
@@ -21,14 +23,16 @@ sys.path.insert(0, str(ROOT))
 from scoring import raw_beach_score  # noqa: E402
 
 CLIMAT = ROOT / 'data' / 'climate.csv'
+QUARANTAINE = set(json.loads((ROOT / 'data' / 'quarantaine.json').read_text(encoding='utf-8'))['precipitations'])
 
 
 def attendu(r):
     if not r['sea_temp'].strip():
         return ''
     vagues = float(r['wave_height_mean']) if r.get('wave_height_mean', '').strip() else None
+    mm = None if (r['slug'] in QUARANTAINE or not r.get('precip_mm', '').strip()) else float(r['precip_mm'])
     return str(round(raw_beach_score(float(r['tmax']), float(r['rain_pct']), float(r['sun_h']),
-                                     float(r['sea_temp']), vagues) * 10, 1))
+                                     float(r['sea_temp']), vagues, mm) * 10, 1))
 
 
 def main():

@@ -481,6 +481,8 @@ def t_beach(tmax: float) -> float:
     if tmax <= 30:  return 0.45 + (tmax - 22) / 8 * 0.55
     if tmax <= 36:  return 1.0 - (tmax - 30) / 6 * 0.35
     if tmax <= 42:  return 0.65 - (tmax - 36) / 6 * 0.35
+    # Décision du 14/12/2026 : plus de chute brutale de 0,30 à 0 à 42 °C ; descente jusqu'à 45 °C
+    if tmax <= 45:  return 0.30 * (45 - tmax) / 3
     return 0.0
 
 def t_sea(sea_temp: float) -> float:
@@ -508,7 +510,7 @@ def t_wave(wave_h: float) -> float:
 
 
 def raw_beach_score(tmax: float, rain_pct: float, sun_h: float, sea_temp: float,
-                    wave_h: float = None) -> float:
+                    wave_h: float = None, precip_mm: float = None) -> float:
     """
     Score brut plage [0, 1].
 
@@ -525,7 +527,9 @@ def raw_beach_score(tmax: float, rain_pct: float, sun_h: float, sea_temp: float,
       15%  pluie
       15%  soleil
     """
-    rain_s = max(0.0, 1.0 - rain_pct / 100.0)
+    # Pluie « effective » comme la note générale (décision du 14/12/2026) : une bruine pèse moins
+    # qu'une averse ; sans quantité connue (precip_mm=None), la part de jours de pluie telle quelle.
+    rain_s = max(0.0, 1.0 - effective_rain_pct(rain_pct, precip_mm) / 100.0)
     sun_s  = min(1.0, sun_h / 15.0)
     if wave_h is not None:
         return (0.25 * t_beach(tmax)
@@ -598,45 +602,38 @@ def apply_lapse_rate(tmax_vallee: float, alt_village: float, alt_ski_max: float)
 def _snow_reliability(tmax_piste: float, rain_pct: float, has_glacier: bool = False) -> float:
     """
     Proxy enneigement [0, 1] basé sur la T° SUR LES PISTES (pas vallée).
-
     IMPORTANT : tmax_piste doit être déjà corrigé via apply_lapse_rate().
 
-    Logique :
-      - tmax_piste ≤ 0°C    : poudreuse garantie
-      - 0 à 3°C             : neige quasi certaine
-      - 3 à 7°C             : neige dégradée mais skiable
-      - 7 à 12°C            : fin de saison (zones basses)
-      - > 12°C              : pas de neige
-
-    Bonus glacier : +0.15 minimum garanti pour les stations équipées
-    (Hintertux, Zell am See/Kitzsteinhorn, Zermatt/Klein Matterhorn, etc.).
+    Version continue (décision de Gilles du 14/12/2026) : l'ancienne version sautait à 0, 3, 7 et 12 °C
+    (jusqu'à 0,6 point sur la note de ski pour un demi-degré). Mêmes niveaux, reliés par des pentes :
+      - ≤ 0 °C            : poudreuse, 0,70 + bonus précipitations (jusqu'à 0,20), inchangé
+      - 3 °C, 7 °C, 12 °C : moyenne des valeurs de part et d'autre de l'ancien seuil
+      - 12 à 13 °C        : descente jusqu'à 0 ; plus de neige au-delà
+    Glacier (stations équipées) : plancher 0,65 jusqu'à 4 °C sur les pistes, qui s'efface entre 4 et 6 °C
+    (l'ancien seuil, 5 °C, au milieu).
     """
-    # Score de base selon T° pistes
+    r = rain_pct / 100.0
+    froid = 0.70 + min(0.20, 0.45 * r)
     if tmax_piste <= 0:
-        base = 0.70
-        powder_bonus = min(0.20, rain_pct / 100 * 0.45)
-        score = base + powder_bonus
-    elif tmax_piste <= 3:
-        cold_factor = (3 - tmax_piste) / 3
-        base = 0.65 + cold_factor * 0.10
-        heavy_penalty = max(0, rain_pct - 60) / 100 * 0.15
-        score = max(0.55, base - heavy_penalty)
-    elif tmax_piste <= 7:
-        # Neige dégradée mais encore présente sur les pistes d'altitude
-        score = max(0.35, 0.55 - (tmax_piste - 3) / 4 * 0.20 - rain_pct / 100 * 0.10)
-    elif tmax_piste <= 12:
-        score = max(0.10, 0.35 - (tmax_piste - 7) / 5 * 0.25 - rain_pct / 100 * 0.15)
+        score = froid
     else:
-        score = 0.0
-
-    # Bonus glacier : garantie neige uniquement quand il fait encore froid en altitude.
-    # Évite les scores trop optimistes en mai/octobre où le glacier existe mais les pistes
-    # sont largement fermées (sauf ski d'alpinisme spécialisé).
-    if has_glacier and tmax_piste <= 5:
-        score = max(score, 0.65)
-
+        a3 = (max(0.55, 0.65 - max(0.0, r - 0.60) * 0.15) + max(0.35, 0.55 - 0.10 * r)) / 2
+        a7 = (0.35 + max(0.10, 0.35 - 0.15 * r)) / 2
+        a12 = 0.05
+        if tmax_piste <= 3:
+            score = froid + (a3 - froid) * tmax_piste / 3
+        elif tmax_piste <= 7:
+            score = a3 + (a7 - a3) * (tmax_piste - 3) / 4
+        elif tmax_piste <= 12:
+            score = a7 + (a12 - a7) * (tmax_piste - 7) / 5
+        elif tmax_piste <= 13:
+            score = a12 * (13 - tmax_piste)
+        else:
+            score = 0.0
+    if has_glacier:
+        plancher = 0.65 if tmax_piste <= 4 else max(0.0, 0.65 * (6 - tmax_piste) / 2)
+        score = max(score, plancher)
     return min(1.0, score)
-
 
 def raw_score_winter(tmax_vallee: float, rain_pct: float, sun_h: float,
                      alt_village: float = None, alt_ski_max: float = None,
@@ -1012,12 +1009,13 @@ def compute_mountain_scores(months: list, slug: str) -> list:
     """
     # Lazy import pour éviter cycle (scoring.py → lib.ski_data → scoring.py)
     try:
-        from lib.ski_data import get_ski_data
+        from lib.ski_data import get_ski_data, ski_pertinent
     except ImportError:
         # Fallback : path relatif si appelé depuis racine projet
         import sys as _sys, os as _os
         _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
-        from lib.ski_data import get_ski_data
+        from lib.ski_data import get_ski_data, ski_pertinent
+    pertinent = ski_pertinent(slug)
 
     ski_meta = get_ski_data(slug) or {}
     alt_v   = ski_meta.get('alt_village')
@@ -1040,10 +1038,11 @@ def compute_mountain_scores(months: list, slug: str) -> list:
         mn = m.get('mois_num')
         mn = int(mn) if mn not in (None, '', 'None') else (i + 1)
 
-        ski_s   = compute_ski_score(tmax, rain, sun, alt_v, alt_max, glac, mn, ss, se)
+        # Pas de note de ski sans station ni station proche (lib/ski_data.ski_pertinent, décision du 14/12/2026)
+        ski_s   = compute_ski_score(tmax, rain, sun, alt_v, alt_max, glac, mn, ss, se) if pertinent else None
         rando_s = compute_hiking_score(tmax, rain, sun, ppm)
 
-        if ski_s >= rando_s:
+        if ski_s is not None and ski_s >= rando_s:
             score = ski_s
             dominant = 'ski'
         else:

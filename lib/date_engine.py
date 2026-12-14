@@ -213,6 +213,7 @@ def _daily(slug):
 def build_dataset(dests, climate, country_info):
     """Une entrée par destination classable (mêmes exclusions que les pages mensuelles)."""
     from scoring import compute_ski_score, compute_hiking_score
+    from lib.ski_data import ski_pertinent
     from lib.common import _ski_kwargs
     from lib.regions import reg
     from lib.region_children import REGION_CHILDREN
@@ -238,7 +239,8 @@ def build_dataset(dests, climate, country_info):
             M['b'][i] = round(c['beach_score'], 1) if (coastal and c.get('beach_score') is not None) else None
             if mtn:
                 # altitude des pistes, glacier et saison d'ouverture (ski_altitudes.csv), comme les fiches
-                M['k'][i] = round(compute_ski_score(c['tmax'], c['rain_pct'], c['sun_h'], **_ski_kwargs(slug, month=m)), 1)
+                if ski_pertinent(slug):   # pas de note de ski sans station (lib/ski_data.ski_pertinent)
+                    M['k'][i] = round(compute_ski_score(c['tmax'], c['rain_pct'], c['sun_h'], **_ski_kwargs(slug, month=m)), 1)
                 M['hk'][i] = round(compute_hiking_score(c['tmax'], c['rain_pct'], c['sun_h'], c.get('precip_mm')), 1)
             M['r'][i] = round(c['rain_pct'], 1)
             M['tx'][i] = round(c['tmax'], 1)
