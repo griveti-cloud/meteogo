@@ -31,6 +31,9 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SEUIL, DIST_MAX = 1.5, 30
 # Stations écartées : pas représentatives de la destination (décision de Gilles du 14/12/2026)
 EXCLUES = {'elba': 'Monte Calamita, station de colline'}
+# Distance maximale élargie quand le point de la destination tombe sur le relief et que la station de
+# référence est le pôle touristique de l'île (décision de Gilles du 14/12/2026)
+DIST_SPECIFIQUE = {'fidji': 70}   # Nadi (aéroport, Denarau), à 62 km du point au centre de Viti Levu (754 m)
 
 
 def main():
@@ -50,7 +53,7 @@ def main():
     for s, ms in par.items():
         d, n = dests.get(s), st.get(s, {})
         if s in EXCLUES or not d or str(d.get('mountain')).lower() == 'true' or n.get('validation') != 'coord' \
-                or n.get('dist_km') is None or n['dist_km'] > DIST_MAX or len(n.get('high_c') or []) != 12 or None in n['high_c']:
+                or n.get('dist_km') is None or n['dist_km'] > DIST_SPECIFIQUE.get(s, DIST_MAX) or len(n.get('high_c') or []) != 12 or None in n['high_c']:
             continue
         era5 = {int(r['mois_num']): float(r.get('tmax_era5') or r['tmax']) for r in ms}
         if len(era5) == 12:
@@ -61,7 +64,7 @@ def main():
     for s, ms in par.items():
         d, n = dests.get(s), st.get(s, {})
         if s in EXCLUES or not d or str(d.get('mountain')).lower() == 'true' or n.get('validation') != 'coord' \
-                or n.get('dist_km') is None or n['dist_km'] > DIST_MAX or len(n.get('high_c') or []) != 12 or None in n['high_c']:
+                or n.get('dist_km') is None or n['dist_km'] > DIST_SPECIFIQUE.get(s, DIST_MAX) or len(n.get('high_c') or []) != 12 or None in n['high_c']:
             continue
         if s not in retenues:
             continue
