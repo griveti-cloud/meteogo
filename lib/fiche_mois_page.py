@@ -11,6 +11,7 @@ import math
 from lib import date_engine as E
 from lib.charte import BON, avertissement_donnees, entete, fiche_annuelle, fiche_mois, lire, maj, photo, pied, pilier, tete, versions
 from lib.engine_render import esc
+from lib.explication_m4 import facteurs_mois as facteurs_m4
 from lib.risque_page import paragraphe as paragraphe_risque
 from lib.fiche_page import (INI, MOIS, MS, ROOT, _dataset, _f, bon_a_savoir, f1, hav, record, reserver,
                             section_carte, section_reserver, ton)
@@ -119,6 +120,14 @@ def page(dest, clim, mi, ci, head, faq_items=None):
     puces = (f'<span><b>{tx} °C</b> l’après-midi</span><span><b>{tn} °C</b> la nuit</span>'
              f'<span><b>{pluie} %</b> {precip}</span><span><b>{f1(soleil)} h</b> de soleil</span>'
              + (f'<span>mer à <b>{round(mer)} °C</b></span>' if mer else ''))
+    # Ce qui retient la note générale (MeteoScore M4), facteur par facteur (lib/explication_m4.py)
+    pourquoi = ''
+    if principal == 's':
+        fs = facteurs_m4(slug, mi)
+        pourquoi = ('<p class="fm-pourquoi"><b>Ce qui retient la note :</b> '
+                    + ' ; '.join(f'{esc(lib)} <span>(sans cela : {f1(n)})</span>' for _, lib, n, _ in fs)
+                    + '. <a href="/methodologie">Comment la note est calculée</a></p>') if fs else \
+                   '<p class="fm-pourquoi"><b>Rien ne retient vraiment la note ce mois-ci.</b></p>'
     bande = ''.join(f'<a href="{fiche_mois(slug, m)}" class="{ton(vals[m])}"' + (' aria-current="page"' if m == mi else '')
                     + f' title="{esc(maj(MOIS[m]))} : {f1(vals[m])}/10">{INI[m]}<small>{f1(vals[m])}</small></a>' for m in range(12))
     meilleurs = sorted(sorted(range(12), key=lambda m: (-vals[m], m))[:3])   # 3 meilleurs, dans l'ordre de l'année
@@ -210,6 +219,7 @@ def page(dest, clim, mi, ci, head, faq_items=None):
 <p><strong>{verdict(note)}{pour}.</strong> {maj(m_nom)} est {rang_txt(vals, mi)}{pour}.{conseil}</p></div>
 {f'<p class="fm-autres">{autres_notes}</p>' if autres_notes else ''}
 <p class="fm-puces">{puces}</p>
+{pourquoi}
 {('<p class="fm-bande-titre">' + ('Note de ski' if principal == 'k' else 'Note de randonnée') + ', mois par mois</p>') if principal != 's' else ''}<div class="mg-bande fi-bande" aria-label="{'Note de chaque mois' if principal == 's' else ('Note de ski' if principal == 'k' else 'Note de randonnée') + ' de chaque mois'}">{bande}</div>
 </div>
 </div>
