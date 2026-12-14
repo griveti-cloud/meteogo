@@ -11,6 +11,7 @@ import math
 from lib import date_engine as E
 from lib.charte import BON, avertissement_donnees, entete, fiche_annuelle, fiche_mois, lire, maj, photo, pied, pilier, tete, versions
 from lib.engine_render import esc
+from lib.risque_page import paragraphe as paragraphe_risque
 from lib.fiche_page import (INI, MOIS, MS, ROOT, _dataset, _f, bon_a_savoir, f1, hav, record, reserver,
                             section_carte, section_reserver, ton)
 from lib.moteur_page import css_page
@@ -165,6 +166,7 @@ def page(dest, clim, mi, ci, head, faq_items=None):
 <h2 class="mg-titre mg-penche" id="t-semaines">Semaine par semaine</h2>
 <p class="fi-cle">Nombre d’années, de 2016 à 2025, où la semaine a compté au plus 2 jours de pluie.</p>
 <div class="fm-semaines">{cases}</div>
+{paragraphe_risque(slug, mi)}
 </div>
 </section>"""
 

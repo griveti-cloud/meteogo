@@ -265,6 +265,14 @@ def css_page():
     return lire(PAGE_TPL / 'moteur.css') + '\n' + '\n'.join(hors) + '\n@media (min-width:720px){\n' + '\n'.join(dans) + '\n}'
 
 
+def lien_outil(st, w):
+    """Outil « Risque météo de votre séjour » (lib/risque_page.py) aux dates du moteur ;
+    même adresse dans js/date-engine.js (lienOutil)."""
+    if w.get('error'):
+        return '/risque-meteo-sejour'
+    return f"/risque-meteo-sejour?a={st['from'][5:]}&amp;n={min(31, w['n'])}"
+
+
 def page(ds, mi, view, st, meilleurs, tete_args, config_js, js_src):
     """Page complète. tete_args : (titre, desc, canonical, jsonld_de(faq) → liste, hreflang)."""
     rd = Rendu(mi)
@@ -352,6 +360,7 @@ def page(ds, mi, view, st, meilleurs, tete_args, config_js, js_src):
 <ol class="mo-liste" id="me-list">{liste}</ol>
 <button type="button" class="mo-plus" id="me-more"{'' if len(rows) > st['shown'] else ' hidden'}>Afficher 25 de plus</button>
 <div class="mo-legende" id="me-legend">{rd.legende(st, w)}</div>
+<p class="mo-risque">Une destination en tête ? <a id="me-outil" href="{lien_outil(st, w)}">Voyez le risque de pluie à vos dates, jour par jour sur 10 ans</a>.</p>
 <h3 class="mo-sous-titre">Autres façons de choisir</h3>
 <div class="mo-faits mo-trois" id="me-facts">{faits}</div>
 </div>

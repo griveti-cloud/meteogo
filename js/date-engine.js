@@ -232,12 +232,15 @@
     return '<span><i class="a-sec"></i>' + esc(fmt(X.lg_dry, { u: w.cross ? 'saison' : 'année', l: l })) + '</span><span><i class="a-moyen"></i>' + esc(fmt(X.lg_mid, { a: l + 1, b: 2 * l })) +
       '</span><span><i class="a-humide"></i>' + esc(fmt(X.lg_wet, { b: 2 * l })) + '</span><span>' + esc(X.lg_approx) + '</span><span>' + esc(X.lg_budget) + '</span>';
   }
+  // Outil « Risque météo de votre séjour » aux dates choisies (même adresse que lib/moteur_page.lien_outil).
+  function lienOutil(w) { return w.error ? '/risque-meteo-sejour' : '/risque-meteo-sejour?a=' + st.from.slice(5) + '&n=' + Math.min(31, w.n); }
   function renderView(v) {
     var w = v.w;
     if (v.error) {
       $('me-list').innerHTML = '<li class="mo-vide">' + esc(T[v.error]) + '</li>';
       ['me-facts', 'me-piege', 'me-projects', 'me-regions', 'me-avoid', 'me-legend'].forEach(function (id) { $(id).innerHTML = ''; });
-      $('me-rank-title').textContent = X.list_0; $('me-more').hidden = true; return;
+      $('me-rank-title').textContent = X.list_0; $('me-more').hidden = true;
+      var o = $('me-outil'); if (o) o.setAttribute('href', lienOutil(w)); return;
     }
     $('me-rank-title').textContent = titreListe(Math.min(st.shown, v.rows.length), v.rows.length);
     var meilleur = v.rows.reduce(function (m, r) { return Math.max(m, r.score); }, 0);
@@ -250,6 +253,7 @@
     $('me-list').innerHTML = v.rows.length ? v.rows.slice(0, st.shown).map(function (x, i) { return ligne(x, i, w); }).join('') : '<li class="mo-vide">' + esc(T.empty) + '</li>';
     $('me-more').hidden = v.rows.length <= st.shown;
     $('me-legend').innerHTML = legende(w);
+    var outil = $('me-outil'); if (outil) outil.setAttribute('href', lienOutil(w));
     $('me-facts').innerHTML = v.facts.filter(function (f) { return f.cls !== 'warn'; }).map(function (f) { return carte(f, w); }).join('');
     $('me-piege').innerHTML = v.facts.filter(function (f) { return f.cls === 'warn'; }).map(function (f) { return carte(f, w); }).join('');
     $('me-projects').innerHTML = ['plage', 'rando', 'ski'].map(function (k) {
