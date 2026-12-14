@@ -295,8 +295,10 @@ def test_mountain_scoring():
             # Dominant valide
             if r['dominant'] not in ('ski', 'rando'):
                 invariant_failures.append(f"{slug}/{r['mois']}: dominant invalide '{r['dominant']}'")
-            # score_10 == max(ski, rando)
-            expected_max = max(r['ski_score'], r['rando_score'])
+            # score_10 == max(ski, rando) ; sans station de ski (ski_score None, décision du 14/12/2026) : rando
+            expected_max = r['rando_score'] if r['ski_score'] is None else max(r['ski_score'], r['rando_score'])
+            if r['ski_score'] is None and r['dominant'] != 'rando':
+                invariant_failures.append(f"{slug}/{r['mois']}: pas de note de ski mais dominant={r['dominant']}")
             if abs(r['score_10'] - expected_max) > 0.01:
                 invariant_failures.append(f"{slug}/{r['mois']}: score_10={r['score_10']} != max(ski={r['ski_score']}, rando={r['rando_score']})")
             # Classe cohérente avec score

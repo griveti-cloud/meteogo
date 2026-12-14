@@ -104,6 +104,17 @@ def is_ski_resort(slug):
     return d is not None and d['is_ski_resort']
 
 
+# Villes de montagne qui ne sont pas des stations mais d'où l'on skie dans la journée :
+# leur note de ski est affichée comme « ski à proximité » (décision de Gilles du 14/12/2026).
+SKI_PROXIMITE = {'innsbruck', 'interlaken', 'salzburg', 'almaty', 'vaduz'}
+
+
+def ski_pertinent(slug):
+    """Une note de ski a-t-elle un sens ici ? Stations de ski et villes proches d'une station seulement :
+    pas de note de ski pour le Lake District, Hakone ou l'île de Skye (décision de Gilles du 14/12/2026)."""
+    return is_ski_resort(slug) or slug in SKI_PROXIMITE
+
+
 # ══════════════════════════════════════════════════════════════════
 # Tests
 # ══════════════════════════════════════════════════════════════════

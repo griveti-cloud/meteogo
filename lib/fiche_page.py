@@ -20,6 +20,7 @@ from lib.koppen import climate_label  # noqa: E402
 from lib.moteur_page import css_page  # noqa: E402
 from lib.common import _ski_kwargs  # noqa: E402
 from scoring import compute_hiking_score, compute_ski_score  # noqa: E402
+from lib.ski_data import SKI_PROXIMITE, ski_pertinent  # noqa: E402
 
 L = E.I18N['fr']
 MOIS, MS = L['months'], L['ms']
@@ -80,7 +81,8 @@ def record(dest, clim, ci):
         if coastal and _f(c.get('beach_score')) is not None:
             M['b'][i] = round(_f(c['beach_score']), 1)
         if mtn:
-            M['k'][i] = round(compute_ski_score(_f(c['tmax']), _f(c['rain_pct']), _f(c['sun_h']), **_ski_kwargs(slug, month=i + 1)), 1)
+            if ski_pertinent(slug):
+                M['k'][i] = round(compute_ski_score(_f(c['tmax']), _f(c['rain_pct']), _f(c['sun_h']), **_ski_kwargs(slug, month=i + 1)), 1)
             M['hk'][i] = round(compute_hiking_score(_f(c['tmax']), _f(c['rain_pct']), _f(c['sun_h']), _f(c.get('precip_mm', c.get('precip')))), 1)
         M['tx'][i], M['tn'][i] = _f(c['tmax']), _f(c['tmin'])
     return {'s': slug, 'M': M, 'm': mtn, 'la': float(dest['lat']), 'lo': float(dest['lon']),
@@ -211,7 +213,7 @@ def page(dest, clim, ci, head, faq_items=None):
     if dest.get('coastal') == 'True' and all(v is not None for v in rec['M']['b']):
         usages.append(('b', 'Plage'))
     if rec['m']:
-        usages += [('k', 'Ski'), ('hk', 'Randonnée')]
+        usages += [('k', 'Ski à proximité' if slug in SKI_PROXIMITE else 'Ski'), ('hk', 'Randonnée')]
     bande = ''
     for k, lib in usages:
         vals = rec['M'][k]
@@ -226,8 +228,10 @@ def page(dest, clim, ci, head, faq_items=None):
     if rec['m']:
         # station de montagne : la réponse porte sur le ski et la randonnée, pas sur la météo générale
         parts = []
-        for k, lib in (('k', 'Ski'), ('hk', 'Randonnée')):
+        for k, lib in (('k', 'Ski à proximité' if slug in SKI_PROXIMITE else 'Ski'), ('hk', 'Randonnée')):
             vals = rec['M'][k]
+            if any(v is None for v in vals):   # pas de note de ski sans station
+                continue
             ok = [m for m in range(12) if vals[m] >= 7]   # mois bons et presque bons (validé le 8/12/2026)
             if ok:
                 parts.append(f'{lib} {texte_plages(plages(ok))}')

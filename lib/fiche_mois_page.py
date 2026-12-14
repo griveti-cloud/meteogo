@@ -12,6 +12,7 @@ from lib import date_engine as E
 from lib.charte import BON, avertissement_donnees, entete, fiche_annuelle, fiche_mois, lire, maj, photo, pied, pilier, tete, versions
 from lib.engine_render import esc
 from lib.explication_m4 import facteurs_mois as facteurs_m4
+from lib.ski_data import SKI_PROXIMITE
 from lib.risque_page import paragraphe as paragraphe_risque
 from lib.fiche_page import (INI, MOIS, MS, ROOT, _dataset, _f, bon_a_savoir, f1, hav, record, reserver,
                             section_carte, section_reserver, ton)
@@ -110,7 +111,9 @@ def page(dest, clim, mi, ci, head, faq_items=None):
 
     # ── Haut de page ──
     prec, suiv = (mi + 11) % 12, (mi + 1) % 12
-    autres_notes = ''.join(f'<span>{esc(USAGES[k])} : <b>{f1(rec["M"][k][mi])}</b></span>' for k in usages if k != principal)
+    usages_nom = {**USAGES, 'k': 'Ski à proximité'} if slug in SKI_PROXIMITE else USAGES
+    nom_ski = 'Note de ski à proximité' if slug in SKI_PROXIMITE else 'Note de ski'
+    autres_notes = ''.join(f'<span>{esc(usages_nom[k])} : <b>{f1(rec["M"][k][mi])}</b></span>' for k in usages if k != principal)
     tx, tn, pluie, soleil = round(_f(c['tmax'])), round(_f(c['tmin'])), round(_f(c['rain_pct'])), _f(c['sun_h'])
     jours = round(_f(c['rain_pct']) / 100 * [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][mi])
     mer = _f(c.get('sea_temp'))
@@ -220,7 +223,7 @@ def page(dest, clim, mi, ci, head, faq_items=None):
 {f'<p class="fm-autres">{autres_notes}</p>' if autres_notes else ''}
 <p class="fm-puces">{puces}</p>
 {pourquoi}
-{('<p class="fm-bande-titre">' + ('Note de ski' if principal == 'k' else 'Note de randonnée') + ', mois par mois</p>') if principal != 's' else ''}<div class="mg-bande fi-bande" aria-label="{'Note de chaque mois' if principal == 's' else ('Note de ski' if principal == 'k' else 'Note de randonnée') + ' de chaque mois'}">{bande}</div>
+{('<p class="fm-bande-titre">' + (nom_ski if principal == 'k' else 'Note de randonnée') + ', mois par mois</p>') if principal != 's' else ''}<div class="mg-bande fi-bande" aria-label="{'Note de chaque mois' if principal == 's' else (nom_ski if principal == 'k' else 'Note de randonnée') + ' de chaque mois'}">{bande}</div>
 </div>
 </div>
 {photo_html}
