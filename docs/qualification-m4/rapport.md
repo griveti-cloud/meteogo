@@ -93,10 +93,17 @@ Températures maximales, 518 destinations à moins de 30 km d'une station valid�
 | Note plage | [DÉMONTRÉ] **non reproductible** : 3 436 des 4 020 valeurs ne correspondent à aucune combinaison des données actuelles (ancienne version des données) ; recalculer avec la formule actuelle change la note de 0,23 en moyenne, jusqu'à +2 (La Réunion, après recalage des températures) |
 | Langues | sans objet : seul le français est publié |
 
-## 9. Ce qui demande l'arbitrage de Gilles (aucune modification faite)
+## 9. Décisions de Gilles du 14/12/2026 et leur effet (site de test)
 
-1. **Froid sans plancher** (M4) : ajouter un plancher (par exemple note ≤ 2 sous 0 °C) ou une pénalité de froid.
-2. **Double pénalité d'humidité** (M4) : garder, ou retirer l'une des deux (273 « bons mois » en jeu, surtout en Afrique de l'Ouest et en Asie du Sud-Est).
-3. **Biais froid d'ERA5** (données et M4) : M4 a été réglé sur l'échelle d'ERA5 ; passer à l'échelle des stations demanderait de régler la courbe à nouveau.
-4. **Note plage** : la recalculer avec les données actuelles et ajouter un contrôle de reproductibilité comme pour M4 (pas de changement de formule).
-5. **Montagne** : choisir quelle note montrer, et où.
+| Décision | Mise en œuvre | Effet mesuré |
+|---|---|---|
+| 1B. Plafond de froid | `meteoscore_m4` : note ≤ max(1 ; 1 + 0,6 × tmax) | 465 mois ; aucun mois glacial au-dessus de 1/10 (Mongolie février 4,5 → 1,0 ; Astana janvier 3,6 → 1,0) ; aucun mois au-dessus de 10 °C touché |
+| 2B. Une seule pénalité d'humidité | pénalité « point de rosée » retirée de `_brut_m4` ; reste la « chaleur humide » | Phuket février 6,4 → 7,4 ; Cotonou janvier 7,3 → 8,0 ; Singapour juin 4,9 → 5,4 ; Dubaï août 0 → 1,7 |
+| Ensemble 1B + 2B (+ quarantaine) | `scripts/recompute_scores_m4.py --apply` | 3 097 notes changent (524 destinations, +0,2 en moyenne) ; 207 « bons mois » gagnés, 0 perdu ; 381 changements de classe ; attentes touristiques 43 / 44 (reste La Paz, meilleur mois 6,8) |
+| 3. Note plage | `scripts/recompute_beach.py` (bloquant), vagues comprises (variante la plus proche des valeurs publiées : écart 0,23 contre 0,70 sans) | 3 632 valeurs mises à jour ; écart moyen 0,23, 95 % sous 0,5 ; La Réunion décembre +2,0, La Palma août −1,4 ; 41 « bons mois plage » gagnés, 130 perdus |
+| 7. Quarantaine | `scripts/corriger_quarantaine.py` : moyennes de precip_daily 2016-2025 (3 653 jours chacune) | Funafuti, Majuro, Palikir : valeurs stockées absurdes (1 800 à 3 800) remplacées par 5 à 15 mm/j ; Palau et Santa Fe : mm par mois convertis en mm par jour ; quarantaine vide |
+| 4. Montagne | maquette (`maquette-montagne.patch`, non appliquée) : titre « Note de ski / de randonnée, mois par mois » au-dessus du bandeau | en attente de validation |
+| 5. Biais d'ERA5 | rien (attendre une seconde source) | |
+| 6. Entre 26 et 28 °C | accepté, documenté (test « échec attendu ») | |
+
+Réserve : les attentes touristiques ayant servi à comparer les options sont les miennes ; 43 / 44 ne prouve pas que M4 est juste, seulement qu'il n'a plus les défauts que ces attentes détectaient.

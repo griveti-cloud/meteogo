@@ -30,9 +30,9 @@ def empreinte(*chemins):
 
 
 def moteur():
-    fonctions = (scoring.meteoscore_m4, scoring._brut_m4, scoring._courbe_m4, scoring.penalite_chaleur_m4,
+    fonctions = (scoring.meteoscore_m4, scoring.note_m4_brute, scoring.plafond_froid_m4, scoring._brut_m4, scoring._courbe_m4, scoring.penalite_chaleur_m4,
                  scoring.t_ideal, scoring.effective_rain_pct, scoring.heavy_precip_penalty,
-                 scoring.dew_point_penalty, scoring.dry_climate_penalty, scoring.rh_from_dew_tmax,
+                 scoring.dry_climate_penalty, scoring.rh_from_dew_tmax,
                  scoring.aqi_penalty, scoring.classe_m4)
     h = hashlib.sha256(json.dumps(scoring.M4, sort_keys=True).encode())
     for f in fonctions:

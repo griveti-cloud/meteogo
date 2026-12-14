@@ -53,8 +53,7 @@ def entrees(r):
 
 
 def note(e, arrondi=True):
-    v = S._brut_m4(e['tmax'], e['rain'], e['sun'], e['precip'], e['dew']) - S.penalite_chaleur_m4(e['tmax'], e['dew'])
-    n = max(0.0, S._courbe_m4(v) - S.aqi_penalty(e['aqi']) * 10)
+    n = S.note_m4_brute(e['tmax'], e['rain'], e['sun'], e['precip'], e['dew'], e['aqi'])
     return round(n, 1) if arrondi else n
 
 
@@ -67,7 +66,6 @@ def composantes(e):
         'confort': 0.40 * confort,
         'pluie': 0.35 * max(0.0, 1 - eff / 100),
         'soleil': 0.25 * min(1.0, e['sun'] / 15),
-        'p_rosee': S.dew_point_penalty(t, e['dew']),
         'p_sec': S.dry_climate_penalty(t, e['dew']) * min(1.0, max(0.0, (t - 25.0) / S.M4['rampe'])),
         'p_fortes_pluies': S.heavy_precip_penalty(e['precip']),
         'p_chaleur': S.penalite_chaleur_m4(t, None),
@@ -79,19 +77,15 @@ def composantes(e):
 
 def note_sans(e, quoi):
     """Note recalculée en retirant une seule pénalité (effet propre, en points de note)."""
-    t, d = e['tmax'], e['dew']
     c = composantes(e)
-    v = c['confort'] + c['pluie'] + c['soleil']
-    v_sans_pen = v
-    pens = {k: c[k] for k in ('p_rosee', 'p_sec', 'p_fortes_pluies')}
+    pens = {k: c[k] for k in ('p_sec', 'p_fortes_pluies')}
     if quoi in pens:
         pens[quoi] = 0.0
-    v = max(0.0, v_sans_pen - sum(pens.values()))
-    ch = c['p_chaleur'] if quoi != 'p_chaleur' else 0.0
-    chh = c['p_chaleur_humide'] if quoi != 'p_chaleur_humide' else 0.0
-    v -= ch + chh
+    v = max(0.0, c['confort'] + c['pluie'] + c['soleil'] - sum(pens.values()))
+    v -= (c['p_chaleur'] if quoi != 'p_chaleur' else 0.0) + (c['p_chaleur_humide'] if quoi != 'p_chaleur_humide' else 0.0)
     a = c['p_air_note'] if quoi != 'p_air_note' else 0.0
-    return max(0.0, S._courbe_m4(v) - a)
+    n = max(0.0, S._courbe_m4(v) - a)
+    return n if quoi == 'plafond_froid' else min(n, S.plafond_froid_m4(e['tmax']))
 
 
 def spearman(a, b):
@@ -182,7 +176,7 @@ def main():
 
     # ── Décomposition des pénalités ───────────────────────────────────────────
     dec = {}
-    for k in ('p_rosee', 'p_sec', 'p_fortes_pluies', 'p_chaleur', 'p_chaleur_humide', 'p_air_note'):
+    for k in ('p_sec', 'p_fortes_pluies', 'p_chaleur', 'p_chaleur_humide', 'p_air_note', 'plafond_froid'):
         eff = [note_sans(e, k) - note(e, False) for e in E]
         act = [x for x in eff if x > 1e-9]
         dec[k] = {'mois_concernes': len(act), 'pct': pct(len(act), len(E)),
@@ -283,13 +277,10 @@ def main():
 
     # ── Interactions ──────────────────────────────────────────────────────────
     inter = {}
-    both = [(note_sans(e, 'p_rosee') - note(e, False), note_sans(e, 'p_chaleur_humide') - note(e, False), e)
-            for e in E if composantes(e)['p_rosee'] > 0 and composantes(e)['p_chaleur_humide'] > 0]
+    hum = [note_sans(e, 'p_chaleur_humide') - note(e, False) for e in E if composantes(e)['p_chaleur_humide'] > 0]
     inter['chaleur_x_humidite'] = {
-        'mois_avec_les_deux_penalites': len(both),
-        'effet_moyen_rosee': round(st.mean(a for a, b, e in both), 2) if both else 0,
-        'effet_moyen_chaleur_humide': round(st.mean(b for a, b, e in both), 2) if both else 0,
-        'mois_ou_le_confort_baisse_aussi': sum(1 for a, b, e in both if e['tmax'] > 28)}
+        'note': 'une seule pénalité d\'humidité depuis le 14/12/2026 (chaleur humide)',
+        'mois_concernes': len(hum), 'effet_moyen': round(st.mean(hum), 2) if hum else 0}
     pp = [e for e in E if e['precip'] is not None and e['precip'] >= 15 and S.effective_rain_pct(e['rain'], e['precip']) > e['rain']]
     inter['frequence_x_quantite_pluie'] = {
         'mois_ou_la_quantite_compte_deux_fois': len(pp),

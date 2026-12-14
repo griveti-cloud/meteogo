@@ -13,14 +13,16 @@ publication. Documentation complète de la formule, de ses propriétés et de sa
 qualification : docs/qualification-m4/.
 
   indice brut = 0,40 × confort(tmax) + 0,35 × (1 − pluie effective/100) + 0,25 × min(1, soleil/15)
-                − pénalité point de rosée − retenue air très sec (rampe 25→29 °C)
-                − pénalité fortes précipitations − pénalité chaleur (> 33 °C) − chaleur humide
-  note        = courbe à nœuds fixes (indice → 0..10) − pénalité qualité de l'air, arrondie à 0,1
+                − retenue air très sec (rampe 25→29 °C) − pénalité fortes précipitations
+                − pénalité chaleur (> 33 °C) − chaleur humide (> 26 °C et rosée > 20 °C)
+  note        = courbe à nœuds fixes (indice → 0..10) − pénalité qualité de l'air,
+                plafonnée par le froid (1 à 0 °C, 4 à 5 °C, 7 à 10 °C), arrondie à 0,1
+  Décisions de Gilles du 14/12/2026 : plafond de froid ajouté, pénalité « point de rosée » retirée.
   classe      = classe_m4(note) : rec ≥ 7, mid ≥ 4, avoid sinon
 
 AUTRES NOTES (activités, distinctes de la note générale)
 ────────────────────────────────────────────────────────
-  plage       : raw_beach_score() → colonne beach_score (scripts/fetch_sea_temps_mass.py)
+  plage       : raw_beach_score() avec la hauteur des vagues → colonne beach_score ; contrôle et recalcul : scripts/recompute_beach.py
   ski         : compute_ski_score(), calculée à la construction
   randonnée   : compute_hiking_score(), calculée à la construction
 
@@ -1083,6 +1085,10 @@ M4 = {
     'chaleur_t': 33.0, 'chaleur_ecart': 5.0, 'chaleur_max': 0.20,
     'humide_t': 26.0, 'humide_rosee': 20.0, 'humide_ecart': 4.0, 'humide_max': 0.10,
     'rampe': 4.0,   # °C sur lesquels les retenues « air lourd » (26 °C) et « air très sec » (25 °C) se mettent en route
+    # Décision de Gilles du 14/12/2026 (qualification M4, docs/qualification-m4/rapport.md) :
+    # plafond de froid : la note ne dépasse pas plancher + pente × tmax (1 à 0 °C, 4 à 5 °C, 7 à 10 °C ;
+    # aucun effet dès 15 °C). Un mois glacial sec et ensoleillé n'est pas un bon mois de voyage.
+    'froid_plancher': 1.0, 'froid_pente': 0.6,
 }
 
 
@@ -1116,14 +1122,27 @@ def _brut_m4(tmax, rain_pct, sun_h, precip_mm, dew_point):
             + 0.35 * max(0.0, 1.0 - eff_rain / 100.0)
             + 0.25 * min(1.0, sun_h / 15.0))
     sec = dry_climate_penalty(tmax, dew_point) * min(1.0, max(0.0, (tmax - 25.0) / M4['rampe']))
-    return max(0.0, base - dew_point_penalty(tmax, dew_point) - sec - heavy_precip_penalty(precip_mm))
+    # Pas de pénalité « point de rosée » (dew_point_penalty) : décision de Gilles du 14/12/2026.
+    # Elle comptait l'humidité une seconde fois avec la « chaleur humide » de penalite_chaleur_m4,
+    # et commençait dès 16 °C de point de rosée, un air encore confortable.
+    return max(0.0, base - sec - heavy_precip_penalty(precip_mm))
 
 
 def meteoscore_m4(tmax: float, rain_pct: float, sun_h: float, precip_mm: float = None,
                   dew_point: float = None, aqi_mean: float = None) -> float:
     """Note sur 10 (une décimale) d'un mois, à partir de ses seules données."""
+    return round(note_m4_brute(tmax, rain_pct, sun_h, precip_mm, dew_point, aqi_mean), 1)
+
+
+def note_m4_brute(tmax, rain_pct, sun_h, precip_mm=None, dew_point=None, aqi_mean=None) -> float:
+    """Note M4 avant arrondi (tests de continuité et de monotonie, analyses)."""
     v = _brut_m4(tmax, rain_pct, sun_h, precip_mm, dew_point) - penalite_chaleur_m4(tmax, dew_point)
-    return round(max(0.0, _courbe_m4(v) - aqi_penalty(aqi_mean) * 10), 1)
+    n = max(0.0, _courbe_m4(v) - aqi_penalty(aqi_mean) * 10)
+    return min(n, plafond_froid_m4(tmax))
+
+
+def plafond_froid_m4(tmax) -> float:
+    return max(M4['froid_plancher'], M4['froid_plancher'] + M4['froid_pente'] * tmax)
 
 
 def classe_m4(note: float) -> str:

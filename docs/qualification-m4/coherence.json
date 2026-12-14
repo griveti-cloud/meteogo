@@ -14,25 +14,25 @@
     {
      "dest": "dolomites",
      "mois": 1,
-     "publie": 3.7,
+     "publie": 1.0,
      "reference": 5.2
     },
     {
      "dest": "dolomites",
      "mois": 2,
-     "publie": 3.7,
+     "publie": 1.0,
      "reference": 5.9
     },
     {
      "dest": "dolomites",
      "mois": 3,
-     "publie": 3.8,
+     "publie": 1.0,
      "reference": 6.3
     },
     {
      "dest": "dolomites",
      "mois": 4,
-     "publie": 3.5,
+     "publie": 1.0,
      "reference": 7.4
     },
     {
@@ -63,25 +63,25 @@
     {
      "dest": "dolomites",
      "mois": 1,
-     "publie": 3.7,
+     "publie": 1.0,
      "reference": 5.2
     },
     {
      "dest": "dolomites",
      "mois": 2,
-     "publie": 3.7,
+     "publie": 1.0,
      "reference": 5.9
     },
     {
      "dest": "dolomites",
      "mois": 3,
-     "publie": 3.8,
+     "publie": 1.0,
      "reference": 6.3
     },
     {
      "dest": "dolomites",
      "mois": 4,
-     "publie": 3.5,
+     "publie": 1.0,
      "reference": 7.4
     },
     {
@@ -101,25 +101,25 @@
      "dest": "sapporo",
      "mois": 1,
      "publie": 7.0,
-     "reference": 2.0
+     "reference": 1.8
     },
     {
      "dest": "sapporo",
      "mois": 2,
      "publie": 7.2,
-     "reference": 2.1
+     "reference": 1.8
     },
     {
      "dest": "sapporo",
      "mois": 3,
      "publie": 8.0,
-     "reference": 2.5
+     "reference": 2.1
     },
     {
      "dest": "sapporo",
      "mois": 4,
      "publie": 3.6,
-     "reference": 2.6
+     "reference": 2.2
     },
     {
      "dest": "sapporo",
@@ -222,13 +222,13 @@
     {
      "dest": "almaty",
      "mois": 1,
-     "publie": 3.6,
+     "publie": 1.0,
      "reference": 6.1
     },
     {
      "dest": "almaty",
      "mois": 2,
-     "publie": 3.6,
+     "publie": 1.6,
      "reference": 6.8
     },
     {
@@ -265,19 +265,19 @@
     {
      "dest": "are",
      "mois": 1,
-     "publie": 1.9,
+     "publie": 1.0,
      "reference": 6.7
     },
     {
      "dest": "are",
      "mois": 2,
-     "publie": 2.6,
+     "publie": 1.0,
      "reference": 7.1
     },
     {
      "dest": "are",
      "mois": 3,
-     "publie": 2.7,
+     "publie": 1.6,
      "reference": 7.8
     },
     {

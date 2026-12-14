@@ -1,5 +1,7 @@
 # MeteoScore M4 : formule exacte (rétro-ingénierie du code actif, 14/12/2026)
 
+Mise à jour du 14/12/2026 après les décisions de Gilles : pénalité « point de rosée » retirée (l'humidité ne compte plus qu'une fois, par la « chaleur humide ») ; plafond de froid ajouté.
+
 Source de vérité : `scoring.py`, fonctions `meteoscore_m4`, `_brut_m4`, `_courbe_m4`, `penalite_chaleur_m4`, `classe_m4` et les fonctions qu'elles appellent. Version en ligne : `moteur` dans `/version.json` (empreinte du code et des réglages).
 
 ## 1. Variables d'entrée (une ligne de `data/climate.csv` = une destination × un mois)
@@ -27,7 +29,7 @@ confort(tmax) = t_ideal(tmax) jusqu'à 40 °C, puis 0,05 → 0 de 40 à 42 °C
 base = 0,40 × confort + 0,35 × (1 − pluie_effective/100) + 0,25 × min(1, sun_h/15)
 
 pénalités (soustraites de la base, résultat plancher 0) :
-   point de rosée   : 0,20 × min(1, (tmax−26)/12) × min(1, (rosée−16)/10)   si tmax ≥ 26 et rosée ≥ 16
+   (point de rosée : retirée le 14/12/2026)
    air très sec     : (0 à 0,10 selon l'humidité relative < 30 %) × rampe (tmax−25)/4 bornée à [0, 1]
    fortes pluies    : 0 sous 15 mm/j ; 0 → 0,10 de 15 à 25 ; 0,10 → 0,25 de 25 à 40 ; 0,25 → 0,35 de 40 à 80 (plafond)
 
@@ -41,7 +43,8 @@ indice = max(0, base − pénalités) − chaleur − chaleur humide
 ```
 courbe à nœuds fixes (interpolation linéaire, bornée) :
    indice 0 → 0 ; 0,10 → 0,5 ; 0,35 → 3,5 ; 0,55 → 5,4 ; 0,75 → 8,4 ; 0,95 → 10
-note = arrondi à 0,1 de max(0, courbe(indice) − pénalité air × 10)
+note = arrondi à 0,1 de min( max(0, courbe(indice) − pénalité air × 10), plafond froid )
+   plafond froid : max(1 ; 1 + 0,6 × tmax) → 1 à 0 °C et en dessous, 4 à 5 °C, 7 à 10 °C, sans effet dès 15 °C
    pénalité air : 0 jusqu'à EAQI 60 ; 0 → 0,08 de 60 à 120 (plafond) → au plus −0,8 point
 classe = rec si note ≥ 7 ; mid si ≥ 4 ; avoid sinon
 « bon mois » (couleur verte, listes) = note ≥ 7,6 (lib/charte.BON)
@@ -51,8 +54,8 @@ classe = rec si note ≥ 7 ; mid si ≥ 4 ; avoid sinon
 
 | Variable absente | Comportement | Risque |
 |---|---|---|
-| quantité de pluie | facteur 1 et aucune pénalité fortes pluies : équivaut à 5-10 mm/j | avantage si la vraie valeur dépasse 10 mm/j (quarantaine : +0,1 à +0,8 point selon la valeur réelle) |
-| point de rosée | aucune pénalité d'humidité ni de sécheresse | avantage ; aucun cas dans le catalogue |
+| quantité de pluie | facteur 1 et aucune pénalité fortes pluies : équivaut à 5-10 mm/j | avantage si la vraie valeur dépasse 10 mm/j ; aucun cas depuis la levée de la quarantaine (14/12/2026) |
+| point de rosée | aucune pénalité « chaleur humide » ni « air très sec » | avantage ; aucun cas dans le catalogue |
 | qualité de l'air | aucune pénalité | avantage ; corrigé le 14/12/2026 (94 destinations complétées) |
 | température, jours de pluie, soleil | erreur | contrôlé : aucun cas (tests/test_m4_proprietes.py) |
 
@@ -63,7 +66,7 @@ classe = rec si note ≥ 7 ; mid si ≥ 4 ; avoid sinon
 | Fiches mensuelles et annuelles (hors montagne), titres, descriptions, données structurées, FAQ | M4 | climate.csv |
 | Moteurs « Où partir » et par dates, carte, pages pays, widgets (hors montagne) | M4 | climate.csv |
 | Fiches de montagne (en tête) et widgets de montagne | note d'activité : max(ski, randonnée) du mois | `compute_ski_score` (avec altitude, glacier, saison), `compute_hiking_score` |
-| Plage (moteur « plage », classements, bandeau plage des fiches annuelles) | note plage | colonne `beach_score` (`raw_beach_score`) |
+| Plage (moteur « plage », classements, bandeau plage des fiches annuelles) | note plage | colonne `beach_score` (`raw_beach_score`, vagues comprises), contrôlée par `scripts/recompute_beach.py` (bloquant) |
 | Profils de la carte (frais, chaud, humide) | notes de profil | `profile_score` dans generate_map.py |
 
 L'ancien moteur (`compute_scores`, classes, min-max) tourne encore dans `lib/v6_adapter.py` pour des champs annexes, mais sa note est remplacée par celle de climate.csv avant tout affichage (`_notes_publiees`). Vérification : `scripts/coherence_notes.py` (0 écart sur toutes les surfaces hors montagne au 14/12/2026).

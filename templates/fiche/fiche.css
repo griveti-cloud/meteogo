@@ -117,3 +117,5 @@
 @media (min-width:1000px){
  .fi-hero{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px;align-items:center}
 }
+
+.fm-bande-titre{margin:14px 0 6px;font-size:13px;font-weight:700;color:var(--marine,#011A48)}

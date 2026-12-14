@@ -141,10 +141,11 @@ def methode():
 <h3>2. Des retenues pour l’inconfort</h3>
 <ul>
 <li>la forte chaleur : retenue progressive au-delà de 33 °C de maximale moyenne ;</li>
-<li>l’air lourd : quand il fait plus de 26 °C et que le point de rosée dépasse 16 °C, retenue renforcée au-delà de 20 °C ;</li>
+<li>l’air lourd : quand il fait plus de 26 °C et que le point de rosée dépasse 20 °C (l’air devient moite) ;</li>
 <li>l’air très sec et chaud, au-delà de 25 °C ;</li>
 <li>les pluies diluviennes, au-delà de 15 mm par jour en moyenne ;</li>
-<li>la pollution de l’air, quand l’indice européen de qualité de l’air dépasse 60 en moyenne sur le mois (jusqu’à 0,8 point retiré).</li>
+<li>la pollution de l’air, quand l’indice européen de qualité de l’air dépasse 60 en moyenne sur le mois (jusqu’à 0,8 point retiré) ;</li>
+<li>le froid : un mois sec et ensoleillé ne fait pas oublier le gel. La note ne peut pas dépasser 1 quand la maximale moyenne est de 0 °C ou moins, 4 à 5 °C, 7 à 10 °C ; au-delà de 15 °C, cette limite ne joue plus.</li>
 </ul>
 <h3>3. Une échelle commune à toutes les destinations</h3>
 <p>Le résultat est converti en note sur 10 par une seule courbe, la même pour tous les mois de toutes les destinations. Un 8 à Lisbonne vaut donc un 8 à Bangkok. La note d’un mois ne dépend que de ses propres données : ajouter une destination ne change aucune autre note, et chaque note peut être recalculée à l’identique.</p>
