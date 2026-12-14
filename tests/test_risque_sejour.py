@@ -86,3 +86,38 @@ def test_rendu_identique_python_et_navigateur(tmp_path):
     js = json.loads(out)
     for (D, d, n), h in zip(cas, js):
         assert R.rendu(dest, D, d, n) == h, (d, n)
+
+
+def test_note_periode_comme_le_moteur():
+    liste, cache = R.ecrire_donnees()
+    ds = {x['s']: x for x in E.build_dataset(*_moteur_entrees())}
+    w = E.window('2027-02-12', '2027-02-19')
+    communs = [s for s in ('canaries', 'marrakech', 'madere', 'malte', 'lisbonne', 'bangkok', 'tenerife') if s in ds]
+    assert len(communs) >= 5
+    for s in communs:
+        attendu = E.evaluate(ds[s], w, 'gen', ['Paris', 48.86, 2.35])['score']
+        assert abs(R.note_periode(cache[s], R.doy(1, 12), 8) - attendu) < 1e-9, s
+
+
+def _moteur_entrees():
+    from generate_piliers import load_climate, load_country_info, load_destinations
+    return load_destinations(), load_climate(), load_country_info()
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='Node absent')
+def test_comparateur_identique_python_et_navigateur(tmp_path):
+    liste, cache = R.ecrire_donnees()
+    par = {x['s']: x for x in liste}
+    jeux = [('canaries', 'marrakech', 'madere', 'malte'), ('lisbonne', 'bangkok'), ('reykjavik', 'bali', 'tenerife')]
+    cas = []
+    for jeu in jeux:
+        jeu = [s for s in jeu if s in par]
+        for d, n in ((42, 8), (358, 10), (180, 31), (0, 2)):
+            cas.append({'x': [par[s] for s in jeu], 'D': [cache[s] for s in jeu], 'd': d, 'n': n})
+    (tmp_path / 'cas.json').write_text(json.dumps(cas), encoding='utf-8')
+    script = ("const R=require(process.argv[1]);const c=require(process.argv[2]);"
+              "process.stdout.write(JSON.stringify(c.map(x=>R.comparer(x.x,x.D,x.d,x.n))));")
+    out = subprocess.run(['node', '-e', script, str(ROOT / 'js' / 'risque-sejour.js'), str(tmp_path / 'cas.json')],
+                         capture_output=True, text=True, check=True).stdout
+    for c, h in zip(cas, json.loads(out)):
+        assert R.comparer(c['x'], c['D'], c['d'], c['n']) == h, (c['d'], c['n'])
