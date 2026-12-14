@@ -208,7 +208,7 @@ def page(dest, clim, mi, ci, head, faq_items=None):
 <p><strong>{verdict(note)}{pour}.</strong> {maj(m_nom)} est {rang_txt(vals, mi)}{pour}.{conseil}</p></div>
 {f'<p class="fm-autres">{autres_notes}</p>' if autres_notes else ''}
 <p class="fm-puces">{puces}</p>
-<div class="mg-bande fi-bande" aria-label="Note de chaque mois">{bande}</div>
+{('<p class="fm-bande-titre">' + ('Note de ski' if principal == 'k' else 'Note de randonnée') + ', mois par mois</p>') if principal != 's' else ''}<div class="mg-bande fi-bande" aria-label="{'Note de chaque mois' if principal == 's' else ('Note de ski' if principal == 'k' else 'Note de randonnée') + ' de chaque mois'}">{bande}</div>
 </div>
 </div>
 {photo_html}
