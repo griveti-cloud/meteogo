@@ -321,7 +321,7 @@ def page(ds, mi, view, st, meilleurs, tete_args, config_js, js_src):
 <div class="mg-conteneur">
 <div class="mo-tete"><div><h2 id="me-rank-title">{esc(rd.titre_liste(min(st['shown'], len(rows)), len(rows)))}</h2>
 <p id="me-count">{esc(fmt(TX['count'], n=view['n_uc']) + (TX['hors_saison'] if rows and max(r['score'] for r in rows) < 7.6 else ''))}</p></div>
-<label class="mo-tri">Trier par <select id="me-sort">{sorts}</select></label></div>
+<label class="mo-tri"><span>Trier par</span> <select id="me-sort">{sorts}</select></label></div>
 <ol class="mo-liste" id="me-list">{liste}</ol>
 <button type="button" class="mo-plus" id="me-more"{'' if len(rows) > st['shown'] else ' hidden'}>Afficher 25 de plus</button>
 <div class="mo-legende" id="me-legend">{rd.legende(st, w)}</div>

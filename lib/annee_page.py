@@ -143,7 +143,7 @@ def page(view, st, tete_args, config_js, js_src):
 <div class="mg-conteneur">
 <div class="mo-tete"><div><h2 id="me-rank-title">{esc(rd.titre_liste(min(st['shown'], len(rows)), len(rows)))}</h2>
 <p id="me-count">{esc(count)}</p></div>
-<label class="mo-tri">Trier par <select id="me-sort">{options(TRIS, st['sort'])}</select></label></div>
+<label class="mo-tri"><span>Trier par</span> <select id="me-sort">{options(TRIS, st['sort'])}</select></label></div>
 <ol class="mo-liste" id="me-list">{''.join(rd.ligne(x, i) for i, x in enumerate(rows[:st['shown']]))}</ol>
 <button type="button" class="mo-plus" id="me-more"{'' if len(rows) > st['shown'] else ' hidden'}>Afficher 25 de plus</button>
 <div class="mo-legende"><span>Une case par mois :</span><span><i class="n-bon"></i>bon mois (7,6 et plus)</span><span><i class="n-moyen"></i>moyen (5 à 7,5)</span><span><i class="n-faible"></i>défavorable</span><span>€ à €€€€€ : coût de la vie sur place</span></div>
