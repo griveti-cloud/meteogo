@@ -1764,6 +1764,42 @@
    "ecart_soleil": -2.5,
    "rosee_fausse": false,
    "soleil_faux": true
+  },
+  "valparaiso": {
+   "releve": "2026-12-14",
+   "periode": "2021-2025",
+   "rosee_era5": {
+    "1": 13.1,
+    "2": 13.4,
+    "3": 12.4,
+    "4": 11.1,
+    "5": 9.8,
+    "6": 9.3,
+    "7": 8.2,
+    "8": 9.0,
+    "9": 9.1,
+    "10": 9.6,
+    "11": 10.6,
+    "12": 12.1
+   },
+   "soleil_era5_corrige": {
+    "1": 10.0,
+    "2": 9.0,
+    "3": 8.7,
+    "4": 7.0,
+    "5": 5.5,
+    "6": 4.4,
+    "7": 5.6,
+    "8": 5.4,
+    "9": 7.1,
+    "10": 8.4,
+    "11": 8.7,
+    "12": 9.7
+   },
+   "ecart_rosee": -3.6,
+   "ecart_soleil": -1.6,
+   "rosee_fausse": true,
+   "soleil_faux": true
   }
  },
  "corrections": {
@@ -2129,10 +2165,44 @@
     "11": 2.5,
     "12": 2.0
    }
+  },
+  "valparaiso": {
+   "date": "2026-12-14",
+   "source": "ERA5 2016-2025, Open-Meteo Archive",
+   "jours": 3653,
+   "rosee_avant": {
+    "1": "10.3",
+    "2": "10.6",
+    "3": "9.2",
+    "4": "7.8",
+    "5": "5.3",
+    "6": "2.9",
+    "7": "2.5",
+    "8": "4.9",
+    "9": "6.6",
+    "10": "7.3",
+    "11": "7.8",
+    "12": "8.8"
+   },
+   "rosee_apres": {
+    "1": 13.5,
+    "2": 13.8,
+    "3": 12.7,
+    "4": 11.4,
+    "5": 10.3,
+    "6": 8.9,
+    "7": 8.4,
+    "8": 8.7,
+    "9": 9.2,
+    "10": 9.6,
+    "11": 10.9,
+    "12": 12.2
+   }
   }
  },
  "exceptions": {
   "el-hierro": "Soleil de station (observé) 1,8 h/j sous ERA5 corrigé, gardé : la station est plus fiable que le modèle sur une petite île au relief marqué (décision du 14/12/2026).",
-  "la-paz": "Soleil de station (observé) 1,5 h/j sous ERA5 corrigé, gardé : saison des pluies nuageuse à 3 600 m, mal rendue par ERA5 (décision du 14/12/2026)."
+  "la-paz": "Soleil de station (observé) 1,5 h/j sous ERA5 corrigé, gardé : saison des pluies nuageuse à 3 600 m, mal rendue par ERA5 (décision du 14/12/2026).",
+  "valparaiso": "Soleil de station (observé) 1,6 h/j sous ERA5 corrigé, gardé : brouillards côtiers mal rendus par ERA5 ; point de rosée corrigé depuis ERA5 le 14/12/2026 (repéré après le recalage des températures sur la station de Punta Ángeles)."
  }
 }
