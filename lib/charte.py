@@ -104,6 +104,7 @@ def versions():
             'font': font,
             'logo': version(ROOT / 'img' / 'meteogo-logo.svg', ROOT / 'img' / 'meteogo-logo-blanc.svg'),
             'apercu': version(ROOT / 'img' / 'carte-apercu.webp'),
+            'destmap': version(ROOT / 'js' / 'dest-map.js'),
             'css': hashlib.sha256(css.encode()).hexdigest()[:8],
         }
     return _cache['vers']

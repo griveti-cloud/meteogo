@@ -237,6 +237,38 @@ if status == 200:
 else:
     warn(f"ou-partir-en-mai: HTTP {status}")
 
+# ── 8. Version en ligne (version.json) ───────────────────────────────────────
+print("\n8. Version en ligne")
+import os as _os, json as _json
+status, _, body = fetch(f'{BASE}/version.json')
+if status == 200:
+    try:
+        _v = _json.loads(body)
+        attendu = _os.environ.get('COMMIT_ATTENDU', '')
+        if attendu and _v.get('commit') != attendu:
+            err(f"version.json : commit en ligne {_v.get('commit', '')[:8]}, attendu {attendu[:8]}")
+        else:
+            ok(f"version.json : commit {_v.get('commit', '')[:8]}, données {_v.get('donnees')}, moteur {_v.get('moteur')}")
+    except ValueError:
+        err("version.json illisible")
+else:
+    err(f"version.json : HTTP {status}")
+
+# ── 9. Carte et widgets intégrables ailleurs (CSP : frame-ancestors *) ──────
+print("\n9. Pages intégrables")
+import urllib.request as _ur
+for _chemin in ('/carte', '/widget/paris-large'):
+    try:
+        _r = _ur.urlopen(_ur.Request(f'{BASE}{_chemin}', headers={'User-Agent': 'Mozilla/5.0 (smoke-test MeteoGo CI)'}), timeout=15)
+        _csp = _r.headers.get('Content-Security-Policy', '')
+        _xfo = _r.headers.get('X-Frame-Options', '')
+        if 'frame-ancestors *' in _csp and 'default-src' in _csp and not _xfo:
+            ok(f"{_chemin} : intégrable, CSP complète")
+        else:
+            err(f"{_chemin} : CSP « {_csp[:40]}… », X-Frame-Options « {_xfo} »")
+    except Exception as _e:
+        err(f"{_chemin} : {_e}")
+
 # ── Résumé ────────────────────────────────────────────────────────────────────
 print(f"\n{'='*55}")
 print(f"{OKS} checks OK")

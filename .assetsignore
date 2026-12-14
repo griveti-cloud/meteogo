@@ -34,3 +34,4 @@ check_locale.py
 # Script du Worker et dépendances de construction : pas des fichiers du site (audit 13/12/2026)
 worker-assets.js
 requirements*.txt
+docs/

@@ -43,4 +43,5 @@ cp data/monthly.json data/suggestions.json donnees/
 etape "Politique d'indexation" python3 apply_indexation.py
 etape "Plans du site" python3 generate_sitemaps.py
 
+etape "Version en ligne (version.json)" python3 scripts/ecrire_version.py
 echo "✅ Site généré : $(find . -name '*.html' -not -path './templates/*' -not -path './node_modules/*' -not -path './.git/*' | wc -l) pages HTML"

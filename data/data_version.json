@@ -6,9 +6,10 @@
   "À changer À LA MAIN, uniquement quand les données ou le contenu changent réellement. Ne jamais mettre la date du jour par défaut : Google pénalise les dates rafraîchies artificiellement.",
   "contenu_modifie_semaines : publication de la section « Semaine par semaine » (16 octobre 2026). S'applique UNIQUEMENT aux pages annuelles des destinations qui ont data/weekly/{slug}.json, et aux pages du moteur par dates (historique quotidien complet) : les autres pages ne changent pas, leur date non plus.",
   "8 décembre 2026 : refonte MeteoGo (toutes les pages changent de présentation et de texte), d'où contenu_modifie. À relever le jour où une correction de contenu passe en production, pas avant.",
-  "13 décembre 2026 : mise en production du lot 1 de l'audit (titres, conseils, liens des fiches)."
+  "13 décembre 2026 : mise en production du lot 1 de l'audit (titres, conseils, liens des fiches).",
+  "14 décembre 2026 : températures recalées sur stations (58 destinations, en ligne le 14/12), qualité de l'air complétée pour 94 destinations, notes M4 recalculées ; d'où donnees_mises_a_jour."
  ],
- "donnees_mises_a_jour": "2026-10-08",
+ "donnees_mises_a_jour": "2026-12-14",
  "contenu_modifie": "2026-12-13",
  "periode_donnees": "2016-2025",
  "contenu_modifie_semaines": "2026-10-16"

@@ -501,6 +501,38 @@ except FileNotFoundError:
     pass
 
 # ── 13. SÉCURITÉ : cohérence classement vs fiche (anti-contradiction) ─────────
+print("\n12 quater. Scripts servis avec un cache d'un an : adresse versionnée (?v=)")
+import glob as _glob, re as _re2
+_sans_v = {}
+for _p in _glob.glob('*.html') + _glob.glob('*/*.html'):
+    try:
+        _t = open(_p, encoding='utf-8').read()
+    except OSError:
+        continue
+    for _src in _re2.findall(r'src="(/js/[^"?]+\.js)"', _t):
+        if _src != '/js/sw-register.js':
+            _sans_v.setdefault(_src, _p)
+if _sans_v:
+    err(f"Scripts sans ?v= (cache d'un an, une mise à jour ne serait pas vue) : {sorted(_sans_v)[:5]}")
+else:
+    ok("Scripts : tous versionnés (?v=)")
+
+print("\n12 ter. CSP des pages intégrables (widgets, cartes)")
+try:
+    import re as _re
+    _h = open('_headers', encoding='utf-8').read()
+    _csps = _re.findall(r'^  Content-Security-Policy: (.+)$', _h, _re.M)
+    _gen = [c for c in _csps if "frame-ancestors 'self'" in c]
+    _emb = [c for c in _csps if 'frame-ancestors *' in c]
+    if len(_gen) != 1:
+        err(f"CSP : {len(_gen)} CSP générale(s) trouvée(s) dans _headers (1 attendue)")
+    elif any(c != _gen[0].replace("frame-ancestors 'self'", 'frame-ancestors *') for c in _emb):
+        err("CSP : une page intégrable n'a pas la CSP générale (seul frame-ancestors doit changer)")
+    else:
+        ok(f"CSP : {len(_emb)} pages intégrables avec la CSP générale, frame-ancestors * seulement")
+except FileNotFoundError:
+    warn("_headers absent")
+
 print("\n13. Sécurité (conseils du gouvernement du Canada)")
 # Source unique depuis le 14/12/2026 : conseils aux voyageurs du gouvernement du Canada (lib/securite.py).
 secu_issues = 0

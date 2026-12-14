@@ -1,0 +1,315 @@
+{
+ "surfaces": {
+  "carte (map-data.js)": {
+   "comparaisons": 7380,
+   "ecarts": 0,
+   "dont_montagne": 0,
+   "exemples": []
+  },
+  "carte (map-data.js) [montagne : note d’activité]": {
+   "comparaisons": 1212,
+   "ecarts": 1201,
+   "dont_montagne": 1201,
+   "exemples": [
+    {
+     "dest": "dolomites",
+     "mois": 1,
+     "publie": 3.7,
+     "reference": 5.2
+    },
+    {
+     "dest": "dolomites",
+     "mois": 2,
+     "publie": 3.7,
+     "reference": 5.9
+    },
+    {
+     "dest": "dolomites",
+     "mois": 3,
+     "publie": 3.8,
+     "reference": 6.3
+    },
+    {
+     "dest": "dolomites",
+     "mois": 4,
+     "publie": 3.5,
+     "reference": 7.4
+    },
+    {
+     "dest": "dolomites",
+     "mois": 5,
+     "publie": 2.4,
+     "reference": 5.7
+    }
+   ]
+  },
+  "couleurs": {
+   "comparaisons": 111168,
+   "ecarts": 0,
+   "dont_montagne": 0,
+   "exemples": []
+  },
+  "fiche annuelle : bandeau": {
+   "comparaisons": 8016,
+   "ecarts": 0,
+   "dont_montagne": 0,
+   "exemples": []
+  },
+  "fiche annuelle : bandeau [montagne : note d’activité]": {
+   "comparaisons": 1248,
+   "ecarts": 1237,
+   "dont_montagne": 1237,
+   "exemples": [
+    {
+     "dest": "dolomites",
+     "mois": 1,
+     "publie": 3.7,
+     "reference": 5.2
+    },
+    {
+     "dest": "dolomites",
+     "mois": 2,
+     "publie": 3.7,
+     "reference": 5.9
+    },
+    {
+     "dest": "dolomites",
+     "mois": 3,
+     "publie": 3.8,
+     "reference": 6.3
+    },
+    {
+     "dest": "dolomites",
+     "mois": 4,
+     "publie": 3.5,
+     "reference": 7.4
+    },
+    {
+     "dest": "dolomites",
+     "mois": 5,
+     "publie": 2.4,
+     "reference": 5.7
+    }
+   ]
+  },
+  "fiche annuelle : bandeau plage": {
+   "comparaisons": 3984,
+   "ecarts": 12,
+   "dont_montagne": 12,
+   "exemples": [
+    {
+     "dest": "sapporo",
+     "mois": 1,
+     "publie": 7.0,
+     "reference": 2.0
+    },
+    {
+     "dest": "sapporo",
+     "mois": 2,
+     "publie": 7.2,
+     "reference": 2.1
+    },
+    {
+     "dest": "sapporo",
+     "mois": 3,
+     "publie": 8.0,
+     "reference": 2.5
+    },
+    {
+     "dest": "sapporo",
+     "mois": 4,
+     "publie": 3.6,
+     "reference": 2.6
+    },
+    {
+     "dest": "sapporo",
+     "mois": 5,
+     "publie": 0.8,
+     "reference": 2.7
+    }
+   ]
+  },
+  "fiche annuelle : tableau": {
+   "comparaisons": 4212,
+   "ecarts": 0,
+   "dont_montagne": 0,
+   "exemples": []
+  },
+  "fiche mensuelle : bandeau 12 mois": {
+   "comparaisons": 96192,
+   "ecarts": 0,
+   "dont_montagne": 0,
+   "exemples": []
+  },
+  "fiche mensuelle : bandeau 12 mois [montagne : note d’activité]": {
+   "comparaisons": 8112,
+   "ecarts": 3267,
+   "dont_montagne": 3267,
+   "exemples": [
+    {
+     "dest": "dolomites",
+     "mois": 1,
+     "publie": 4.1,
+     "reference": 5.2
+    },
+    {
+     "dest": "dolomites",
+     "mois": 2,
+     "publie": 4.2,
+     "reference": 5.9
+    },
+    {
+     "dest": "dolomites",
+     "mois": 3,
+     "publie": 4.2,
+     "reference": 6.3
+    },
+    {
+     "dest": "dolomites",
+     "mois": 4,
+     "publie": 3.9,
+     "reference": 7.4
+    },
+    {
+     "dest": "dolomites",
+     "mois": 5,
+     "publie": 3.6,
+     "reference": 5.7
+    }
+   ]
+  },
+  "fiche mensuelle : description": {
+   "comparaisons": 8016,
+   "ecarts": 0,
+   "dont_montagne": 0,
+   "exemples": []
+  },
+  "fiche mensuelle : données structurées": {
+   "comparaisons": 8016,
+   "ecarts": 0,
+   "dont_montagne": 0,
+   "exemples": []
+  },
+  "fiche mensuelle : note": {
+   "comparaisons": 8016,
+   "ecarts": 0,
+   "dont_montagne": 0,
+   "exemples": []
+  },
+  "fiche mensuelle : note [montagne : note d’activité]": {
+   "comparaisons": 1248,
+   "ecarts": 0,
+   "dont_montagne": 0,
+   "exemples": []
+  },
+  "fiche mensuelle : titre": {
+   "comparaisons": 8016,
+   "ecarts": 0,
+   "dont_montagne": 0,
+   "exemples": []
+  },
+  "moteurs (data-v1.json)": {
+   "comparaisons": 7380,
+   "ecarts": 0,
+   "dont_montagne": 0,
+   "exemples": []
+  },
+  "moteurs (data-v1.json) [montagne : note d’activité]": {
+   "comparaisons": 1212,
+   "ecarts": 1201,
+   "dont_montagne": 1201,
+   "exemples": [
+    {
+     "dest": "almaty",
+     "mois": 1,
+     "publie": 3.6,
+     "reference": 6.1
+    },
+    {
+     "dest": "almaty",
+     "mois": 2,
+     "publie": 3.6,
+     "reference": 6.8
+    },
+    {
+     "dest": "almaty",
+     "mois": 3,
+     "publie": 4.1,
+     "reference": 7.7
+    },
+    {
+     "dest": "almaty",
+     "mois": 4,
+     "publie": 5.3,
+     "reference": 7.5
+    },
+    {
+     "dest": "almaty",
+     "mois": 5,
+     "publie": 7.3,
+     "reference": 8.1
+    }
+   ]
+  },
+  "pages pays": {
+   "comparaisons": 5916,
+   "ecarts": 0,
+   "dont_montagne": 0,
+   "exemples": []
+  },
+  "pages pays [montagne : note d’activité]": {
+   "comparaisons": 1176,
+   "ecarts": 1165,
+   "dont_montagne": 1165,
+   "exemples": [
+    {
+     "dest": "are",
+     "mois": 1,
+     "publie": 1.9,
+     "reference": 6.7
+    },
+    {
+     "dest": "are",
+     "mois": 2,
+     "publie": 2.6,
+     "reference": 7.1
+    },
+    {
+     "dest": "are",
+     "mois": 3,
+     "publie": 2.7,
+     "reference": 7.8
+    },
+    {
+     "dest": "are",
+     "mois": 4,
+     "publie": 3.4,
+     "reference": 8.4
+    },
+    {
+     "dest": "are",
+     "mois": 5,
+     "publie": 4.4,
+     "reference": 6.8
+    }
+   ]
+  },
+  "widgets (widget-data.js)": {
+   "comparaisons": 8160,
+   "ecarts": 0,
+   "dont_montagne": 0,
+   "exemples": []
+  },
+  "widgets (widget-data.js) [montagne : note d’activité]": {
+   "comparaisons": 1248,
+   "ecarts": 0,
+   "dont_montagne": 0,
+   "exemples": []
+  }
+ },
+ "annee_titre_vs_donnees_structurees": {
+  "pages": 9264,
+  "differentes": 0,
+  "exemples": []
+ }
+}
