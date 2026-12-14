@@ -55,7 +55,7 @@
   }
   var BYTES = {};
   function bit(b64, i) { var by = BYTES[b64]; if (!by) { var s = atob(b64); by = BYTES[b64] = []; for (var j = 0; j < s.length; j++) by.push(s.charCodeAt(j)); } return (by[i >> 3] >> (7 - (i & 7))) & 1; }
-  function rl(d) { var v = d.rl; if (ADV && d.cc && ADV[d.cc] != null) v = Math.max(v, ADV[d.cc]); return v; }
+  function rl(d) { var v = d.rl; if (ADV && d.cc && ADV[d.cc] != null) v = ADV[d.cc]; return v; } // même source que la valeur statique (ministère allemand) : la plus récente l'emporte
   function evaluate(d, w, uc, dep) {
     if ((uc === 'ski' || uc === 'rando') && !d.m) return null;
     var k = UC_KEY[uc], M = d.M, sc = 0, tx = 0, tn = 0, sun = 0, rr = 0, sea = 0, seaOk = true;
@@ -86,11 +86,13 @@
   }
   function cmpKeys(ka, kb) { for (var i = 0; i < ka.length; i++) { if (ka[i] < kb[i]) return -1; if (ka[i] > kb[i]) return 1; } return 0; }
   var KEYS = {
-    score: function (x) { return [-x.score, x.d.s]; },
-    dry: function (x) { return [x.share, -((x.dry || 0) / (x.ns || 1)), -x.score, x.d.s]; },
-    hot: function (x) { return [-x.tmax, x.d.s]; },
-    near: function (x) { return [x.h, x.d.s]; },
-    cheap: function (x) { return [x.d.bi, -x.score, x.d.s]; }
+    // miroir de lib/date_engine.SORTERS : peu touristiques (pt) après les autres, sauf « meteo »
+    score: function (x) { return [x.d.pt || 0, -x.score, x.d.s]; },
+    meteo: function (x) { return [-x.score, x.d.s]; },
+    dry: function (x) { return [x.d.pt || 0, x.share, -((x.dry || 0) / (x.ns || 1)), -x.score, x.d.s]; },
+    hot: function (x) { return [x.d.pt || 0, -x.tmax, x.d.s]; },
+    near: function (x) { return [x.d.pt || 0, x.h, x.d.s]; },
+    cheap: function (x) { return [x.d.pt || 0, x.d.bi, -x.score, x.d.s]; }
   };
   function sortBy(arr, key) { var f = KEYS[key]; return arr.slice().sort(function (a, b) { return cmpKeys(f(a), f(b)); }); }
   function dropParents(rows) { var p = {}; rows.forEach(function (x) { p[x.d.s] = 1; }); return rows.filter(function (x) { return !(x.d.ch || []).some(function (c) { return p[c]; }); }); }
@@ -176,7 +178,7 @@
     $('me-heat-row').hidden = mtn;
     setSelect('me-fly', st.fly, st.fly >= 16 ? '' : 'Moins de ' + (st.fly % 1 === 0 ? fmt(NF.h0, { h: st.fly }) : fmtH(st.fly)));
     setSelect('me-heat', st.heat); setSelect('me-budget', st.budget); setSelect('me-secu', st.rl);
-    var allowed = mtn ? ['score', 'near', 'cheap'] : ['score', 'dry', 'hot', 'near', 'cheap'];
+    var allowed = mtn ? ['score', 'meteo', 'near', 'cheap'] : ['score', 'meteo', 'dry', 'hot', 'near', 'cheap'];
     if (allowed.indexOf(st.sort) < 0) st.sort = 'score';
     $('me-sort').innerHTML = allowed.map(function (k) { return opt(k, L.sorts[k], st.sort); }).join('');
     $('me-reg').value = st.reg;

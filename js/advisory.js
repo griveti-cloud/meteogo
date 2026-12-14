@@ -13,19 +13,20 @@
  * aucun changement visuel si la valeur n'a pas bougé.
  */
 (function () {
+  // Mêmes libellés que lib/securite.py (rendu statique).
   var LABELS = {
-    fr:      {1:'Très sûr · 1/5', 2:'Sûr · 2/5', 3:'Modéré · 3/5', 4:'À risque · 4/5'},
-    en:      {1:'Very safe · 1/5', 2:'Safe · 2/5', 3:'Moderate · 3/5', 4:'At risk · 4/5'},
-    'en-us': {1:'Very safe · 1/5', 2:'Safe · 2/5', 3:'Moderate · 3/5', 4:'At risk · 4/5'},
-    es:      {1:'Muy seguro · 1/5', 2:'Seguro · 2/5', 3:'Moderado · 3/5', 4:'Con riesgo · 4/5'},
-    de:      {1:'Sehr sicher · 1/5', 2:'Sicher · 2/5', 3:'Mittel · 3/5', 4:'Risikobehaftet · 4/5'}
+    fr:      {1:'Aucun avertissement', 2:'Avertissement sur certaines zones', 4:'Voyages déconseillés'},
+    en:      {1:'No travel warning', 2:'Warning for some areas', 4:'Travel advised against'},
+    'en-us': {1:'No travel warning', 2:'Warning for some areas', 4:'Travel advised against'},
+    es:      {1:'Sin advertencia', 2:'Advertencia en algunas zonas', 4:'Viajes desaconsejados'},
+    de:      {1:'Keine Reisewarnung', 2:'Teilreisewarnung', 4:'Reisewarnung'}
   };
   var SRC = {
-    fr:      'Niveau relevé (Auswärtiges Amt, {d}) · à vérifier avant de voyager',
-    en:      'Auswärtiges Amt (DE) · updated {d} · verify before travel',
-    'en-us': 'Auswärtiges Amt (DE) · updated {d} · verify before travel',
-    es:      'Auswärtiges Amt (DE) · actualizado {d} · verificar antes de viajar',
-    de:      'Auswärtiges Amt · Stand {d} · vor Reiseantritt prüfen'
+    fr:      'Ministère allemand des Affaires étrangères, relevé du {d}',
+    en:      'German Federal Foreign Office, retrieved {d}',
+    'en-us': 'German Federal Foreign Office, retrieved {d}',
+    es:      'Ministerio alemán de Asuntos Exteriores, consultado el {d}',
+    de:      'Auswärtiges Amt, abgerufen am {d}'
   };
 
   var items = document.querySelectorAll('[data-advisory-cc]');
@@ -47,13 +48,9 @@
         if (!lvl || !labels[lvl]) return;
         var val = item.querySelector('strong');
         if (!val) return;
-        // RÈGLE DE SÉCURITÉ : ne jamais ABAISSER le niveau rendu au build.
-        // Celui-ci est déjà le max(MAE France, Auswärtiges Amt) ; l'AA est
-        // parfois moins prudent que le MAE (Tchad, Bangladesh, Turkménistan).
-        // On ne relève donc que si la source live est PLUS alarmante.
-        var cur = 0, txt = val.textContent.trim();
-        for (var k in labels) { if (labels[k] === txt) { cur = +k; break; } }
-        if (cur && lvl <= cur) return;
+        // Même source que la valeur statique : la plus récente l'emporte, dans les deux sens.
+        if (lvl === 3) lvl = 4;
+        if (val.textContent.trim() === labels[lvl]) return;
         val.textContent = labels[lvl];
         var hint = item.querySelector('.signal-hint');
         if (hint) hint.setAttribute('title', srcTpl.replace('{d}', updated));

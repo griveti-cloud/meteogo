@@ -63,15 +63,17 @@ def stats_sources():
     dup = set(json.loads((ROOT / 'data' / 'duplicate_destinations.json').read_text(encoding='utf-8'))) | SKI_DUPES
     with open(ROOT / 'data' / 'destinations.csv', encoding='utf-8') as f:
         pub = {r['slug_fr'] for r in csv.DictReader(f) if r['slug_fr'] not in dup and r.get('precision') != 'country'}
-    pluie, soleil = set(), set()
+    pluie, soleil, temp = set(), set(), set()
     with open(ROOT / 'data' / 'climate.csv', encoding='utf-8') as f:
         for r in csv.DictReader(f):
             if r['slug'] in pub:
+                if r.get('tmax_era5') and r['tmax_era5'] != r['tmax']:
+                    temp.add(r['slug'])
                 if r.get('rain_source') == 'observed':
                     pluie.add(r['slug'])
                 if r.get('sun_source') == 'observed':
                     soleil.add(r['slug'])
-    return len(pluie), len(soleil)
+    return len(pluie), len(soleil), len(temp)
 
 
 def page(titre, fichier, chapo, corps, maj=''):
@@ -101,12 +103,12 @@ def page(titre, fichier, chapo, corps, maj=''):
 
 def methode():
     nd, npays = nb_destinations()
-    st_pluie, st_soleil = stats_sources()
+    st_pluie, st_soleil, st_temp = stats_sources()
     corps = f"""
 <ul class="pr-sommaire">
 <li><a href="#principe">Le principe</a></li><li><a href="#donnees">Les données</a></li>
 <li><a href="#note">La note sur 10</a></li><li><a href="#lire">Lire une note</a></li>
-<li><a href="#activites">Plage, ski, randonnée</a></li><li><a href="#limites">Les limites</a></li>
+<li><a href="#ou-partir">Le classement « Où partir »</a></li><li><a href="#securite">La sécurité</a></li><li><a href="#activites">Plage, ski, randonnée</a></li><li><a href="#limites">Les limites</a></li>
 </ul>
 
 <h2 class="mg-titre mg-penche" id="principe">Le principe</h2>
@@ -127,6 +129,7 @@ def methode():
 <li>quand une station se trouve à moins de 120 km, ses relevés sont utilisés directement : c’est le cas pour {st_pluie} destinations pour la pluie et {st_soleil} pour le soleil ;</li>
 <li>ailleurs, un modèle ajusté sur l’ensemble de ces stations corrige les valeurs d’ERA5.</li>
 </ul>
+<p>Les températures sont aussi comparées aux stations situées à moins de 30 km. Sur l’ensemble, ERA5 est un peu plus frais que les stations (moins d’un degré) ; cet écart commun est gardé, car la note est réglée sur l’échelle d’ERA5. Mais quand, pour un lieu précis, ERA5 s’écarte de sa station d’un degré et demi de plus que cet écart commun (relief, côte, île trop petite pour le modèle), les températures du lieu sont recalées mois par mois sur la station : c’est le cas pour {st_temp} destinations.</p>
 
 <h2 class="mg-titre mg-penche" id="note">La note sur 10</h2>
 <h3>1. Trois mesures pondérées</h3>
@@ -157,6 +160,18 @@ def methode():
 <tr><td><i style="background:#7A859C"></i>Moins de 5</td><td>Défavorable pour la plupart des voyageurs.</td></tr>
 </tbody>
 </table>
+
+<h2 class="mg-titre mg-penche" id="ou-partir">Le classement « Où partir »</h2>
+<p>Le moteur « Où partir » classe les destinations par note météo. Une cinquantaine de villes peu tournées vers le tourisme (capitales administratives, grandes villes industrielles) y sont placées après les autres, quelle que soit leur note : un beau temps à Karachi en janvier ne fait pas une destination de vacances. Ce choix est éditorial, il ne touche pas la note météo, qui reste affichée telle quelle. Le tri « Note météo seule » remet toutes les destinations au même rang.</p>
+
+<h2 class="mg-titre mg-penche" id="securite">La sécurité</h2>
+<p>Le niveau affiché vient des avertissements de voyage du ministère allemand des Affaires étrangères, publiés en données ouvertes et relevés régulièrement : la date du relevé est indiquée sur chaque fiche. Trois cas :</p>
+<ul>
+<li><strong>Aucun avertissement</strong> ;</li>
+<li><strong>Avertissement sur certaines zones</strong> : une partie du pays est déconseillée, le reste ne l’est pas (au Japon, la zone autour de la centrale de Fukushima) ;</li>
+<li><strong>Voyages déconseillés</strong> dans tout le pays. Ces pays sont exclus par défaut du moteur « Où partir ».</li>
+</ul>
+<p>Le ministère français publie ses propres conseils, sur une carte par zones que nous ne savons pas relire de façon fiable. Chaque fiche renvoie donc aussi à la page France Diplomatie du pays : c’est elle qui fait foi pour un voyageur français, et les deux avis peuvent différer.</p>
 
 <h2 class="mg-titre mg-penche" id="activites">Plage, ski, randonnée</h2>
 <p>Pour ces envies, la note change de critères :</p>

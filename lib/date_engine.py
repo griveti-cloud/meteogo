@@ -48,12 +48,13 @@ I18N = {
         'regions': {'eu': 'Europe', 'af-nord': 'Afrique du Nord', 'af': 'Afrique et océan Indien', 'atl': 'Îles atlantiques',
                     'am-n': 'Amérique du Nord', 'car': 'Caraïbes', 'am-s': 'Amérique du Sud', 'as': 'Asie',
                     'me': 'Moyen-Orient', 'oc': 'Océanie', 'other': 'Autres pays'},
-        'secu': {'1': '🟢 Vigilance normale', '2': '🟡 Vigilance renforcée', '3': '🟠 Déconseillé', '4': '🔴 Formellement déconseillé'},
+        'secu': {'1': '🟢 Aucun avertissement', '2': '🟡 Avertissement sur certaines zones', '3': '🔴 Voyages déconseillés', '4': '🔴 Voyages déconseillés'},
         'budget': {'1': '💚 Économique', '2': '💛 Abordable', '3': '🟡 Modéré', '4': '🟠 Coûteux', '5': '🔴 Très coûteux'},
         'budget_opts': [[5, 'Tous budgets'], [2, 'Jusqu’à 💛 Abordable'], [3, 'Jusqu’à 🟡 Modéré'], [4, 'Jusqu’à 🟠 Coûteux']],
-        'secu_opts': [[4, 'Toutes destinations'], [2, 'Jusqu’à 🟡 Vigilance renforcée'], [1, '🟢 Vigilance normale seulement']],
+        'secu_opts': [[4, 'Toutes destinations'], [2, 'Sauf pays déconseillés'], [1, 'Sans aucun avertissement']],
         'heat_opts': [[-99, 'Peu importe'], [16, '16 °C et plus'], [20, '20 °C et plus'], [24, '24 °C et plus']],
-        'sorts': {'score': 'Score ' + _S_BRAND, 'dry': 'Les plus sûres (moins de pluie)', 'hot': 'Les plus chaudes',
+        'sorts': {'score': 'Score ' + _S_BRAND, 'meteo': 'Note météo seule (y compris destinations peu touristiques)',
+                  'dry': 'Les plus sûres (moins de pluie)', 'hot': 'Les plus chaudes',
                   'near': 'Les plus proches', 'cheap': 'Les moins chères sur place'},
         'deps': [['Paris', 48.86, 2.35], ['Lyon', 45.76, 4.84], ['Marseille', 43.30, 5.37], ['Nice', 43.70, 7.27],
                  ['Toulouse', 43.60, 1.44], ['Bordeaux', 44.84, -0.58], ['Nantes', 47.22, -1.55], ['Lille', 50.63, 3.06],
@@ -114,12 +115,12 @@ I18N = {
         'regions': {'eu': 'Europe', 'af-nord': 'North Africa', 'af': 'Africa and Indian Ocean', 'atl': 'Atlantic islands',
                     'am-n': 'North America', 'car': 'Caribbean', 'am-s': 'South America', 'as': 'Asia',
                     'me': 'Middle East', 'oc': 'Oceania', 'other': 'Other countries'},
-        'secu': {'1': '🟢 Normal', '2': '🟡 High vigilance', '3': '🟠 Avoid if possible', '4': '🔴 Do not travel'},
+        'secu': {'1': '🟢 No travel warning', '2': '🟡 Warning for some areas', '3': '🔴 Travel advised against', '4': '🔴 Travel advised against'},
         'budget': {'1': '💚 Budget', '2': '💛 Affordable', '3': '🟡 Moderate', '4': '🟠 Expensive', '5': '🔴 Very expensive'},
         'budget_opts': [[5, 'All budgets'], [2, 'Up to 💛 Affordable'], [3, 'Up to 🟡 Moderate'], [4, 'Up to 🟠 Expensive']],
-        'secu_opts': [[4, 'All destinations'], [2, 'Up to 🟡 High vigilance'], [1, '🟢 Normal only']],
+        'secu_opts': [[4, 'All destinations'], [2, 'Except countries advised against'], [1, 'No warning at all']],
         'heat_opts': [[-99, 'Any'], [16, '16 °C and above'], [20, '20 °C and above'], [24, '24 °C and above']],
-        'sorts': {'score': _S_BRAND + ' score', 'dry': 'Safest (least rain)', 'hot': 'Warmest',
+        'sorts': {'score': _S_BRAND + ' score', 'meteo': 'Weather score only (incl. less touristic places)', 'dry': 'Safest (least rain)', 'hot': 'Warmest',
                   'near': 'Closest', 'cheap': 'Cheapest on the ground'},
         'deps': [['London', 51.51, -0.13], ['Manchester', 53.48, -2.24], ['Dublin', 53.35, -6.26], ['Amsterdam', 52.37, 4.90],
                  ['Frankfurt', 50.11, 8.68], ['New York', 40.71, -74.01], ['Chicago', 41.88, -87.63], ['Los Angeles', 34.05, -118.24],
@@ -258,6 +259,7 @@ def build_dataset(dests, climate, country_info):
             'reg': reg(d.get('pays', ''), slug), 'rl': int(ci.get('risk_level', 2)), 'bi': int(ci.get('budget_index', 3)),
             'm': 1 if mtn else 0, 'cc': (d.get('flag') or '').upper(),
             **({'nm': 1} if str(d.get('monthly', 'True')).strip().lower() not in ('true', '1', 'yes', '') else {}),
+            **({'pt': 1} if slug in _peu_touristiques() else {}),
             'la': round(float(d['lat']), 3), 'lo': round(float(d['lon']), 3), 'M': M,
         }
         if slug in REGION_CHILDREN and REGION_CHILDREN[slug]:
@@ -390,13 +392,24 @@ def evaluate(rec, w, uc, dep):
     return o
 
 
+# Intérêt touristique (séparé de la note) : les destinations peu touristiques passent après les autres
+# dans chaque tri ; « meteo » classe sur la seule note (data/interet_touristique_politique.json).
 SORTERS = {
-    'score': lambda x: (-x['score'], x['d']['s']),
-    'dry': lambda x: (x['share'], -((x.get('dry') or 0) / (x.get('ns') or 1)), -x['score'], x['d']['s']),
-    'hot': lambda x: (-x['tmax'], x['d']['s']),
-    'near': lambda x: (x['h'], x['d']['s']),
-    'cheap': lambda x: (x['d']['bi'], -x['score'], x['d']['s']),
+    'score': lambda x: (x['d'].get('pt', 0), -x['score'], x['d']['s']),
+    'meteo': lambda x: (-x['score'], x['d']['s']),
+    'dry': lambda x: (x['d'].get('pt', 0), x['share'], -((x.get('dry') or 0) / (x.get('ns') or 1)), -x['score'], x['d']['s']),
+    'hot': lambda x: (x['d'].get('pt', 0), -x['tmax'], x['d']['s']),
+    'near': lambda x: (x['d'].get('pt', 0), x['h'], x['d']['s']),
+    'cheap': lambda x: (x['d'].get('pt', 0), x['d']['bi'], -x['score'], x['d']['s']),
 }
+
+
+def _peu_touristiques():
+    if '_pt' not in globals():
+        import os as _os
+        p = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', 'data', 'interet_touristique_politique.json')
+        globals()['_pt'] = set(json.load(open(p, encoding='utf-8'))['peu_touristiques'])
+    return globals()['_pt']
 
 
 def drop_parents(rows):

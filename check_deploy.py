@@ -501,38 +501,26 @@ except FileNotFoundError:
     pass
 
 # ── 13. SÉCURITÉ : cohérence classement vs fiche (anti-contradiction) ─────────
-print("\n13. Cohérence sécurité (classement utilise Math.max FR/DE)")
+print("\n13. Sécurité (avertissements du ministère allemand)")
+# Source unique depuis le 13/12/2026 : avertissements du ministère allemand (lib/securite.py).
 secu_issues = 0
-mai_pilier = 'ou-partir-en-mai.html'
-if os.path.exists(mai_pilier):
-    content = open(mai_pilier, encoding='utf-8').read()
-    if 'window.BDW_ENGINE=' in content:
-        # Moteur par dates : la règle « le plus prudent l'emporte » est dans js/date-engine.js
-        content = open('js/date-engine.js', encoding='utf-8').read().replace('Math.max(v, ADV[d.cc])', 'Math.max(POOL')
-    # Le classement doit combiner les 2 sources avec Math.max (jamais écraser FR par DE)
-    if 'Math.max(POOL' not in content:
+try:
+    import datetime as _dt
+    _sa = json.load(open('data/securite_aa.json', encoding='utf-8'))
+    _ci = json.load(open('data/country_info.json', encoding='utf-8'))
+    _maj = _sa.get('_recupere', '')
+    _age = (_dt.date.today() - _dt.date.fromisoformat(_maj)).days if _maj else 999
+    _autres = [p for p, v in _ci.items() if isinstance(v, dict) and v.get('risk_source') != 'Auswärtiges Amt (DE)']
+    if _autres:
         secu_issues += 1
-        err(f"{mai_pilier}: pas de Math.max sur les advisories → risque "
-            f"d'écraser le niveau FR prudent par DE permissif")
-    # country_info.json doit avoir risk_source = 'MAE France' (pas DE héritée)
-    try:
-        ci = json.load(open('data/country_info.json'))
-        # Depuis le branchement de l'actualisation live, risk_level = max(MAE,
-        # Auswärtiges Amt) : l'AA seul serait moins prudent sur certains pays
-        # (Tchad, Bangladesh, Turkménistan). On alerte donc si des pays sont
-        # sourcés AA SEUL alors qu'une valeur MAE existait.
-        de_only = sum(1 for p, v in ci.items()
-                      if isinstance(v, dict) and v.get('risk_source') == 'Auswärtiges Amt (DE)')
-        combined = sum(1 for p, v in ci.items()
-                       if isinstance(v, dict)
-                       and 'max' in str(v.get('risk_source', '')))
-        if combined:
-            ok(f"Sécurité: {combined} pays en max(MAE, AA), {de_only} en AA seul "
-               f"(pays sans donnée MAE)")
-    except Exception:
-        pass
+        err(f"Sécurité : {len(_autres)} pays sans le niveau du ministère allemand ({', '.join(_autres[:5])})")
+    if _age > 21:
+        warn(f"Sécurité : avertissements relevés il y a {_age} jours (data/securite_aa.json) : les relire")
+except FileNotFoundError:
+    secu_issues += 1
+    err("Sécurité : data/securite_aa.json absent")
 if secu_issues == 0:
-    ok("Sécurité: classement combine les sources avec Math.max")
+    ok("Sécurité : niveaux du ministère allemand appliqués à tous les pays")
 
 # ── 14. MONÉTISATION : formats de liens suivis (audit du 9 oct. 2026) ─────────
 print("\n14. Liens de monétisation (Expedia, Kiwi, GetYourGuide)")

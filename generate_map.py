@@ -212,7 +212,7 @@ def generate_map_page(lang, map_data_js, world_json, clabels_json, clabels_by_la
     from lib.charte import versions as _versions, pilier as _pilier, mois_vedette as _mv
     _v = _versions()
     # charte MeteoGo : libellés en toutes lettres et budget en €
-    sl = {'1': 'Vigilance normale', '2': 'Vigilance renforcée', '3': 'Déconseillé sauf raison impérative', '4': 'Formellement déconseillé'}
+    sl = {'1': 'Aucun avertissement', '2': 'Avertissement sur certaines zones', '3': 'Voyages déconseillés', '4': 'Voyages déconseillés'}
     bl = {'1': '€', '2': '€€', '3': '€€€', '4': '€€€€', '5': '€€€€€'}
     secu_all   = pil.get('secu_all', 'All destinations')
     budget_all = pil.get('budget_all', 'All budgets')
@@ -652,7 +652,8 @@ function render(){{
     cnt++;if(s>best)best=s;
     var z=map.getZoom();var sz=Math.max(6,Math.min(13,z+3))+(s>=7.6?3:0);var col=scoreColor(s);
     var icon=L.divIcon({{className:'',html:'<div class="bdw-dot" style="width:'+sz+'px;height:'+sz+'px;background:'+col+(s<5?';opacity:.75':'')+'"></div>',iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]}});
-    var mk=L.marker([d[2],d[3]],{{icon:icon,zIndexOffset:Math.round(s*10)}});
+    // title : nom accessible du repère (lecteurs d'écran, info-bulle au clavier) ; Leaflet le rend focalisable
+    var mk=L.marker([d[2],d[3]],{{icon:icon,zIndexOffset:Math.round(s*10),title:getName(d)+' : '+fr1(s)+'/10',keyboard:true}});
     mk.bindTooltip(getName(d),{{permanent:false,direction:'right',offset:[sz/2+2,0],className:'dest-label',opacity:1}});
     mk._nom=getName(d);mk._sz=sz;
     MK[d[0][0]]=mk;

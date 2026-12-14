@@ -29,6 +29,12 @@ for r in csv.DictReader(open(ROOT / 'data/climate.csv', encoding='utf-8')):
             vus.add(r['slug'])
             continue
         erreurs.append(f"{r['slug']} {r['mois']} : {col} = {x} hors de [{lo}, {hi}]")
+    # Intensité par jour de pluie : au-delà de 60 mm en moyenne sur un mois, l'unité est presque sûrement fausse
+    # (mm par mois stockés comme des mm par jour ; Santa Fe : 181 mm, alors que 24,4 mm/j restait sous la borne de 40)
+    if r.get('precip_mm') and r['slug'] not in Q:
+        jours = max(float(r.get('rain_pct_era5') or r['rain_pct'] or 0) / 100, 0.02)
+        if float(r['precip_mm']) / jours > 60:
+            erreurs.append(f"{r['slug']} {r['mois']} : {float(r['precip_mm']) / jours:.0f} mm par jour de pluie, unité suspecte")
     if r.get('tmin') and r.get('tmax') and float(r['tmin']) > float(r['tmax']):
         erreurs.append(f"{r['slug']} {r['mois']} : tmin > tmax")
 

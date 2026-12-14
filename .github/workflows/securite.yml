@@ -1,0 +1,39 @@
+name: Avertissements de voyage (ministère allemand)
+
+# Chaque jour : relit les données ouvertes de l'Auswärtiges Amt et commite
+# data/securite_aa.json sur preprod (le site de test se republie seul).
+# La production reprend le fichier à la mise en production suivante ; entre-temps,
+# le Worker (/api/advisories) actualise l'affichage à partir de la même source.
+# Un envoi sur une branche donnees-securite* lance aussi le workflow sur cette branche.
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+  push:
+    branches: ['donnees-securite*']
+    paths: ['scripts/fetch_securite_aa.py', '.github/workflows/securite.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  securite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'push' && github.ref_name || 'preprod' }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Lire les avertissements
+        run: python3 scripts/fetch_securite_aa.py
+      - name: Commit
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/securite_aa.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Auto : avertissements de voyage (ministère allemand)"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 10; done

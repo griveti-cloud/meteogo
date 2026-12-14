@@ -23,7 +23,7 @@ ENVIES = [('gen', 'le soleil'), ('plage', 'la plage'), ('rando', 'la randonnée'
 EUROS = ['', '€', '€€', '€€€', '€€€€', '€€€€€']
 PROJETS = {'plage': 'Plage et baignade', 'rando': 'Nature et randonnée', 'ski': 'Ski et neige'}
 VOLS = [(16, 'Indifférent'), (3, 'Moins de 3 h'), (4, 'Moins de 4 h'), (6, 'Moins de 6 h'), (9, 'Moins de 9 h'), (12, 'Moins de 12 h')]
-SECU_TXT = {4: 'Toutes, y compris déconseillées', 2: 'Vigilance normale ou renforcée', 1: 'Vigilance normale seulement'}
+SECU_TXT = {4: 'Toutes, y compris déconseillées', 2: 'Sauf pays déconseillés', 1: 'Sans aucun avertissement'}
 _EMOJI = re.compile('[\U0001F000-\U0001FAFF☀-➿]️?\\s?')
 
 # Textes partagés avec js/date-engine.js (passés dans la configuration du client)
@@ -260,7 +260,7 @@ def page(ds, mi, view, st, meilleurs, tete_args, config_js, js_src):
         + f'<option value="/{lo["pilier"]["all_year_url"][:-5]}">n’importe quand</option>'
     regions_opts = [('all', 'monde entier')] + [(k, v) for k, v in L['regions'].items()]
     dep_opts = options([(i, d[0]) for i, d in enumerate(L['deps'])], st['dep']) + f'<option value="other">{esc(T["other_city"])}</option>'
-    sorts = options([(k, L['sorts'][k]) for k in ('score', 'dry', 'hot', 'near', 'cheap')], st['sort'])
+    sorts = options([(k, L['sorts'][k]) for k in ('score', 'meteo', 'dry', 'hot', 'near', 'cheap')], st['sort'])
     vac = vacances(ds, mi, rd)
     faq = None
     sections = []
@@ -337,12 +337,13 @@ def page(ds, mi, view, st, meilleurs, tete_args, config_js, js_src):
 <li>Score MeteoGo (général, plage, randonnée ou ski) du mois, pondéré par le nombre de jours de votre séjour dans chaque mois.</li>
 <li>Pluie : quand l’historique quotidien existe, vos dates sont rejouées sur chacune des années 2016 à 2025 (réanalyse ERA5, seuil recalé sur les stations météo) ; sinon, part de jours de pluie du mois.</li>
 <li>« Presque sec » : au plus un jour de pluie par semaine de séjour, en moyenne.</li>
+<li>Intérêt touristique, à part de la note : une cinquantaine de villes surtout d’affaires ou à l’offre touristique très limitée (Karachi, Lagos, Kinshasa…) passent en fin de liste. Le tri « Note météo seule » les remet à leur rang.</li>
 <li>Dates de vacances : calendrier scolaire officiel du ministère de l’Éducation nationale.</li></ul></div>
 <div><h3>Ce qu’il faut savoir</h3><ul>
 <li>Dix saisons, c’est un historique court : « 8 ans sur 10 » veut dire « le plus souvent », pas « garanti ».</li>
 <li>Temps de vol estimé d’après la distance (45 min plus la distance à 850 km/h), pour un vol direct.</li>
-<li>Zones déconseillées exclues par défaut (France Diplomatie et ministère allemand des Affaires étrangères).</li>
-<li>Températures de la réanalyse ERA5 : sur les petites îles, parfois 1 à 2 °C sous les relevés des stations côtières.</li></ul></div>
+<li>Pays où le ministère allemand des Affaires étrangères déconseille les voyages exclus par défaut ; les pays avec un avertissement sur certaines zones restent affichés, avec la mention.</li>
+<li>Températures de la réanalyse ERA5, en moyenne un peu sous les relevés des stations ; recalées sur la station la plus proche quand l’écart propre au lieu dépasse 1,5 °C (îles montagneuses, côtes).</li></ul></div>
 </div>
 </section>
 {pied(credits)}
