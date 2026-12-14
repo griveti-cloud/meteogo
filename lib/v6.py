@@ -697,7 +697,9 @@ def _box1_country(L_ip: dict, country_name: str, country_iso: str,
 
     drive_lbl = L_ip['drive_left'] if drive == 'left' else L_ip['drive_right']
 
-    safe_label = L_ip.get(f'tier_safe_{gpi_level}', '—') if gpi_level else '—'
+    from lib.securite import libelle as _lib_secu, source as _src_secu
+    _lang_s = 'en' if L_ip.get('_lang', 'fr') == 'en-us' else L_ip.get('_lang', 'fr')
+    safe_label = _lib_secu(gpi_level, _lang_s) if gpi_level else '—'
     cost_label = L_ip.get(f'tier_cost_{cost_tier}', '—') if cost_tier else '—'
 
     # i18n des hints GPI / cost
@@ -716,8 +718,7 @@ def _box1_country(L_ip: dict, country_name: str, country_iso: str,
         'de': 'Numbeo Cost of Living 2026: {v:.1f} — Stufe {l}/5',
     }
     lang_h = L_ip.get('_lang', 'fr')
-    safe_hint = (HINT_GPI.get(lang_h, HINT_GPI['fr']).format(v=gpi_value, l=gpi_level)
-                 if gpi_value and gpi_level else None)
+    safe_hint = _src_secu(_lang_s) if gpi_level else None  # avertissements du ministère allemand
     cost_hint = (HINT_COST.get(lang_h, HINT_COST['fr']).format(v=cost_value, l=cost_tier)
                  if cost_value and cost_tier else None)
 
@@ -726,7 +727,7 @@ def _box1_country(L_ip: dict, country_name: str, country_iso: str,
         _list_item('💶', L_ip['lbl_currency'], f'{h(currency_name)} ({h(currency_symbol)})'),
         _list_item('🚗', L_ip['lbl_drive'], h(drive_lbl)),
         # data-advisory-cc : cible de js/advisory.js, qui rafraîchit ce niveau
-        # depuis /api/advisories (Auswärtiges Amt, cache 6h) à chaque affichage.
+        # depuis /api/advisories (même source : Auswärtiges Amt) à chaque affichage.
         _list_item('🛡️', L_ip['lbl_security'], h(safe_label), hint=safe_hint,
                    attrs=(f' data-advisory-cc="{h(country_iso.upper())}"' if country_iso else '')),
         _list_item('💰', L_ip['lbl_cost'], h(cost_label), hint=cost_hint),

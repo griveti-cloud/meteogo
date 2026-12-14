@@ -68,7 +68,8 @@ function parseAdvisories(data) {
     const v = resp[k];
     if (!v || typeof v !== 'object' || !v.countryCode) continue;
     const w = v.warning, pw = v.partialWarning, sw = v.situationWarning, spw = v.situationPartWarning;
-    result[v.countryCode] = w ? 4 : sw ? 3 : (pw || spw) ? 2 : 1;
+    // Même correspondance que scripts/fetch_securite_aa.py : 4 = tout le pays, 2 = certaines zones.
+    result[v.countryCode] = (w || sw) ? 4 : (pw || spw) ? 2 : 1;
   }
   return result;
 }
@@ -85,7 +86,7 @@ async function handleAdvisories(request) {
   }
   try {
     const r = await fetch('https://www.auswaertiges-amt.de/opendata/travelwarning', {
-      headers: { 'User-Agent': 'MeteoGo/1.0' },
+      headers: { 'User-Agent': 'MeteoGo/1.0', 'Accept': 'application/json' },
       cf: { cacheTtl: 21600, cacheEverything: true },
     });
     if (!r.ok) throw new Error('upstream ' + r.status);

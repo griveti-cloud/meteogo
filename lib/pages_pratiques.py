@@ -108,7 +108,7 @@ def methode():
 <ul class="pr-sommaire">
 <li><a href="#principe">Le principe</a></li><li><a href="#donnees">Les données</a></li>
 <li><a href="#note">La note sur 10</a></li><li><a href="#lire">Lire une note</a></li>
-<li><a href="#ou-partir">Le classement « Où partir »</a></li><li><a href="#activites">Plage, ski, randonnée</a></li><li><a href="#limites">Les limites</a></li>
+<li><a href="#ou-partir">Le classement « Où partir »</a></li><li><a href="#securite">La sécurité</a></li><li><a href="#activites">Plage, ski, randonnée</a></li><li><a href="#limites">Les limites</a></li>
 </ul>
 
 <h2 class="mg-titre mg-penche" id="principe">Le principe</h2>
@@ -163,6 +163,15 @@ def methode():
 
 <h2 class="mg-titre mg-penche" id="ou-partir">Le classement « Où partir »</h2>
 <p>Le moteur « Où partir » classe les destinations par note météo. Une cinquantaine de villes peu tournées vers le tourisme (capitales administratives, grandes villes industrielles) y sont placées après les autres, quelle que soit leur note : un beau temps à Karachi en janvier ne fait pas une destination de vacances. Ce choix est éditorial, il ne touche pas la note météo, qui reste affichée telle quelle. Le tri « Note météo seule » remet toutes les destinations au même rang.</p>
+
+<h2 class="mg-titre mg-penche" id="securite">La sécurité</h2>
+<p>Le niveau affiché vient des avertissements de voyage du ministère allemand des Affaires étrangères, publiés en données ouvertes et relevés régulièrement : la date du relevé est indiquée sur chaque fiche. Trois cas :</p>
+<ul>
+<li><strong>Aucun avertissement</strong> ;</li>
+<li><strong>Avertissement sur certaines zones</strong> : une partie du pays est déconseillée, le reste ne l’est pas (au Japon, la zone autour de la centrale de Fukushima) ;</li>
+<li><strong>Voyages déconseillés</strong> dans tout le pays. Ces pays sont exclus par défaut du moteur « Où partir ».</li>
+</ul>
+<p>Le ministère français publie ses propres conseils, sur une carte par zones que nous ne savons pas relire de façon fiable. Chaque fiche renvoie donc aussi à la page France Diplomatie du pays : c’est elle qui fait foi pour un voyageur français, et les deux avis peuvent différer.</p>
 
 <h2 class="mg-titre mg-penche" id="activites">Plage, ski, randonnée</h2>
 <p>Pour ces envies, la note change de critères :</p>

@@ -333,7 +333,7 @@ def compute_nomad(climate, dests, country_info=None):
         risk = int(info.get('risk_level', 2))
         budget = int(info.get('budget_index', 3))
 
-        # Exclu si zone de guerre ou formellement déconseillé
+        # Exclu si le ministère allemand déconseille les voyages dans tout le pays
         if risk >= 4:
             continue
 
@@ -610,7 +610,7 @@ def safety_badge(dest, country_info):
     cc = (dest.get('flag') or '').upper()
     attr = f' data-advisory-cc="{cc}"' if cc else ''
     # charte MeteoGo : libellé au lieu d'une pastille de couleur
-    txt = {1: 'Normale', 2: 'Renforcée', 3: 'Déconseillé', 4: 'Formellement déconseillé'}.get(level, 'Normale')
+    txt = {1: 'Aucun avertissement', 2: 'Certaines zones', 3: 'Déconseillé', 4: 'Déconseillé'}.get(level, 'Aucun avertissement')
     return f'<span class="cl-secu v{level}"{attr}>{txt}</span>'
 
 def budget_badge(dest, country_info, lang):

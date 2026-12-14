@@ -234,7 +234,7 @@ def page_accueil(ds, fm, css, vers):
             else:
                 opt_vac.append((h['id'], h['chip']))
                 vac_mois[h['id']] = int(m)
-    secu = [('', 'Vigilance normale ou renforcée'), ('1', 'Vigilance normale seulement'), ('4', 'Toutes, y compris déconseillées')]
+    secu = [('', 'Sauf pays déconseillés'), ('1', 'Sans aucun avertissement'), ('4', 'Toutes, y compris déconseillées')]
     budget = []
     for v, l in L['budget_opts']:   # « Jusqu’à 💛 Abordable » → « Jusqu’à abordable »
         l = re.sub(r'(Jusqu’à )(\w)', lambda m: m.group(1) + m.group(2).lower(), EMOJI.sub('', l).strip())

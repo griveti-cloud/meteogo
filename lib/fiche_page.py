@@ -97,6 +97,14 @@ def _dataset():
     return _DS['ds']
 
 
+def _ligne_secu(pays, niveau):
+    """Ligne « Sécurité » : avertissement du ministère allemand, sa date, et la fiche France Diplomatie."""
+    from lib.securite import libelle, source, lien_france_diplomatie
+    return (f'<div><dt>Sécurité</dt><dd>{esc(libelle(niveau))}'
+            f'<small class="fi-secu-src">{esc(source())} · '
+            f'<a href="{lien_france_diplomatie(pays)}" rel="noopener" target="_blank">avis de France Diplomatie</a></small></dd></div>')
+
+
 def reserver(dest, rec, kind):
     """Liens partenaires (vols, hébergement, activités) et temps de vol depuis Paris."""
     nom, prep = dest['nom_fr'], dest.get('prep_fr') or 'à'
@@ -142,7 +150,7 @@ def bon_a_savoir(dest, clim, ci, rec, h):
     langues = ', '.join(ci.get('languages', [])[:2])
     savoir = (f'<dl><h3>{esc(pays)}</h3>{ligne("Langue", langues)}{ligne("Monnaie", ci.get("currency_name", ""))}'
               f'{ligne("Conduite", "à droite" if ci.get("drive") == "right" else ("à gauche" if ci.get("drive") == "left" else ""))}</dl>'
-              f'<dl><h3>Sur place</h3>{ligne("Sécurité", _EMOJI.sub("", L["secu"][str(rec["rl"])]).strip())}'
+              f'<dl><h3>Sur place</h3>{_ligne_secu(pays, rec["rl"])}'
               f'{ligne("Coût de la vie", _EMOJI.sub("", L["budget"][str(rec["bi"])]).strip())}{ligne("Vol depuis Paris", "≈ " + RR.fmt_h(h) + " (direct)")}</dl>'
               f'<dl><h3>Climat</h3>{ligne("Type", climat)}{ligne("Mois le plus chaud", f"{MOIS[chaud]} ({round(float(clim[chaud]["tmax"]))} °C)")}'
               f'{ligne("Mois le plus frais", f"{MOIS[frais]} ({round(float(clim[frais]["tmax"]))} °C)")}'

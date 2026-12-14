@@ -61,10 +61,10 @@ I18N_ES = {
     'regions': {'eu': 'Europa', 'af-nord': 'Norte de África', 'af': 'África y océano Índico', 'atl': 'Islas atlánticas',
                 'am-n': 'América del Norte', 'car': 'Caribe', 'am-s': 'América del Sur', 'as': 'Asia',
                 'me': 'Oriente Medio', 'oc': 'Oceanía', 'other': 'Otros países'},
-    'secu': {'1': '🟢 Normal', '2': '🟡 Reforzada', '3': '🟠 Desaconsejado', '4': '🔴 No viajar'},
+    'secu': {'1': '🟢 Sin advertencia', '2': '🟡 Advertencia en algunas zonas', '3': '🔴 Viajes desaconsejados', '4': '🔴 Viajes desaconsejados'},
     'budget': {'1': '💚 Económico', '2': '💛 Asequible', '3': '🟡 Moderado', '4': '🟠 Caro', '5': '🔴 Muy caro'},
     'budget_opts': [[5, 'Todos los presupuestos'], [2, 'Hasta 💛 Asequible'], [3, 'Hasta 🟡 Moderado'], [4, 'Hasta 🟠 Caro']],
-    'secu_opts': [[4, 'Todos los destinos'], [2, 'Hasta 🟡 Reforzada'], [1, 'Solo 🟢 Normal']],
+    'secu_opts': [[4, 'Todos los destinos'], [2, 'Salvo países desaconsejados'], [1, 'Sin ninguna advertencia']],
     'heat_opts': [[-99, 'Da igual'], [16, '16 °C o más'], [20, '20 °C o más'], [24, '24 °C o más']],
     'sorts': {'score': 'Puntuación ' + _S_BRAND, 'dry': 'Las más seguras (menos lluvia)', 'hot': 'Las más cálidas',
               'near': 'Las más cercanas', 'cheap': 'Las más baratas en destino'},
@@ -125,10 +125,10 @@ I18N_DE = {
     'regions': {'eu': 'Europa', 'af-nord': 'Nordafrika', 'af': 'Afrika und Indischer Ozean', 'atl': 'Atlantikinseln',
                 'am-n': 'Nordamerika', 'car': 'Karibik', 'am-s': 'Südamerika', 'as': 'Asien',
                 'me': 'Naher Osten', 'oc': 'Ozeanien', 'other': 'Andere Länder'},
-    'secu': {'1': '🟢 Normal', '2': '🟡 Erhöht', '3': '🟠 Nicht empfohlen', '4': '🔴 Dringend abgeraten'},
+    'secu': {'1': '🟢 Keine Reisewarnung', '2': '🟡 Teilreisewarnung', '3': '🔴 Reisewarnung', '4': '🔴 Reisewarnung'},
     'budget': {'1': '💚 Günstig', '2': '💛 Erschwinglich', '3': '🟡 Moderat', '4': '🟠 Teuer', '5': '🔴 Sehr teuer'},
     'budget_opts': [[5, 'Alle Budgets'], [2, 'Bis 💛 Erschwinglich'], [3, 'Bis 🟡 Moderat'], [4, 'Bis 🟠 Teuer']],
-    'secu_opts': [[4, 'Alle Reiseziele'], [2, 'Bis 🟡 Erhöht'], [1, 'Nur 🟢 Normal']],
+    'secu_opts': [[4, 'Alle Reiseziele'], [2, 'Ohne Reisewarnung'], [1, 'Ganz ohne Warnung']],
     'heat_opts': [[-99, 'Egal'], [16, '16 °C und mehr'], [20, '20 °C und mehr'], [24, '24 °C und mehr']],
     'sorts': {'score': _S_BRAND + '-Score', 'dry': 'Am sichersten (wenig Regen)', 'hot': 'Am wärmsten',
               'near': 'Am nächsten', 'cheap': 'Am günstigsten vor Ort'},
@@ -220,7 +220,7 @@ TEXTS_ES = {
     'max_flight': 'Tiempo de vuelo máximo:', 'heat': 'Temperatura por la tarde', 'budget': 'Presupuesto en destino',
     'budget_help': 'Coste de la vida por país (índice Numbeo 2026). El vuelo no está incluido.',
     'safety': 'Seguridad',
-    'safety_help': 'Nivel del país (el más prudente entre los ministerios de Asuntos Exteriores de Francia y de Alemania). Algunas regiones pueden tener un nivel más severo: compruébalo antes de reservar.',
+    'safety_help': 'Advertencias de viaje del Ministerio alemán de Asuntos Exteriores, por país. Compruébalo antes de reservar.',
     'key_points': 'Lo esencial', 'sort_by': 'Ordenar por', 'more': 'Mostrar 25 más',
     'projects_title': 'Según tu plan',
     'projects_lead': 'Los mejores destinos para estas fechas, por tipo de viaje (ciudad de salida, vuelo, presupuesto y seguridad incluidos).',
@@ -261,7 +261,7 @@ TEXTS_DE = {
     'max_flight': 'Maximale Flugzeit:', 'heat': 'Temperatur am Nachmittag', 'budget': 'Budget vor Ort',
     'budget_help': 'Lebenshaltungskosten pro Land (Numbeo-Index 2026). Flugkosten nicht enthalten.',
     'safety': 'Sicherheit',
-    'safety_help': 'Stufe des Landes (die strengere von französischem Außenministerium und Auswärtigem Amt). Einzelne Regionen können strenger eingestuft sein: Prüfen Sie dies vor der Buchung.',
+    'safety_help': 'Reisewarnungen des Auswärtigen Amts, je Land. Prüfen Sie dies vor der Buchung.',
     'key_points': 'Das Wichtigste', 'sort_by': 'Sortieren nach', 'more': '25 weitere anzeigen',
     'projects_title': 'Je nach Reiseart',
     'projects_lead': 'Die besten Reiseziele für diese Daten, nach Reiseart (Abflugort, Flugzeit, Budget und Sicherheit berücksichtigt).',
@@ -304,7 +304,7 @@ def us_texts(en):
         'Flight time estimated from distance (45 min + distance at about 530 mph) for a direct flight. With a stopover, allow longer.',
         'Temperatures come from the ERA5 reanalysis: on small islands they can be 2 to 4 °F below coastal station readings.',
     ]
-    d['holiday_lead'] = '{a} to {b}. The best scores at 68 °F and above, with at most 15% rainy days on these dates (safety: up to high vigilance).'
+    d['holiday_lead'] = '{a} to {b}. The best scores at 68 °F and above, with at most 15% rainy days on these dates (safety: except countries advised against).'
     d['faq_a2'] = 'For {a} to {b}, the best destinations at 68 °F and above with little rain are {l}.'
     return d
 
