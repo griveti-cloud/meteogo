@@ -171,7 +171,7 @@ def rendu(dest, D, d, n):
          f'<li>Plus longue série de jours de pluie : <strong>{_jours(R["pire"]["serie"])}</strong> ({_an(R["pire"]["annee"], croise)})</li>'
          f'<li>Après-midi vers <strong>{_arr(R["tx"])} °C</strong> en moyenne</li>'
          '</ul>'
-         '<h3>Année par année</h3><div class="rs-grille">')
+         '<h2 class="rs-h2">Année par année</h2><div class="rs-grille">')
     for b in R['B']:
         h += f'<div class="rs-ligne"><span class="rs-an">{_an(b["annee"], croise)}</span><span class="rs-cases">'
         for i, c in enumerate(b['j']):
@@ -179,7 +179,7 @@ def rendu(dest, D, d, n):
             h += f'<i class="rs-c{c}" title="{libelle(d + i)} {b["annee"] + (d + i) // 365} : {t}"></i>'
         h += f'</span><span class="rs-total">{_jours(b["pluie"])}</span></div>'
     h += ('</div><p class="rs-legende"><i class="rs-c0"></i> sec <i class="rs-c1"></i> pluie <i class="rs-c2"></i> forte pluie (10 mm ou plus)</p>'
-          '<h3>En décalant le séjour</h3><table class="rs-decalage"><thead><tr><th>Arrivée</th><th>Jours de pluie (moyenne)</th>'
+          '<h2 class="rs-h2">En décalant le séjour</h2><table class="rs-decalage"><thead><tr><th>Arrivée</th><th>Jours de pluie (moyenne)</th>'
           '<th>Années presque sèches</th></tr></thead><tbody>')
     for o in (-14, -7, 0, 7, 14):
         X = calcul(D, (d + o + 365) % 365, n)
@@ -333,6 +333,7 @@ CSS = '''
 .rs-decalage th,.rs-decalage td{text-align:left;padding:6px 8px;border-bottom:1px solid #e2e5ec}
 .rs-vous{font-weight:700;background:#f2f5fb}
 .rs-note{font-size:13px;color:#5b6478}
+.rs-h2{font-size:19px;margin:20px 0 8px}
 .rc-form{grid-template-columns:repeat(4,1fr)}
 .rc-form .rc-dates{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
 .rc-periode{font-weight:700;margin:0 0 8px}

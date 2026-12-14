@@ -706,7 +706,7 @@ def make_card(slug, name, bare, flag, country, asset_prefix, page_prefix, loc, c
     return (
         f'<a href="{href}" target="_top" class="dh-card" '
         f'data-name="{html_mod.escape(name)}" data-country="{html_mod.escape(country)}"{alias_attr}>'
-        f'<img src="{asset_prefix}flags/{flag}.png" width="20" height="15" alt="{flag.upper()}" style="border-radius:2px">'
+        f'<img src="{asset_prefix}flags/{flag}.png" width="20" height="15" alt="{flag.upper()}" style="border-radius:2px;object-fit:cover">'
         f'<span><span class="dh-card-name">{html_mod.escape(name)}</span>'
         f'<span class="dh-card-sub">{sub}</span></span></a>')
 
@@ -787,7 +787,7 @@ def build_hub(destinations, loc):
                     trans = COUNTRY_NAMES_TRANS.get(sub_name, {})
                     sub_label = trans.get(lang_key, sub_name)
                     flag_code = pays_flag.get(sub_name, '')
-                    flag_img = f'<img src="{asset_prefix}flags/{flag_code}.png" width="20" height="15" alt="{flag_code}" class="flag-icon" style="margin-right:6px;vertical-align:middle;border-radius:2px"> ' if flag_code else ''
+                    flag_img = f'<img src="{asset_prefix}flags/{flag_code}.png" width="20" height="15" alt="{flag_code}" class="flag-icon" style="margin-right:6px;vertical-align:middle;border-radius:2px;object-fit:cover"> ' if flag_code else ''
                 L.append(f'<span class="dh-sub-label">{flag_img}{html_mod.escape(sub_label)}</span>')
                 L.append(f'<span class="dh-acc-meta"><span class="dh-sub-count">{sub_cnt}</span>')
                 L.append(f'<span class="dh-sub-chev">▾</span></span></button>')

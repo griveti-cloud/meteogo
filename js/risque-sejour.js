@@ -78,7 +78,7 @@
       + '<li>Plus longue série de jours de pluie : <strong>' + jours(R.pire.serie) + '</strong> (' + an(R.pire.annee, croise) + ')</li>'
       + '<li>Après-midi vers <strong>' + arr(R.tx) + ' °C</strong> en moyenne</li>'
       + '</ul>'
-      + '<h3>Année par année</h3><div class="rs-grille">';
+      + '<h2 class="rs-h2">Année par année</h2><div class="rs-grille">';
     R.B.forEach(function (b) {
       h += '<div class="rs-ligne"><span class="rs-an">' + an(b.annee, croise) + '</span><span class="rs-cases">';
       for (var i = 0; i < b.j.length; i++) {
@@ -88,7 +88,7 @@
       h += '</span><span class="rs-total">' + jours(b.pluie) + '</span></div>';
     });
     h += '</div><p class="rs-legende"><i class="rs-c0"></i> sec <i class="rs-c1"></i> pluie <i class="rs-c2"></i> forte pluie (10 mm ou plus)</p>'
-      + '<h3>En décalant le séjour</h3><table class="rs-decalage"><thead><tr><th>Arrivée</th><th>Jours de pluie (moyenne)</th><th>Années presque sèches</th></tr></thead><tbody>';
+      + '<h2 class="rs-h2">En décalant le séjour</h2><table class="rs-decalage"><thead><tr><th>Arrivée</th><th>Jours de pluie (moyenne)</th><th>Années presque sèches</th></tr></thead><tbody>';
     [-14, -7, 0, 7, 14].forEach(function (o) {
       var X = calcul(D, (d + o + 365) % 365, N);
       if (!X) return;
