@@ -31,7 +31,10 @@ _STATIC_FR = ['', 'app', 'destinations', 'carte', 'a-propos', 'methodologie', 'f
               'mentions-legales', 'confidentialite', 'meilleures-destinations-meteo',
               # Page d'intégration du widget : cible « widget météo gratuit »,
               # source naturelle de liens (crédit facultatif sous le widget)
-              'integrer-widget']
+              'integrer-widget',
+              # Outil « Risque météo de votre séjour » (lib/risque_page.py) : une seule page,
+              # exemple calculé dans le HTML ; pas de page par destination
+              'risque-meteo-sejour']
 _STATIC_EN = ['en/app', 'en/map', 'en/about', 'en/methodology', 'en/faq',
               'en/contact', 'en/legal', 'en/privacy']
 

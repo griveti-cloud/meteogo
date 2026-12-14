@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 from lib import affiliates as AFF  # noqa: E402
+from lib.risque_page import paragraphe as paragraphe_risque  # noqa: E402
 from lib import date_engine as E  # noqa: E402
 from lib.charte import (BON, avertissement_donnees, bande_carte, entete, fiche_annuelle, fiche_mois, lire, maj, photo, pied, pilier, tete, versions)  # noqa: E402
 from lib.engine_render import _EMOJI, R, esc  # noqa: E402
@@ -284,6 +285,7 @@ def page(dest, clim, ci, head, faq_items=None):
 <p class="fi-cle"><b>La plus sûre : {sem(sure)}</b>, sèche {sure['dry_weeks']} années sur 10. La plus exposée à la pluie : {sem(expo)} ({expo['dry_weeks']} sur 10).</p>
 <div class="fi-semaines">{grille}</div>
 <p class="fi-note-tableau">Nombre d’années, de 2016 à 2025, où la semaine a compté au plus 2 jours de pluie (réanalyse ERA5).</p>
+{paragraphe_risque(slug)}
 </div>
 </section>"""
 

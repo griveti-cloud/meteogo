@@ -1,0 +1,88 @@
+"""Risque météo d'un séjour : règles de calcul et identité Python / navigateur.
+
+lib/risque_page.py écrit l'exemple de la page, js/risque-sejour.js refait le calcul chez le
+visiteur : les deux rendus doivent être identiques au caractère près (exécuté avec Node).
+"""
+import datetime as dt
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from lib import date_engine as E  # noqa: E402
+from lib import risque_page as R  # noqa: E402
+
+
+def _D(annees, tx=20.0):
+    return {'y0': 2016, 'j': annees, 'tx': [tx] * 52}
+
+
+def test_comptage_simple():
+    j = [('1' * 3 + '0' * 4 + '0' * 358) if a % 2 else ('2' + '0' * 364) for a in range(10)]
+    r = R.calcul(_D(j), 0, 7)
+    assert r['n'] == 10
+    assert [b['pluie'] for b in r['B']] == [1, 3] * 5
+    assert r['fortes'] == 5 and r['secs'] == 5 and r['pire']['serie'] == 3 and r['pire']['annee'] == 2017
+
+
+def test_sejour_a_cheval_sur_deux_annees():
+    j = ['0' * 364 + '1'] * 10
+    r = R.calcul(_D(j), 360, 10)   # 27 décembre au 5 janvier : 9 saisons
+    assert r['n'] == 9 and all(b['pluie'] == 1 for b in r['B'])
+
+
+def test_annee_incomplete_ignoree():
+    j = ['0' * 365] * 9 + ['.' + '0' * 364]
+    assert R.calcul(_D(j), 0, 7)['n'] == 9
+    assert R.calcul(_D(['.' * 365] * 5 + ['0' * 365] * 5), 0, 7) is None   # moins de 6 années
+
+
+def test_limite_presque_sec_comme_le_moteur():
+    for n in range(2, 32):
+        w = E.window('2027-03-01', (E._D('2027-03-01') + dt.timedelta(days=n - 1)).isoformat())
+        assert R.limite(n) == w['limit'], n
+
+
+def test_seuil_jour_de_pluie_comme_le_moteur():
+    w = json.loads((ROOT / 'data' / 'weekly' / 'lisbonne.json').read_text(encoding='utf-8'))
+    D = R.donnees_destination(w)
+    moteur = E._daily('lisbonne')['r']
+    for a, b64 in enumerate(moteur[:len(D['j'])]):
+        if b64 is None:
+            continue
+        assert ''.join(str(E._bit(b64, i)) for i in range(365)) == ''.join('0' if c == '0' else '1' for c in D['j'][a])
+
+
+def test_dates_et_libelles():
+    assert R.doy(0, 1) == 0 and R.doy(11, 31) == 364 and R.doy(1, 29) == R.doy(1, 28)
+    assert R.libelle(364) == '31 décembre' and R.libelle(365) == '1 janvier' and R.libelle(-1) == '31 décembre'
+    assert R.f1(2.0) == '2' and R.f1(2.25) == '2,3' and R.f1(0.05) == '0,1'
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='Node absent')
+def test_rendu_identique_python_et_navigateur(tmp_path):
+    dest = {'s': 'x', 'n': 'Côte d\'Essai', 'a': 'sur la', 'u': '/meilleure-periode-x'}
+    cas = []
+    for slug in ('lisbonne', 'bangkok', 'reykjavik', 'canaries'):
+        f = ROOT / 'data' / 'weekly' / f'{slug}.json'
+        if not f.exists():
+            continue
+        D = R.donnees_destination(json.loads(f.read_text(encoding='utf-8')))
+        for d, n in ((0, 7), (127, 7), (200, 14), (358, 10), (364, 31), (50, 2), (300, 21)):
+            cas.append((D, d, n))
+    assert cas
+    (tmp_path / 'cas.json').write_text(
+        json.dumps({'dest': dest, 'cas': [{'D': D, 'd': d, 'n': n} for D, d, n in cas]}), encoding='utf-8')
+    script = ("const R=require(process.argv[1]);const c=require(process.argv[2]);"
+              "process.stdout.write(JSON.stringify(c.cas.map(x=>R.rendu(c.dest,x.D,x.d,x.n))));")
+    out = subprocess.run(['node', '-e', script, str(ROOT / 'js' / 'risque-sejour.js'), str(tmp_path / 'cas.json')],
+                         capture_output=True, text=True, check=True).stdout
+    js = json.loads(out)
+    for (D, d, n), h in zip(cas, js):
+        assert R.rendu(dest, D, d, n) == h, (d, n)

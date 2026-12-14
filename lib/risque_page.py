@@ -1,0 +1,333 @@
+"""Page « Risque météo d'un séjour » (/risque-meteo-sejour).
+
+Pour une destination, une date d'arrivée et une durée (2 à 31 jours), montre ce qu'ont donné les
+années 2016 à 2025 aux mêmes dates : jours de pluie, fortes pluies, plus longue série pluvieuse,
+année par année, et le même calcul en décalant l'arrivée d'une ou deux semaines.
+
+Une logique, deux exécutions : calcul() et rendu() ici écrivent l'exemple de la page (ce que lit
+Google) ; js/risque-sejour.js refait le même calcul dans le navigateur.
+tests/test_risque_sejour.py compare les deux sorties.
+
+Données : data/weekly/<slug>.json (précipitations quotidiennes ERA5 via Open-Meteo). Jour de pluie :
+seuil du mois recalé sur les stations, le même que lib/date_engine.py ; « presque sec » : même limite
+que le moteur (au plus un jour de pluie par semaine de séjour, arrondi). Écrit donnees/risque/<slug>.json.
+"""
+import csv
+import datetime as dt
+import json
+import math
+from pathlib import Path
+
+from lib.charte import entete, fiche_annuelle, lire, pied, tete, version
+from lib.engine_render import esc
+from lib.moteur_page import css_page
+from lib.sites import site_url
+
+ROOT = Path(__file__).resolve().parent.parent
+URL = '/risque-meteo-sejour'
+FORTE = 10.0  # mm en une journée
+DUREE_MAX = 31
+EXEMPLE = ('lisbonne', '05-08', 7)
+MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre',
+        'novembre', 'décembre']
+JM = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+
+
+def lien(slug, mois=None, n=7):
+    """Adresse de l'outil pour une destination (et un mois : arrivée le 1er)."""
+    return f'{URL}?d={slug}' + (f'&a={mois + 1:02d}-01&n={n}' if mois is not None else '')
+
+
+_DISPO = {}
+
+
+def disponible(slug):
+    """L'outil a-t-il les données de cette destination (mêmes règles que ecrire_donnees) ?"""
+    if slug not in _DISPO:
+        f = ROOT / 'data' / 'weekly' / f'{slug}.json'
+        _DISPO[slug] = f.exists() and donnees_destination(json.loads(f.read_text(encoding='utf-8'))) is not None
+    return _DISPO[slug]
+
+
+def paragraphe(slug, mois=None):
+    """Lien des fiches vers l'outil (rien si la destination n'a pas l'historique jour par jour)."""
+    if not disponible(slug):
+        return ''
+    return (f'<p class="fi-cle fi-outil">Vous avez déjà vos dates ? <a href="{esc(lien(slug, mois))}">'
+            'Voyez le risque de pluie jour par jour, année par année</a>.</p>')
+
+
+# ── Calcul (identique à js/risque-sejour.js) ────────────────────────────────
+
+def _arr(x):
+    return math.floor(x + 0.5 + 1e-9)
+
+
+def f1(x):
+    v = math.floor(x * 10 + 0.5 + 1e-9) / 10
+    return (str(int(v)) if v == int(v) else f'{v:.1f}').replace('.', ',')
+
+
+def doy(m, j):
+    return sum(JM[:m]) + min(j, JM[m]) - 1
+
+
+def libelle(n):
+    n %= 365
+    m = 0
+    while n >= JM[m]:
+        n -= JM[m]
+        m += 1
+    return f'{n + 1} {MOIS[m]}'
+
+
+def _annees(n):
+    return f'{n} année' + ('s' if n > 1 else '')
+
+
+def _jours(n):
+    return f'{n} jour' + ('s' if n > 1 else '')
+
+
+def limite(n):
+    return max(1, _arr(n / 7))
+
+
+def _sejours(D, d, n):
+    r = []
+    na = len(D['j'])
+    for a in range(na):
+        s, ok = '', True
+        for i in range(n):
+            k = d + i
+            aa = a + k // 365
+            if aa >= na or D['j'][aa][k % 365] == '.':
+                ok = False
+                break
+            s += D['j'][aa][k % 365]
+        if ok:
+            r.append({'annee': D['y0'] + a, 'j': s})
+    return r
+
+
+def calcul(D, d, n):
+    B = []
+    for s in _sejours(D, d, n):
+        p = f = serie = mx = 0
+        for c in s['j']:
+            if c != '0':
+                p += 1
+                serie += 1
+                mx = max(mx, serie)
+            else:
+                serie = 0
+            if c == '2':
+                f += 1
+        B.append({**s, 'pluie': p, 'forte': f, 'serie': mx})
+    if len(B) < 6:
+        return None
+    lim = limite(n)
+    pire = B[0]
+    for b in B:
+        if b['serie'] > pire['serie']:
+            pire = b
+    tx = sum(D['tx'][min(51, ((d + i) % 365) // 7)] for i in range(n)) / n
+    P = [b['pluie'] for b in B]
+    return {'B': B, 'n': len(B), 'moy': sum(P) / len(B), 'mn': min(P), 'mx': max(P), 'lim': lim,
+            'secs': sum(1 for b in B if b['pluie'] <= lim), 'fortes': sum(1 for b in B if b['forte'] > 0),
+            'pire': pire, 'tx': tx}
+
+
+def niveau(part):
+    if part < 0.15:
+        return 'faible', 'rs-faible'
+    if part < 0.35:
+        return 'modéré', 'rs-modere'
+    return 'élevé', 'rs-eleve'
+
+
+def _an(a, croise):
+    return f'{a}-{str(a + 1)[2:]}' if croise else str(a)
+
+
+def rendu(dest, D, d, n):
+    R = calcul(D, d, n)
+    if not R:
+        return '<p>Pas assez d’années complètes pour ces dates.</p>'
+    nv = niveau(R['moy'] / n)
+    croise = d + n - 1 >= 365
+    h = (f'<div class="rs-verdict {nv[1]}"><p class="rs-niveau">Risque de pluie : <strong>{nv[0]}</strong> '
+         f'<small>({_arr(R["moy"] / n * 100)} % des jours)</small></p>'
+         f'<p>Du {libelle(d)} au {libelle(d + n - 1)} {esc(dest["a"])} {esc(dest["n"])}, on a compté en moyenne <strong>'
+         f'{f1(R["moy"])} jour{"s" if R["moy"] >= 2 else ""} de pluie sur {n}</strong> au cours des {R["n"]} dernières années'
+         + ('' if R['mn'] == R['mx'] else f' (de {R["mn"]} à {R["mx"]} selon les années)') + '.</p></div>'
+         '<ul class="rs-chiffres">'
+         f'<li><strong>{_annees(R["secs"])} sur {R["n"]}</strong> : séjour presque sec (au plus {_jours(R["lim"])} de pluie)</li>'
+         f'<li><strong>{_annees(R["fortes"])} sur {R["n"]}</strong> : au moins une forte pluie (10 mm ou plus en une journée)</li>'
+         f'<li>Plus longue série de jours de pluie : <strong>{_jours(R["pire"]["serie"])}</strong> ({_an(R["pire"]["annee"], croise)})</li>'
+         f'<li>Après-midi vers <strong>{_arr(R["tx"])} °C</strong> en moyenne</li>'
+         '</ul>'
+         '<h3>Année par année</h3><div class="rs-grille">')
+    for b in R['B']:
+        h += f'<div class="rs-ligne"><span class="rs-an">{_an(b["annee"], croise)}</span><span class="rs-cases">'
+        for i, c in enumerate(b['j']):
+            t = 'forte pluie' if c == '2' else ('pluie' if c == '1' else 'sec')
+            h += f'<i class="rs-c{c}" title="{libelle(d + i)} {b["annee"] + (d + i) // 365} : {t}"></i>'
+        h += f'</span><span class="rs-total">{_jours(b["pluie"])}</span></div>'
+    h += ('</div><p class="rs-legende"><i class="rs-c0"></i> sec <i class="rs-c1"></i> pluie <i class="rs-c2"></i> forte pluie (10 mm ou plus)</p>'
+          '<h3>En décalant le séjour</h3><table class="rs-decalage"><thead><tr><th>Arrivée</th><th>Jours de pluie (moyenne)</th>'
+          '<th>Années presque sèches</th></tr></thead><tbody>')
+    for o in (-14, -7, 0, 7, 14):
+        X = calcul(D, (d + o + 365) % 365, n)
+        if not X:
+            continue
+        nom = 'vos dates' if o == 0 else ('+' if o > 0 else '−') + str(abs(o) // 7) + ' semaine' + ('s' if abs(o) > 7 else '')
+        cl = ' class="rs-vous"' if o == 0 else ''
+        h += (f'<tr{cl}><td>{libelle(d + o)} <small>({nom})</small></td><td>'
+              f'{f1(X["moy"])} sur {n}</td><td>{X["secs"]} sur {X["n"]}</td></tr>')
+    h += ('</tbody></table>'
+          '<p class="rs-note">Ce n’est pas une prévision : c’est ce qu’ont donné les années 2016 à 2025 aux mêmes dates. '
+          'Sur dix années, un écart d’une ou deux années entre deux périodes ne veut pas dire grand-chose. '
+          'Jour de pluie : même seuil que le reste du site, recalé mois par mois sur les stations météo. '
+          f'Voir aussi <a href="{esc(dest["u"])}">la fiche complète</a>.</p>')
+    return h
+
+
+# ── Données ─────────────────────────────────────────────────────────────────
+
+def donnees_destination(w):
+    """Résumé publié d'un fichier data/weekly : une chaîne de 365 jours par année complète."""
+    p = w.get('precip_daily') or {}
+    if not p.get('values'):
+        return None
+    seuil = {int(k): (float(v) if v is not None else 1.0) for k, v in w['rain_threshold_mm'].items()}
+    d0 = dt.date.fromisoformat(p['start'])
+    annees = {}
+    for i, v in enumerate(p['values']):
+        d = d0 + dt.timedelta(days=i)
+        if d.month == 2 and d.day == 29:
+            continue
+        c = '.' if v is None else ('2' if v >= FORTE else ('1' if v >= seuil[d.month] else '0'))
+        annees.setdefault(d.year, []).append(c)
+    annees = {a: ''.join(j) for a, j in annees.items() if len(j) == 365}
+    if len(annees) < 8:
+        return None
+    y0 = min(annees)
+    if sorted(annees) != list(range(y0, y0 + len(annees))):
+        return None
+    tx = [x.get('tmax') for x in w.get('weeks', [])]
+    if len(tx) != 52 or any(t is None for t in tx):
+        return None
+    return {'y0': y0, 'j': [annees[a] for a in sorted(annees)], 'tx': tx}
+
+
+def _destinations():
+    return {r['slug_fr']: r for r in csv.DictReader(open(ROOT / 'data' / 'destinations.csv', encoding='utf-8-sig'))}
+
+
+def ecrire_donnees():
+    """Écrit donnees/risque/<slug>.json ; renvoie la liste des destinations (pour la page)."""
+    dest = _destinations()
+    out = ROOT / 'donnees' / 'risque'
+    out.mkdir(parents=True, exist_ok=True)
+    for f in out.glob('*.json'):
+        f.unlink()
+    liste, cache = [], {}
+    for f in sorted((ROOT / 'data' / 'weekly').glob('*.json')):
+        s = f.stem
+        if s not in dest:
+            continue
+        D = donnees_destination(json.loads(f.read_text(encoding='utf-8')))
+        if not D:
+            continue
+        (out / f'{s}.json').write_text(json.dumps(D, separators=(',', ':')), encoding='utf-8')
+        r = dest[s]
+        nom, pays = r['nom_bare'], r['pays']
+        liste.append({'s': s, 'n': nom, 'l': nom if nom == pays else f'{nom} ({pays})',
+                      'a': r['prep_fr'] or 'à', 'u': fiche_annuelle(s)})
+        cache[s] = D
+    liste.sort(key=lambda x: x['l'].lower())
+    return liste, cache
+
+
+# ── Page ───────────────────────────────────────────────────────────────────
+
+CSS = '''
+.rs-form{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:end;background:#fff;border:2px solid var(--marine,#011A48);border-radius:20px;padding:16px}
+.rs-form label{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
+.rs-form input,.rs-form select{width:100%;font:inherit;padding:8px 10px;border:1.5px solid #9aa3b5;border-radius:10px;box-sizing:border-box;background:#fff}
+.rs-form button{font:inherit;font-weight:700;padding:9px 18px;border:0;border-radius:999px;background:var(--marine,#011A48);color:#fff;cursor:pointer}
+#rs-resultat{margin-top:18px}
+.rs-verdict{border-radius:18px;padding:14px 18px;margin-bottom:12px}
+.rs-verdict p{margin:0 0 6px}.rs-niveau{font-size:20px}.rs-niveau small{font-size:14px}
+.rs-faible{background:#dff5e4}.rs-modere{background:#fff1cc}.rs-eleve{background:#fde0dc}
+.rs-chiffres{margin:0 0 16px;padding-left:20px}.rs-chiffres li{margin:4px 0}
+.rs-grille{display:grid;gap:4px;margin:8px 0}
+.rs-ligne{display:grid;grid-template-columns:4em auto 1fr;gap:8px;align-items:center;font-size:13px}
+.rs-cases{display:flex;flex-wrap:wrap;gap:2px}
+.rs-cases i,.rs-legende i{display:inline-block;width:16px;height:16px;border-radius:4px}
+.rs-c0{background:#f3c94b}.rs-c1{background:#8fb3e0}.rs-c2{background:#1f4f9c}
+.rs-legende{font-size:13px}.rs-legende i{vertical-align:-3px;margin:0 3px 0 10px}
+.rs-total{color:#5b6478}
+.rs-decalage{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0 12px}
+.rs-decalage th,.rs-decalage td{text-align:left;padding:6px 8px;border-bottom:1px solid #e2e5ec}
+.rs-vous{font-weight:700;background:#f2f5fb}
+.rs-note{font-size:13px;color:#5b6478}
+@media (max-width:640px){.rs-form{grid-template-columns:1fr 1fr}.rs-form .rs-l-dest{grid-column:1/-1}.rs-form button{grid-column:1/-1}.rs-cases i{width:12px;height:12px}}
+'''
+
+
+def _date_exemple(mmdd, aujourdhui=None):
+    t = aujourdhui or dt.date.today()
+    m, j = int(mmdd[:2]), int(mmdd[3:])
+    y = t.year + (1 if (m, j) < (t.month, t.day) else 0)
+    return f'{y}-{mmdd}'
+
+
+def page(liste, cache):
+    s, a, n = EXEMPLE
+    ex = next(x for x in liste if x['s'] == s)
+    resultat = rendu(ex, cache[s], doy(int(a[:2]) - 1, int(a[3:])), n)
+    durees = ''.join(f'<option value="{k}"{" selected" if k == n else ""}>{k} jours</option>' for k in range(2, DUREE_MAX + 1))
+    options = ''.join(f'<option value="{esc(x["l"])}"></option>' for x in liste)
+    titre = 'Risque météo de votre séjour : vos dates, rejouées sur 10 ans'
+    desc = ('Combien de jours de pluie à vos dates exactes ? Les années 2016 à 2025 rejouées jour par jour, '
+            f'pour {len(liste)} destinations, et l’effet d’un départ une ou deux semaines plus tôt ou plus tard.')
+    css = css_page() + '\n' + lire(ROOT / 'templates' / 'fiche' / 'fiche.css') + CSS
+    liste_js = json.dumps(liste, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    corps = f"""<body>
+<div class="mg-haut">
+<div class="mg-conteneur">
+{entete(0)}
+<main id="contenu">
+<h1 class="mg-titre mg-penche fi-titre">Risque météo de votre séjour</h1>
+<div class="fi-verdict"><p><strong>Vos dates exactes, rejouées sur les 10 dernières années.</strong></p>
+<p>Une moyenne mensuelle ne dit pas si votre semaine sera arrosée. Ici, on regarde ce qu’il s’est vraiment passé aux mêmes dates, année par année.</p></div>
+</main>
+</div>
+</div>
+<section class="mg-section">
+<div class="mg-conteneur">
+<form id="rs-form" class="rs-form">
+<div class="rs-l-dest"><label for="rs-dest">Destination</label><input id="rs-dest" list="rs-dests" value="{esc(ex['l'])}" autocomplete="off" required></div>
+<div><label for="rs-date">Arrivée</label><input id="rs-date" type="date" value="{_date_exemple(a)}" required></div>
+<div><label for="rs-duree">Durée</label><select id="rs-duree">{durees}</select></div>
+<button type="submit">Voir</button>
+<datalist id="rs-dests">{options}</datalist>
+</form>
+<div id="rs-resultat" aria-live="polite">{resultat}</div>
+<p class="fi-note-tableau">{len(liste)} destinations disponibles : celles dont l’historique jour par jour est collecté. L’année de la date d’arrivée n’est pas prise en compte. Précipitations quotidiennes de la réanalyse ERA5 (Copernicus, ECMWF), via Open-Meteo.</p>
+</div>
+</section>
+<script type="application/json" id="rs-liste">{liste_js}</script>
+<script src="/js/risque-sejour.js?v={version(ROOT / 'js' / 'risque-sejour.js')}" defer></script>
+{pied()}
+</body>
+</html>"""
+    return tete(titre, desc, site_url() + URL, titre, [], css) + corps
+
+
+def ecrire():
+    liste, cache = ecrire_donnees()
+    (ROOT / 'risque-meteo-sejour.html').write_text(page(liste, cache), encoding='utf-8')
+    print(f'✅ Risque météo d’un séjour : {len(liste)} destinations')

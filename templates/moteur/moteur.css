@@ -67,6 +67,7 @@
 .mo-alerte{color:#92400E;font-weight:700}
 .mo-plus{margin-top:14px;min-height:46px;padding:0 20px;border:2px solid var(--marine);border-radius:999px;background:#fff;font-weight:800;color:var(--marine)}
 .mo-legende{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:12px;color:var(--gris)}
+.mo-risque{margin:12px 0 0;font-size:14px}
 .mo-legende span{display:inline-flex;align-items:center;gap:6px}
 .mo-legende i{width:10px;height:10px;border-radius:2px}
 
