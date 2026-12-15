@@ -11,7 +11,7 @@ ensoleillement et durée du jour. Écrit data/points_cotiers_era5.json.
                                                              # travail est épuisé par les autres collectes)
     python3 scripts/collecter_points_cotiers.py --appliquer  # remplace dans climate.csv : tmax, tmin,
                                                              # dew_point_mean, rain_pct_era5, precip_mm,
-                                                             # sun_h (sauf soleil « observed » de station)
+                                                             # sun_h × rapport côtier / actuel (sauf soleil « observed »)
     Puis : calibrate_rain_days.py --apply (rain_pct depuis rain_pct_era5), recompute_scores_m4.py --apply,
     recompute_beach.py --apply.
 """
@@ -68,12 +68,7 @@ def collecter():
 
 
 def appliquer():
-    sys.path.insert(0, str(ROOT / 'scripts'))
-    import numpy as np
-    from verifier_vraisemblance import modele_soleil
-    beta, traits = modele_soleil()
     res = json.loads(SORTIE.read_text(encoding='utf-8'))
-    dest = {r['slug_fr']: r for r in csv.DictReader(open(ROOT / 'data' / 'destinations.csv', encoding='utf-8-sig'))}
     with open(ROOT / 'data' / 'climate.csv', encoding='utf-8', newline='') as f:
         lec = csv.DictReader(f)
         champs, lignes = lec.fieldnames, list(lec)
@@ -91,11 +86,11 @@ def appliquer():
             r['rain_pct'] = r['rain_pct_era5']          # recalibré ensuite par calibrate_rain_days.py
             r['precip_mm'] = str(c['precipitation_sum'][m])
             if r.get('sun_source') != 'observed':       # le soleil mesuré par une station reste
-                d = dest[r['slug']]
-                trop = str(d.get('tropical')).lower() in ('true', '1')
-                jour = c['daylight_duration'][m]
-                part = min(max(float(np.dot(beta, traits(c['sunshine_duration'][m], jour, float(d['lat']), trop))), 0.0), 1.0)
-                r['sun_h'], r['sun_source'] = f'{part * jour / 3600:.1f}', 'calibrated'
+                # Même calibration qu'avant, corrigée du seul changement de lieu : rapport de l'ensoleillement
+                # ERA5 brut entre le point côtier et le point actuel.
+                a = res[r['slug']]['actuel']['sunshine_duration'][m]
+                if a:
+                    r['sun_h'] = f"{min(float(r['sun_h']) * c['sunshine_duration'][m] / a, c['daylight_duration'][m] / 3600):.1f}"
         n += 1
     with open(ROOT / 'data' / 'climate.csv', 'w', encoding='utf-8', newline='') as f:
         w = csv.DictWriter(f, fieldnames=champs, lineterminator='\r\n')
