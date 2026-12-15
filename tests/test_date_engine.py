@@ -161,3 +161,17 @@ def test_plutot_sec_deux_jours_sur_sept():
     for n, attendu in ((2, 1), (3, 1), (7, 2), (10, 3), (14, 4), (21, 6)):
         fin = (dt.date(2027, 3, 1) + dt.timedelta(days=n - 1)).isoformat()
         assert E.window('2027-03-01', fin)['limit'] == attendu, n
+
+
+def test_preferences_chaleur_et_humidite():
+    """Audit Excellence, ST3 : sans préférence, classement inchangé ; plafond et air moite excluent et sont comptés."""
+    from generate_piliers import load_climate, load_country_info, load_destinations
+    ds = E.build_dataset(load_destinations(), load_climate(), load_country_info())
+    st = E.default_state(6, 'fr')
+    base = E.compute_view(ds, st, 'fr')
+    st2 = dict(st, chaud=99, moite=0)
+    assert [x['d']['s'] for x in E.compute_view(ds, st2, 'fr')['rows']] == [x['d']['s'] for x in base['rows']]
+    v = E.compute_view(ds, dict(st, chaud=30), 'fr')
+    assert v['rows'] and all(x['tmax'] <= 30 for x in v['rows']) and v['n_pref'] > 0
+    v = E.compute_view(ds, dict(st, moite=1), 'fr')
+    assert not any(x['dew'] is not None and x['dew'] >= 20 and x['tmax'] >= 26 for x in v['rows']) and v['n_pref'] > 0

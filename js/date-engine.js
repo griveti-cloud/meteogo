@@ -61,14 +61,15 @@
   function rl(d) { var v = d.rl; if (ADV && d.cc && ADV[d.cc] != null && (!d.rz || ADV[d.cc] >= 3)) v = ADV[d.cc]; return v; } // avis du pays relu en direct ; une destination vérifiée (rz) garde son niveau sauf si le pays entier est déconseillé
   function evaluate(d, w, uc, dep) {
     if ((uc === 'ski' || uc === 'rando') && !d.m) return null;
-    var k = UC_KEY[uc], M = d.M, sc = 0, tx = 0, tn = 0, sun = 0, rr = 0, sea = 0, seaOk = true;
+    var k = UC_KEY[uc], M = d.M, sc = 0, tx = 0, tn = 0, sun = 0, rr = 0, sea = 0, seaOk = true, dw = 0, dwOk = true;
     for (var j = 0; j < w.days.length; j++) {
       var i = w.days[j][0], m = monthOf(i), v = M[k][m];
       if (v == null || M.tx[m] == null) return null;
       sc += v; tx += d.tw ? d.tw[Math.min(51, Math.floor(i / 7))] : M.tx[m]; tn += M.tn[m]; sun += M.sun[m]; rr += M.r[m] / 100;
       if (M.sea[m] == null) seaOk = false; else sea += M.sea[m];
+      if (!M.dw || M.dw[m] == null) dwOk = false; else dw += M.dw[m];
     }
-    var n = w.n, o = { d: d, uc: uc, score: sc / n, tmax: tx / n, tmin: tn / n, sun: sun / n, sea: seaOk ? sea / n : null, mean: rr, share: rr / n, daily: false };
+    var n = w.n, o = { d: d, uc: uc, score: sc / n, tmax: tx / n, tmin: tn / n, sun: sun / n, sea: seaOk ? sea / n : null, dew: dwOk ? dw / n : null, mean: rr, share: rr / n, daily: false };
     if (d.r) {
       var Y = DATA.years, nS = w.cross ? Y.length - 1 : Y.length, seasons = [];
       for (var kk = 0; kk < nS; kk++) {
@@ -109,10 +110,13 @@
     function okFly(x) { return st.fly >= 16 || x.h <= st.fly; }
     function okHeat(x) { return mtn || x.tmax >= st.heat; }
     function okReg(x) { return st.reg === 'all' || x.d.reg === st.reg; }
-    var pre = ev[st.uc].filter(function (x) { return okBase(x) && okFly(x) && okHeat(x) && okReg(x); });
+    // préférences du visiteur : plafond de chaleur et air moite (voir lib/date_engine.compute_view)
+    function okPref(x) { if (mtn) return true; if (x.tmax > (st.chaud == null ? 99 : st.chaud)) return false; return !(st.moite && x.dew !== null && x.dew >= 20 && x.tmax >= 26); }
+    var pre = ev[st.uc].filter(function (x) { return okBase(x) && okFly(x) && okHeat(x) && okReg(x) && okPref(x); });
     var rows = sortBy(dropParents(pre), st.sort);
     // Ce qui explique l'écart entre « analysées » et « compatibles » (même calcul que lib/date_engine.py)
-    var n_secu = ev[st.uc].filter(function (x) { return x.rl > st.rl && x.d.bi <= st.budget && okFly(x) && okHeat(x) && okReg(x); }).length;
+    var n_secu = ev[st.uc].filter(function (x) { return x.rl > st.rl && x.d.bi <= st.budget && okFly(x) && okHeat(x) && okReg(x) && okPref(x); }).length;
+    var n_pref = ev[st.uc].filter(function (x) { return okBase(x) && okFly(x) && okHeat(x) && okReg(x) && !okPref(x); }).length;
     var n_par = pre.length - rows.length;
     var facts = [], used = {};
     function pick(arr, key, fn, cls) { for (var i = 0; i < arr.length; i++) { if (!used[arr[i].d.s]) { used[arr[i].d.s] = 1; facts.push({ k: key, x: arr[i], cls: cls || '', fn: fn }); return; } } }
@@ -136,7 +140,7 @@
     var g = dropParents(ev.gen.filter(okBase)), regions = {};
     Object.keys(L.regions).forEach(function (r) { if (r === 'other') return; var top = sortBy(g.filter(function (x) { return x.d.reg === r; }), 'score').slice(0, 4); if (top.length) regions[r] = top; });
     var avoid = dropParents(ev.gen.filter(function (x) { return !x.d.m; })).sort(function (a, b) { return cmpKeys([a.score, a.d.s], [b.score, b.d.s]); }).slice(0, 8);
-    return { w: w, rows: rows, n_uc: ev[st.uc].length, n_gen: ev.gen.length, n_secu: n_secu, n_par: n_par, facts: facts, projects: projects, regions: regions, avoid: avoid };
+    return { w: w, rows: rows, n_uc: ev[st.uc].length, n_gen: ev.gen.length, n_secu: n_secu, n_par: n_par, n_pref: n_pref, facts: facts, projects: projects, regions: regions, avoid: avoid };
   }
 
   // ── rendu (miroir de lib/moteur_page.py et lib/engine_render.py) ──
@@ -184,7 +188,8 @@
     var mtn = st.uc === 'ski' || st.uc === 'rando';
     $('me-heat-row').hidden = mtn;
     setSelect('me-fly', st.fly, st.fly >= 16 ? '' : 'Moins de ' + (st.fly % 1 === 0 ? fmt(NF.h0, { h: st.fly }) : fmtH(st.fly)));
-    setSelect('me-heat', st.heat); setSelect('me-budget', st.budget); setSelect('me-secu', st.rl);
+    setSelect('me-heat', st.heat); setSelect('me-chaud', st.chaud == null ? 99 : st.chaud); setSelect('me-moite', st.moite || 0); setSelect('me-budget', st.budget); setSelect('me-secu', st.rl);
+    if ($('me-chaud-row')) { $('me-chaud-row').hidden = mtn; $('me-moite-row').hidden = mtn; }
     var allowed = mtn ? ['score', 'meteo', 'near', 'cheap'] : ['score', 'meteo', 'dry', 'hot', 'near', 'cheap'];
     if (allowed.indexOf(st.sort) < 0) st.sort = 'score';
     $('me-sort').innerHTML = allowed.map(function (k) { return opt(k, L.sorts[k], st.sort); }).join('');
@@ -250,8 +255,9 @@
     var meilleur = v.rows.reduce(function (m, r) { return Math.max(m, r.score); }, 0);
     var cpt = fmt(X.count, { n: v.n_uc });
     if (v.n_secu) cpt += v.n_secu === 1 ? X.count_secu1 : fmt(X.count_secu, { s: v.n_secu });
+    if (v.n_pref) cpt += v.n_pref === 1 ? X.count_pref1 : fmt(X.count_pref, { q: v.n_pref });
     if (v.n_par) cpt += v.n_par === 1 ? X.count_par1 : fmt(X.count_par, { p: v.n_par });
-    var nf = v.n_uc - v.rows.length - v.n_secu - v.n_par;
+    var nf = v.n_uc - v.rows.length - v.n_secu - v.n_par - v.n_pref;
     if (nf > 0) cpt += nf === 1 ? X.count_autres1 : fmt(X.count_autres, { f: nf });
     $('me-count').textContent = cpt + (v.rows.length && meilleur < 7.6 ? X.hors_saison : '');
     $('me-list').innerHTML = v.rows.length ? v.rows.slice(0, st.shown).map(function (x, i) { return ligne(x, i, w); }).join('') : '<li class="mo-vide">' + esc(T.empty) + '</li>';
@@ -299,8 +305,13 @@
     }
     st.preset = null;
   }
-  onSelect('me-uc', 'uc', false); onSelect('me-heat', 'heat', true); onSelect('me-budget', 'budget', true); onSelect('me-secu', 'rl', true); onSelect('me-fly', 'fly', true);
+  onSelect('me-uc', 'uc', false); onSelect('me-heat', 'heat', true); onSelect('me-chaud', 'chaud', true); onSelect('me-moite', 'moite', true);
+  // préférences gardées sur cet appareil seulement (jamais envoyées)
+  function savePref() { try { if ((st.chaud == null || st.chaud >= 99) && !st.moite) localStorage.removeItem('mg_pref'); else localStorage.setItem('mg_pref', JSON.stringify({ c: st.chaud, m: st.moite })); } catch (e) {} }
+  ['me-chaud', 'me-moite'].forEach(function (id) { $(id).addEventListener('change', savePref); }); onSelect('me-budget', 'budget', true); onSelect('me-secu', 'rl', true); onSelect('me-fly', 'fly', true);
   $('me-mois').addEventListener('change', function (e) { location.href = e.target.value; });
+  // Remise à zéro des filtres (audit Excellence, ST3) : valeurs par défaut de la page, classement de référence
+  if ($('me-reinit')) $('me-reinit').addEventListener('click', act(function () { st.fly = 16; st.heat = -99; st.chaud = 99; st.moite = 0; st.budget = 5; st.rl = 2; st.reg = 'all'; st.shown = C.page; savePref(); }));
   $('me-presets').addEventListener('change', act(function (e) {
     var p = e.target.value;
     if (p === 'month') { st.preset = 'month'; var r = monthRange(); st.from = r[0]; st.to = r[1]; }
@@ -355,6 +366,7 @@
   }
   window.addEventListener('hashchange', function () { if (fromHash()) { C.touched = true; render(); ensureData().then(function () { render(); goList(); }, fail); } });
   var fromStore = false;
+  try { var sp = JSON.parse(localStorage.getItem('mg_pref') || 'null'); if (sp && ((sp.c && sp.c < 99) || sp.m)) { st.chaud = Number(sp.c) || 99; st.moite = sp.m ? 1 : 0; fromStore = true; } } catch (e) {}
   try { var sd = JSON.parse(localStorage.getItem('bdw_dep_' + LANG) || 'null'); if (sd) { if (sd.i != null && sd.i !== st.dep && L.deps[sd.i]) { st.dep = sd.i; fromStore = true; } else if (sd.n && typeof sd.la === 'number') { st.dep = -1; st.depName = sd.n; st.depLat = sd.la; st.depLon = sd.lo; fromStore = true; } } } catch (e) {}
   // paramètres d'adresse envoyés par le formulaire de l'accueil (generate_accueil.py) :
   // ?envie=plage&depart=lyon&du=2027-02-06&au=2027-02-21&region=eu&vol=4&temp=20&budget=3&securite=1&vacances=hiver-c
@@ -370,7 +382,7 @@
     if (iso.test(q.du || '') && iso.test(q.au || '') && !isNaN(D(q.du)) && !isNaN(D(q.au))) { st.from = q.du; st.to = q.au < q.du ? q.du : q.au; matchDates(); any = true; }
     if (q.region && Object.prototype.hasOwnProperty.call(L.regions, q.region)) { st.reg = q.region; any = true; }
     var v = Number(q.vol); if (q.vol && v >= 1 && v <= 16) { st.fly = Math.round(v * 2) / 2; any = true; }
-    [['temp', 'heat', 'me-heat'], ['budget', 'budget', 'me-budget'], ['securite', 'rl', 'me-secu']].forEach(function (f) { if (q[f[0]] && chipVals(f[2]).indexOf(q[f[0]]) >= 0) { st[f[1]] = Number(q[f[0]]); any = true; } });
+    [['temp', 'heat', 'me-heat'], ['plafond', 'chaud', 'me-chaud'], ['moite', 'moite', 'me-moite'], ['budget', 'budget', 'me-budget'], ['securite', 'rl', 'me-secu']].forEach(function (f) { if (q[f[0]] && chipVals(f[2]).indexOf(q[f[0]]) >= 0) { st[f[1]] = Number(q[f[0]]); any = true; } });
     if (q.vacances) { var m = q.vacances.match(/^([a-z]+)(?:-([abc]))?$/), hs = holidays(); if (m) for (var k = 0; k < hs.length; k++) if (hs[k].id === m[1]) { st.preset = hs[k].id; if (m[2]) st.zone = m[2].toUpperCase(); var r = rangeOf(hs[k]); st.from = r[0]; st.to = r[1]; any = true; } }
     if (any) st.shown = C.page;
     return any;

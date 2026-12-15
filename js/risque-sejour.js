@@ -132,29 +132,66 @@
   function mmjj(d) { d = d % 365; var m = moisDuJour(d), c = 0; for (var i = 0; i < m; i++) c += JM[i]; return (m < 9 ? '0' : '') + (m + 1) + '-' + (d - c + 1 < 10 ? '0' : '') + (d - c + 1); }
   function cmp(a, b) { for (var i = 0; i < a.length; i++) { if (a[i] < b[i]) return -1; if (a[i] > b[i]) return 1; } return 0; }
 
+  // Comparaison par usage (audit Excellence, ST2) : même logique que lib/risque_page.verdict
+  function moyPeriode(V, d, N) { if (!V) return null; var s = 0; for (var i = 0; i < N; i++) s += V[moisDuJour((d + i) % 365)]; return s / N; }
+  function r10(x) { return Math.floor(x * 10 + 0.5 + 1e-9); }
+  function trier(L, cle) {
+    return L.filter(function (t) { return t[cle] !== null; }).sort(function (p, q) { return cmp([-r10(p[cle]), p.R.moy, p.x.s], [-r10(q[cle]), q.R.moy, q.x.s]); });
+  }
+  function raisons(a, b, N, plage) {
+    var r = [];
+    if (plage && a.mer !== null && b.mer !== null && arr(a.mer) - arr(b.mer) >= 1) r.push('mer plus chaude (' + arr(a.mer) + ' °C contre ' + arr(b.mer) + ' °C)');
+    if (b.R.moy - a.R.moy >= 0.5) r.push('moins de jours de pluie (' + f1(a.R.moy) + ' contre ' + f1(b.R.moy) + ' sur ' + N + ')');
+    if (Math.abs(arr(a.R.tx) - arr(b.R.tx)) >= 2) r.push('après-midi à ' + arr(a.R.tx) + ' °C contre ' + arr(b.R.tx) + ' °C');
+    if (!r.length) r.push('un meilleur équilibre entre chaleur, pluie et soleil');
+    return r.join(', ');
+  }
+  function gagnant(L, cle, N, titre, plage) {
+    var P = trier(L, cle);
+    if (P.length < 2) return '';
+    var a = P[0], b = P[1];
+    if (r10(a[cle]) === r10(b[cle])) return '<li><strong>' + titre + ' :</strong> égalité entre ' + esc(a.x.n) + ' et ' + esc(b.x.n) + ' (' + f1(a[cle]) + '/10).</li>';
+    return '<li><strong>' + titre + ' : ' + esc(a.x.n) + '</strong> (' + f1(a[cle]) + '/10) devant ' + esc(b.x.n) + ' (' + f1(b[cle]) + '/10) : ' + raisons(a, b, N, plage) + '.</li>';
+  }
+  function verdict(L, N) {
+    if (L.length < 2) return '';
+    var g = gagnant(L, 'note', N, 'Météo générale', false), p = gagnant(L, 'plage', N, 'Plage', true);
+    var sans = L.filter(function (t) { return t.plage === null; }).map(function (t) { return t.x.n; });
+    var h = '<div class="rc-verdict"><p class="rc-verdict-titre">Qui l’emporte ?</p><ul>' + g + p + '</ul>';
+    var PG = trier(L, 'note'), PP = trier(L, 'plage');
+    if (p && PP.length >= 2 && r10(PP[0].plage) !== r10(PP[1].plage) && PG[0].x.s !== PP[0].x.s)
+      h += '<p>Le gagnant change selon le projet : la note plage tient compte de la mer et des vagues, la note générale non.</p>';
+    if (sans.length && p) h += '<p class="rs-note">Pas de note plage pour ' + esc(sans.join(', ')) + ' (destination non côtière).</p>';
+    return h + '</div>';
+  }
+
   function comparer(dests, Ds, d, N) {
     var L = [];
-    dests.forEach(function (x, k) { var R = calcul(Ds[k], d, N); if (R) L.push({ x: x, R: R, note: notePeriode(Ds[k], d, N) }); });
+    dests.forEach(function (x, k) { var R = calcul(Ds[k], d, N); if (R) L.push({ x: x, R: R, note: notePeriode(Ds[k], d, N), plage: moyPeriode(Ds[k].b, d, N), mer: moyPeriode(Ds[k].m, d, N) }); });
     if (!L.length) return '<p>Pas assez d’années complètes pour ces dates.</p>';
-    L.sort(function (p, q) { return cmp([-Math.floor(p.note * 10 + 0.5 + 1e-9), p.R.moy, p.x.s], [-Math.floor(q.note * 10 + 0.5 + 1e-9), q.R.moy, q.x.s]); });
+    L.sort(function (p, q) { return cmp([-r10(p.note), p.R.moy, p.x.s], [-r10(q.note), q.R.moy, q.x.s]); });
     var croise = d + N - 1 >= 365;
-    var h = '<p class="rc-periode">Du ' + libelle(d) + ' au ' + libelle(d + N - 1) + ', ' + N + ' jours, années ' + (croise ? '2016-17 à 2024-25' : '2016 à 2025') + '.</p>'
-      + '<div class="rc-defil"><table class="rc-table"><thead><tr><th>Destination</th><th>Note MeteoGo</th>'
-      + '<th>Après-midi</th><th>Jours de pluie</th><th>Séjours plutôt secs</th><th>Séjours favorables</th><th>Au moins une forte pluie</th>'
-      + '<th><span class="rc-cache">Détail</span></th></tr></thead><tbody>';
+    var h = '<p class="rc-periode">Du ' + libelle(d) + ' au ' + libelle(d + N - 1) + ', ' + N + ' jours, années ' + (croise ? '2016-17 à 2024-25' : '2016 à 2025') + '.</p>' + verdict(L, N)
+      + '<div class="rc-defil"><table class="rc-table"><thead><tr><th>Destination</th><th>Note MeteoGo</th><th>Note plage</th>'
+      + '<th>Après-midi</th><th>Mer</th><th>Jours de pluie</th><th>Séjours plutôt secs</th><th>Séjours favorables</th><th>Au moins une forte pluie</th>'
+      + '<th>Vol depuis Paris</th><th><span class="rc-cache">Détail</span></th></tr></thead><tbody>';
     L.forEach(function (t) {
       var x = t.x, R = t.R, nv = niveau(R.moy / N);
       h += '<tr><th scope="row"><a href="' + esc(x.u) + '">' + esc(x.n) + '</a></th>'
         + '<td data-l="Note MeteoGo"><span class="rc-note">' + f1(t.note) + '</span>/10</td>'
+        + (t.plage !== null ? '<td data-l="Note plage">' + f1(t.plage) + '/10</td>' : '<td data-l="Note plage">–</td>')
         + '<td data-l="Après-midi">' + arr(R.tx) + ' °C</td>'
+        + (t.mer !== null ? '<td data-l="Mer">' + arr(t.mer) + ' °C</td>' : '<td data-l="Mer">–</td>')
         + '<td data-l="Jours de pluie"><span class="rc-pastille ' + nv[1] + '">' + f1(R.moy) + ' sur ' + N + '</span></td>'
         + '<td data-l="Séjours plutôt secs"><strong>' + R.secs + ' sur ' + R.n + '</strong> <small>(' + arr(R.secs / R.n * 100) + ' %)</small></td>'
         + (R.temp ? '<td data-l="Séjours favorables">' + R.fav + ' sur ' + R.n + '</td>' : '<td data-l="Séjours favorables">–</td>')
         + '<td data-l="Au moins une forte pluie">' + R.fortes + ' sur ' + R.n + '</td>'
+        + '<td data-l="Vol depuis Paris">≈ ' + esc(x.v || '–') + '</td>'
         + '<td class="rc-detail"><a href="/risque-meteo-sejour?d=' + x.s + '&amp;a=' + mmjj(d) + '&amp;n=' + N + '">Jour par jour</a></td></tr>';
     });
     h += '</tbody></table></div>'
-      + '<p class="rs-note">Note MeteoGo : moyenne des notes mensuelles sur les jours du séjour, comme dans « Où partir ». '
+      + '<p class="rs-note">Note MeteoGo et note plage : moyennes des notes mensuelles sur les jours du séjour, comme dans « Où partir » ; '
+      + '« – » : donnée absente (pas de mer, par exemple), jamais comptée comme zéro. Vol : direct, estimé depuis Paris. '
       + 'Séjour plutôt sec : au plus ' + jours(limite(N)) + ' de pluie, la même règle que le moteur. '
       + 'Séjour favorable : au moins ' + Math.ceil(7 * N / 10) + ' journées agréables sur ' + N + ' (sans pluie, entre ' + AGR[0] + ' et ' + AGR[1] + ' °C). '
       + 'Ce n’est pas une prévision : c’est ce qu’ont donné les années 2016 à 2025 aux mêmes dates ; sur dix années, '
