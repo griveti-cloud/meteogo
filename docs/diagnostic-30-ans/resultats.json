@@ -1,0 +1,236 @@
+{
+ "_source": "NASA POWER (MERRA-2), 1981-2025, quotidien ; scripts/diagnostic_30_ans.py",
+ "destinations": 791,
+ "prevision_a_posteriori": {
+  "tmax": {
+   "moyenne 10 ans": {
+    "erreur_moyenne": 1.08,
+    "n": 142380
+   },
+   "tendance 30 ans, pente / 2": {
+    "erreur_moyenne": 1.09,
+    "n": 142380
+   },
+   "moyenne 15 ans": {
+    "erreur_moyenne": 1.09,
+    "n": 142380
+   },
+   "tendance 30 ans": {
+    "erreur_moyenne": 1.1,
+    "n": 142380
+   },
+   "moyenne 20 ans": {
+    "erreur_moyenne": 1.11,
+    "n": 142380
+   },
+   "moyenne 30 ans": {
+    "erreur_moyenne": 1.14,
+    "n": 142380
+   }
+  },
+  "pluie": {
+   "tendance 30 ans, pente / 2": {
+    "erreur_moyenne": 36.58,
+    "n": 142380
+   },
+   "moyenne 20 ans": {
+    "erreur_moyenne": 36.71,
+    "n": 142380
+   },
+   "moyenne 15 ans": {
+    "erreur_moyenne": 36.71,
+    "n": 142380
+   },
+   "moyenne 30 ans": {
+    "erreur_moyenne": 36.74,
+    "n": 142380
+   },
+   "moyenne 10 ans": {
+    "erreur_moyenne": 37.02,
+    "n": 142380
+   },
+   "tendance 30 ans": {
+    "erreur_moyenne": 38.05,
+    "n": 142380
+   }
+  },
+  "jours_pluie": {
+   "tendance 30 ans, pente / 2": {
+    "erreur_moyenne": 10.69,
+    "n": 142380
+   },
+   "moyenne 15 ans": {
+    "erreur_moyenne": 10.73,
+    "n": 142380
+   },
+   "moyenne 10 ans": {
+    "erreur_moyenne": 10.77,
+    "n": 142380
+   },
+   "moyenne 20 ans": {
+    "erreur_moyenne": 10.78,
+    "n": 142380
+   },
+   "moyenne 30 ans": {
+    "erreur_moyenne": 10.85,
+    "n": 142380
+   },
+   "tendance 30 ans": {
+    "erreur_moyenne": 11.01,
+    "n": 142380
+   }
+  }
+ },
+ "ecart_site_tendance_2025": {
+  "tmax": {
+   "unite": "°C",
+   "ecart_absolu_median": 0.17,
+   "ecart_absolu_p90": 0.49,
+   "ecart_relatif_median_pct": null,
+   "tendance_mediane_par_decennie": 0.32,
+   "bruit_median_moyenne_10_ans": 0.4,
+   "destinations_les_plus_ecartees": [
+    [
+     "nong-khiaw",
+     0.83
+    ],
+    [
+     "islamabad",
+     0.75
+    ],
+    [
+     "ella",
+     0.75
+    ],
+    [
+     "luang-prabang",
+     0.69
+    ],
+    [
+     "laos",
+     0.69
+    ],
+    [
+     "kandy",
+     0.59
+    ],
+    [
+     "sri-lanka",
+     0.58
+    ],
+    [
+     "paraty",
+     0.58
+    ],
+    [
+     "yangon",
+     0.56
+    ],
+    [
+     "myanmar",
+     0.56
+    ]
+   ]
+  },
+  "pluie": {
+   "unite": "mm",
+   "ecart_absolu_median": 4.02,
+   "ecart_absolu_p90": 15.99,
+   "ecart_relatif_median_pct": 6.9,
+   "tendance_mediane_par_decennie": 1.32,
+   "bruit_median_moyenne_10_ans": 11.6,
+   "destinations_les_plus_ecartees": [
+    [
+     "ella",
+     35.46
+    ],
+    [
+     "libreville",
+     35.35
+    ],
+    [
+     "kandy",
+     30.53
+    ],
+    [
+     "yangon",
+     30.05
+    ],
+    [
+     "myanmar",
+     30.05
+    ],
+    [
+     "colombo",
+     29.9
+    ],
+    [
+     "pokhara",
+     29.15
+    ],
+    [
+     "sri-lanka",
+     29.03
+    ],
+    [
+     "labuan-bajo",
+     27.78
+    ],
+    [
+     "siargao",
+     27.42
+    ]
+   ]
+  },
+  "jours_pluie": {
+   "unite": "%",
+   "ecart_absolu_median": 1.55,
+   "ecart_absolu_p90": 4.45,
+   "ecart_relatif_median_pct": 5.1,
+   "tendance_mediane_par_decennie": 0.11,
+   "bruit_median_moyenne_10_ans": 4.08,
+   "destinations_les_plus_ecartees": [
+    [
+     "reunion",
+     8.55
+    ],
+    [
+     "san-juan",
+     8.12
+    ],
+    [
+     "porto-rico",
+     8.12
+    ],
+    [
+     "mandalay",
+     7.67
+    ],
+    [
+     "saint-thomas",
+     7.61
+    ],
+    [
+     "ella",
+     7.42
+    ],
+    [
+     "la-havane",
+     7.04
+    ],
+    [
+     "kandy",
+     6.54
+    ],
+    [
+     "trinidad-cuba",
+     6.34
+    ],
+    [
+     "varadero",
+     6.26
+    ]
+   ]
+  }
+ }
+}

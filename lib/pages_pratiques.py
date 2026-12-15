@@ -126,7 +126,7 @@ def methode():
 <h3>La correction par les stations météo</h3>
 <p>Une réanalyse lisse le relief et compte trop de petites averses. Brute, elle surestime le nombre de jours de pluie et, sous les nuages, l’ensoleillement. Ces deux mesures sont donc recalées sur les normales 1991-2020 des stations météo, telles que les publient les services nationaux (Météo-France, AEMET, NOAA…) :</p>
 <ul>
-<li>quand une station se trouve à moins de 120 km, ses relevés sont utilisés directement : c’est le cas pour {st_pluie} destinations pour la pluie et {st_soleil} pour le soleil ;</li>
+<li>quand une station se trouve à moins de 120 km, ses relevés sont utilisés directement (pour quelques destinations sans normale publiée, les jours de pluie sont comptés sur les relevés quotidiens d’une station NOAA proche) : c’est le cas pour {st_pluie} destinations pour la pluie et {st_soleil} pour le soleil ;</li>
 <li>ailleurs, un modèle ajusté sur l’ensemble de ces stations corrige les valeurs d’ERA5.</li>
 </ul>
 <p>Les températures sont aussi comparées aux stations situées à moins de 30 km. Sur l’ensemble, ERA5 est un peu plus frais que les stations (moins d’un degré) ; cet écart commun est gardé, car la note est réglée sur l’échelle d’ERA5. Mais quand, pour un lieu précis, ERA5 s’écarte de sa station d’un degré et demi de plus que cet écart commun (relief, côte, île trop petite pour le modèle), les températures du lieu sont recalées mois par mois sur la station : c’est le cas pour {st_temp} destinations.</p>

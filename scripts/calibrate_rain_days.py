@@ -7,7 +7,8 @@ les climats à averses brèves (Bali juillet 59 % contre 11 % mesurés à
 Denpasar ; Aruba avril 21 % contre 5 % ; Barcelone juillet 17 % contre 7 %).
 
 Méthode (même logique que l'ensoleillement en août 2026) :
-1. Normales publiées (data/station_normals.json, unité >= 1 mm uniquement)
+1. Normales publiées (data/station_normals.json, unité >= 1 mm uniquement),
+   ou à défaut jours comptés sur une station NOAA (data/jours_pluie_stations_noaa.json)
    → valeur « observed » quand elle existe.
 2. Ailleurs, modèle ajusté sur ces stations, validé PAR DESTINATION
    (validation croisée sans fuite entre les mois d'une même ville).
@@ -46,6 +47,13 @@ def load():
     dests = {r['slug_fr']: r for r in csv.DictReader(open(os.path.join(ROOT, 'data', 'destinations.csv'), encoding='utf-8-sig'))}
     rows = list(csv.DictReader(open(os.path.join(ROOT, 'data', 'climate.csv'), encoding='utf-8')))
     st = json.load(open(os.path.join(ROOT, 'data', 'station_normals.json'), encoding='utf-8'))
+    # Jours de pluie comptés sur les relevés quotidiens d'une station NOAA (scripts/jours_pluie_stations_noaa.py),
+    # pour les destinations sans normale publiée exploitable : traités comme une normale de station.
+    noaa = os.path.join(ROOT, 'data', 'jours_pluie_stations_noaa.json')
+    if os.path.exists(noaa):
+        for s, v in json.load(open(noaa, encoding='utf-8')).items():
+            if 'rain_days' not in st.get(s, {}):
+                st[s] = {**st.get(s, {}), 'rain_days': v['rain_days'], 'rain_days_source': 'noaa_ghcn'}
     return dests, rows, st
 
 
