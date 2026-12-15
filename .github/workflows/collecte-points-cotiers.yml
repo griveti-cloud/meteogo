@@ -5,6 +5,10 @@ name: Collecte points côtiers (ponctuelle)
 
 on:
   workflow_dispatch:
+  # aussi quand la liste des points change sur preprod (workflow_dispatch exige le fichier sur main)
+  push:
+    branches: [preprod]
+    paths: ['data/points_cotiers.json']
 
 permissions:
   contents: read
