@@ -1,0 +1,30 @@
+# Collecte ponctuelle, lancée à la main : température ERA5 sur un point côtier pour les destinations dont le
+# point tombe sur le relief (data/points_cotiers.json). Ne commite rien : le résultat est un artefact,
+# relu puis appliqué à la main (scripts/collecter_points_cotiers.py --appliquer).
+name: Collecte points côtiers (ponctuelle)
+
+on:
+  workflow_dispatch:
+  # aussi quand la liste des points change sur preprod (workflow_dispatch exige le fichier sur main)
+  push:
+    branches: [preprod]
+    paths: ['data/points_cotiers.json']
+
+permissions:
+  contents: read
+
+jobs:
+  collecte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Collecte ERA5 (Open-Meteo)
+        run: python3 scripts/collecter_points_cotiers.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: points-cotiers-era5
+          path: data/points_cotiers_era5.json

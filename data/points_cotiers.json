@@ -1,0 +1,11 @@
+{
+ "_doc": "Destinations balnéaires (liste v1) dont le point (destinations.csv) tombe sur le relief, sans station météo de référence : la température est recollectée sur un point côtier (ville principale). Décision de Gilles du 14/12/2026. Collecte : scripts/collecter_points_cotiers.py (workflow collecte-points-cotiers.yml), application : --appliquer.",
+ "points": {
+  "lefkada": {"lat": 38.833, "lon": 20.707, "lieu": "Lefkada (ville)", "altitude_point_actuel_m": 1096},
+  "maui": {"lat": 20.76, "lon": -156.45, "lieu": "Kihei (côte sud-ouest, hôtels)", "altitude_point_actuel_m": 717},
+  "hawaii": {"lat": 20.76, "lon": -156.45, "lieu": "Kihei (même point que Maui)", "altitude_point_actuel_m": 660},
+  "ischia": {"lat": 40.741, "lon": 13.943, "lieu": "Ischia Porto", "altitude_point_actuel_m": 655},
+  "nusa-penida": {"lat": -8.68, "lon": 115.48, "lieu": "Toyapakeh", "altitude_point_actuel_m": 475},
+  "palawan": {"lat": 9.74, "lon": 118.74, "lieu": "Puerto Princesa", "altitude_point_actuel_m": 421}
+ }
+}
