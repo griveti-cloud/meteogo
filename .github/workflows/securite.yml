@@ -1,9 +1,9 @@
-name: Conseils aux voyageurs (gouvernement du Canada)
+name: Conseils aux voyageurs (Royaume-Uni et Canada)
 
-# Chaque jour : relit les données ouvertes d'Affaires mondiales Canada et commite
-# data/securite_ca.json sur preprod (le site de test se republie seul).
-# La production reprend le fichier à la mise en production suivante ; entre-temps,
-# le Worker (/api/advisories) actualise l'affichage des fiches à partir de la même source.
+# Chaque jour : relit les conseils du ministère britannique (API gov.uk) et les données ouvertes
+# d'Affaires mondiales Canada, et commite data/securite_uk.json et data/securite_ca.json sur preprod
+# (le site de test se republie seul). La production reprend les fichiers à la mise en production
+# suivante ; entre-temps, le Worker (/api/advisories) relit le Canada en direct.
 # Un envoi sur une branche donnees-securite* lance aussi le workflow sur cette branche.
 on:
   schedule:
@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['donnees-securite*']
-    paths: ['scripts/fetch_securite_ca.py', '.github/workflows/securite.yml']
+    paths: ['scripts/fetch_securite_ca.py', 'scripts/fetch_securite_uk.py', '.github/workflows/securite.yml']
 
 permissions:
   contents: write
@@ -19,7 +19,7 @@ permissions:
 jobs:
   securite:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,13 +27,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Lire les avertissements
+      - name: Lire les avertissements canadiens
         run: python3 scripts/fetch_securite_ca.py
+      - name: Lire les avertissements britanniques
+        run: python3 scripts/fetch_securite_uk.py
       - name: Commit
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/securite_ca.json
+          git add data/securite_ca.json data/securite_uk.json
           git diff --cached --quiet && exit 0
-          git commit -m "Auto : conseils aux voyageurs (gouvernement du Canada)"
+          git commit -m "Auto : conseils aux voyageurs (Royaume-Uni et Canada)"
           for i in 1 2 3; do git pull --rebase && git push && break; sleep 10; done

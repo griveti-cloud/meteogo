@@ -214,7 +214,7 @@ def generate_map_page(lang, map_data_js, world_json, clabels_json, clabels_by_la
     from lib.charte import versions as _versions, pilier as _pilier, mois_vedette as _mv
     _v = _versions()
     # charte MeteoGo : libellés en toutes lettres et budget en €
-    sl = {'1': 'Mesures de sécurité normales', '2': 'Grande prudence', '3': 'Éviter tout voyage non essentiel', '4': 'Éviter tout voyage'}
+    sl = {'1': 'Aucun avis défavorable', '2': 'Certaines zones déconseillées', '3': 'Voyages non essentiels déconseillés', '4': 'Tout voyage déconseillé'}
     bl = {'1': '€', '2': '€€', '3': '€€€', '4': '€€€€', '5': '€€€€€'}
     secu_all   = pil.get('secu_all', 'All destinations')
     budget_all = pil.get('budget_all', 'All budgets')

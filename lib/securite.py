@@ -1,18 +1,24 @@
-"""Niveau de sécurité affiché par MeteoGo : conseils aux voyageurs du gouvernement du Canada.
+"""Niveau de sécurité affiché par MeteoGo : ministère britannique (FCDO) et gouvernement du Canada.
 
-Source unique : data/securite_ca.json (scripts/fetch_securite_ca.py, données ouvertes
-d'Affaires mondiales Canada, relevées chaque matin par .github/workflows/securite.yml).
+Règle (décision de Gilles du 15/12/2026) : niveau = le plus sévère de
+  - l'avis britannique (data/securite_uk.json, scripts/fetch_securite_uk.py, API gov.uk) :
+      aucun avertissement -> 1 ; certaines zones déconseillées -> 2 ;
+      voyages non essentiels déconseillés dans tout le pays -> 3 ; tout voyage déconseillé -> 4 ;
+  - l'avis canadien (data/securite_ca.json), SEULEMENT quand il déconseille les voyages (états 2 et 3,
+    niveaux MeteoGo 3 et 4). Son état 1, « grande prudence », s'applique à une grande partie du monde
+    (France, Espagne, Allemagne… pour le risque terroriste) : il n'est pas retenu.
+Relevés chaque matin par .github/workflows/securite.yml. Le Worker (/api/advisories) relit le Canada
+en direct et le combine avec donnees/securite.json (écrit à la construction).
 
-Historique : jusqu'au 13/12/2026, niveau déduit par recherche de mots dans France Diplomatie
-(peu fiable, figé au 3/08/2026) ; le 13/12, ministère allemand ; le 14/12, Canada, parce que le
-site allemand filtre les robots (pas de mise à jour automatique possible). Choix de Gilles.
+Historique : jusqu'au 13/12/2026, recherche de mots dans France Diplomatie (figée au 3/08/2026) ;
+le 13/12, ministère allemand (site fermé aux robots) ; le 14/12, Canada seul (trop prudent) ;
+le 15/12, Royaume-Uni + Canada.
 
-Niveaux MeteoGo (chiffre utilisé par les filtres) = état canadien + 1 :
-  1 = Prendre des mesures de sécurité normales
-  2 = Faire preuve d'une grande prudence
-  3 = Éviter tout voyage non essentiel   (exclu par défaut de « Où partir »)
-  4 = Éviter tout voyage                 (exclu par défaut de « Où partir »)
-Le Canada ne publie pas d'avis sur lui-même : ses destinations ont le niveau 1, libellé « sans objet ».
+Niveaux MeteoGo (chiffre utilisé par les filtres) :
+  1 = Aucun avis défavorable
+  2 = Certaines zones déconseillées
+  3 = Voyages non essentiels déconseillés  (exclu par défaut de « Où partir »)
+  4 = Tout voyage déconseillé              (exclu par défaut de « Où partir »)
 """
 import csv
 import json
@@ -29,23 +35,24 @@ SOUVERAIN = {'CW': 'NL', 'AW': 'NL', 'BQ': 'NL', 'SX': 'NL', 'PR': 'US', 'VI': '
              'PM': 'FR', 'BL': 'FR', 'MF': 'FR', 'WF': 'FR', 'CK': 'NZ'}
 
 LIBELLES = {
-    'fr': {1: 'Mesures de sécurité normales', 2: 'Grande prudence',
-           3: 'Éviter tout voyage non essentiel', 4: 'Éviter tout voyage'},
-    'en': {1: 'Normal security precautions', 2: 'High degree of caution',
-           3: 'Avoid non-essential travel', 4: 'Avoid all travel'},
-    'es': {1: 'Precauciones normales', 2: 'Mucha precaución',
-           3: 'Evitar viajes no esenciales', 4: 'Evitar todo viaje'},
-    'de': {1: 'Normale Vorsicht', 2: 'Erhöhte Vorsicht',
-           3: 'Nicht notwendige Reisen vermeiden', 4: 'Alle Reisen vermeiden'},
+    'fr': {1: 'Aucun avis défavorable', 2: 'Certaines zones déconseillées',
+           3: 'Voyages non essentiels déconseillés', 4: 'Tout voyage déconseillé'},
+    'en': {1: 'No travel warning', 2: 'Some areas advised against',
+           3: 'Non-essential travel advised against', 4: 'All travel advised against'},
+    'es': {1: 'Sin advertencias', 2: 'Algunas zonas desaconsejadas',
+           3: 'Viajes no esenciales desaconsejados', 4: 'Todo viaje desaconsejado'},
+    'de': {1: 'Keine Reisewarnung', 2: 'Teilreisewarnung',
+           3: 'Von nicht notwendigen Reisen wird abgeraten', 4: 'Von allen Reisen wird abgeraten'},
 }
 REGIONAL = {'fr': 'avec avertissements régionaux', 'en': 'with regional advisories',
             'es': 'con advertencias regionales', 'de': 'mit regionalen Warnungen'}
 SOURCE = {
-    'fr': 'Gouvernement du Canada, au {d}',
-    'en': 'Government of Canada, as of {d}',
-    'es': 'Gobierno de Canadá, a {d}',
-    'de': 'Regierung von Kanada, Stand {d}',
+    'fr': 'Royaume-Uni et Canada, au {d}',
+    'en': 'United Kingdom and Canada, as of {d}',
+    'es': 'Reino Unido y Canadá, a {d}',
+    'de': 'Vereinigtes Königreich und Kanada, Stand {d}',
 }
+SOURCE_COURTE = 'Royaume-Uni (FCDO) et Canada'
 MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre',
         'octobre', 'novembre', 'décembre']
 
@@ -64,8 +71,8 @@ def date_fr(iso: str) -> str:
 
 
 def date_releve() -> str:
-    d = donnees()
-    return max(d.get('_genere', ''), d.get('_derniere_modification', ''))
+    d, u = donnees(), donnees_uk()
+    return max(d.get('_genere', ''), d.get('_derniere_modification', ''), u.get('_genere', ''))
 
 
 def source(lang: str = 'fr') -> str:
@@ -76,6 +83,12 @@ def source(lang: str = 'fr') -> str:
 @lru_cache(maxsize=1)
 def donnees() -> dict:
     p = ROOT / 'data' / 'securite_ca.json'
+    return json.loads(p.read_text(encoding='utf-8')) if p.exists() else {}
+
+
+@lru_cache(maxsize=1)
+def donnees_uk() -> dict:
+    p = ROOT / 'data' / 'securite_uk.json'
     return json.loads(p.read_text(encoding='utf-8')) if p.exists() else {}
 
 
@@ -96,31 +109,64 @@ def fiche_code(cc: str):
     return pays.get(cc) or pays.get(SOUVERAIN.get(cc, ''))
 
 
-def niveau_code(cc: str):
-    """Niveau MeteoGo (1 à 4) pour un code ISO2, ou None si le Canada n'a pas de fiche (Canada)."""
+def niveau_uk(cc: str):
+    """Niveau britannique (1 à 4) ou None sans fiche (Royaume-Uni)."""
+    pays = donnees_uk().get('pays', {})
+    cc = (cc or '').upper()
+    e = pays.get(cc) or pays.get(SOUVERAIN.get(cc, ''))
+    if not e:
+        return None
+    a = set(e['alertes'])
+    if 'avoid_all_travel_to_whole_country' in a:
+        return 4
+    if 'avoid_all_but_essential_travel_to_whole_country' in a:
+        return 3
+    return 2 if a else 1
+
+
+def niveau_ca(cc: str):
+    """Niveau canadien retenu : 3 ou 4 quand le Canada déconseille les voyages, sinon 1 ; None sans fiche."""
     e = fiche_code(cc)
-    return e['etat'] + 1 if e else None
+    if not e:
+        return None
+    return e['etat'] + 1 if e['etat'] >= 2 else 1
+
+
+def niveau_code(cc: str) -> int:
+    """Niveau MeteoGo (1 à 4) : le plus sévère du Royaume-Uni et du Canada (Canada seulement 3 et 4)."""
+    return max(niveau_uk(cc) or 1, niveau_ca(cc) or 1)
 
 
 def niveau_pays(nom: str) -> int:
-    return niveau_code(codes_pays().get(nom, '')) or 1
+    return niveau_code(codes_pays().get(nom, ''))
 
 
 def appliquer(country_info: dict) -> dict:
     """Remplace risk_level, risk_regional, risk_updated et risk_source de chaque pays."""
     if not donnees().get('pays'):
         raise SystemExit('data/securite_ca.json absent ou vide : lancer scripts/fetch_securite_ca.py')
+    if not donnees_uk().get('pays'):
+        raise SystemExit('data/securite_uk.json absent ou vide : lancer scripts/fetch_securite_uk.py')
     maj = date_releve()
     for nom, info in country_info.items():
         cc = codes_pays().get(nom, '')
-        e = fiche_code(cc)
-        info['risk_level'] = e['etat'] + 1 if e else 1
-        info['risk_regional'] = bool(e and e['regional'])
-        info['risk_sans_objet'] = not e
+        info['risk_level'] = niveau_code(cc)
+        info['risk_regional'] = False   # le niveau 2 dit déjà « certaines zones »
+        info['risk_sans_objet'] = False
         info['risk_updated'] = maj
-        info['risk_source'] = 'Gouvernement du Canada'
+        info['risk_source'] = SOURCE_COURTE
         info['risk_cc'] = cc
     return country_info
+
+
+def base_worker() -> dict:
+    """Pour le Worker : par code ISO2, niveau britannique et niveau canadien retenu à la construction.
+    Le Worker y combine le Canada relu en direct."""
+    codes = set(codes_pays().values()) | set(donnees_uk().get('pays', {})) | set(donnees().get('pays', {}))
+    out = {'_updated': date_releve(), '_source': SOURCE_COURTE}
+    for cc in sorted(c for c in codes if c):
+        out[cc] = {'uk': niveau_uk(cc) or 1, 'ca': niveau_ca(cc) or 1, 'souv': SOUVERAIN.get(cc)}
+    return out
 
 
 FD_BASE = 'https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/'

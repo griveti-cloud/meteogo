@@ -150,7 +150,7 @@ def methode():
 <tr><td>Hauteur de la houle</td><td>Open-Meteo, données marines (moyennes mensuelles)</td><td>selon les destinations</td></tr>
 <tr><td>Pluie jour par jour (séjours, semaines)</td><td>ERA5 via Open-Meteo</td><td>2016-2025</td></tr>
 <tr><td>Température jour par jour (séjours)</td><td>NASA POWER (réanalyse MERRA-2), recalée mois par mois sur la température publiée</td><td>2016-2025</td></tr>
-<tr><td>Sécurité</td><td>Conseils aux voyageurs du gouvernement du Canada (données ouvertes)</td><td>relevés chaque matin</td></tr>
+<tr><td>Sécurité</td><td>Conseils aux voyageurs du ministère britannique des Affaires étrangères et du gouvernement du Canada (données ouvertes)</td><td>relevés chaque matin</td></tr>
 </tbody>
 </table>
 <p>Une réanalyse reconstitue le temps qu’il a fait, heure par heure, sur une grille d’environ 30 km, à partir de toutes les observations disponibles : satellites, ballons-sondes, stations au sol. C’est la seule source qui couvre toutes nos destinations de la même façon. Elle a deux défauts connus, que nous corrigeons avec les stations météo.</p>
@@ -284,15 +284,20 @@ def methode():
 <p>Le moteur « Où partir » classe les destinations par note météo. Une cinquantaine de villes peu tournées vers le tourisme (capitales administratives, grandes villes industrielles) y sont placées après les autres, quelle que soit leur note : un beau temps à Karachi en janvier ne fait pas une destination de vacances. Ce choix est éditorial, il ne touche pas la note météo, qui reste affichée telle quelle. Le tri « Note météo seule » remet toutes les destinations au même rang.</p>
 
 <h2 class="mg-titre mg-penche" id="securite">La sécurité</h2>
-<p>Le niveau affiché vient des conseils aux voyageurs du gouvernement du Canada, publiés en données ouvertes et relevés chaque matin : la date est indiquée sur chaque fiche. Nous reprenons ses quatre niveaux, avec ses mots :</p>
-<ul>
-<li><strong>Mesures de sécurité normales</strong> ;</li>
-<li><strong>Grande prudence</strong> : c’est le cas de nombreux pays, dont la France et l’Espagne, à cause du risque terroriste ;</li>
-<li><strong>Éviter tout voyage non essentiel</strong> ;</li>
-<li><strong>Éviter tout voyage</strong>.</li>
-</ul>
-<p>Les deux derniers niveaux sont exclus par défaut du moteur « Où partir ». Quand le Canada classe en plus certaines zones d’un pays plus sévèrement, la fiche l’indique (« avec avertissements régionaux »).</p>
-<p>Pourquoi le Canada : il publie ses conseils en français et en données ouvertes, pays par pays, ce qui permet de les relever automatiquement chaque jour. Le ministère français publie ses propres conseils, sur une carte par zones que nous ne savons pas relire de façon fiable, et sans données ouvertes. Chaque fiche renvoie donc aussi à la page France Diplomatie du pays : c’est elle qui fait foi pour un voyageur français, et les deux avis peuvent différer.</p>
+<p>Le niveau affiché combine deux avis officiels, relevés chaque matin et publiés en données ouvertes : celui du ministère britannique des Affaires étrangères (FCDO) et celui du gouvernement du Canada. Nous retenons le plus sévère des deux, avec une exception expliquée plus bas. La date du relevé est indiquée sur chaque fiche.</p>
+<table class="pr-tableau">
+<thead><tr><th scope="col">Niveau affiché</th><th scope="col">Quand</th></tr></thead>
+<tbody>
+<tr><td><strong>Aucun avis défavorable</strong></td><td>aucun des deux pays ne déconseille de s’y rendre</td></tr>
+<tr><td><strong>Certaines zones déconseillées</strong></td><td>le Royaume-Uni déconseille une partie du pays (une région frontalière, par exemple), pas l’ensemble ; votre destination n’est pas forcément concernée</td></tr>
+<tr><td><strong>Voyages non essentiels déconseillés</strong></td><td>l’un des deux déconseille tout le pays, sauf raison impérative</td></tr>
+<tr><td><strong>Tout voyage déconseillé</strong></td><td>l’un des deux déconseille tout voyage dans le pays</td></tr>
+</tbody>
+</table>
+<p>Les deux derniers niveaux sont exclus par défaut du moteur « Où partir » (modifiable dans les filtres).</p>
+<p><strong>Pourquoi ces deux sources.</strong> Ces deux services publient leurs avis en données ouvertes, pays par pays : nous pouvons les relire automatiquement chaque jour, sans interprétation. Le Royaume-Uni raisonne comme la France : il ne signale que les pays ou les zones où il déconseille de se rendre. Le Canada déconseille parfois un pays entier quand le Royaume-Uni ne vise que certaines zones (Liban, Ukraine) : c’est pourquoi nous gardons le plus sévère.</p>
+<p><strong>L’exception.</strong> Le Canada a un niveau intermédiaire, « grande prudence », qu’il applique à une grande partie du monde, dont la France, l’Espagne et l’Allemagne, à cause du risque terroriste. Il ne distingue plus rien : nous ne le retenons pas.</p>
+<p><strong>Ce que nous avons écarté.</strong> France Diplomatie ne publie pas ses niveaux en données ouvertes ; sa carte par zones est une image, que nous ne savons pas relire de façon fiable. Jusqu’en décembre 2026, MeteoGo déduisait le niveau de ses textes par recherche de mots : la méthode classait à tort le Japon en vigilance renforcée et les Émirats en « formellement déconseillé ». Chaque fiche renvoie donc à la page France Diplomatie du pays : c’est elle qui fait foi pour un voyageur français, et les avis peuvent différer.</p>
 
 <h2 class="mg-titre mg-penche" id="activites">Plage, ski, randonnée</h2>
 <p>Pour ces envies, la note change de critères. Ces notes sont l’indice multiplié par 10, sans la courbe commune : elles se comparent entre elles (une plage avec une autre plage), pas avec la note MeteoGo.</p>
@@ -335,7 +340,7 @@ def methode():
 <ul>
 <li><strong>13 décembre 2026</strong> : note actuelle (une seule courbe pour tout le catalogue, retenues de chaleur progressives).</li>
 <li><strong>14 décembre 2026</strong> : plafond de froid ; une seule retenue d’humidité ; qualité de l’air moyennée sur 2023-2025 au lieu d’une année ; notes de ski et de plage sans saut ; températures recalées sur les stations et sur la côte des îles.</li>
-<li><strong>15 décembre 2026</strong> : jours de pluie comptés sur les stations de la NOAA pour six destinations du Pacifique et d’Amérique du Nord.</li>
+<li><strong>15 décembre 2026</strong> : jours de pluie comptés sur les stations de la NOAA pour six destinations du Pacifique et d’Amérique du Nord ; niveau de sécurité tiré des avis britannique et canadien.</li>
 </ul>
 <div class="pr-cadre"><p>Une erreur, une donnée qui vous semble fausse, un choix qui vous paraît discutable ? <a href="/contact">Écrivez-nous</a> : chaque signalement est vérifié.</p></div>
 """
