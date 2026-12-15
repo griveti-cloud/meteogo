@@ -15,6 +15,9 @@ Méthode (même logique que l'ensoleillement en août 2026) :
 Usage :
     python3 scripts/calibrate_rain_days.py            # rapport seul
     python3 scripts/calibrate_rain_days.py --apply    # écrit climate.csv + data/rain_calibration.json
+    python3 scripts/calibrate_rain_days.py --seulement slug,slug
+        # applique le modèle DÉJÀ ENREGISTRÉ (data/rain_calibration.json, sans le réajuster) ou la station
+        # aux seules destinations citées : pour des données recollectées sans toucher aux autres.
 """
 import csv
 import json
@@ -106,7 +109,36 @@ def cv(data, cols, k=10):
     return float(np.mean(errs)), float(np.percentile(errs, 90))
 
 
+def seulement(slugs):
+    dests, rows, st = load()
+    cal = json.load(open(os.path.join(ROOT, 'data', 'rain_calibration.json'), encoding='utf-8'))
+    beta, cols = cal['coefficients'], cal['columns']
+    n = 0
+    for r in rows:
+        s = r['slug']
+        if s not in slugs:
+            continue
+        if not r.get('rain_pct_era5'):
+            r['rain_pct_era5'] = r['rain_pct']
+        mi = int(r['mois_num']) - 1
+        st_s = st.get(s) or {}
+        if 'rain_days' in st_s:
+            r['rain_pct'] = str(int(round(min(100, max(0, st_s['rain_days'][mi] / DIM[mi] * 100)))))
+            r['rain_source'] = 'observed'
+        else:
+            p = inv(float(np.dot(beta, [features(r, dests[s])[c] for c in cols]))) * 100
+            r['rain_pct'], r['rain_source'] = str(int(round(p))), 'calibrated'
+        n += 1
+    with open(os.path.join(ROOT, 'data', 'climate.csv'), 'w', encoding='utf-8', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w.writeheader()
+        w.writerows(rows)
+    print(f'{n} mois recalibrés (modèle enregistré) pour {len(slugs)} destination(s)')
+
+
 def main():
+    if '--seulement' in sys.argv:
+        return seulement({x for x in sys.argv[sys.argv.index('--seulement') + 1].split(',') if x})
     apply = '--apply' in sys.argv
     dests, rows, st = load()
     data = dataset(dests, rows, st)
