@@ -9,6 +9,7 @@ d'une carte ou d'une liste courte doit être faite des deux côtés.
 import datetime as dt
 import json
 import re
+from lib import seuils as _S  # noqa: E402
 from urllib.parse import urlsplit
 
 from lib import date_engine as E
@@ -98,7 +99,8 @@ class Rendu:
 
     def href(self, x, st):
         """Fiche mensuelle de la destination, pour le mois du départ."""
-        return fiche_mois(x['d']['s'], int(st['from'][5:7]) - 1)
+        # recherche plage : la fiche affiche la note plage en premier (audit Excellence, UX1 ; même règle dans js/date-engine.js)
+        return fiche_mois(x['d']['s'], int(st['from'][5:7]) - 1) + ('?envie=plage' if st.get('uc') == 'plage' else '')
 
     def pluie(self, x, w):
         r = self.r
@@ -355,7 +357,7 @@ def page(ds, mi, view, st, meilleurs, tete_args, config_js, js_src):
 <section class="mg-section mo-resultats" id="me-classement" aria-labelledby="me-rank-title">
 <div class="mg-conteneur">
 <div class="mo-tete"><div><h2 id="me-rank-title">{esc(rd.titre_liste(min(st['shown'], len(rows)), len(rows)))}</h2>
-<p id="me-count">{esc(compte(view) + (TX['hors_saison'] if rows and max(r['score'] for r in rows) < 7.6 else ''))}</p></div>
+<p id="me-count">{esc(compte(view) + (TX['hors_saison'] if rows and max(r['score'] for r in rows) < _S.BON else ''))}</p></div>
 <label class="mo-tri"><span>Trier par</span> <select id="me-sort">{sorts}</select></label></div>
 <ol class="mo-liste" id="me-list">{liste}</ol>
 <button type="button" class="mo-plus" id="me-more"{'' if len(rows) > st['shown'] else ' hidden'}>Afficher 25 de plus</button>

@@ -8,6 +8,7 @@ réécrit les mêmes blocs, avec le même balisage, quand le visiteur change ses
 """
 import json
 
+from lib.seuils import ton as _ton  # noqa: E402
 from lib import annual_engine as AE
 from lib.date_engine import I18N, PAGE, UC_MTN
 from lib.charte import BON, entete, fiche_annuelle, maj, photo, pied, pilier, tete, loc
@@ -34,7 +35,7 @@ TXA = {
 
 
 def ton(v):
-    return 'n-bon' if v >= BON / 10 else ('n-moyen' if v >= 5 else 'n-faible')
+    return _ton(v)
 
 
 class RenduA:

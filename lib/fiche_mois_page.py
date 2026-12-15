@@ -9,6 +9,7 @@ import json
 import math
 
 from lib import date_engine as E
+from lib import seuils as _S  # noqa: E402
 from lib.charte import BON, avertissement_donnees, entete, fiche_annuelle, fiche_mois, lire, maj, photo, pied, pilier, tete, versions
 from lib.engine_render import esc
 from lib.explication_m4 import facteurs_mois as facteurs_m4
@@ -23,13 +24,13 @@ USAGES = {'s': 'Météo générale', 'b': 'Plage', 'k': 'Ski', 'hk': 'Randonnée
 
 
 def verdict(v):
-    if v >= 8.6:
+    if v >= _S.EXCELLENT:
         return 'Excellent mois'
-    if v >= BON / 10:
+    if v >= _S.BON:
         return 'Très bon mois'
-    if v >= 6.3:
+    if v >= _S.CORRECT:
         return 'Mois correct'
-    if v >= 5:
+    if v >= _S.MOYEN:
         return 'Mois moyen'
     return 'Mois défavorable'
 
@@ -136,6 +137,23 @@ def page(dest, clim, mi, ci, head, faq_items=None):
     meilleurs = sorted(sorted(range(12), key=lambda m: (-vals[m], m))[:3])   # 3 meilleurs, dans l'ordre de l'année
     conseil = ('' if mi in meilleurs or note >= BON / 10 else
                f' Mieux vaut viser {", ".join(MOIS[m] for m in meilleurs[:-1])} ou {MOIS[meilleurs[-1]]}.')
+    # Vue « plage » (audit Excellence, UX1) : quand le visiteur arrive d'une recherche plage (?envie=plage),
+    # la note de plage passe devant la note générale ; le lien de chaque mois garde l'envie choisie.
+    vue_plage = ''
+    if principal == 's' and 'b' in usages:
+        vb = rec['M']['b']
+        bande_b = ''.join(f'<a href="{fiche_mois(slug, m)}?envie=plage" class="{ton(vb[m])}"' + (' aria-current="page"' if m == mi else '')
+                          + f' title="{esc(maj(MOIS[m]))} : {f1(vb[m])}/10">{INI[m]}<small>{f1(vb[m])}</small></a>' for m in range(12))
+        vue_plage = (f'<div data-usage="b" hidden>'
+                     f'<div class="fm-tete"><span class="mg-note fm-note">{f1(vb[mi])}<span class="mg-sur10">/10</span></span>'
+                     f'<p><strong>{verdict(vb[mi])} pour la plage.</strong> {maj(m_nom)} est {rang_txt(vb, mi)} pour la plage.</p></div>'
+                     f'<p class="fm-autres"><span>Note plage, vous venez d’une recherche plage</span>'
+                     f'<span>Météo générale : <b>{f1(note)}</b></span></p>'
+                     f'<p class="fm-puces">{puces}</p>'
+                     f'<p class="fm-bande-titre">Note plage, mois par mois</p><div class="mg-bande fi-bande" aria-label="Note plage de chaque mois">{bande_b}</div></div>'
+                     '<script>(function(){try{if(new URLSearchParams(location.search).get("envie")!=="plage")return;'
+                     'var s=document.querySelector("[data-usage=s]"),b=document.querySelector("[data-usage=b]");if(!s||!b)return;'
+                     's.hidden=true;b.hidden=false;document.querySelectorAll(".fm-nav a").forEach(function(a){a.href+="?envie=plage";});}catch(e){}})();</script>')
     ph = photo(slug, 900, 675)
     credits = [ph] if ph else []
     photo_html = (f'<figure class="fi-photo"><img src="{esc(ph[0])}" alt="{esc(nom)}" width="900" height="675" fetchpriority="high">'
@@ -218,12 +236,16 @@ def page(dest, clim, mi, ci, head, faq_items=None):
 <h1 class="mg-titre mg-penche fi-titre">{esc(nom)} en {m_nom} : partir ou pas ?</h1>
 <nav class="fm-nav" aria-label="Mois voisins"><a href="{fiche_mois(slug, prec)}">‹ {esc(maj(MOIS[prec]))}</a><a href="{fiche_mois(slug, suiv)}">{esc(maj(MOIS[suiv]))} ›</a></nav>
 <div class="fi-verdict">
+<div data-usage="s">
 <div class="fm-tete"><span class="mg-note fm-note">{f1(note)}<span class="mg-sur10">/10</span></span>
 <p><strong>{verdict(note)}{pour}.</strong> {maj(m_nom)} est {rang_txt(vals, mi)}{pour}.{conseil}</p></div>
 {f'<p class="fm-autres">{autres_notes}</p>' if autres_notes else ''}
 <p class="fm-puces">{puces}</p>
 {pourquoi}
 {('<p class="fm-bande-titre">' + (nom_ski if principal == 'k' else 'Note de randonnée') + ', mois par mois</p>') if principal != 's' else ''}<div class="mg-bande fi-bande" aria-label="{'Note de chaque mois' if principal == 's' else (nom_ski if principal == 'k' else 'Note de randonnée') + ' de chaque mois'}">{bande}</div>
+</div>
+{vue_plage}
+<p class="fm-periode">Statistiques des années 2016 à 2025, pas une prévision : chaque année diffère de la moyenne.</p>
 </div>
 </div>
 {photo_html}

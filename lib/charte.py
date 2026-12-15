@@ -25,7 +25,8 @@ from lib.sites import BRAND_NAME, site_url
 ROOT = Path(__file__).resolve().parent.parent
 TPL = ROOT / 'templates' / 'commun'
 LANG = 'fr'
-BON = 76  # « bon mois » : 7,6 sur 10 ou plus (niveau « Très bien » de la carte, lib/annual_engine.GOOD)
+from lib import seuils as _SEUILS  # noqa: E402
+BON = round(_SEUILS.BON * 10)  # « bon mois » : 7,6 sur 10 ou plus (lib/seuils.py) (niveau « Très bien » de la carte, lib/annual_engine.GOOD)
 esc = html.escape
 
 _cache = {}
