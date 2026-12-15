@@ -25,6 +25,7 @@ import math
 from pathlib import Path
 
 from lib.sites import BRAND_NAME as _S_BRAND, brand_logo_html as _s_logo
+from lib.securite import niveau_destination as _nd
 
 ROOT = Path(__file__).resolve().parent.parent
 YEARS = list(range(2016, 2026))
@@ -258,7 +259,8 @@ def build_dataset(dests, climate, country_info):
             'n': [nom_fr, nom_en, d.get('nom_es') or nom_fr, d.get('nom_de') or nom_en],
             'p': [d.get('pays', ''), d.get('country_en') or d.get('pays', ''),
                   d.get('country_es') or d.get('pays', ''), d.get('country_de') or d.get('pays', '')],
-            'reg': reg(d.get('pays', ''), slug), 'rl': int(ci.get('risk_level', 2)), 'bi': int(ci.get('budget_index', 3)),
+            'reg': reg(d.get('pays', ''), slug), 'rl': _nd(slug, d.get('pays', ''))[0], 'bi': int(ci.get('budget_index', 3)),
+            **({'rz': 1} if _nd(slug, d.get('pays', ''))[1] else {}),
             'm': 1 if mtn else 0, 'cc': (d.get('flag') or '').upper(),
             **({'nm': 1} if str(d.get('monthly', 'True')).strip().lower() not in ('true', '1', 'yes', '') else {}),
             **({'pt': 1} if slug in _peu_touristiques() else {}),

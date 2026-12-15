@@ -8,6 +8,7 @@ Each page ranks top 25 destinations for that month by weather score.
 Usage: python3 generate_piliers.py
 """
 
+from lib.securite import niveau_destination as _nd  # noqa: E402
 import csv, html as html_mod, json, sys, os
 from pathlib import Path
 from lib.common import footer_ranking_html, c_to_f, shared_nav_html, profile_translations
@@ -821,7 +822,7 @@ def generate_page(mi, lang, dests, climate, country_info=None):
         'tmax': round(p['tmax'], 0),
         'reg': _reg(p['pays'], p['slug_fr']),
         'sib': _sibling_idx(p['slug_fr']),
-        'rl': (country_info or {}).get(p['pays'], {}).get('risk_level', 2),
+        'rl': _nd(p['slug_fr'], p['pays'])[0],
         'bi': (country_info or {}).get(p['pays'], {}).get('budget_index', 3),
         'nd': round(p['nomad_score'], 1) if p.get('nomad_score') is not None else None,
         'dew': round(p['dew_point'], 1) if p.get('dew_point') is not None else None,
@@ -1511,7 +1512,7 @@ def generate_annual_page(lang, dests, climate, country_info=None):
         'tmax': round(e['tmax'], 0),
         'reg': _reg(e['pays'], e.get('slug_fr', e.get('slug',''))),
         'sib': -1,
-        'rl': (country_info or {}).get(e['pays'], {}).get('risk_level', 2),
+        'rl': _nd(e.get('slug_fr', e.get('slug', '')), e['pays'])[0],
         'bi': (country_info or {}).get(e['pays'], {}).get('budget_index', 3),
         'nd': round(e['nomad_score'], 1) if e.get('nomad_score') is not None else None,
         'dew': round(e.get('dew_point_ann', 0), 1) if e.get('dew_point_ann') is not None else None,

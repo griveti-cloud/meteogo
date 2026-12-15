@@ -6,6 +6,7 @@ import csv
 from pathlib import Path
 from lib.sites import apply_to_locale, url, is_active
 from lib.sites import BRAND_NAME as _S_BRAND, brand_logo_html as _s_logo
+from lib.securite import niveau_destination as _nd
 from scoring import compute_ski_score, compute_hiking_score, profile_score
 from lib.ski_data import ski_pertinent
 from generate_piliers import load_destinations, load_climate, load_country_info
@@ -69,7 +70,7 @@ def build_map_data():
                 'slugs': [row['slug_fr'], row['slug_en'],
                           row.get('slug_es') or row['slug_en'],
                           row.get('slug_de') or row['slug_en']],
-                'rl': ci.get('risk_level', 2), 'bi': ci.get('budget_index', 3),
+                'rl': _nd(row['slug_fr'], row.get('pays', ''))[0], 'bi': ci.get('budget_index', 3),
             }
 
     climate = {}
