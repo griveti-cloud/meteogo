@@ -553,6 +553,15 @@ try:
 except FileNotFoundError as _e:
     secu_issues += 1
     err(f"Sécurité : fichier absent ({_e.filename})")
+try:
+    sys.path.insert(0, '.')
+    from lib.securite import zones as _zones, fiche_uk_a_jour as _a_jour
+    _perimes = sorted(v['pays'] for cc, v in _zones().get('pays', {}).items() if not _a_jour(cc))
+    if _perimes:
+        warn(f"Sécurité : fiche britannique modifiée depuis la vérification par destination pour {', '.join(_perimes)} : "
+             "leurs destinations affichent le niveau du pays ; revérifier data/securite_destinations.json")
+except Exception as _e:
+    warn(f"Sécurité : vérification par destination illisible ({_e})")
 if secu_issues == 0:
     ok("Sécurité : avis britannique et canadien appliqués à tous les pays")
 

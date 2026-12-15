@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 from lib import affiliates as AFF  # noqa: E402
 from lib.risque_page import paragraphe as paragraphe_risque  # noqa: E402
 from lib import date_engine as E  # noqa: E402
+from lib.securite import niveau_destination  # noqa: E402
 from lib.charte import (BON, avertissement_donnees, bande_carte, entete, fiche_annuelle, fiche_mois, lire, maj, photo, pied, pilier, tete, versions)  # noqa: E402
 from lib.engine_render import _EMOJI, R, esc  # noqa: E402
 from lib.koppen import climate_label  # noqa: E402
@@ -86,7 +87,7 @@ def record(dest, clim, ci):
             M['hk'][i] = round(compute_hiking_score(_f(c['tmax']), _f(c['rain_pct']), _f(c['sun_h']), _f(c.get('precip_mm', c.get('precip')))), 1)
         M['tx'][i], M['tn'][i] = _f(c['tmax']), _f(c['tmin'])
     return {'s': slug, 'M': M, 'm': mtn, 'la': float(dest['lat']), 'lo': float(dest['lon']),
-            'rl': int(ci.get('risk_level') or 1), 'bi': int(ci.get('budget_index') or 3)}
+            'rl': niveau_destination(slug, dest.get('pays', ''))[0], 'bi': int(ci.get('budget_index') or 3)}
 
 
 _DS = {}
@@ -100,10 +101,20 @@ def _dataset():
     return _DS['ds']
 
 
-def _ligne_secu(pays, niveau):
-    """Ligne « Sécurité » : avis britannique et canadien (le plus sévère, lib/securite.py), date, fiche France Diplomatie."""
-    from lib.securite import libelle, source, lien_france_diplomatie
+def _ligne_secu(pays, niveau, slug=''):
+    """Ligne « Sécurité » : avis britannique et canadien (le plus sévère, lib/securite.py), précisé pour la
+    destination quand le Royaume-Uni ne déconseille que certaines zones du pays ; date ; fiche France Diplomatie."""
+    from lib.securite import libelle, source, lien_france_diplomatie, niveau_destination, zones_pays, motif_destination
+    niveau, precis = niveau_destination(slug, pays) if slug else (niveau, False)
     txt = libelle(niveau)
+    if precis and niveau == 1:
+        txt = 'Aucun avis défavorable pour cette destination'
+    if precis and niveau == 1 and zones_pays(pays):
+        txt += f'. Zones déconseillées ailleurs dans le pays : {zones_pays(pays)}'
+    elif niveau == 2 and zones_pays(pays):
+        txt += f' : {zones_pays(pays)}'
+    elif precis and niveau >= 3:
+        txt += f' : {motif_destination(slug)}'
     return (f'<div><dt>Sécurité</dt><dd>{esc(txt)}'
             f'<small class="fi-secu-src">{esc(source())} · '
             f'<a href="{lien_france_diplomatie(pays)}" rel="noopener" target="_blank">avis de France Diplomatie</a></small></dd></div>')
@@ -154,7 +165,7 @@ def bon_a_savoir(dest, clim, ci, rec, h):
     langues = ', '.join(ci.get('languages', [])[:2])
     savoir = (f'<div class="fi-boite"><h3>{esc(pays)}</h3><dl>{ligne("Langue", langues)}{ligne("Monnaie", ci.get("currency_name", ""))}'
               f'{ligne("Conduite", "à droite" if ci.get("drive") == "right" else ("à gauche" if ci.get("drive") == "left" else ""))}</dl></div>'
-              f'<div class="fi-boite"><h3>Sur place</h3><dl>{_ligne_secu(pays, rec["rl"])}'
+              f'<div class="fi-boite"><h3>Sur place</h3><dl>{_ligne_secu(pays, rec["rl"], rec["s"])}'
               f'{ligne("Coût de la vie", _EMOJI.sub("", L["budget"][str(rec["bi"])]).strip())}{ligne("Vol depuis Paris", "≈ " + RR.fmt_h(h) + " (direct)")}</dl></div>'
               f'<div class="fi-boite"><h3>Climat</h3><dl>{ligne("Type", climat)}{ligne("Mois le plus chaud", f"{MOIS[chaud]} ({round(float(clim[chaud]["tmax"]))} °C)")}'
               f'{ligne("Mois le plus frais", f"{MOIS[frais]} ({round(float(clim[frais]["tmax"]))} °C)")}'

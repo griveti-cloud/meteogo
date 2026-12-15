@@ -55,7 +55,7 @@
   }
   var BYTES = {};
   function bit(b64, i) { var by = BYTES[b64]; if (!by) { var s = atob(b64); by = BYTES[b64] = []; for (var j = 0; j < s.length; j++) by.push(s.charCodeAt(j)); } return (by[i >> 3] >> (7 - (i & 7))) & 1; }
-  function rl(d) { var v = d.rl; if (ADV && d.cc && ADV[d.cc] != null) v = ADV[d.cc]; return v; } // même source que la valeur statique (ministère allemand) : la plus récente l'emporte
+  function rl(d) { var v = d.rl; if (ADV && d.cc && ADV[d.cc] != null && (!d.rz || ADV[d.cc] >= 3)) v = ADV[d.cc]; return v; } // avis du pays relu en direct ; une destination vérifiée (rz) garde son niveau sauf si le pays entier est déconseillé
   function evaluate(d, w, uc, dep) {
     if ((uc === 'ski' || uc === 'rando') && !d.m) return null;
     var k = UC_KEY[uc], M = d.M, sc = 0, tx = 0, tn = 0, sun = 0, rr = 0, sea = 0, seaOk = true;

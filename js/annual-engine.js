@@ -34,7 +34,7 @@
     for (i = 0; i < 12; i++) { if (vals[i] >= GOOD) good++; sum += vals[i]; if (vals[i] > mx) mx = vals[i]; t1 = Math.min(t1, M.tx[i]); t2 = Math.max(t2, M.tx[i]); rain += M.r[i]; }
     var order = []; for (i = 0; i < 12; i++) order.push(i);
     order.sort(function (a, b) { return (vals[b] - vals[a]) || (a - b); });
-    var rl = d.rl; if (ADV && d.cc && ADV[d.cc] != null) rl = ADV[d.cc];
+    var rl = d.rl; if (ADV && d.cc && ADV[d.cc] != null && (!d.rz || ADV[d.cc] >= 3)) rl = ADV[d.cc];
     var o = { d: d, uc: uc, score: mtn ? mx : sum / 12, good: good, vals: vals, best3: order.slice(0, 3).sort(function (a, b) { return a - b; }), best: order[0], t1: t1, t2: t2, rain: rain / 12, rl: rl };
     o.km = hav(dep[1], dep[2], d.la, d.lo); o.h = 0.75 + o.km / 850;
     return o;

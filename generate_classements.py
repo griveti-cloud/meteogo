@@ -4,6 +4,7 @@ Generate all 10 ranking pages (5 FR + 5 EN) from climate.csv + destinations.csv.
 Usage: python3 generate_classements.py
 """
 
+from lib.securite import niveau_destination as _nd  # noqa: E402
 import csv, html, json, re, statistics
 from pathlib import Path
 from lib.common import footer_ranking_html, shared_nav_html
@@ -330,7 +331,7 @@ def compute_nomad(climate, dests, country_info=None):
         # Sécu et budget depuis country_info
         pays = d.get('pays', '')
         info = ci.get(pays, {})
-        risk = int(info.get('risk_level', 2))
+        risk = _nd(d.get('slug_fr', d.get('slug', '')), pays)[0]
         budget = int(info.get('budget_index', 3))
 
         # Exclu si tout voyage est déconseillé (Royaume-Uni ou Canada, lib/securite.py)
@@ -606,9 +607,9 @@ def safety_badge(dest, country_info):
     """Return a safety badge based on risk_level from country_info."""
     pays = dest.get('pays', '')
     info = country_info.get(pays, {})
-    level = info.get('risk_level', 1)
+    level, precis = _nd(dest.get('slug_fr', dest.get('slug', '')), pays)
     cc = (dest.get('flag') or '').upper()
-    attr = f' data-advisory-cc="{cc}"' if cc else ''
+    attr = f' data-advisory-cc="{cc}"' if cc and not precis else ''
     # charte MeteoGo : libellé au lieu d'une pastille de couleur
     txt = {1: 'Aucun avis défavorable', 2: 'Certaines zones déconseillées', 3: 'Voyages non essentiels déconseillés', 4: 'Tout voyage déconseillé'}.get(level, 'Aucun avis défavorable')
     return f'<span class="cl-secu v{level}"{attr}>{txt}</span>'

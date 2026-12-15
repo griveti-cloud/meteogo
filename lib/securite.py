@@ -141,6 +141,45 @@ def niveau_pays(nom: str) -> int:
     return niveau_code(codes_pays().get(nom, ''))
 
 
+@lru_cache(maxsize=1)
+def zones() -> dict:
+    p = ROOT / 'data' / 'securite_destinations.json'
+    return json.loads(p.read_text(encoding='utf-8')) if p.exists() else {}
+
+
+def fiche_uk_a_jour(cc: str) -> bool:
+    """La fiche FCDO du pays a-t-elle la date lue lors de la vérification par destination ?"""
+    z = zones().get('pays', {}).get(cc)
+    if not z:
+        return False
+    pays = donnees_uk().get('pays', {})
+    e = pays.get(cc) or pays.get(SOUVERAIN.get(cc, ''))
+    return bool(e and e.get('maj') == z.get('fiche_maj'))
+
+
+def niveau_destination(slug: str, pays: str):
+    """(niveau, précis) pour une destination. Dans un pays au niveau 2 (certaines zones déconseillées par le
+    Royaume-Uni), le niveau vérifié pour la destination (data/securite_destinations.json) s'applique tant que
+    la fiche britannique n'a pas changé ; sinon, le niveau du pays."""
+    cc = codes_pays().get(pays, '')
+    n = niveau_code(cc)
+    if n != 2:
+        return n, False
+    z = zones().get('destinations', {}).get(slug)
+    if z and fiche_uk_a_jour(z['pays']):
+        return z['niveau'], True
+    return 2, False
+
+
+def motif_destination(slug: str) -> str:
+    return zones().get('destinations', {}).get(slug, {}).get('motif', '')
+
+
+def zones_pays(pays: str) -> str:
+    z = zones().get('pays', {}).get(codes_pays().get(pays, ''))
+    return z['zones'] if z else ''
+
+
 def appliquer(country_info: dict) -> dict:
     """Remplace risk_level, risk_regional, risk_updated et risk_source de chaque pays."""
     if not donnees().get('pays'):

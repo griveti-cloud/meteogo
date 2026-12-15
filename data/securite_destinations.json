@@ -1,0 +1,1058 @@
+{
+ "_doc": [
+  "Niveau de sécurité propre à chaque destination, dans les pays où le Royaume-Uni ne déconseille que certaines zones (niveau 2).",
+  "Établi le 15/12/2026 par lecture de la page « Warnings and insurance » de chaque fiche FCDO, avec la distance aux frontières (Natural Earth 1:10m) quand la zone en dépend.",
+  "Valable tant que la date de la fiche FCDO (data/securite_uk.json) est celle notée ici ; sinon la destination repasse au niveau du pays (lib/securite.py) et check_deploy demande une revérification."
+ ],
+ "verifie_le": "2026-12-15",
+ "pays": {
+  "AM": {
+   "pays": "Arménie",
+   "fiche": "armenia",
+   "fiche_maj": "2026-03-01",
+   "zones": "5 km le long de la frontière azerbaïdjanaise, route entre Ijevan et Noyemberyan"
+  },
+  "AO": {
+   "pays": "Angola",
+   "fiche": "angola",
+   "fiche_maj": "2026-05-28",
+   "zones": "Province de Cabinda hors Cabinda-ville, abords de la frontière congolaise (Lunda Norte)"
+  },
+  "AZ": {
+   "pays": "Azerbaïdjan",
+   "fiche": "azerbaijan",
+   "fiche_maj": "2026-10-23",
+   "zones": "5 km le long de la frontière arménienne, districts du sud-ouest touchés par les conflits de 2020 et 2023"
+  },
+  "BD": {
+   "pays": "Bangladesh",
+   "fiche": "bangladesh",
+   "fiche_maj": "2026-12-14",
+   "zones": "Chittagong Hill Tracts (Rangamati, Khagrachari, Bandarban)"
+  },
+  "BJ": {
+   "pays": "Bénin",
+   "fiche": "benin",
+   "fiche_maj": "2026-11-04",
+   "zones": "Nord du pays (parcs W et Pendjari, Alibori, Atacora), est le long de la frontière nigériane au nord de Tchaourou"
+  },
+  "BO": {
+   "pays": "Bolivie",
+   "fiche": "bolivia",
+   "fiche_maj": "2026-12-02",
+   "zones": "Région du Chapare (Cochabamba)"
+  },
+  "BR": {
+   "pays": "Brésil",
+   "fiche": "brazil",
+   "fiche_maj": "2026-11-17",
+   "zones": "Rivières de l'ouest de l'Amazonas (en amont de Codajás, Rio Negro au-delà de Barcelos)"
+  },
+  "CG": {
+   "pays": "Congo",
+   "fiche": "congo",
+   "fiche_maj": "2026-10-27",
+   "zones": "50 km le long de la frontière centrafricaine (Likouala)"
+  },
+  "CI": {
+   "pays": "Côte d'Ivoire",
+   "fiche": "cote-d-ivoire",
+   "fiche_maj": "2026-11-09",
+   "zones": "Nord du pays (40 km des frontières du Burkina Faso et du Mali, parc de la Comoé), 20 km le long de la frontière libérienne"
+  },
+  "CM": {
+   "pays": "Cameroun",
+   "fiche": "cameroon",
+   "fiche_maj": "2026-11-06",
+   "zones": "Régions du Nord-Ouest, Sud-Ouest, Extrême-Nord, péninsule de Bakassi, 40 km des frontières du Nigeria, du Tchad et de la Centrafrique"
+  },
+  "CO": {
+   "pays": "Colombie",
+   "fiche": "colombia",
+   "fiche_maj": "2026-11-23",
+   "zones": "Frontière vénézuélienne (Norte de Santander, Arauca), Chocó et côte Pacifique, régions d'Urabá et Bajo Cauca, sud du Bolívar et du Córdoba, Guaviare, frontière équatorienne"
+  },
+  "DJ": {
+   "pays": "Djibouti",
+   "fiche": "djibouti",
+   "fiche_maj": "2026-07-27",
+   "zones": "Frontière érythréenne"
+  },
+  "DZ": {
+   "pays": "Algérie",
+   "fiche": "algeria",
+   "fiche_maj": "2026-09-25",
+   "zones": "30 km le long des frontières libyenne, malienne, mauritanienne, nigérienne et tunisienne"
+  },
+  "EC": {
+   "pays": "Équateur",
+   "fiche": "ecuador",
+   "fiche_maj": "2026-11-20",
+   "zones": "Provinces côtières (Guayas, Manabí, Esmeraldas, Santa Elena, El Oro, Los Ríos, Santo Domingo), 20 km le long de la frontière colombienne"
+  },
+  "EG": {
+   "pays": "Égypte",
+   "fiche": "egypt",
+   "fiche_maj": "2026-12-04",
+   "zones": "Nord-Sinaï, nord du Sud-Sinaï hors côtes, 20 km le long de la frontière libyenne, désert occidental hors oasis et routes touristiques, triangle de Halaïb"
+  },
+  "GE": {
+   "pays": "Géorgie",
+   "fiche": "georgia",
+   "fiche_maj": "2026-12-12",
+   "zones": "Abkhazie, Ossétie du Sud et leurs abords"
+  },
+  "GH": {
+   "pays": "Ghana",
+   "fiche": "ghana",
+   "fiche_maj": "2026-12-08",
+   "zones": "Municipalité de Bawku (nord-est)"
+  },
+  "GT": {
+   "pays": "Guatemala",
+   "fiche": "guatemala",
+   "fiche_maj": "2026-12-06",
+   "zones": "5 km le long de la frontière mexicaine, trois communes du Huehuetenango"
+  },
+  "IN": {
+   "pays": "Inde",
+   "fiche": "india",
+   "fiche_maj": "2026-10-07",
+   "zones": "Cachemire indien (Jammu-et-Cachemire), Manipur, 10 km le long de la frontière pakistanaise"
+  },
+  "JO": {
+   "pays": "Jordanie",
+   "fiche": "jordan",
+   "fiche_maj": "2026-11-18",
+   "zones": "3 km le long de la frontière syrienne"
+  },
+  "KE": {
+   "pays": "Kenya",
+   "fiche": "kenya",
+   "fiche_maj": "2026-11-06",
+   "zones": "Comtés frontaliers de la Somalie (Mandera, Garissa, Wajir), comté de Lamu hors îles de Lamu et Manda, côte au nord de la rivière Galana"
+  },
+  "KH": {
+   "pays": "Cambodge",
+   "fiche": "cambodia",
+   "fiche_maj": "2026-11-18",
+   "zones": "20 km le long de la frontière thaïlandaise"
+  },
+  "LA": {
+   "pays": "Laos",
+   "fiche": "laos",
+   "fiche_maj": "2026-11-19",
+   "zones": "Province de Xaisomboun"
+  },
+  "MD": {
+   "pays": "Moldavie",
+   "fiche": "moldova",
+   "fiche_maj": "2026-12-01",
+   "zones": "Transnistrie"
+  },
+  "MX": {
+   "pays": "Mexique",
+   "fiche": "mexico",
+   "fiche_maj": "2026-11-24",
+   "zones": "États de Zacatecas, Colima, Guerrero, Michoacán, Tamaulipas, Sinaloa, Chihuahua (hors exceptions), Tijuana et Tecate, sud-ouest du Guanajuato, sud du Chiapas près du Guatemala"
+  },
+  "MY": {
+   "pays": "Malaisie",
+   "fiche": "malaysia",
+   "fiche_maj": "2026-11-18",
+   "zones": "Îles et sites de plongée de l'est du Sabah (de Sandakan à Tawau)"
+  },
+  "MZ": {
+   "pays": "Mozambique",
+   "fiche": "mozambique",
+   "fiche_maj": "2026-08-20",
+   "zones": "Province de Cabo Delgado, districts de Memba, Eráti, Mecula et Marrupa"
+  },
+  "PE": {
+   "pays": "Pérou",
+   "fiche": "peru",
+   "fiche_maj": "2026-11-26",
+   "zones": "Vallée du VRAEM, 20 km au sud de la frontière colombienne (Loreto)"
+  },
+  "PH": {
+   "pays": "Philippines",
+   "fiche": "philippines",
+   "fiche_maj": "2026-07-15",
+   "zones": "Mindanao (sauf Siargao, Camiguin, Dinagat) et archipel de Sulu"
+  },
+  "PK": {
+   "pays": "Pakistan",
+   "fiche": "pakistan",
+   "fiche_maj": "2026-12-10",
+   "zones": "Balouchistan, Khyber Pakhtunkhwa en grande partie, frontière afghane, ligne de contrôle au Cachemire, nord du Sindh, Dera Ghazi Khan"
+  },
+  "RW": {
+   "pays": "Rwanda",
+   "fiche": "rwanda",
+   "fiche_maj": "2026-09-04",
+   "zones": "District de Rusizi à moins de 10 km de la RD Congo"
+  },
+  "TG": {
+   "pays": "Togo",
+   "fiche": "togo",
+   "fiche_maj": "2026-11-04",
+   "zones": "Région des Savanes (nord)"
+  },
+  "TH": {
+   "pays": "Thaïlande",
+   "fiche": "thailand",
+   "fiche_maj": "2026-10-12",
+   "zones": "Provinces frontalières de la Malaisie (Pattani, Yala, Narathiwat, sud de Songkhla), 20 km le long de la frontière cambodgienne"
+  },
+  "TN": {
+   "pays": "Tunisie",
+   "fiche": "tunisia",
+   "fiche_maj": "2026-07-24",
+   "zones": "Mont Chaambi et zones militaires de l'ouest, gouvernorat de Kasserine, bande frontalière algérienne, 75 km le long de la frontière libyenne (hors Zarzis et nord du gouvernorat de Médenine, dont Djerba)"
+  },
+  "TR": {
+   "pays": "Turquie",
+   "fiche": "turkey",
+   "fiche_maj": "2026-11-18",
+   "zones": "10 km le long de la frontière syrienne"
+  },
+  "TZ": {
+   "pays": "Tanzanie",
+   "fiche": "tanzania",
+   "fiche_maj": "2026-10-30",
+   "zones": "20 km le long de la frontière du Cabo Delgado (Mozambique)"
+  }
+ },
+ "destinations": {
+  "abidjan": {
+   "pays": "CI",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "accra": {
+   "pays": "GH",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "agra": {
+   "pays": "IN",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "alacati": {
+   "pays": "TR",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "alger": {
+   "pays": "DZ",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "amman": {
+   "pays": "JO",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "amritsar": {
+   "pays": "IN",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "annaba": {
+   "pays": "DZ",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "antalya": {
+   "pays": "TR",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "antigua-guatemala": {
+   "pays": "GT",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "aqaba": {
+   "pays": "JO",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "arusha": {
+   "pays": "TZ",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "assouan": {
+   "pays": "EG",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "bacalar": {
+   "pays": "MX",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "baku": {
+   "pays": "AZ",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "bakuriani": {
+   "pays": "GE",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "bangkok": {
+   "pays": "TH",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "banos": {
+   "pays": "EC",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "batna": {
+   "pays": "DZ",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "batoumi": {
+   "pays": "GE",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "battambang": {
+   "pays": "KH",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "belem": {
+   "pays": "BR",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "bodrum": {
+   "pays": "TR",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "bogota": {
+   "pays": "CO",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "bolivie": {
+   "pays": "BO",
+   "niveau": 2,
+   "motif": "Pays ou région qui inclut des zones déconseillées."
+  },
+  "boracay": {
+   "pays": "PH",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "borneo": {
+   "pays": "MY",
+   "niveau": 2,
+   "motif": "Pays ou région qui inclut des zones déconseillées."
+  },
+  "brazzaville": {
+   "pays": "CG",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "cabo-frio": {
+   "pays": "BR",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "cabo-san-lucas": {
+   "pays": "MX",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "cambodge": {
+   "pays": "KH",
+   "niveau": 2,
+   "motif": "Pays ou région qui inclut des zones déconseillées."
+  },
+  "cancun": {
+   "pays": "MX",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "cappadoce": {
+   "pays": "TR",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "cartagena-col": {
+   "pays": "CO",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "cebu": {
+   "pays": "PH",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "chapada-diamantina": {
+   "pays": "BR",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "chiang-mai": {
+   "pays": "TH",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "chiang-rai": {
+   "pays": "TH",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "chisinau": {
+   "pays": "MD",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "colombie": {
+   "pays": "CO",
+   "niveau": 2,
+   "motif": "Pays ou région qui inclut des zones déconseillées."
+  },
+  "constantine": {
+   "pays": "DZ",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "coron": {
+   "pays": "PH",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "cotonou": {
+   "pays": "BJ",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "cuenca-equateur": {
+   "pays": "EC",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "cusco": {
+   "pays": "PE",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "dacca": {
+   "pays": "BD",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "dar-es-salaam": {
+   "pays": "TZ",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "darjeeling": {
+   "pays": "IN",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "delhi": {
+   "pays": "IN",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "diani": {
+   "pays": "KE",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "djerba": {
+   "pays": "TN",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "djibouti": {
+   "pays": "DJ",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "douala": {
+   "pays": "CM",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "el-nido": {
+   "pays": "PH",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "equateur": {
+   "pays": "EC",
+   "niveau": 2,
+   "motif": "Pays ou région qui inclut des zones déconseillées."
+  },
+  "fethiye": {
+   "pays": "TR",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "florianopolis": {
+   "pays": "BR",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "galapagos": {
+   "pays": "EC",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "georgie": {
+   "pays": "GE",
+   "niveau": 2,
+   "motif": "Pays ou région qui inclut des zones déconseillées."
+  },
+  "goa": {
+   "pays": "IN",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "guanajuato": {
+   "pays": "MX",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "guatemala": {
+   "pays": "GT",
+   "niveau": 2,
+   "motif": "Pays ou région qui inclut des zones déconseillées."
+  },
+  "gudauri": {
+   "pays": "GE",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "gulmarg": {
+   "pays": "IN",
+   "niveau": 4,
+   "motif": "la destination est dans le Cachemire indien (Jammu-et-Cachemire), où le Royaume-Uni déconseille tout voyage"
+  },
+  "hammamet": {
+   "pays": "TN",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "hampi": {
+   "pays": "IN",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "hua-hin": {
+   "pays": "TH",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "hurghada": {
+   "pays": "EG",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "ipoh": {
+   "pays": "MY",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "isla-holbox": {
+   "pays": "MX",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "islamabad": {
+   "pays": "PK",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "istanbul": {
+   "pays": "TR",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "izmir": {
+   "pays": "TR",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "jaipur": {
+   "pays": "IN",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "jaisalmer": {
+   "pays": "IN",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "jodhpur": {
+   "pays": "IN",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "jordanie": {
+   "pays": "JO",
+   "niveau": 2,
+   "motif": "Pays ou région qui inclut des zones déconseillées."
+  },
+  "karachi": {
+   "pays": "PK",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "kenya": {
+   "pays": "KE",
+   "niveau": 2,
+   "motif": "Pays ou région qui inclut des zones déconseillées."
+  },
+  "kerala": {
+   "pays": "IN",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "kigali": {
+   "pays": "RW",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "kochi": {
+   "pays": "IN",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "koh-chang": {
+   "pays": "TH",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "koh-lanta": {
+   "pays": "TH",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "koh-phi-phi": {
+   "pays": "TH",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "koh-samui": {
+   "pays": "TH",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "koh-tao": {
+   "pays": "TH",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "kota-kinabalu": {
+   "pays": "MY",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "krabi": {
+   "pays": "TH",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "kuala-lumpur": {
+   "pays": "MY",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "kumasi": {
+   "pays": "GH",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "la-paz": {
+   "pays": "BO",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "lamu": {
+   "pays": "KE",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "langkawi": {
+   "pays": "MY",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "laos": {
+   "pays": "LA",
+   "niveau": 2,
+   "motif": "Pays ou région qui inclut des zones déconseillées."
+  },
+  "le-caire": {
+   "pays": "EG",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "lima": {
+   "pays": "PE",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "lome": {
+   "pays": "TG",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "loreto-mexique": {
+   "pays": "MX",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "louxor": {
+   "pays": "EG",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "luanda": {
+   "pays": "AO",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "luang-prabang": {
+   "pays": "LA",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "luzon": {
+   "pays": "PH",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "machu-picchu": {
+   "pays": "PE",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "malacca": {
+   "pays": "MY",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "manaus": {
+   "pays": "BR",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "manille": {
+   "pays": "PH",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "maputo": {
+   "pays": "MZ",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "marsa-alam": {
+   "pays": "EG",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "medellin": {
+   "pays": "CO",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "merida": {
+   "pays": "MX",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "mexico": {
+   "pays": "MX",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "mombasa": {
+   "pays": "KE",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "moshi": {
+   "pays": "TZ",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "mumbai": {
+   "pays": "IN",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "mysore": {
+   "pays": "IN",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "nairobi": {
+   "pays": "KE",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "natal-bresil": {
+   "pays": "BR",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "nong-khiaw": {
+   "pays": "LA",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "oaxaca": {
+   "pays": "MX",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "oran": {
+   "pays": "DZ",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "palawan": {
+   "pays": "PH",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "paraty": {
+   "pays": "BR",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "pattaya": {
+   "pays": "TH",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "penang": {
+   "pays": "MY",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "perou": {
+   "pays": "PE",
+   "niveau": 2,
+   "motif": "Pays ou région qui inclut des zones déconseillées."
+  },
+  "petra": {
+   "pays": "JO",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "philippines": {
+   "pays": "PH",
+   "niveau": 2,
+   "motif": "Pays ou région qui inclut des zones déconseillées."
+  },
+  "phnom-penh": {
+   "pays": "KH",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "phuket": {
+   "pays": "TH",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "playa-del-carmen": {
+   "pays": "MX",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "pondicherry": {
+   "pays": "IN",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "port-barton": {
+   "pays": "PH",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "porto-alegre": {
+   "pays": "BR",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "providencia": {
+   "pays": "CO",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "puerto-escondido": {
+   "pays": "MX",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "puerto-vallarta": {
+   "pays": "MX",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "quito": {
+   "pays": "EC",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "rajasthan": {
+   "pays": "IN",
+   "niveau": 2,
+   "motif": "Pays ou région qui inclut des zones déconseillées."
+  },
+  "rio-de-janeiro": {
+   "pays": "BR",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "rishikesh": {
+   "pays": "IN",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "riviera-maya": {
+   "pays": "MX",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "salvador-de-bahia": {
+   "pays": "BR",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "san-cristobal": {
+   "pays": "MX",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "san-miguel-de-allende": {
+   "pays": "MX",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "sao-paulo": {
+   "pays": "BR",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "shahdag": {
+   "pays": "AZ",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "sharm-el-sheikh": {
+   "pays": "EG",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "shimla": {
+   "pays": "IN",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "siargao": {
+   "pays": "PH",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "siem-reap": {
+   "pays": "KH",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "sousse": {
+   "pays": "TN",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "stone-town": {
+   "pays": "TZ",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "sucre": {
+   "pays": "BO",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "sukhothai": {
+   "pays": "TH",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "tanzanie": {
+   "pays": "TZ",
+   "niveau": 2,
+   "motif": "Pays ou région qui inclut des zones déconseillées."
+  },
+  "tbilissi": {
+   "pays": "GE",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "tofo": {
+   "pays": "MZ",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "tulum": {
+   "pays": "MX",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "tunis": {
+   "pays": "TN",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "udaipur": {
+   "pays": "IN",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "varanasi": {
+   "pays": "IN",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "vientiane": {
+   "pays": "LA",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "wadi-rum": {
+   "pays": "JO",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "yerevan": {
+   "pays": "AM",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  },
+  "zanzibar": {
+   "pays": "TZ",
+   "niveau": 1,
+   "motif": "Hors des zones déconseillées."
+  }
+ }
+}
