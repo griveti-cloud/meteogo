@@ -38,6 +38,8 @@ TX = {
     'count_secu1': ' Une écartée pour la sécurité (modifiable dans Filtres).',
     'count_par': ' {p} régions regroupées avec leurs villes.',
     'count_par1': ' Une région regroupée avec ses villes.',
+    'count_pref': ' {q} écartées par vos préférences de chaleur ou d’humidité.',
+    'count_pref1': ' Une écartée par vos préférences de chaleur ou d’humidité.',
     'count_autres': ' {f} hors de vos autres critères.',
     'count_autres1': ' Une hors de vos autres critères.',
     'hors_saison': ' Hors saison : aucune n’atteint 7,6 sur 10 avec ces critères.',
@@ -66,12 +68,14 @@ REGIONS_PHRASE = {'all': 'le monde entier', 'eu': 'l’Europe', 'af-nord': 'l’
 def compte(view):
     """« 723 destinations analysées… », puis ce qui explique l'écart avec les compatibles (miroir de js/date-engine.js)."""
     t = fmt(TX['count'], n=view['n_uc'])
-    s, p = view.get('n_secu', 0), view.get('n_par', 0)
+    s, p, q = view.get('n_secu', 0), view.get('n_par', 0), view.get('n_pref', 0)
     if s:
         t += TX['count_secu1'] if s == 1 else fmt(TX['count_secu'], s=s)
+    if q:
+        t += TX['count_pref1'] if q == 1 else fmt(TX['count_pref'], q=q)
     if p:
         t += TX['count_par1'] if p == 1 else fmt(TX['count_par'], p=p)
-    f = view['n_uc'] - len(view['rows']) - s - p
+    f = view['n_uc'] - len(view['rows']) - s - p - q
     if f > 0:
         t += TX['count_autres1'] if f == 1 else fmt(TX['count_autres'], f=f)
     return t
@@ -345,8 +349,11 @@ def page(ds, mi, view, st, meilleurs, tete_args, config_js, js_src):
 <details><summary>Filtres</summary><div class="mo-panneau">
 <label>Temps de vol<select id="me-fly">{options(VOLS, st['fly'])}</select></label>
 <label id="me-heat-row">Chaleur l’après-midi<select id="me-heat">{options(L['heat_opts'], st['heat'])}</select></label>
+<label id="me-chaud-row">Chaleur maximale<select id="me-chaud">{options(L['chaud_opts'], st['chaud'])}</select></label>
+<label id="me-moite-row">Humidité<select id="me-moite">{options(L['moite_opts'], st['moite'])}</select></label>
 <label>Budget sur place<select id="me-budget">{options([(v, sans_emoji(t)) for v, t in L['budget_opts']], st['budget'])}</select></label>
 <label>Sécurité<select id="me-secu">{options([(v, SECU_TXT[v]) for v, _ in L['secu_opts']], st['rl'])}</select></label>
+<button type="button" class="mo-reinit" id="me-reinit">Réinitialiser les filtres</button>
 </div></details>
 </div>
 </form>

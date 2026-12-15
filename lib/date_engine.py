@@ -54,6 +54,8 @@ I18N = {
         'budget_opts': [[5, 'Tous budgets'], [2, 'Jusqu’à 💛 Abordable'], [3, 'Jusqu’à 🟡 Modéré'], [4, 'Jusqu’à 🟠 Coûteux']],
         'secu_opts': [[4, 'Toutes destinations'], [2, 'Sauf voyages à éviter'], [1, 'Mesures normales seulement']],
         'heat_opts': [[-99, 'Peu importe'], [16, '16 °C et plus'], [20, '20 °C et plus'], [24, '24 °C et plus']],
+        'chaud_opts': [[99, 'Peu importe'], [33, '33 °C au plus'], [30, '30 °C au plus'], [27, '27 °C au plus']],
+        'moite_opts': [[0, 'Peu importe'], [1, 'Éviter l’air moite']],
         'sorts': {'score': 'Score ' + _S_BRAND, 'meteo': 'Note météo seule',
                   'dry': 'Les plus sûres (moins de pluie)', 'hot': 'Les plus chaudes',
                   'near': 'Les plus proches', 'cheap': 'Les moins chères sur place'},
@@ -122,6 +124,8 @@ I18N = {
         'budget_opts': [[5, 'All budgets'], [2, 'Up to 💛 Affordable'], [3, 'Up to 🟡 Moderate'], [4, 'Up to 🟠 Expensive']],
         'secu_opts': [[4, 'All destinations'], [2, 'Except travel to avoid'], [1, 'Normal precautions only']],
         'heat_opts': [[-99, 'Any'], [16, '16 °C and above'], [20, '20 °C and above'], [24, '24 °C and above']],
+        'chaud_opts': [[99, 'Any'], [33, '33 °C at most'], [30, '30 °C at most'], [27, '27 °C at most']],
+        'moite_opts': [[0, 'Any'], [1, 'Avoid muggy air']],
         'sorts': {'score': _S_BRAND + ' score', 'meteo': 'Weather score only', 'dry': 'Safest (least rain)', 'hot': 'Warmest',
                   'near': 'Closest', 'cheap': 'Cheapest on the ground'},
         'deps': [['London', 51.51, -0.13], ['Manchester', 53.48, -2.24], ['Dublin', 53.35, -6.26], ['Amsterdam', 52.37, 4.90],
@@ -232,7 +236,7 @@ def build_dataset(dests, climate, country_info):
             continue
         mtn = str(d.get('mountain', '')).strip().lower() in ('true', '1', 'yes')
         coastal = str(d.get('coastal', '')).strip().lower() in ('true', '1', 'yes')
-        M = {k: [None] * 12 for k in ('s', 'b', 'k', 'hk', 'r', 'tx', 'tn', 'sun')}
+        M = {k: [None] * 12 for k in ('s', 'b', 'k', 'hk', 'r', 'tx', 'tn', 'sun', 'dw')}
         for m in range(1, 13):
             c = climate[slug].get(m)
             if not c:
@@ -249,6 +253,7 @@ def build_dataset(dests, climate, country_info):
             M['tx'][i] = round(c['tmax'], 1)
             M['tn'][i] = round(c['tmin'], 1)
             M['sun'][i] = round(c['sun_h'], 1)
+            M['dw'][i] = round(c['dew_point'], 1) if c.get('dew_point') is not None else None
         M['sea'] = sea.get(slug, [None] * 12)
         ci = (country_info or {}).get(d.get('pays', ''), {})
         nom_fr = d.get('nom_bare') or slug
@@ -352,8 +357,8 @@ def evaluate(rec, w, uc, dep):
         return None
     k = UC_KEY[uc]
     M = rec['M']
-    sc = tx = tn = sun = rr = sea = 0.0
-    sea_ok = True
+    sc = tx = tn = sun = rr = sea = dw = 0.0
+    sea_ok = dw_ok = True
     for i, _ in w['days']:
         m = _month_of(i)
         v = M[k][m]
@@ -368,9 +373,13 @@ def evaluate(rec, w, uc, dep):
             sea_ok = False
         else:
             sea += M['sea'][m]
+        if M.get('dw', [None] * 12)[m] is None:
+            dw_ok = False
+        else:
+            dw += M['dw'][m]
     n = w['n']
     o = {'d': rec, 'uc': uc, 'score': sc / n, 'tmax': tx / n, 'tmin': tn / n, 'sun': sun / n,
-         'sea': sea / n if sea_ok else None, 'mean': rr, 'share': rr / n, 'daily': False}
+         'sea': sea / n if sea_ok else None, 'dew': dw / n if dw_ok else None, 'mean': rr, 'share': rr / n, 'daily': False}
     if 'r' in rec:
         n_s = len(YEARS) - 1 if w['cross'] else len(YEARS)
         seasons = []
@@ -431,7 +440,7 @@ def default_state(month_idx, lang):
     y = 2026 if month_idx >= 9 else 2027
     return {'month': month_idx, 'preset': 'month', 'zone': 'C',
             'from': f'{y}-{month_idx + 1:02d}-01', 'to': f'{y}-{month_idx + 1:02d}-{LEN[month_idx]:02d}',
-            'uc': 'gen', 'reg': 'all', 'dep': 0, 'fly': 16, 'heat': -99, 'budget': 5, 'rl': 2, 'sort': 'score', 'shown': PAGE}
+            'uc': 'gen', 'reg': 'all', 'dep': 0, 'fly': 16, 'heat': -99, 'chaud': 99, 'moite': 0, 'budget': 5, 'rl': 2, 'sort': 'score', 'shown': PAGE}
 
 
 def compute_view(dataset, st, lang):
@@ -449,11 +458,22 @@ def compute_view(dataset, st, lang):
     def ok_heat(x): return mtn or x['tmax'] >= st['heat']
     def ok_reg(x): return st['reg'] == 'all' or x['d']['reg'] == st['reg']
 
-    pre = [x for x in ev[st['uc']] if ok_base(x) and ok_fly(x) and ok_heat(x) and ok_reg(x)]
+    # Préférences du visiteur (audit Excellence, ST3) : plafond de chaleur et air moite (point de rosée de 20 °C
+    # ou plus quand il fait 26 °C ou plus, le seuil de la retenue « chaleur humide » de la note). Sans préférence,
+    # le classement est inchangé. Même calcul dans js/date-engine.js.
+    def ok_pref(x):
+        if mtn:
+            return True
+        if x['tmax'] > st.get('chaud', 99):
+            return False
+        return not (st.get('moite', 0) and x['dew'] is not None and x['dew'] >= 20 and x['tmax'] >= 26)
+
+    pre = [x for x in ev[st['uc']] if ok_base(x) and ok_fly(x) and ok_heat(x) and ok_reg(x) and ok_pref(x)]
     rows = drop_parents(pre)
     # Ce qui explique l'écart entre « analysées » et « compatibles » (affiché sous le titre)
     n_secu = sum(1 for x in ev[st['uc']] if x['rl'] > st['rl'] and x['d']['bi'] <= st['budget']
-                 and ok_fly(x) and ok_heat(x) and ok_reg(x))
+                 and ok_fly(x) and ok_heat(x) and ok_reg(x) and ok_pref(x))
+    n_pref = sum(1 for x in ev[st['uc']] if ok_base(x) and ok_fly(x) and ok_heat(x) and ok_reg(x) and not ok_pref(x))
     n_par = len(pre) - len(rows)
     rows.sort(key=SORTERS[st['sort']])
 
@@ -501,5 +521,5 @@ def compute_view(dataset, st, lang):
             regions[r] = top
     avoid = sorted(drop_parents([x for x in ev['gen'] if not x['d']['m']]), key=lambda x: (x['score'], x['d']['s']))[:8]
     return {'w': w, 'rows': rows, 'n_uc': len(ev[st['uc']]), 'n_gen': len(ev['gen']), 'facts': facts,
-            'n_secu': n_secu, 'n_par': n_par,
+            'n_secu': n_secu, 'n_par': n_par, 'n_pref': n_pref,
             'projects': projects, 'regions': regions, 'avoid': avoid}

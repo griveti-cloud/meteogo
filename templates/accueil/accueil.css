@@ -6,7 +6,8 @@
 .mg-onglet[aria-selected="true"]{background:var(--jaune);color:var(--marine)}
 .mg-hero{display:flex;flex-direction:column;gap:12px}
 .mg-hero-texte{min-width:0}
-.mg-phrase{margin:18px 0 0;font-family:var(--titre);font-weight:800;font-size:31px;line-height:1.6;letter-spacing:-.01em}
+.mg-phrase{margin:18px 0 0;font-family:var(--titre);font-weight:800;font-size:31px;line-height:1.6;letter-spacing:-.01em;overflow-wrap:anywhere}
+@media (max-width:359px){.mg-phrase{font-size:27px}}
 .mg-choix{position:relative;display:inline-block}
 .mg-choix select{font:inherit;color:var(--marine);background:#fff;border:0;border-radius:10px;padding:0 34px 0 10px;line-height:1.25;-webkit-appearance:none;appearance:none;field-sizing:content;max-width:100%}
 /* Liste déroulante ouverte : texte normal (sinon elle reprend les 54 px de la phrase) */

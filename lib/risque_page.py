@@ -241,34 +241,102 @@ def comparer(dests, Ds, d, n):
     for x, D in zip(dests, Ds):
         R = calcul(D, d, n)
         if R:
-            L.append((x, R, note_periode(D, d, n)))
+            L.append({'x': x, 'R': R, 'note': note_periode(D, d, n), 'plage': moyenne_periode(D.get('b'), d, n),
+                      'mer': moyenne_periode(D.get('m'), d, n)})
     if not L:
         return '<p>Pas assez d’années complètes pour ces dates.</p>'
-    L.sort(key=lambda t: (-math.floor(t[2] * 10 + 0.5 + 1e-9), t[1]['moy'], t[0]['s']))
+    L.sort(key=lambda t: (-_r10(t['note']), t['R']['moy'], t['x']['s']))
     croise = d + n - 1 >= 365
     h = (f'<p class="rc-periode">Du {libelle(d)} au {libelle(d + n - 1)}, {n} jours, '
-         f'années {"2016-17 à 2024-25" if croise else "2016 à 2025"}.</p>'
-         '<div class="rc-defil"><table class="rc-table"><thead><tr><th>Destination</th><th>Note MeteoGo</th>'
-         '<th>Après-midi</th><th>Jours de pluie</th><th>Séjours plutôt secs</th><th>Séjours favorables</th><th>Au moins une forte pluie</th>'
-         '<th><span class="rc-cache">Détail</span></th></tr></thead><tbody>')
-    for x, R, note in L:
+         f'années {"2016-17 à 2024-25" if croise else "2016 à 2025"}.</p>' + verdict(L, n) +
+         '<div class="rc-defil"><table class="rc-table"><thead><tr><th>Destination</th><th>Note MeteoGo</th><th>Note plage</th>'
+         '<th>Après-midi</th><th>Mer</th><th>Jours de pluie</th><th>Séjours plutôt secs</th><th>Séjours favorables</th><th>Au moins une forte pluie</th>'
+         '<th>Vol depuis Paris</th><th><span class="rc-cache">Détail</span></th></tr></thead><tbody>')
+    for t in L:
+        x, R, note = t['x'], t['R'], t['note']
         nv = niveau(R['moy'] / n)
         h += (f'<tr><th scope="row"><a href="{esc(x["u"])}">{esc(x["n"])}</a></th>'
               f'<td data-l="Note MeteoGo"><span class="rc-note">{f1(note)}</span>/10</td>'
-              f'<td data-l="Après-midi">{_arr(R["tx"])} °C</td>'
-              f'<td data-l="Jours de pluie"><span class="rc-pastille {nv[1]}">{f1(R["moy"])} sur {n}</span></td>'
+              + (f'<td data-l="Note plage">{f1(t["plage"])}/10</td>' if t['plage'] is not None else '<td data-l="Note plage">–</td>')
+              + f'<td data-l="Après-midi">{_arr(R["tx"])} °C</td>'
+              + (f'<td data-l="Mer">{_arr(t["mer"])} °C</td>' if t['mer'] is not None else '<td data-l="Mer">–</td>')
+              + f'<td data-l="Jours de pluie"><span class="rc-pastille {nv[1]}">{f1(R["moy"])} sur {n}</span></td>'
               f'<td data-l="Séjours plutôt secs"><strong>{R["secs"]} sur {R["n"]}</strong> <small>({_arr(R["secs"] / R["n"] * 100)} %)</small></td>'
               + (f'<td data-l="Séjours favorables">{R["fav"]} sur {R["n"]}</td>' if R['temp']
                  else '<td data-l="Séjours favorables">–</td>')
               + f'<td data-l="Au moins une forte pluie">{R["fortes"]} sur {R["n"]}</td>'
+              f'<td data-l="Vol depuis Paris">≈ {esc(x.get("v", "–"))}</td>'
               f'<td class="rc-detail"><a href="{URL}?d={x["s"]}&amp;a={_mmjj(d)}&amp;n={n}">Jour par jour</a></td></tr>')
     h += ('</tbody></table></div>'
-          '<p class="rs-note">Note MeteoGo : moyenne des notes mensuelles sur les jours du séjour, comme dans « Où partir ». '
+          '<p class="rs-note">Note MeteoGo et note plage : moyennes des notes mensuelles sur les jours du séjour, comme dans « Où partir » ; '
+          '« – » : donnée absente (pas de mer, par exemple), jamais comptée comme zéro. Vol : direct, estimé depuis Paris. '
           f'Séjour plutôt sec : au plus {_jours(limite(n))} de pluie, la même règle que le moteur. '
           f'Séjour favorable : au moins {-(-7 * n // 10)} journées agréables sur {n} (sans pluie, entre {AGREABLE[0]} et {AGREABLE[1]} °C). '
           'Ce n’est pas une prévision : c’est ce qu’ont donné les années 2016 à 2025 aux mêmes dates ; sur dix années, '
           'un écart d’une ou deux années ne veut pas dire grand-chose.</p>')
     return h
+
+
+def duree_vol(r):
+    """Vol direct estimé depuis Paris (même formule que les fiches et le moteur), texte « 2 h 15 »."""
+    from lib.date_engine import _hav, flight_h
+    h = flight_h(_hav(48.8566, 2.3522, float(r['lat']), float(r['lon'])))
+    t = math.floor(h * 12 + 0.5) * 5
+    return f'{t // 60} h {t % 60:02d}'
+
+
+def moyenne_periode(V, d, n):
+    """Moyenne d'une valeur mensuelle sur les jours du séjour ; None si la destination n'a pas cette donnée."""
+    if not V:
+        return None
+    return sum(V[mois_du_jour((d + i) % 365)] for i in range(n)) / n
+
+
+def _r10(x):
+    return math.floor(x * 10 + 0.5 + 1e-9)
+
+
+def _raisons(a, b, n, plage):
+    """Pourquoi a l'emporte sur b : écarts nets de pluie, de mer (plage) et de température de l'après-midi."""
+    r = []
+    if plage and a['mer'] is not None and b['mer'] is not None and _arr(a['mer']) - _arr(b['mer']) >= 1:
+        r.append(f'mer plus chaude ({_arr(a["mer"])} °C contre {_arr(b["mer"])} °C)')
+    if b['R']['moy'] - a['R']['moy'] >= 0.5:
+        r.append(f'moins de jours de pluie ({f1(a["R"]["moy"])} contre {f1(b["R"]["moy"])} sur {n})')
+    if abs(_arr(a['R']['tx']) - _arr(b['R']['tx'])) >= 2:
+        r.append(f'après-midi à {_arr(a["R"]["tx"])} °C contre {_arr(b["R"]["tx"])} °C')
+    if not r:
+        r.append('un meilleur équilibre entre chaleur, pluie et soleil')
+    return ', '.join(r)
+
+
+def _gagnant(L, cle, n, titre, plage):
+    P = sorted([t for t in L if t[cle] is not None], key=lambda t: (-_r10(t[cle]), t['R']['moy'], t['x']['s']))
+    if len(P) < 2:
+        return ''
+    a, b = P[0], P[1]
+    if _r10(a[cle]) == _r10(b[cle]):
+        return (f'<li><strong>{titre} :</strong> égalité entre {esc(a["x"]["n"])} et {esc(b["x"]["n"])} '
+                f'({f1(a[cle])}/10).</li>')
+    return (f'<li><strong>{titre} : {esc(a["x"]["n"])}</strong> ({f1(a[cle])}/10) devant {esc(b["x"]["n"])} '
+            f'({f1(b[cle])}/10) : {_raisons(a, b, n, plage)}.</li>')
+
+
+def verdict(L, n):
+    """« Qui l'emporte ? » : gagnant par usage (météo générale, plage), indépendant de l'ordre de saisie."""
+    if len(L) < 2:
+        return ''
+    g = _gagnant(L, 'note', n, 'Météo générale', False)
+    p = _gagnant(L, 'plage', n, 'Plage', True)
+    sans = [t['x']['n'] for t in L if t['plage'] is None]
+    h = '<div class="rc-verdict"><p class="rc-verdict-titre">Qui l’emporte ?</p><ul>' + g + p + '</ul>'
+    PG = sorted([t for t in L if t['note'] is not None], key=lambda t: (-_r10(t['note']), t['R']['moy'], t['x']['s']))
+    PP = sorted([t for t in L if t['plage'] is not None], key=lambda t: (-_r10(t['plage']), t['R']['moy'], t['x']['s']))
+    if p and len(PP) >= 2 and _r10(PP[0]['plage']) != _r10(PP[1]['plage']) and PG[0]['x']['s'] != PP[0]['x']['s']:
+        h += '<p>Le gagnant change selon le projet : la note plage tient compte de la mer et des vagues, la note générale non.</p>'
+    if sans and p:
+        h += f'<p class="rs-note">Pas de note plage pour {esc(", ".join(sans))} (destination non côtière).</p>'
+    return h + '</div>'
 
 
 def _mmjj(d):
@@ -350,10 +418,13 @@ def ecrire_donnees():
     for f in out.glob('*.json'):
         f.unlink()
     liste, cache = [], {}
-    notes, tmax = {}, {}
+    notes, tmax, plage, mer = {}, {}, {}, {}
     for r in csv.DictReader(open(ROOT / 'data' / 'climate.csv', encoding='utf-8')):
-        notes.setdefault(r['slug'], [None] * 12)[int(r['mois_num']) - 1] = round(float(r['score']), 1)
-        tmax.setdefault(r['slug'], [None] * 12)[int(r['mois_num']) - 1] = float(r['tmax'])
+        m = int(r['mois_num']) - 1
+        notes.setdefault(r['slug'], [None] * 12)[m] = round(float(r['score']), 1)
+        tmax.setdefault(r['slug'], [None] * 12)[m] = float(r['tmax'])
+        plage.setdefault(r['slug'], [None] * 12)[m] = float(r['beach_score']) if r.get('beach_score', '').strip() else None
+        mer.setdefault(r['slug'], [None] * 12)[m] = float(r['sea_temp']) if r.get('sea_temp', '').strip() else None
     notes = {k: v for k, v in notes.items() if None not in v}
     for f in sorted((ROOT / 'data' / 'weekly').glob('*.json')):
         s = f.stem
@@ -364,6 +435,10 @@ def ecrire_donnees():
         if not D or s not in notes:
             continue
         D['s'] = notes[s]
+        if None not in plage[s]:
+            D['b'] = plage[s]
+        if None not in mer[s]:
+            D['m'] = mer[s]
         T = temperatures(w, tmax[s], D['y0'], len(D['j']))
         if T:
             D['t'] = T
@@ -371,7 +446,7 @@ def ecrire_donnees():
         r = dest[s]
         nom, pays = r['nom_bare'], r['pays']
         liste.append({'s': s, 'n': nom, 'l': nom if nom == pays else f'{nom} ({pays})',
-                      'a': r['prep_fr'] or 'à', 'u': fiche_annuelle(s)})
+                      'a': r['prep_fr'] or 'à', 'u': fiche_annuelle(s), 'v': duree_vol(r)})
         cache[s] = D
     liste.sort(key=lambda x: x['l'].lower())
     return liste, cache
@@ -404,7 +479,8 @@ CSS = '''
 .rc-form{grid-template-columns:repeat(4,1fr)}
 .rc-form .rc-dates{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
 .rc-periode{font-weight:700;margin:0 0 8px}
-.rc-defil{overflow-x:auto}
+.rc-defil{overflow-x:auto;position:relative}
+@media (min-width:641px){.rc-table{min-width:980px}.rc-table td{white-space:nowrap}}
 .rc-table{border-collapse:collapse;width:100%;font-size:15px}
 .rc-table th,.rc-table td{text-align:left;padding:10px 8px;border-bottom:1px solid #e2e5ec;vertical-align:middle}
 .rc-table thead th{font-size:13px;color:#5b6478}
@@ -412,6 +488,7 @@ CSS = '''
 .rc-pastille{display:inline-block;border-radius:999px;padding:3px 10px}
 .rc-cache{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .rs-autre{margin:14px 0 0;font-weight:700}
+.rc-verdict{background:#f2f5fb;border-radius:18px;padding:12px 18px;margin:0 0 14px}.rc-verdict-titre{font-weight:800;margin:0 0 6px}.rc-verdict ul{margin:0 0 6px;padding-left:20px}.rc-verdict li{margin:4px 0}.rc-verdict p{margin:4px 0}
 @media (max-width:640px){.rc-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .rc-table,.rc-table tbody,.rc-table tr,.rc-table th,.rc-table td{display:block}
 .rc-table tr{border:1.5px solid #e2e5ec;border-radius:16px;padding:10px 12px;margin-bottom:10px}

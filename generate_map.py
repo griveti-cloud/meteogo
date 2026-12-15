@@ -359,6 +359,13 @@ html,body{{height:100%;font-family:Inter,system-ui,sans-serif;background:#fff;co
   #map{{top:106px}}
   .legend{{display:none}}
 }}
+@media(max-width:360px){{
+  .topbar{{padding:0 8px;gap:6px}}
+  .topbar h1{{font-size:15px}}
+  .brand{{gap:6px}}
+  .topbar-right{{gap:4px}}
+  .cta-btn{{padding:0 10px}}
+}}
 </style>
 <script type="application/ld+json">{{
   "@context": "https://schema.org",

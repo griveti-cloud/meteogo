@@ -113,7 +113,8 @@ def _moteur_entrees():
 def test_comparateur_identique_python_et_navigateur(tmp_path):
     liste, cache = R.ecrire_donnees()
     par = {x['s']: x for x in liste}
-    jeux = [('canaries', 'marrakech', 'madere', 'malte'), ('lisbonne', 'bangkok'), ('reykjavik', 'bali', 'tenerife')]
+    jeux = [('canaries', 'marrakech', 'madere', 'malte'), ('lisbonne', 'bangkok'), ('reykjavik', 'bali', 'tenerife'),
+            ('bali', 'phuket'), ('phuket', 'bali'), ('marrakech', 'phuket')]
     cas = []
     for jeu in jeux:
         jeu = [s for s in jeu if s in par]
@@ -139,3 +140,29 @@ def test_temperatures_recalees_sur_la_moyenne_publiee():
         debut = R.doy(m, 1)
         vals = [a[i] for a in D['t'] for i in range(debut, debut + R.JM[m])]
         assert abs(st.mean(vals) - tx[m]) < 0.6, m   # arrondi au degré de chaque jour
+
+
+def test_comparer_bali_phuket_juillet():
+    """Audit Excellence, ST2 : Bali gagne en météo générale, Phuket en plage ; l'ordre de saisie ne change rien."""
+    liste, cache = R.ecrire_donnees()
+    par = {x['s']: x for x in liste}
+    if not {'bali', 'phuket'} <= set(par):
+        pytest.skip('historique quotidien absent')
+    d = R.doy(6, 1)
+    h1 = R.comparer([par['bali'], par['phuket']], [cache['bali'], cache['phuket']], d, 31)
+    h2 = R.comparer([par['phuket'], par['bali']], [cache['phuket'], cache['bali']], d, 31)
+    assert h1 == h2
+    assert '<strong>Météo générale : Bali</strong>' in h1
+    assert '<strong>Plage : Phuket</strong>' in h1
+    assert 'Le gagnant change selon le projet' in h1
+
+
+def test_donnee_absente_jamais_zero():
+    liste, cache = R.ecrire_donnees()
+    par = {x['s']: x for x in liste}
+    sans_mer = next((x for x in liste if 'b' not in cache[x['s']] and 'm' not in cache[x['s']]), None)
+    if not sans_mer or 'phuket' not in par:
+        pytest.skip('cas absent')
+    h = R.comparer([sans_mer, par['phuket']], [cache[sans_mer['s']], cache['phuket']], R.doy(6, 1), 7)
+    assert '<td data-l="Note plage">–</td>' in h and '<td data-l="Mer">–</td>' in h
+    assert '<td data-l="Mer">0 °C</td>' not in h
