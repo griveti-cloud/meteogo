@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 API = 'https://www.gov.uk/api/content/foreign-travel-advice'
-UA = {'User-Agent': 'MeteoGo/1.0 (+https://meteogo.fr)', 'Accept': 'application/json'}
+UA = {'User-Agent': 'MeteoGo/1.0', 'Accept': 'application/json'}
 
 
 def lire(url):
