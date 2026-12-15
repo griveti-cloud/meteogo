@@ -3,6 +3,7 @@ Rendu HTML du moteur « Où partir à mes dates » pour l'état par défaut d'un
 Miroir exact des fonctions de rendu de js/date-engine.js : le script remplace
 ces blocs à l'identique quand le visiteur change ses critères.
 """
+from lib import seuils as _S  # noqa: E402
 import json
 import math
 import re
@@ -224,7 +225,7 @@ def holiday(L, st):
 
 
 def score_cls(s):
-    return '' if s >= 7.6 else (' mid' if s >= 5 else ' low')
+    return '' if s >= _S.BON else (' mid' if s >= _S.MOYEN else ' low')
 
 
 def dry_html(r, x, w):

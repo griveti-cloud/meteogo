@@ -5,7 +5,7 @@ ouagadougou,Mars,3,24,39,1,0.1,7.9,2.3,avoid,open-meteo,,,2.3,8.1,,,56.9,observe
 ouagadougou,Avril,4,28,40,7,0.1,7.7,2.0,avoid,open-meteo,,,10.3,8.3,,,52.8,observed,3,observed,,
 ouagadougou,Mai,5,28,38,17,0.8,8.1,3.1,avoid,open-meteo,,,18.8,7.9,,,44.6,observed,17,observed,,
 ouagadougou,Juin,6,25,35,23,2.1,7.9,4.9,mid,open-meteo,,,21.1,7.8,,,40.4,observed,31,observed,,
-ouagadougou,Juillet,7,24,32,40,5.5,7.2,6.1,mid,open-meteo,,,22.0,6.9,,,32.2,observed,58,observed,,
+ouagadougou,Juillet,7,24,32,40,5.5,7.2,6.2,mid,open-meteo,,,22.0,6.9,,,32.2,observed,58,observed,,
 ouagadougou,Août,8,23,30,46,7.8,6.3,6.3,mid,open-meteo,,,22.3,6.7,,,29.8,observed,78,observed,,
 ouagadougou,Septembre,9,23,32,35,4.6,7.3,6.3,mid,open-meteo,,,22.5,7.2,,,31.0,observed,54,observed,,
 ouagadougou,Octobre,10,24,34,12,1.1,8.5,7.1,rec,open-meteo,,,19.4,6.9,,,38.7,observed,18,observed,,
@@ -263,7 +263,7 @@ ile-maurice,Septembre,9,22,27,10,2.3,6.4,8.9,rec,open-meteo,24.6,6.4,15.1,7.8,2.
 ile-maurice,Octobre,10,22,28,10,2.8,6.6,9.0,rec,open-meteo,26.1,6.8,16.6,8.2,2.67,10.5,27.0,calibrated,63,observed,23,17
 ile-maurice,Novembre,11,23,29,10,4.0,6.5,8.9,rec,open-meteo,27.0,7.2,17.9,8.8,2.31,9.4,24.1,calibrated,68,observed,24,18
 ile-maurice,Décembre,12,25,30,19,6.5,6.2,8.5,rec,open-meteo,27.8,7.3,19.4,9.0,2.11,10.1,21.6,calibrated,79,observed,25,20
-istanbul,Janvier,1,2,8,30,3.4,2.2,3.3,avoid,open-meteo,10.5,3.1,2.8,2.0,0.76,3.8,48.9,observed,43,calibrated,10,4
+istanbul,Janvier,1,2,8,30,3.4,2.2,3.3,avoid,open-meteo,10.5,3.2,2.8,2.0,0.76,3.8,48.9,observed,43,calibrated,10,4
 istanbul,Février,2,4,9,25,2.5,3.2,3.8,avoid,open-meteo,8.5,3.5,3.8,3.0,0.5,3.1,46.9,observed,35,calibrated,10,5
 istanbul,Mars,3,4,11,24,2.3,4.6,4.3,mid,open-meteo,9.6,3.6,4.9,4.3,0.24,2.4,49.5,observed,35,calibrated,13,6
 istanbul,Avril,4,7,15,20,1.7,6.0,5.3,mid,open-meteo,10.7,3.9,7.9,5.9,0.36,2.7,44.8,observed,29,calibrated,17,9
@@ -2740,7 +2740,7 @@ la-gomera,Février,2,15,21,12,0.6,7.7,8.3,rec,open-meteo,20.1,5.6,11.7,6.0,1.17,
 la-gomera,Mars,3,16,22,8,0.5,7.9,8.7,rec,open-meteo,20.7,5.7,12.8,7.3,1.43,10.7,36.2,calibrated,15,observed,,
 la-gomera,Avril,4,17,23,4,0.6,8.6,8.9,rec,open-meteo,20.8,6.4,13.8,8.1,1.06,9.5,36.8,calibrated,14,observed,,
 la-gomera,Mai,5,18,24,1,0.2,9.5,9.2,rec,open-meteo,21.5,6.8,15.1,8.1,1.08,10.0,32.9,calibrated,5,observed,,
-la-gomera,Juin,6,19,25,0,0.3,9.9,9.4,rec,open-meteo,23.3,7.3,17.0,8.7,1.14,7.9,28.8,calibrated,5,observed,,
+la-gomera,Juin,6,19,25,0,0.3,9.9,9.4,rec,open-meteo,23.3,7.4,17.0,8.7,1.14,7.9,28.8,calibrated,5,observed,,
 la-gomera,Juillet,7,20,26,0,0.0,9.8,9.5,rec,open-meteo,24.7,7.7,18.4,8.8,1.21,9.7,28.0,calibrated,0,observed,,
 la-gomera,Août,8,21,28,1,0.1,9.2,9.6,rec,open-meteo,24.4,7.8,19.2,8.5,1.38,9.0,31.7,calibrated,2,observed,,
 la-gomera,Septembre,9,21,27,2,0.6,8.7,9.4,rec,open-meteo,25.0,8.0,19.1,7.6,1.04,8.5,30.2,calibrated,6,observed,,
@@ -3486,7 +3486,7 @@ guatemala,Avril,4,15,28,14,1.4,7.9,9.1,rec,open-meteo,,,13.3,9.5,,,48.5,observed
 guatemala,Mai,5,16,26,33,4.3,5.9,7.8,rec,open-meteo,,,15.2,9.4,,,53.1,observed,64,calibrated,,
 guatemala,Juin,6,16,24,49,9.0,5.2,6.3,mid,open-meteo,,,16.2,7.0,,,40.8,observed,80,calibrated,,
 guatemala,Juillet,7,15,24,32,4.9,5.9,7.4,rec,open-meteo,,,15.2,8.8,,,34.6,observed,60,calibrated,,
-guatemala,Août,8,15,24,40,6.1,6.2,7.0,rec,open-meteo,,,15.5,9.0,,,34.8,observed,72,calibrated,,
+guatemala,Août,8,15,24,40,6.1,6.2,7.1,rec,open-meteo,,,15.5,9.0,,,34.8,observed,72,calibrated,,
 guatemala,Septembre,9,15,24,51,7.3,5.3,6.2,mid,open-meteo,,,16.1,8.7,,,34.6,observed,84,calibrated,,
 guatemala,Octobre,10,15,23,41,5.8,5.7,6.7,mid,open-meteo,,,15.6,7.8,,,33.2,observed,73,calibrated,,
 guatemala,Novembre,11,14,22,20,2.4,7.1,8.1,rec,open-meteo,,,14.2,7.0,,,33.9,observed,40,calibrated,,
@@ -3666,7 +3666,7 @@ da-lat,Avril,4,15,26,23,2.9,6.6,8.5,rec,open-meteo,,,15.1,9.5,,,40.8,observed,49
 da-lat,Mai,5,16,24,48,6.3,6.3,6.7,mid,open-meteo,,,17.1,8.5,,,34.7,observed,83,calibrated,,
 da-lat,Juin,6,16,23,54,6.4,5.0,5.8,mid,open-meteo,,,17.1,8.1,,,28.9,observed,88,calibrated,,
 da-lat,Juillet,7,17,23,67,7.4,4.7,5.2,mid,open-meteo,,,17.0,7.4,,,24.3,observed,95,calibrated,,
-da-lat,Août,8,16,23,50,6.4,4.3,5.8,mid,open-meteo,,,17.1,8.9,,,28.7,observed,85,calibrated,,
+da-lat,Août,8,16,23,50,6.4,4.3,5.9,mid,open-meteo,,,17.1,8.9,,,28.7,observed,85,calibrated,,
 da-lat,Septembre,9,16,23,65,10.0,4.2,5.2,mid,open-meteo,,,16.9,8.0,,,24.3,observed,93,calibrated,,
 da-lat,Octobre,10,16,22,49,8.8,4.5,5.8,mid,open-meteo,,,16.3,7.6,,,26.2,observed,82,calibrated,,
 da-lat,Novembre,11,16,22,27,5.9,5.6,7.2,rec,open-meteo,,,15.4,7.4,,,25.9,observed,50,calibrated,,
@@ -4301,7 +4301,7 @@ udaipur,Mars,3,19,33,3,0.2,8.4,7.8,rec,open-meteo,,,5.3,7.9,,,49.1,calibrated,5,
 udaipur,Avril,4,23,37,2,0.1,9.1,3.7,avoid,open-meteo,,,5.9,8.2,,,48.5,calibrated,2,calibrated,36,22
 udaipur,Mai,5,26,39,6,0.8,8.9,2.6,avoid,open-meteo,,,11.3,8.7,,,48.0,calibrated,9,calibrated,37,24
 udaipur,Juin,6,27,37,23,3.5,7.5,3.4,avoid,open-meteo,,,19.3,8.4,,,41.4,calibrated,40,calibrated,34,24
-udaipur,Juillet,7,24,31,45,8.1,4.3,5.6,mid,open-meteo,,,22.3,7.6,,,37.8,calibrated,72,calibrated,30,23
+udaipur,Juillet,7,24,31,45,8.1,4.3,5.7,mid,open-meteo,,,22.3,7.6,,,37.8,calibrated,72,calibrated,30,23
 udaipur,Août,8,24,30,43,8.6,4.3,6.1,mid,open-meteo,,,21.9,6.1,,,35.8,calibrated,69,calibrated,28,22
 udaipur,Septembre,9,24,31,27,4.1,6.7,7.8,rec,open-meteo,,,20.8,7.6,,,40.2,calibrated,47,calibrated,29,22
 udaipur,Octobre,10,22,33,8,0.8,7.8,8.3,rec,open-meteo,,,13.7,6.8,,,49.7,calibrated,13,calibrated,30,19
@@ -6299,7 +6299,7 @@ fukuoka,Septembre,9,22,27,39,7.9,5.5,7.5,rec,open-meteo,27.9,7.6,20.4,6.9,0.85,5
 fukuoka,Octobre,10,16,22,25,3.5,5.7,7.4,rec,open-meteo,22.8,5.8,13.9,4.5,1.28,6.0,36.6,observed,36,calibrated,,
 fukuoka,Novembre,11,10,17,20,2.8,4.6,5.5,mid,open-meteo,18.9,4.0,8.7,3.4,1.34,6.6,37.6,observed,28,calibrated,,
 fukuoka,Décembre,12,5,11,21,2.4,3.6,4.2,mid,open-meteo,15.2,3.1,2.8,3.2,1.41,6.8,37.7,observed,33,calibrated,,
-kanazawa,Janvier,1,0,6,55,6.4,2.0,1.7,avoid,open-meteo,,,-0.6,2.3,,,29.4,observed,80,calibrated,,
+kanazawa,Janvier,1,0,6,55,6.4,2.0,1.8,avoid,open-meteo,,,-0.6,2.3,,,29.4,observed,80,calibrated,,
 kanazawa,Février,2,0,7,45,5.4,3.1,2.6,avoid,open-meteo,,,-0.8,3.2,,,33.9,observed,68,calibrated,,
 kanazawa,Mars,3,3,11,34,4.7,4.7,3.9,avoid,open-meteo,,,2.0,4.5,,,41.2,observed,51,calibrated,,
 kanazawa,Avril,4,7,16,32,5.1,6.2,5.0,mid,open-meteo,,,6.7,5.9,,,43.9,observed,44,calibrated,,
@@ -6523,7 +6523,7 @@ hua-hin,Mai,5,26,33,27,4.8,6.3,5.4,mid,open-meteo,31.8,7.8,23.8,7.9,0.44,4.4,29.
 hua-hin,Juin,6,26,33,31,3.4,4.7,5.2,mid,open-meteo,30.8,7.9,23.3,6.6,0.41,4.4,17.6,observed,62,observed,,
 hua-hin,Juillet,7,26,32,31,4.4,4.3,5.5,mid,open-meteo,30.7,8.0,23.2,5.0,0.47,5.9,16.5,observed,62,observed,,
 hua-hin,Août,8,25,32,31,3.7,4.3,5.6,mid,open-meteo,30.4,8.1,23.1,7.6,0.31,5.7,15.9,observed,69,observed,,
-hua-hin,Septembre,9,25,31,35,6.3,4.8,5.8,mid,open-meteo,30.7,8.1,23.5,7.4,0.36,5.2,16.9,observed,76,observed,,
+hua-hin,Septembre,9,25,31,35,6.3,4.8,5.9,mid,open-meteo,30.7,8.1,23.5,7.4,0.36,5.2,16.9,observed,76,observed,,
 hua-hin,Octobre,10,24,30,41,7.8,5.2,5.8,mid,open-meteo,30.7,8.2,23.6,7.2,0.22,4.2,40.6,observed,78,observed,,
 hua-hin,Novembre,11,24,30,14,3.9,6.4,8.1,rec,open-meteo,29.6,8.8,22.1,7.0,0.64,4.7,53.4,observed,43,observed,,
 hua-hin,Décembre,12,24,29,4,0.9,6.5,9.1,rec,open-meteo,28.3,8.7,19.5,7.0,0.7,4.2,61.9,observed,13,observed,,
@@ -6622,7 +6622,7 @@ abuja,Août,8,21,27,56,7.3,5.0,6.4,mid,open-meteo,,,20.9,6.5,,,39.2,observed,85,
 abuja,Septembre,9,21,28,53,6.2,6.3,6.9,mid,open-meteo,,,21.3,6.8,,,43.1,observed,80,observed,,
 abuja,Octobre,10,22,30,42,2.9,7.8,7.6,rec,open-meteo,,,20.9,7.0,,,53.1,observed,47,observed,,
 abuja,Novembre,11,22,33,3,0.2,9.2,8.6,rec,open-meteo,,,14.8,6.9,,,59.5,observed,2,observed,,
-abuja,Décembre,12,22,34,0,0.0,9.0,6.5,mid,open-meteo,,,6.7,6.4,,,82.1,observed,0,observed,,
+abuja,Décembre,12,22,34,0,0.0,9.0,6.6,mid,open-meteo,,,6.7,6.4,,,82.1,observed,0,observed,,
 kumasi,Janvier,1,23,34,5,0.6,5.8,6.7,mid,open-meteo,,,16.9,7.9,,,58.2,observed,10,observed,,
 kumasi,Février,2,24,35,13,1.3,6.3,5.2,mid,open-meteo,,,19.7,8.6,,,58.5,observed,23,observed,,
 kumasi,Mars,3,24,33,25,4.6,6.1,5.9,mid,open-meteo,,,22.6,8.9,,,39.2,observed,64,observed,,
@@ -7505,7 +7505,7 @@ kitzbuhel,Mars,3,-1,9,39,3.3,4.9,3.6,avoid,open-meteo,,,-0.9,3.7,,,28.2,calibrat
 kitzbuhel,Avril,4,2,14,41,3.7,6.0,4.3,mid,open-meteo,,,1.9,4.8,,,27.3,calibrated,52,observed,,
 kitzbuhel,Mai,5,6,17,41,6.4,5.1,4.8,mid,open-meteo,,,7.5,5.3,,,26.7,calibrated,69,observed,,
 kitzbuhel,Juin,6,11,22,52,5.7,6.5,6.1,mid,open-meteo,,,12.2,5.8,,,30.0,calibrated,60,observed,,
-kitzbuhel,Juillet,7,12,23,50,6.6,5.9,6.2,mid,open-meteo,,,13.8,5.9,,,24.5,calibrated,66,observed,,
+kitzbuhel,Juillet,7,12,23,50,6.6,5.9,6.3,mid,open-meteo,,,13.8,5.9,,,24.5,calibrated,66,observed,,
 kitzbuhel,Août,8,13,24,45,6.6,6.4,6.8,mid,open-meteo,,,14.0,5.6,,,25.6,calibrated,57,observed,,
 kitzbuhel,Septembre,9,9,20,36,5.2,5.8,6.0,mid,open-meteo,,,10.1,3.9,,,22.6,calibrated,50,observed,,
 kitzbuhel,Octobre,10,5,16,30,3.8,5.2,5.0,mid,open-meteo,,,6.5,2.7,,,21.8,calibrated,41,observed,,
@@ -7703,7 +7703,7 @@ mont-tremblant,Septembre,9,11,20,26,2.6,6.7,6.9,mid,open-meteo,,,11.5,4.4,,,27.5
 mont-tremblant,Octobre,10,5,13,31,3.6,4.3,4.2,mid,open-meteo,,,4.6,3.1,,,24.9,calibrated,39,calibrated,,
 mont-tremblant,Novembre,11,-2,3,32,2.8,2.5,2.8,avoid,open-meteo,,,-3.0,1.9,,,24.8,calibrated,45,calibrated,,
 mont-tremblant,Décembre,12,-11,-2,33,3.0,2.4,1.0,avoid,open-meteo,,,-8.5,1.3,,,27.0,calibrated,45,calibrated,,
-hakuba,Janvier,1,-6,2,55,7.1,2.3,1.6,avoid,open-meteo,,,-6.1,3.0,,,30.2,observed,73,observed,,
+hakuba,Janvier,1,-6,2,55,7.1,2.3,1.7,avoid,open-meteo,,,-6.1,3.0,,,30.2,observed,73,observed,,
 hakuba,Février,2,-6,4,51,6.3,3.4,2.0,avoid,open-meteo,,,-5.8,3.6,,,34.9,observed,61,observed,,
 hakuba,Mars,3,-1,8,46,5.5,4.4,2.9,avoid,open-meteo,,,-1.7,5.0,,,42.2,observed,51,observed,,
 hakuba,Avril,4,3,15,39,5.9,5.7,4.5,mid,open-meteo,,,3.6,5.8,,,44.7,observed,50,observed,,
@@ -8095,7 +8095,7 @@ montgenevre,Mai,5,1,11,32,3.5,7.4,4.4,mid,open-meteo,,,1.5,6.4,,,27.0,calibrated
 montgenevre,Juin,6,6,18,32,2.3,8.5,6.4,mid,open-meteo,,,5.9,7.0,,,28.4,calibrated,38,observed,,
 montgenevre,Juillet,7,9,22,25,1.0,9.4,8.5,rec,open-meteo,,,6.1,7.6,,,25.7,calibrated,19,observed,,
 montgenevre,Août,8,9,22,26,1.2,8.3,8.3,rec,open-meteo,,,5.7,6.8,,,26.6,calibrated,21,observed,,
-montgenevre,Septembre,9,5,17,25,1.6,7.1,6.0,mid,open-meteo,,,3.6,4.8,,,23.3,calibrated,26,observed,,
+montgenevre,Septembre,9,5,17,25,1.6,7.1,6.1,mid,open-meteo,,,3.6,4.8,,,23.3,calibrated,26,observed,,
 montgenevre,Octobre,10,1,12,29,3.1,6.1,4.5,mid,open-meteo,,,0.6,3.2,,,20.9,calibrated,29,observed,,
 montgenevre,Novembre,11,-4,4,25,4.0,4.9,3.4,avoid,open-meteo,,,-5.3,2.6,,,21.8,calibrated,39,observed,,
 montgenevre,Décembre,12,-8,0,24,3.3,4.8,1.0,avoid,open-meteo,,,-10.1,2.1,,,22.1,calibrated,36,observed,,
@@ -9211,7 +9211,7 @@ ha-giang,Mai,5,23,31,56,12.3,4.9,5.1,mid,open-meteo-archive,,,23.0,,,,48.1,calib
 ha-giang,Juin,6,24,32,68,16.5,4.5,3.7,avoid,open-meteo-archive,,,24.8,,,,38.8,calibrated,90,calibrated,,
 ha-giang,Juillet,7,25,32,59,11.5,5.2,4.4,mid,open-meteo-archive,,,25.0,,,,36.8,calibrated,84,calibrated,,
 ha-giang,Août,8,24,32,57,11.4,5.0,4.4,mid,open-meteo-archive,,,24.9,,,,36.3,calibrated,83,calibrated,,
-ha-giang,Septembre,9,24,31,45,10.0,5.7,5.5,mid,open-meteo-archive,,,23.5,,,,35.3,calibrated,68,calibrated,,
+ha-giang,Septembre,9,24,31,45,10.0,5.7,5.6,mid,open-meteo-archive,,,23.5,,,,35.3,calibrated,68,calibrated,,
 ha-giang,Octobre,10,21,28,30,5.4,4.8,8.0,rec,open-meteo-archive,,,20.1,,,,38.6,calibrated,48,calibrated,,
 ha-giang,Novembre,11,17,25,28,4.2,4.3,7.5,rec,open-meteo-archive,,,17.0,,,,42.4,calibrated,47,calibrated,,
 ha-giang,Décembre,12,13,20,27,3.4,3.5,6.0,mid,open-meteo-archive,,,13.0,,,,46.6,calibrated,47,calibrated,,

@@ -110,7 +110,9 @@ def test_textes_complets_dans_chaque_langue():
 
 # ── 29 février : mêmes résultats dans lib/date_engine.py et js/date-engine.js ──
 CAS_29 = [('2028-02-29', '2028-02-29'), ('2028-02-29', '2028-03-05'), ('2028-02-20', '2028-02-29'),
-          ('2027-12-30', '2028-02-29'), ('2028-02-28', '2028-02-29')]
+          ('2027-12-30', '2028-02-29'), ('2028-02-28', '2028-02-29'), ('2028-02-28', '2028-03-01'),
+          ('2027-12-20', '2028-01-10'), ('2027-01-01', '2027-03-03'), ('2027-02-30', '2027-03-05'),
+          ('2027-01-01', '2027-03-04')]
 
 
 def test_29_fevrier_ne_traverse_pas_l_annee():
@@ -129,17 +131,29 @@ def test_29_fevrier_identique_en_javascript():
         pytest.skip('node absent')
     js = (Path(__file__).resolve().parent.parent / 'js/date-engine.js').read_text(encoding='utf-8')
     morceaux = [re.search(r'  var CUM = .*?;\n', js), re.search(r'  function pad\(.*?\n', js),
-                re.search(r'  function D\(.*?\n', js), re.search(r'  function doy\(.*?\n', js),
+                re.search(r'  function D\(.*?\n', js), re.search(r'  function valide\(.*?\n', js),
+                re.search(r'  function doy\(.*?\n', js),
                 re.search(r'  function windowOf\(\) \{.*?\n  \}\n', js, re.S)]
     assert all(morceaux), 'fonctions introuvables dans js/date-engine.js'
     code = ''.join(m.group(0) for m in morceaux) + (
         'var st = {}; var out = ' + json.dumps(CAS_29) + '.map(function (c) { st.from = c[0]; st.to = c[1]; '
-        'var w = windowOf(); return [w.n, w.cross, w.days[0], w.days[w.days.length - 1]]; });'
+        'var w = windowOf(); return w.error ? [w.error] : [w.n, w.cross, w.days[0], w.days[w.days.length - 1]]; });'
         'console.log(JSON.stringify(out));')
     res = json.loads(subprocess.run(['node', '-e', code], capture_output=True, text=True, check=True).stdout)
-    for (a, b), (n, cross, d0, d1) in zip(CAS_29, res):
+    for (a, b), r in zip(CAS_29, res):
         w = E.window(a, b)
-        assert (w['n'], w['cross'], list(w['days'][0]), list(w['days'][-1])) == (n, cross, d0, d1), (a, b)
+        attendu = [w['error']] if 'error' in w else [w['n'], w['cross'], list(w['days'][0]), list(w['days'][-1])]
+        assert attendu == r, (a, b, attendu, r)
+
+
+def test_fenetres_civiles():
+    # Audit Excellence du 15/12/2026, TO2
+    assert E.window('2028-02-28', '2028-03-01')['n'] == 3
+    assert E.window('2027-02-30', '2027-03-05')['error'] == 'err_invalid'
+    assert E.window('2027-01-01', '2027-03-03')['n'] == 62
+    assert E.window('2027-01-01', '2027-03-04')['error'] == 'err_long'
+    w = E.window('2027-12-30', '2028-01-02')
+    assert w['cross'] and w['n'] == 4 and w['days'][0] == (363, 0) and w['days'][-1] == (1, 1)
 
 
 def test_plutot_sec_deux_jours_sur_sept():

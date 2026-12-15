@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from scoring import raw_beach_score  # noqa: E402
+from scoring import arrondi_dixieme, raw_beach_score  # noqa: E402
 
 CLIMAT = ROOT / 'data' / 'climate.csv'
 QUARANTAINE = set(json.loads((ROOT / 'data' / 'quarantaine.json').read_text(encoding='utf-8'))['precipitations'])
@@ -31,8 +31,8 @@ def attendu(r):
         return ''
     vagues = float(r['wave_height_mean']) if r.get('wave_height_mean', '').strip() else None
     mm = None if (r['slug'] in QUARANTAINE or not r.get('precip_mm', '').strip()) else float(r['precip_mm'])
-    return str(round(raw_beach_score(float(r['tmax']), float(r['rain_pct']), float(r['sun_h']),
-                                     float(r['sea_temp']), vagues, mm) * 10, 1))
+    return str(arrondi_dixieme(raw_beach_score(float(r['tmax']), float(r['rain_pct']), float(r['sun_h']),
+                                               float(r['sea_temp']), vagues, mm) * 10))
 
 
 def main():

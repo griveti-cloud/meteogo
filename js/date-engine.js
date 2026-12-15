@@ -25,6 +25,7 @@
   function fmtH(h) { var t = Math.round(h * 12) * 5; return fmt(NF.h, { h: Math.floor(t / 60), mm: pad(t % 60) }); }
   function fmtKm(km) { var n = String(Math.round(IMP ? km / 1.609344 : km)), sep = NF.th, out = ''; while (n.length > 3) { out = sep + n.slice(-3) + out; n = n.slice(0, -3); } return n + out + (IMP ? ' mi' : ' km'); }
   function D(iso) { var p = iso.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); }
+  function valide(iso) { var p = String(iso).split('-'), d = D(iso); return p.length === 3 && d.getUTCFullYear() === +p[0] && d.getUTCMonth() === +p[1] - 1 && d.getUTCDate() === +p[2]; }
   function doy(mmdd) { var p = mmdd.split('-'); return CUM[+p[0] - 1] + (+p[1]) - 1; }
   function monthOf(i) { var m = 11; while (CUM[m] > i) m--; return m; }
   function dayNum(d) { return (NF.first && d === 1) ? NF.first : String(d); }
@@ -42,15 +43,17 @@
   // ── calcul (miroir de lib/date_engine.py) ──
   function windowOf() {
     if (!st.from || !st.to) return { error: 'err_missing' };
-    var span = (D(st.to) - D(st.from)) / 864e5 + 1;
+    if (!valide(st.from) || !valide(st.to)) return { error: 'err_invalid' };
+    var d0 = D(st.from), span = Math.round((D(st.to) - d0) / 864e5) + 1;
     if (span < 1) return { error: 'err_order' };
     if (span > 62) return { error: 'err_long' };
-    var f = st.from.slice(5), t = st.to.slice(5);
-    if (f === '02-29') f = '02-28'; // voir lib/date_engine.py
-    if (t === '02-29') t = '02-28';
-    var a = doy(f), b = doy(t), cross = a > b, days = [], i;
-    if (!cross) { for (i = a; i <= b; i++) days.push([i, 0]); }
-    else { for (i = a; i <= 364; i++) days.push([i, 0]); for (i = 0; i <= b; i++) days.push([i, 1]); }
+    // un élément par jour civil, rattaché au calendrier climatique (29 février = 28) et à l'année : voir lib/date_engine.window
+    var days = [], k, j, mm, dd;
+    for (k = 0; k < span; k++) {
+      j = new Date(d0.getTime() + k * 864e5); mm = pad(j.getUTCMonth() + 1); dd = pad(j.getUTCDate());
+      days.push([doy(mm + '-' + dd === '02-29' ? '02-28' : mm + '-' + dd), j.getUTCFullYear() - d0.getUTCFullYear()]);
+    }
+    var cross = days[days.length - 1][1] > 0;
     return { days: days, cross: cross, n: days.length, limit: Math.max(1, Math.round(2 * days.length / 7)) };  // « plutôt sec » : 2 jours de pluie sur 7 (lib/date_engine.window)
   }
   var BYTES = {};
@@ -142,7 +145,7 @@
   var EUROS = ['', '€', '€€', '€€€', '€€€€', '€€€€€'];
   function sansEmoji(s) { return s.replace(EMO, '').trim(); }
   function nm(x) { return esc(x.d.n[NI]); }
-  function href(x) { return x.d.nm ? fmt(C.fa, { s: x.d.s }) : fmt(C.fm, { s: x.d.s, m: C.mu[D(st.from).getUTCMonth()] }); }
+  function href(x) { return x.d.nm ? fmt(C.fa, { s: x.d.s }) : fmt(C.fm, { s: x.d.s, m: C.mu[D(st.from).getUTCMonth()] }) + (st.uc === 'plage' ? '?envie=plage' : ''); }
   function where() { var h = holiday(); return st.preset === 'month' ? L.months[st.month] : (h ? (h.wh || h.chip.charAt(0).toLowerCase() + h.chip.slice(1)) : T.your_dates_where); }
   function dryTxt(x, w) { return x.daily ? fmt(T.dry_years, { k: x.dry, n: x.ns }) : (x.mean < 0.5 ? fmt(T.lt1, { n: w.n }) : fmt(T.approx_days, { x: f1(x.mean), n: w.n })); }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }

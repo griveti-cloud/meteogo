@@ -34,6 +34,7 @@
 .fm-puces{display:flex;flex-wrap:wrap;gap:6px!important;margin-top:10px!important}
 .fm-puces span{background:var(--surface);border-radius:999px;padding:4px 10px;font-size:13px}
 .fm-pourquoi{margin:10px 0 0;font-size:14px;line-height:1.5}.fm-pourquoi span{color:var(--gris,#5b6478)}
+.fm-periode{margin:10px 0 0;font-size:13px;line-height:1.4;color:var(--gris,#5b6478)}
 .fi-bande a[aria-current]{outline:3px solid var(--marine);outline-offset:2px}
 .fm-chiffres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
 .fm-chiffres div{border:1px solid var(--bord);border-radius:14px;padding:12px 14px}

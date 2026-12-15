@@ -15,6 +15,8 @@ from lib import affiliates as AFF  # noqa: E402
 from lib.risque_page import paragraphe as paragraphe_risque  # noqa: E402
 from lib import date_engine as E  # noqa: E402
 from lib.securite import niveau_destination  # noqa: E402
+from lib import seuils as _S  # noqa: E402
+from lib.seuils import ton as _ton  # noqa: E402
 from lib.charte import (BON, avertissement_donnees, bande_carte, entete, fiche_annuelle, fiche_mois, lire, maj, photo, pied, pilier, tete, versions)  # noqa: E402
 from lib.engine_render import _EMOJI, R, esc  # noqa: E402
 from lib.koppen import climate_label  # noqa: E402
@@ -34,7 +36,7 @@ def f1(x):
 
 
 def ton(v):
-    return 'n-bon' if v >= BON / 10 else ('n-moyen' if v >= 5 else 'n-faible')
+    return _ton(v)
 
 
 def plages(mois_ok):
@@ -258,7 +260,7 @@ def page(dest, clim, ci, head, faq_items=None):
     extra = [(k, lib) for k, lib in usages if k != 's' and all(v is not None for v in rec['M'][k])]
 
     def pastille(v):
-        return f'<span class="mg-note {"" if v >= BON / 10 else ("fi-moyen" if v >= 5 else "fi-faible")}">{f1(v)}</span>'
+        return f'<span class="mg-note {"" if v >= _S.BON else ("fi-moyen" if v >= _S.MOYEN else "fi-faible")}">{f1(v)}</span>'
     a_mer = any(r.get('sea_temp') for r in clim)
     lignes = ''
     for m, r in enumerate(clim):

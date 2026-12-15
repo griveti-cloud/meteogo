@@ -86,6 +86,7 @@ I18N = {
             'empty': 'Aucune destination ne correspond. Allongez le temps de vol, élargissez la région ou baissez la chaleur demandée.',
             'err_missing': 'Indiquez une date de départ et une date de retour.', 'err_order': 'La date de retour doit suivre la date de départ.',
             'err_long': 'Choisissez un séjour de deux mois au plus.',
+            'err_invalid': 'Cette date n’existe pas : vérifiez le jour et le mois.',
             'f_safe': 'La plus sûre', 'f_near': 'La plus proche au sec', 'f_cheap': 'La moins chère au sec',
             'f_trap': 'Bonne destination, mauvaises dates', 'f_trap_far': 'Plus loin, le piège',
             'f_best_ski': 'Le meilleur score ski', 'f_best_rando': 'Le meilleur score randonnée', 'f_near_m': 'La plus proche', 'f_cheap_m': 'La moins chère',
@@ -143,6 +144,7 @@ I18N = {
             'empty': 'No destination matches. Allow a longer flight, widen the region or lower the temperature.',
             'err_missing': 'Enter a departure date and a return date.', 'err_order': 'The return date must come after the departure date.',
             'err_long': 'Choose a trip of two months at most.',
+            'err_invalid': 'This date does not exist: check the day and month.',
             'f_safe': 'Safest bet', 'f_near': 'Closest dry option', 'f_cheap': 'Cheapest dry option',
             'f_trap': 'Great place, wrong dates', 'f_trap_far': 'Further away, the trap',
             'f_best_ski': 'Best skiing score', 'f_best_rando': 'Best hiking score', 'f_near_m': 'Closest', 'f_cheap_m': 'Cheapest',
@@ -302,25 +304,26 @@ def _month_of(i):
 
 
 def window(date_from, date_to):
+    """Fenêtre de séjour : un élément par jour civil (durée réelle), chacun rattaché à son jour du calendrier
+    climatique de 365 jours (le 29 février prend les données du 28) et à son année (0 = année du départ,
+    1 = suivante). Dates impossibles (30 février…) refusées. Audit Excellence du 15/12/2026, TO2."""
     if not date_from or not date_to:
         return {'error': 'err_missing'}
-    span = (_D(date_to) - _D(date_from)).days + 1
+    try:
+        d0, d1 = _D(date_from), _D(date_to)
+    except ValueError:
+        return {'error': 'err_invalid'}
+    span = (d1 - d0).days + 1
     if span < 1:
         return {'error': 'err_order'}
     if span > 62:
         return {'error': 'err_long'}
-    f, t = date_from[5:], date_to[5:]
-    # Le 29 février est compté comme le 28 (le calendrier climatique a 365 jours).
-    # Le ramener au 1er mars pour le départ faisait d'un séjour du 29 au 29 février
-    # un séjour traversant l'année (364 jours).
-    if f == '02-29':
-        f = '02-28'
-    if t == '02-29':
-        t = '02-28'
-    a, b = _doy(f), _doy(t)
-    cross = a > b
-    days = [(i, 0) for i in range(a, b + 1)] if not cross else \
-        [(i, 0) for i in range(a, 365)] + [(i, 1) for i in range(0, b + 1)]
+    days = []
+    for k in range(span):
+        j = d0 + dt.timedelta(days=k)
+        mmdd = f'{j.month:02d}-{j.day:02d}'
+        days.append((_doy('02-28' if mmdd == '02-29' else mmdd), j.year - d0.year))
+    cross = days[-1][1] > 0
     # « Plutôt sec » : au plus 2 jours de pluie sur 7 (décision de Gilles du 14/12/2026 : même règle que les fiches
     # et que le « séjour favorable », 5 bons jours sur 7). Même calcul dans js/date-engine.js et lib/risque_page.py.
     return {'days': days, 'cross': cross, 'n': len(days), 'limit': max(1, round(2 * len(days) / 7))}

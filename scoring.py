@@ -722,9 +722,9 @@ def compute_ski_score(tmax: float, rain_pct: float, sun_h: float,
     Signature étendue avec paramètres altitude/glacier/saison.
     Les 3 premiers arguments restent compatibles avec l'ancien appel.
     """
-    return round(raw_score_winter(tmax, rain_pct, sun_h,
-                                   alt_village, alt_ski_max, has_glacier,
-                                   month, season_start, season_end) * 10, 1)
+    return arrondi_dixieme(raw_score_winter(tmax, rain_pct, sun_h,
+                                            alt_village, alt_ski_max, has_glacier,
+                                            month, season_start, season_end) * 10)
 
 
 def ski_class(score_10: float) -> str:
@@ -965,7 +965,7 @@ def raw_score_hiking(tmax: float, rain_pct: float, sun_h: float,
 def compute_hiking_score(tmax: float, rain_pct: float, sun_h: float,
                          precip_mm: float = None) -> float:
     """Score randonnée sur /10 (mapping linéaire depuis raw_score_hiking)."""
-    return round(raw_score_hiking(tmax, rain_pct, sun_h, precip_mm) * 10, 1)
+    return arrondi_dixieme(raw_score_hiking(tmax, rain_pct, sun_h, precip_mm) * 10)
 
 
 # ══════════════════════════════════════════════════════════════════
@@ -1127,10 +1127,18 @@ def _brut_m4(tmax, rain_pct, sun_h, precip_mm, dew_point):
     return max(0.0, base - sec - heavy_precip_penalty(precip_mm))
 
 
+def arrondi_dixieme(x: float) -> float:
+    """Arrondi au dixième, moitié vers le haut (6,15 -> 6,2), comme Math.round du navigateur.
+    round() de Python arrondissait 6,1499999… (6,15 mal représenté) vers le bas : 11 notes concernées
+    (audit Excellence du 15/12/2026, SC1). La tolérance de 1e-9 absorbe ces erreurs de représentation."""
+    import math
+    return math.floor(x * 10 + 0.5 + 1e-9) / 10
+
+
 def meteoscore_m4(tmax: float, rain_pct: float, sun_h: float, precip_mm: float = None,
                   dew_point: float = None, aqi_mean: float = None) -> float:
     """Note sur 10 (une décimale) d'un mois, à partir de ses seules données."""
-    return round(note_m4_brute(tmax, rain_pct, sun_h, precip_mm, dew_point, aqi_mean), 1)
+    return arrondi_dixieme(note_m4_brute(tmax, rain_pct, sun_h, precip_mm, dew_point, aqi_mean))
 
 
 def note_m4_brute(tmax, rain_pct, sun_h, precip_mm=None, dew_point=None, aqi_mean=None) -> float:
