@@ -533,26 +533,28 @@ try:
 except FileNotFoundError:
     warn("_headers absent")
 
-print("\n13. Sécurité (conseils du gouvernement du Canada)")
-# Source unique depuis le 14/12/2026 : conseils aux voyageurs du gouvernement du Canada (lib/securite.py).
+print("\n13. Sécurité (Royaume-Uni et Canada)")
+# Depuis le 15/12/2026 : le plus sévère de l'avis britannique (FCDO) et de l'avis canadien quand il
+# déconseille les voyages (lib/securite.py).
 secu_issues = 0
 try:
     import datetime as _dt
-    _sa = json.load(open('data/securite_ca.json', encoding='utf-8'))
     _ci = json.load(open('data/country_info.json', encoding='utf-8'))
-    _maj = max(_sa.get('_genere', ''), _sa.get('_derniere_modification', ''))
-    _age = (_dt.date.today() - _dt.date.fromisoformat(_maj)).days if _maj else 999
-    _autres = [p for p, v in _ci.items() if isinstance(v, dict) and v.get('risk_source') != 'Gouvernement du Canada']
+    _autres = [p for p, v in _ci.items() if isinstance(v, dict) and v.get('risk_source') != 'Royaume-Uni (FCDO) et Canada']
     if _autres:
         secu_issues += 1
-        err(f"Sécurité : {len(_autres)} pays sans le niveau canadien ({', '.join(_autres[:5])})")
-    if _age > 21:
-        warn(f"Sécurité : fichier canadien daté d'il y a {_age} jours (data/securite_ca.json) : vérifier le relevé quotidien")
-except FileNotFoundError:
+        err(f"Sécurité : {len(_autres)} pays sans le niveau combiné ({', '.join(_autres[:5])})")
+    for _f, _nom in (('data/securite_ca.json', 'canadien'), ('data/securite_uk.json', 'britannique')):
+        _sa = json.load(open(_f, encoding='utf-8'))
+        _maj = max(_sa.get('_genere', ''), _sa.get('_derniere_modification', ''))
+        _age = (_dt.date.today() - _dt.date.fromisoformat(_maj)).days if _maj else 999
+        if _age > 21:
+            warn(f"Sécurité : fichier {_nom} daté d'il y a {_age} jours ({_f}) : vérifier le relevé quotidien")
+except FileNotFoundError as _e:
     secu_issues += 1
-    err("Sécurité : data/securite_ca.json absent")
+    err(f"Sécurité : fichier absent ({_e.filename})")
 if secu_issues == 0:
-    ok("Sécurité : conseils du gouvernement du Canada appliqués à tous les pays")
+    ok("Sécurité : avis britannique et canadien appliqués à tous les pays")
 
 # ── 14. MONÉTISATION : formats de liens suivis (audit du 9 oct. 2026) ─────────
 print("\n14. Liens de monétisation (Expedia, Kiwi, GetYourGuide)")

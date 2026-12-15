@@ -2568,7 +2568,7 @@ def render_v6_scripts(asset_prefix: str = '') -> str:
   }}
 }})();
 </script>
-<script src="{asset_prefix}js/advisory.min.js?v=3" defer></script>
+<script src="{asset_prefix}js/advisory.min.js?v=4" defer></script>
 </body>
 </html>'''
 

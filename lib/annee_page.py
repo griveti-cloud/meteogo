@@ -186,7 +186,7 @@ def page(view, st, tete_args, config_js, js_src):
 <div><h3>Ce qu’il faut savoir</h3><ul>
 <li>Une note annuelle lisse les saisons : regardez la frise des 12 mois avant de choisir vos dates.</li>
 <li>Temps de vol estimé d’après la distance (45 min plus la distance à 850 km/h), pour un vol direct.</li>
-<li>Pays où le gouvernement du Canada conseille d’éviter les voyages (tous, ou non essentiels) exclus par défaut ; les pays où il demande une grande prudence restent affichés, avec la mention.</li></ul></div>
+<li>Pays où le Royaume-Uni ou le Canada déconseillent les voyages (tous, ou non essentiels) exclus par défaut ; les pays dont seules certaines zones sont déconseillées restent affichés, avec la mention.</li></ul></div>
 </div>
 </section>
 {pied(credits)}

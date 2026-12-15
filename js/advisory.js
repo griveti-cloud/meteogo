@@ -13,21 +13,21 @@
  * aucun changement visuel si la valeur n'a pas bougé.
  */
 (function () {
-  // Mêmes libellés que lib/securite.py (rendu statique) : conseils du gouvernement du Canada.
+  // Mêmes libellés que lib/securite.py (rendu statique) : Royaume-Uni (FCDO) et Canada.
   var LABELS = {
-    fr:      {1:'Mesures de sécurité normales', 2:'Grande prudence', 3:'Éviter tout voyage non essentiel', 4:'Éviter tout voyage'},
-    en:      {1:'Normal security precautions', 2:'High degree of caution', 3:'Avoid non-essential travel', 4:'Avoid all travel'},
-    'en-us': {1:'Normal security precautions', 2:'High degree of caution', 3:'Avoid non-essential travel', 4:'Avoid all travel'},
-    es:      {1:'Precauciones normales', 2:'Mucha precaución', 3:'Evitar viajes no esenciales', 4:'Evitar todo viaje'},
-    de:      {1:'Normale Vorsicht', 2:'Erhöhte Vorsicht', 3:'Nicht notwendige Reisen vermeiden', 4:'Alle Reisen vermeiden'}
+    fr:      {1:'Aucun avis défavorable', 2:'Certaines zones déconseillées', 3:'Voyages non essentiels déconseillés', 4:'Tout voyage déconseillé'},
+    en:      {1:'No travel warning', 2:'Some areas advised against', 3:'Non-essential travel advised against', 4:'All travel advised against'},
+    'en-us': {1:'No travel warning', 2:'Some areas advised against', 3:'Non-essential travel advised against', 4:'All travel advised against'},
+    es:      {1:'Sin advertencias', 2:'Algunas zonas desaconsejadas', 3:'Viajes no esenciales desaconsejados', 4:'Todo viaje desaconsejado'},
+    de:      {1:'Keine Reisewarnung', 2:'Teilreisewarnung', 3:'Von nicht notwendigen Reisen wird abgeraten', 4:'Von allen Reisen wird abgeraten'}
   };
 
   var SRC = {
-    fr:      'Gouvernement du Canada, relevé du {d}',
-    en:      'Government of Canada, retrieved {d}',
-    'en-us': 'Government of Canada, retrieved {d}',
-    es:      'Gobierno de Canadá, consultado el {d}',
-    de:      'Regierung von Kanada, abgerufen am {d}'
+    fr:      'Royaume-Uni et Canada, relevé du {d}',
+    en:      'United Kingdom and Canada, retrieved {d}',
+    'en-us': 'United Kingdom and Canada, retrieved {d}',
+    es:      'Reino Unido y Canadá, consultado el {d}',
+    de:      'Vereinigtes Königreich und Kanada, abgerufen am {d}'
   };
 
   var items = document.querySelectorAll('[data-advisory-cc]');

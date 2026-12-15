@@ -333,7 +333,7 @@ def compute_nomad(climate, dests, country_info=None):
         risk = int(info.get('risk_level', 2))
         budget = int(info.get('budget_index', 3))
 
-        # Exclu si le Canada conseille d'éviter tout voyage
+        # Exclu si tout voyage est déconseillé (Royaume-Uni ou Canada, lib/securite.py)
         if risk >= 4:
             continue
 
@@ -610,7 +610,7 @@ def safety_badge(dest, country_info):
     cc = (dest.get('flag') or '').upper()
     attr = f' data-advisory-cc="{cc}"' if cc else ''
     # charte MeteoGo : libellé au lieu d'une pastille de couleur
-    txt = {1: 'Normale', 2: 'Grande prudence', 3: 'Voyages non essentiels à éviter', 4: 'Tout voyage à éviter'}.get(level, 'Normale')
+    txt = {1: 'Aucun avis défavorable', 2: 'Certaines zones déconseillées', 3: 'Voyages non essentiels déconseillés', 4: 'Tout voyage déconseillé'}.get(level, 'Aucun avis défavorable')
     return f'<span class="cl-secu v{level}"{attr}>{txt}</span>'
 
 def budget_badge(dest, country_info, lang):
@@ -1002,7 +1002,7 @@ def make_page(*, title, description, h1, hero_sub, stats_html, insights_html,
 </main>
 {footer_html}
 <script src="{load_locale(lang)['classements']['share_js']}"></script>
-<script src="js/advisory.min.js?v=1" defer></script>
+<script src="js/advisory.min.js?v=4" defer></script>
 </body></html>"""
 
 

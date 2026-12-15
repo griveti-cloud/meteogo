@@ -18,7 +18,7 @@ etape() {
   echo "   ($((SECONDS - t0)) s)"
 }
 
-etape "Sécurité (gouvernement du Canada)" python3 scripts/appliquer_securite.py
+etape "Sécurité (Royaume-Uni et Canada)" python3 scripts/appliquer_securite.py
 etape "Pages rédigées à la main" python3 generate_static_pages.py
 etape "Questions fréquentes" python3 generate_faq.py
 etape "Pages pratiques" python3 generate_pratiques.py

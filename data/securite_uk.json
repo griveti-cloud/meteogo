@@ -1,0 +1,1542 @@
+{
+ "_source": "Foreign, Commonwealth & Development Office (gov.uk), Open Government Licence v3.0",
+ "_genere": "2026-12-15",
+ "pays": {
+  "AD": {
+   "fiche": "andorra",
+   "nom": "Andorra",
+   "alertes": [],
+   "maj": "2026-12-01"
+  },
+  "AE": {
+   "fiche": "united-arab-emirates",
+   "nom": "United Arab Emirates",
+   "alertes": [],
+   "maj": "2026-11-18"
+  },
+  "AF": {
+   "fiche": "afghanistan",
+   "nom": "Afghanistan",
+   "alertes": [
+    "avoid_all_travel_to_whole_country"
+   ],
+   "maj": "2026-07-30"
+  },
+  "AG": {
+   "fiche": "antigua-and-barbuda",
+   "nom": "Antigua and Barbuda",
+   "alertes": [],
+   "maj": "2026-03-13"
+  },
+  "AI": {
+   "fiche": "anguilla",
+   "nom": "Anguilla",
+   "alertes": [],
+   "maj": "2025-05-15"
+  },
+  "AL": {
+   "fiche": "albania",
+   "nom": "Albania",
+   "alertes": [],
+   "maj": "2026-12-01"
+  },
+  "AM": {
+   "fiche": "armenia",
+   "nom": "Armenia",
+   "alertes": [
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-03-01"
+  },
+  "AO": {
+   "fiche": "angola",
+   "nom": "Angola",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_parts"
+   ],
+   "maj": "2026-05-28"
+  },
+  "AQ": {
+   "fiche": "antarctica-british-antarctic-territory",
+   "nom": "Antarctica/British Antarctic Territory",
+   "alertes": [],
+   "maj": "2025-04-10"
+  },
+  "AR": {
+   "fiche": "argentina",
+   "nom": "Argentina",
+   "alertes": [],
+   "maj": "2026-05-07"
+  },
+  "AT": {
+   "fiche": "austria",
+   "nom": "Austria",
+   "alertes": [],
+   "maj": "2026-12-01"
+  },
+  "AU": {
+   "fiche": "australia",
+   "nom": "Australia",
+   "alertes": [],
+   "maj": "2026-12-04"
+  },
+  "AW": {
+   "fiche": "aruba",
+   "nom": "Aruba",
+   "alertes": [],
+   "maj": "2026-07-07"
+  },
+  "AZ": {
+   "fiche": "azerbaijan",
+   "nom": "Azerbaijan",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_parts",
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-10-23"
+  },
+  "BA": {
+   "fiche": "bosnia-and-herzegovina",
+   "nom": "Bosnia and Herzegovina",
+   "alertes": [],
+   "maj": "2026-12-01"
+  },
+  "BB": {
+   "fiche": "barbados",
+   "nom": "Barbados",
+   "alertes": [],
+   "maj": "2026-01-23"
+  },
+  "BD": {
+   "fiche": "bangladesh",
+   "nom": "Bangladesh",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_parts"
+   ],
+   "maj": "2026-12-14"
+  },
+  "BE": {
+   "fiche": "belgium",
+   "nom": "Belgium",
+   "alertes": [],
+   "maj": "2026-12-01"
+  },
+  "BF": {
+   "fiche": "burkina-faso",
+   "nom": "Burkina Faso",
+   "alertes": [
+    "avoid_all_travel_to_whole_country"
+   ],
+   "maj": "2026-10-26"
+  },
+  "BG": {
+   "fiche": "bulgaria",
+   "nom": "Bulgaria",
+   "alertes": [],
+   "maj": "2026-12-01"
+  },
+  "BH": {
+   "fiche": "bahrain",
+   "nom": "Bahrain",
+   "alertes": [],
+   "maj": "2026-11-18"
+  },
+  "BI": {
+   "fiche": "burundi",
+   "nom": "Burundi",
+   "alertes": [
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-05-21"
+  },
+  "BJ": {
+   "fiche": "benin",
+   "nom": "Benin",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_parts",
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-11-04"
+  },
+  "BL": {
+   "fiche": "st-martin-and-st-barthelemy",
+   "nom": "St Martin and St Barthélemy",
+   "alertes": [],
+   "maj": "2025-12-10"
+  },
+  "BM": {
+   "fiche": "bermuda",
+   "nom": "Bermuda",
+   "alertes": [],
+   "maj": "2025-11-01"
+  },
+  "BN": {
+   "fiche": "brunei",
+   "nom": "Brunei",
+   "alertes": [],
+   "maj": "2026-03-19"
+  },
+  "BO": {
+   "fiche": "bolivia",
+   "nom": "Bolivia",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_parts"
+   ],
+   "maj": "2026-12-02"
+  },
+  "BQ": {
+   "fiche": "bonaire-sint-eustatius-saba",
+   "nom": "Bonaire/Sint Eustatius/Saba",
+   "alertes": [],
+   "maj": "2025-12-10"
+  },
+  "BR": {
+   "fiche": "brazil",
+   "nom": "Brazil",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_parts"
+   ],
+   "maj": "2026-11-17"
+  },
+  "BS": {
+   "fiche": "the-bahamas",
+   "nom": "The Bahamas",
+   "alertes": [],
+   "maj": "2026-05-28"
+  },
+  "BT": {
+   "fiche": "bhutan",
+   "nom": "Bhutan",
+   "alertes": [],
+   "maj": "2025-12-10"
+  },
+  "BW": {
+   "fiche": "botswana",
+   "nom": "Botswana",
+   "alertes": [],
+   "maj": "2026-11-06"
+  },
+  "BY": {
+   "fiche": "belarus",
+   "nom": "Belarus",
+   "alertes": [
+    "avoid_all_travel_to_whole_country"
+   ],
+   "maj": "2026-12-01"
+  },
+  "BZ": {
+   "fiche": "belize",
+   "nom": "Belize",
+   "alertes": [],
+   "maj": "2026-12-02"
+  },
+  "CA": {
+   "fiche": "canada",
+   "nom": "Canada",
+   "alertes": [],
+   "maj": "2026-06-02"
+  },
+  "CD": {
+   "fiche": "democratic-republic-of-the-congo",
+   "nom": "Democratic Republic of the Congo",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_parts",
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-10-08"
+  },
+  "CF": {
+   "fiche": "central-african-republic",
+   "nom": "Central African Republic",
+   "alertes": [
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-12-03"
+  },
+  "CG": {
+   "fiche": "congo",
+   "nom": "Congo",
+   "alertes": [
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-10-27"
+  },
+  "CH": {
+   "fiche": "switzerland",
+   "nom": "Switzerland",
+   "alertes": [],
+   "maj": "2026-12-01"
+  },
+  "CI": {
+   "fiche": "cote-d-ivoire",
+   "nom": "Côte d'Ivoire",
+   "alertes": [
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-11-09"
+  },
+  "CK": {
+   "fiche": "cook-islands-tokelau-and-niue",
+   "nom": "Cook Islands, Tokelau and Niue",
+   "alertes": [],
+   "maj": "2025-12-10"
+  },
+  "CL": {
+   "fiche": "chile",
+   "nom": "Chile",
+   "alertes": [],
+   "maj": "2026-12-03"
+  },
+  "CM": {
+   "fiche": "cameroon",
+   "nom": "Cameroon",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_parts",
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-11-06"
+  },
+  "CN": {
+   "fiche": "china",
+   "nom": "China",
+   "alertes": [],
+   "maj": "2026-12-02"
+  },
+  "CO": {
+   "fiche": "colombia",
+   "nom": "Colombia",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_parts"
+   ],
+   "maj": "2026-11-23"
+  },
+  "CR": {
+   "fiche": "costa-rica",
+   "nom": "Costa Rica",
+   "alertes": [],
+   "maj": "2026-05-19"
+  },
+  "CU": {
+   "fiche": "cuba",
+   "nom": "Cuba",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_whole_country"
+   ],
+   "maj": "2026-09-25"
+  },
+  "CV": {
+   "fiche": "cape-verde",
+   "nom": "Cape Verde",
+   "alertes": [],
+   "maj": "2026-07-28"
+  },
+  "CW": {
+   "fiche": "curacao",
+   "nom": "Curaçao",
+   "alertes": [],
+   "maj": "2025-12-10"
+  },
+  "CY": {
+   "fiche": "cyprus",
+   "nom": "Cyprus",
+   "alertes": [],
+   "maj": "2026-12-01"
+  },
+  "CZ": {
+   "fiche": "czechia",
+   "nom": "Czechia",
+   "alertes": [],
+   "maj": "2026-12-01"
+  },
+  "DE": {
+   "fiche": "germany",
+   "nom": "Germany",
+   "alertes": [],
+   "maj": "2026-12-01"
+  },
+  "DJ": {
+   "fiche": "djibouti",
+   "nom": "Djibouti",
+   "alertes": [
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-07-27"
+  },
+  "DK": {
+   "fiche": "denmark",
+   "nom": "Denmark",
+   "alertes": [],
+   "maj": "2026-12-01"
+  },
+  "DM": {
+   "fiche": "dominica",
+   "nom": "Dominica",
+   "alertes": [],
+   "maj": "2025-12-10"
+  },
+  "DO": {
+   "fiche": "dominican-republic",
+   "nom": "Dominican Republic",
+   "alertes": [],
+   "maj": "2026-08-07"
+  },
+  "DZ": {
+   "fiche": "algeria",
+   "nom": "Algeria",
+   "alertes": [
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-09-25"
+  },
+  "EC": {
+   "fiche": "ecuador",
+   "nom": "Ecuador",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_parts"
+   ],
+   "maj": "2026-11-20"
+  },
+  "EE": {
+   "fiche": "estonia",
+   "nom": "Estonia",
+   "alertes": [],
+   "maj": "2026-12-01"
+  },
+  "EG": {
+   "fiche": "egypt",
+   "nom": "Egypt",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_parts",
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-12-04"
+  },
+  "EH": {
+   "fiche": "western-sahara",
+   "nom": "Western Sahara",
+   "alertes": [
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-06-29"
+  },
+  "ER": {
+   "fiche": "eritrea",
+   "nom": "Eritrea",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_parts",
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-11-09"
+  },
+  "ES": {
+   "fiche": "spain",
+   "nom": "Spain",
+   "alertes": [],
+   "maj": "2026-12-01"
+  },
+  "ET": {
+   "fiche": "ethiopia",
+   "nom": "Ethiopia",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_parts",
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-11-30"
+  },
+  "FI": {
+   "fiche": "finland",
+   "nom": "Finland",
+   "alertes": [],
+   "maj": "2026-12-02"
+  },
+  "FJ": {
+   "fiche": "fiji",
+   "nom": "Fiji",
+   "alertes": [],
+   "maj": "2026-12-02"
+  },
+  "FK": {
+   "fiche": "falkland-islands",
+   "nom": "Falkland Islands",
+   "alertes": [],
+   "maj": "2026-08-10"
+  },
+  "FM": {
+   "fiche": "federated-states-of-micronesia",
+   "nom": "Federated States of Micronesia",
+   "alertes": [],
+   "maj": "2026-12-02"
+  },
+  "FR": {
+   "fiche": "france",
+   "nom": "France",
+   "alertes": [],
+   "maj": "2026-12-01"
+  },
+  "GA": {
+   "fiche": "gabon",
+   "nom": "Gabon",
+   "alertes": [],
+   "maj": "2025-12-10"
+  },
+  "GD": {
+   "fiche": "grenada",
+   "nom": "Grenada",
+   "alertes": [],
+   "maj": "2025-12-10"
+  },
+  "GE": {
+   "fiche": "georgia",
+   "nom": "Georgia",
+   "alertes": [
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-12-12"
+  },
+  "GF": {
+   "fiche": "french-guiana",
+   "nom": "French Guiana",
+   "alertes": [],
+   "maj": "2025-12-10"
+  },
+  "GH": {
+   "fiche": "ghana",
+   "nom": "Ghana",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_parts"
+   ],
+   "maj": "2026-12-08"
+  },
+  "GI": {
+   "fiche": "gibraltar",
+   "nom": "Gibraltar",
+   "alertes": [],
+   "maj": "2026-07-14"
+  },
+  "GM": {
+   "fiche": "the-gambia",
+   "nom": "The Gambia",
+   "alertes": [],
+   "maj": "2026-12-08"
+  },
+  "GN": {
+   "fiche": "guinea",
+   "nom": "Guinea",
+   "alertes": [],
+   "maj": "2026-08-12"
+  },
+  "GP": {
+   "fiche": "guadeloupe",
+   "nom": "Guadeloupe",
+   "alertes": [],
+   "maj": "2026-10-22"
+  },
+  "GQ": {
+   "fiche": "equatorial-guinea",
+   "nom": "Equatorial Guinea",
+   "alertes": [],
+   "maj": "2026-01-08"
+  },
+  "GR": {
+   "fiche": "greece",
+   "nom": "Greece",
+   "alertes": [],
+   "maj": "2026-12-01"
+  },
+  "GS": {
+   "fiche": "south-georgia-and-south-sandwich-islands",
+   "nom": "South Georgia and the South Sandwich Islands",
+   "alertes": [],
+   "maj": "2025-09-24"
+  },
+  "GT": {
+   "fiche": "guatemala",
+   "nom": "Guatemala",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_parts"
+   ],
+   "maj": "2026-12-06"
+  },
+  "GW": {
+   "fiche": "guinea-bissau",
+   "nom": "Guinea-Bissau",
+   "alertes": [],
+   "maj": "2025-12-10"
+  },
+  "GY": {
+   "fiche": "guyana",
+   "nom": "Guyana",
+   "alertes": [],
+   "maj": "2025-12-30"
+  },
+  "HK": {
+   "fiche": "hong-kong",
+   "nom": "Hong Kong",
+   "alertes": [],
+   "maj": "2026-04-01"
+  },
+  "HN": {
+   "fiche": "honduras",
+   "nom": "Honduras",
+   "alertes": [],
+   "maj": "2026-11-05"
+  },
+  "HR": {
+   "fiche": "croatia",
+   "nom": "Croatia",
+   "alertes": [],
+   "maj": "2026-12-01"
+  },
+  "HT": {
+   "fiche": "haiti",
+   "nom": "Haiti",
+   "alertes": [
+    "avoid_all_travel_to_whole_country"
+   ],
+   "maj": "2025-12-10"
+  },
+  "HU": {
+   "fiche": "hungary",
+   "nom": "Hungary",
+   "alertes": [],
+   "maj": "2026-12-01"
+  },
+  "ID": {
+   "fiche": "indonesia",
+   "nom": "Indonesia",
+   "alertes": [],
+   "maj": "2026-12-07"
+  },
+  "IE": {
+   "fiche": "ireland",
+   "nom": "Ireland",
+   "alertes": [],
+   "maj": "2026-12-01"
+  },
+  "IL": {
+   "fiche": "israel",
+   "nom": "Israel",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_parts",
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-12-01"
+  },
+  "IN": {
+   "fiche": "india",
+   "nom": "India",
+   "alertes": [
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-10-07"
+  },
+  "IO": {
+   "fiche": "british-indian-ocean-territory",
+   "nom": "British Indian Ocean Territory",
+   "alertes": [],
+   "maj": "2024-04-08"
+  },
+  "IQ": {
+   "fiche": "iraq",
+   "nom": "Iraq",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_parts",
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-11-18"
+  },
+  "IR": {
+   "fiche": "iran",
+   "nom": "Iran",
+   "alertes": [
+    "avoid_all_travel_to_whole_country"
+   ],
+   "maj": "2026-11-18"
+  },
+  "IS": {
+   "fiche": "iceland",
+   "nom": "Iceland",
+   "alertes": [],
+   "maj": "2026-12-01"
+  },
+  "IT": {
+   "fiche": "italy",
+   "nom": "Italy",
+   "alertes": [],
+   "maj": "2026-12-01"
+  },
+  "JM": {
+   "fiche": "jamaica",
+   "nom": "Jamaica",
+   "alertes": [],
+   "maj": "2026-05-06"
+  },
+  "JO": {
+   "fiche": "jordan",
+   "nom": "Jordan",
+   "alertes": [
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-11-18"
+  },
+  "JP": {
+   "fiche": "japan",
+   "nom": "Japan",
+   "alertes": [],
+   "maj": "2026-11-30"
+  },
+  "KE": {
+   "fiche": "kenya",
+   "nom": "Kenya",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_parts",
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-11-06"
+  },
+  "KG": {
+   "fiche": "kyrgyzstan",
+   "nom": "Kyrgyzstan",
+   "alertes": [],
+   "maj": "2026-09-14"
+  },
+  "KH": {
+   "fiche": "cambodia",
+   "nom": "Cambodia",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_parts"
+   ],
+   "maj": "2026-11-18"
+  },
+  "KI": {
+   "fiche": "kiribati",
+   "nom": "Kiribati",
+   "alertes": [],
+   "maj": "2026-12-02"
+  },
+  "KM": {
+   "fiche": "comoros",
+   "nom": "Comoros",
+   "alertes": [],
+   "maj": "2026-11-25"
+  },
+  "KN": {
+   "fiche": "st-kitts-and-nevis",
+   "nom": "St Kitts and Nevis",
+   "alertes": [],
+   "maj": "2026-01-05"
+  },
+  "KP": {
+   "fiche": "north-korea",
+   "nom": "North Korea",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_whole_country"
+   ],
+   "maj": "2025-12-10"
+  },
+  "KR": {
+   "fiche": "south-korea",
+   "nom": "South Korea",
+   "alertes": [],
+   "maj": "2026-12-09"
+  },
+  "KW": {
+   "fiche": "kuwait",
+   "nom": "Kuwait",
+   "alertes": [],
+   "maj": "2026-11-18"
+  },
+  "KY": {
+   "fiche": "cayman-islands",
+   "nom": "Cayman Islands",
+   "alertes": [],
+   "maj": "2025-10-29"
+  },
+  "KZ": {
+   "fiche": "kazakhstan",
+   "nom": "Kazakhstan",
+   "alertes": [],
+   "maj": "2026-10-30"
+  },
+  "LA": {
+   "fiche": "laos",
+   "nom": "Laos",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_parts"
+   ],
+   "maj": "2026-11-19"
+  },
+  "LB": {
+   "fiche": "lebanon",
+   "nom": "Lebanon",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_parts",
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-12-08"
+  },
+  "LC": {
+   "fiche": "st-lucia",
+   "nom": "St Lucia",
+   "alertes": [],
+   "maj": "2025-12-10"
+  },
+  "LI": {
+   "fiche": "liechtenstein",
+   "nom": "Liechtenstein",
+   "alertes": [],
+   "maj": "2026-08-11"
+  },
+  "LK": {
+   "fiche": "sri-lanka",
+   "nom": "Sri Lanka",
+   "alertes": [],
+   "maj": "2026-09-21"
+  },
+  "LR": {
+   "fiche": "liberia",
+   "nom": "Liberia",
+   "alertes": [],
+   "maj": "2026-11-11"
+  },
+  "LS": {
+   "fiche": "lesotho",
+   "nom": "Lesotho",
+   "alertes": [],
+   "maj": "2025-12-10"
+  },
+  "LT": {
+   "fiche": "lithuania",
+   "nom": "Lithuania",
+   "alertes": [],
+   "maj": "2026-12-02"
+  },
+  "LU": {
+   "fiche": "luxembourg",
+   "nom": "Luxembourg",
+   "alertes": [],
+   "maj": "2026-12-01"
+  },
+  "LV": {
+   "fiche": "latvia",
+   "nom": "Latvia",
+   "alertes": [],
+   "maj": "2026-12-02"
+  },
+  "LY": {
+   "fiche": "libya",
+   "nom": "Libya",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_parts",
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-07-21"
+  },
+  "MA": {
+   "fiche": "morocco",
+   "nom": "Morocco",
+   "alertes": [],
+   "maj": "2026-08-19"
+  },
+  "MC": {
+   "fiche": "monaco",
+   "nom": "Monaco",
+   "alertes": [],
+   "maj": "2026-12-01"
+  },
+  "MD": {
+   "fiche": "moldova",
+   "nom": "Moldova",
+   "alertes": [
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-12-01"
+  },
+  "ME": {
+   "fiche": "montenegro",
+   "nom": "Montenegro",
+   "alertes": [],
+   "maj": "2026-12-01"
+  },
+  "MF": {
+   "fiche": "st-martin-and-st-barthelemy",
+   "nom": "St Martin and St Barthélemy",
+   "alertes": [],
+   "maj": "2025-12-10"
+  },
+  "MG": {
+   "fiche": "madagascar",
+   "nom": "Madagascar",
+   "alertes": [],
+   "maj": "2026-11-16"
+  },
+  "MH": {
+   "fiche": "marshall-islands",
+   "nom": "Marshall Islands",
+   "alertes": [],
+   "maj": "2026-12-02"
+  },
+  "MK": {
+   "fiche": "north-macedonia",
+   "nom": "North Macedonia",
+   "alertes": [],
+   "maj": "2026-12-01"
+  },
+  "ML": {
+   "fiche": "mali",
+   "nom": "Mali",
+   "alertes": [
+    "avoid_all_travel_to_whole_country"
+   ],
+   "maj": "2026-07-10"
+  },
+  "MM": {
+   "fiche": "myanmar",
+   "nom": "Myanmar (Burma)",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_parts",
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-08-04"
+  },
+  "MN": {
+   "fiche": "mongolia",
+   "nom": "Mongolia",
+   "alertes": [],
+   "maj": "2026-08-07"
+  },
+  "MO": {
+   "fiche": "macao",
+   "nom": "Macao",
+   "alertes": [],
+   "maj": "2025-12-11"
+  },
+  "MQ": {
+   "fiche": "martinique",
+   "nom": "Martinique",
+   "alertes": [],
+   "maj": "2026-10-23"
+  },
+  "MR": {
+   "fiche": "mauritania",
+   "nom": "Mauritania",
+   "alertes": [
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-10-19"
+  },
+  "MS": {
+   "fiche": "montserrat",
+   "nom": "Montserrat",
+   "alertes": [],
+   "maj": "2026-07-03"
+  },
+  "MT": {
+   "fiche": "malta",
+   "nom": "Malta",
+   "alertes": [],
+   "maj": "2026-12-01"
+  },
+  "MU": {
+   "fiche": "mauritius",
+   "nom": "Mauritius",
+   "alertes": [],
+   "maj": "2026-11-26"
+  },
+  "MV": {
+   "fiche": "maldives",
+   "nom": "Maldives",
+   "alertes": [],
+   "maj": "2026-12-14"
+  },
+  "MW": {
+   "fiche": "malawi",
+   "nom": "Malawi",
+   "alertes": [],
+   "maj": "2026-11-26"
+  },
+  "MX": {
+   "fiche": "mexico",
+   "nom": "Mexico",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_parts"
+   ],
+   "maj": "2026-11-24"
+  },
+  "MY": {
+   "fiche": "malaysia",
+   "nom": "Malaysia",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_parts"
+   ],
+   "maj": "2026-11-18"
+  },
+  "MZ": {
+   "fiche": "mozambique",
+   "nom": "Mozambique",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_parts",
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-08-20"
+  },
+  "NA": {
+   "fiche": "namibia",
+   "nom": "Namibia",
+   "alertes": [],
+   "maj": "2025-12-10"
+  },
+  "NC": {
+   "fiche": "new-caledonia",
+   "nom": "New Caledonia",
+   "alertes": [],
+   "maj": "2025-12-10"
+  },
+  "NE": {
+   "fiche": "niger",
+   "nom": "Niger",
+   "alertes": [
+    "avoid_all_travel_to_whole_country"
+   ],
+   "maj": "2026-10-23"
+  },
+  "NG": {
+   "fiche": "nigeria",
+   "nom": "Nigeria",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_parts",
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-12-10"
+  },
+  "NI": {
+   "fiche": "nicaragua",
+   "nom": "Nicaragua",
+   "alertes": [],
+   "maj": "2026-11-05"
+  },
+  "NL": {
+   "fiche": "netherlands",
+   "nom": "Netherlands",
+   "alertes": [],
+   "maj": "2026-12-01"
+  },
+  "NO": {
+   "fiche": "norway",
+   "nom": "Norway",
+   "alertes": [],
+   "maj": "2026-12-01"
+  },
+  "NP": {
+   "fiche": "nepal",
+   "nom": "Nepal",
+   "alertes": [],
+   "maj": "2026-10-01"
+  },
+  "NR": {
+   "fiche": "naoero",
+   "nom": "Naoero",
+   "alertes": [],
+   "maj": "2026-12-14"
+  },
+  "NU": {
+   "fiche": "cook-islands-tokelau-and-niue",
+   "nom": "Cook Islands, Tokelau and Niue",
+   "alertes": [],
+   "maj": "2025-12-10"
+  },
+  "NZ": {
+   "fiche": "new-zealand",
+   "nom": "New Zealand",
+   "alertes": [],
+   "maj": "2026-03-19"
+  },
+  "OM": {
+   "fiche": "oman",
+   "nom": "Oman",
+   "alertes": [],
+   "maj": "2026-11-18"
+  },
+  "PA": {
+   "fiche": "panama",
+   "nom": "Panama",
+   "alertes": [],
+   "maj": "2026-10-09"
+  },
+  "PE": {
+   "fiche": "peru",
+   "nom": "Peru",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_parts"
+   ],
+   "maj": "2026-11-26"
+  },
+  "PF": {
+   "fiche": "french-polynesia",
+   "nom": "French Polynesia",
+   "alertes": [],
+   "maj": "2025-12-10"
+  },
+  "PG": {
+   "fiche": "papua-new-guinea",
+   "nom": "Papua New Guinea",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_parts"
+   ],
+   "maj": "2026-12-02"
+  },
+  "PH": {
+   "fiche": "philippines",
+   "nom": "Philippines",
+   "alertes": [
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-07-15"
+  },
+  "PK": {
+   "fiche": "pakistan",
+   "nom": "Pakistan",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_parts",
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-12-10"
+  },
+  "PL": {
+   "fiche": "poland",
+   "nom": "Poland",
+   "alertes": [],
+   "maj": "2026-12-01"
+  },
+  "PM": {
+   "fiche": "st-pierre-and-miquelon",
+   "nom": "St Pierre & Miquelon",
+   "alertes": [],
+   "maj": "2025-12-10"
+  },
+  "PN": {
+   "fiche": "pitcairn-island",
+   "nom": "Pitcairn Island",
+   "alertes": [],
+   "maj": "2025-03-27"
+  },
+  "PS": {
+   "fiche": "palestine",
+   "nom": "Palestine",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_parts",
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-12-01"
+  },
+  "PT": {
+   "fiche": "portugal",
+   "nom": "Portugal",
+   "alertes": [],
+   "maj": "2026-12-01"
+  },
+  "PW": {
+   "fiche": "palau",
+   "nom": "Palau",
+   "alertes": [],
+   "maj": "2026-12-02"
+  },
+  "PY": {
+   "fiche": "paraguay",
+   "nom": "Paraguay",
+   "alertes": [],
+   "maj": "2026-12-10"
+  },
+  "QA": {
+   "fiche": "qatar",
+   "nom": "Qatar",
+   "alertes": [],
+   "maj": "2026-11-18"
+  },
+  "RE": {
+   "fiche": "reunion",
+   "nom": "Réunion",
+   "alertes": [],
+   "maj": "2026-10-22"
+  },
+  "RO": {
+   "fiche": "romania",
+   "nom": "Romania",
+   "alertes": [],
+   "maj": "2026-12-01"
+  },
+  "RS": {
+   "fiche": "serbia",
+   "nom": "Serbia",
+   "alertes": [],
+   "maj": "2026-12-12"
+  },
+  "RU": {
+   "fiche": "russia",
+   "nom": "Russia",
+   "alertes": [
+    "avoid_all_travel_to_whole_country"
+   ],
+   "maj": "2026-12-01"
+  },
+  "RW": {
+   "fiche": "rwanda",
+   "nom": "Rwanda",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_parts"
+   ],
+   "maj": "2026-09-04"
+  },
+  "SA": {
+   "fiche": "saudi-arabia",
+   "nom": "Saudi Arabia",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_parts",
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-11-18"
+  },
+  "SB": {
+   "fiche": "solomon-islands",
+   "nom": "Solomon Islands",
+   "alertes": [],
+   "maj": "2026-12-02"
+  },
+  "SC": {
+   "fiche": "seychelles",
+   "nom": "Seychelles",
+   "alertes": [],
+   "maj": "2026-10-23"
+  },
+  "SD": {
+   "fiche": "sudan",
+   "nom": "Sudan",
+   "alertes": [
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-05-11"
+  },
+  "SE": {
+   "fiche": "sweden",
+   "nom": "Sweden",
+   "alertes": [],
+   "maj": "2026-12-01"
+  },
+  "SG": {
+   "fiche": "singapore",
+   "nom": "Singapore",
+   "alertes": [],
+   "maj": "2026-03-19"
+  },
+  "SH": {
+   "fiche": "st-helena-ascension-and-tristan-da-cunha",
+   "nom": "St Helena, Ascension and Tristan da Cunha",
+   "alertes": [],
+   "maj": "2026-12-07"
+  },
+  "SI": {
+   "fiche": "slovenia",
+   "nom": "Slovenia",
+   "alertes": [],
+   "maj": "2026-12-01"
+  },
+  "SK": {
+   "fiche": "slovakia",
+   "nom": "Slovakia",
+   "alertes": [],
+   "maj": "2026-12-01"
+  },
+  "SL": {
+   "fiche": "sierra-leone",
+   "nom": "Sierra Leone",
+   "alertes": [],
+   "maj": "2026-06-19"
+  },
+  "SM": {
+   "fiche": "san-marino",
+   "nom": "San Marino",
+   "alertes": [],
+   "maj": "2026-12-01"
+  },
+  "SN": {
+   "fiche": "senegal",
+   "nom": "Senegal",
+   "alertes": [],
+   "maj": "2026-10-15"
+  },
+  "SO": {
+   "fiche": "somalia",
+   "nom": "Somalia",
+   "alertes": [
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-06-04"
+  },
+  "SR": {
+   "fiche": "suriname",
+   "nom": "Suriname",
+   "alertes": [],
+   "maj": "2025-12-10"
+  },
+  "SS": {
+   "fiche": "south-sudan",
+   "nom": "South Sudan",
+   "alertes": [
+    "avoid_all_travel_to_whole_country"
+   ],
+   "maj": "2026-08-25"
+  },
+  "ST": {
+   "fiche": "sao-tome-and-principe",
+   "nom": "São Tomé and Principe",
+   "alertes": [],
+   "maj": "2025-12-10"
+  },
+  "SV": {
+   "fiche": "el-salvador",
+   "nom": "El Salvador",
+   "alertes": [],
+   "maj": "2026-11-05"
+  },
+  "SX": {
+   "fiche": "sint-maarten",
+   "nom": "Sint Maarten",
+   "alertes": [],
+   "maj": "2025-12-10"
+  },
+  "SY": {
+   "fiche": "syria",
+   "nom": "Syria",
+   "alertes": [
+    "avoid_all_travel_to_whole_country"
+   ],
+   "maj": "2026-11-18"
+  },
+  "SZ": {
+   "fiche": "eswatini",
+   "nom": "Eswatini",
+   "alertes": [],
+   "maj": "2026-11-09"
+  },
+  "TC": {
+   "fiche": "turks-and-caicos-islands",
+   "nom": "Turks and Caicos Islands",
+   "alertes": [],
+   "maj": "2026-03-13"
+  },
+  "TD": {
+   "fiche": "chad",
+   "nom": "Chad",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_parts",
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-12-14"
+  },
+  "TG": {
+   "fiche": "togo",
+   "nom": "Togo",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_parts",
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-11-04"
+  },
+  "TH": {
+   "fiche": "thailand",
+   "nom": "Thailand",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_parts"
+   ],
+   "maj": "2026-10-12"
+  },
+  "TJ": {
+   "fiche": "tajikistan",
+   "nom": "Tajikistan",
+   "alertes": [],
+   "maj": "2026-08-19"
+  },
+  "TK": {
+   "fiche": "cook-islands-tokelau-and-niue",
+   "nom": "Cook Islands, Tokelau and Niue",
+   "alertes": [],
+   "maj": "2025-12-10"
+  },
+  "TL": {
+   "fiche": "timor-leste",
+   "nom": "Timor-Leste",
+   "alertes": [],
+   "maj": "2025-12-10"
+  },
+  "TM": {
+   "fiche": "turkmenistan",
+   "nom": "Turkmenistan",
+   "alertes": [],
+   "maj": "2026-10-21"
+  },
+  "TN": {
+   "fiche": "tunisia",
+   "nom": "Tunisia",
+   "alertes": [
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-07-24"
+  },
+  "TO": {
+   "fiche": "tonga",
+   "nom": "Tonga",
+   "alertes": [],
+   "maj": "2026-12-02"
+  },
+  "TR": {
+   "fiche": "turkey",
+   "nom": "Turkey",
+   "alertes": [
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-11-18"
+  },
+  "TT": {
+   "fiche": "trinidad-and-tobago",
+   "nom": "Trinidad and Tobago",
+   "alertes": [],
+   "maj": "2026-12-02"
+  },
+  "TV": {
+   "fiche": "tuvalu",
+   "nom": "Tuvalu",
+   "alertes": [],
+   "maj": "2026-12-02"
+  },
+  "TW": {
+   "fiche": "taiwan",
+   "nom": "Taiwan",
+   "alertes": [],
+   "maj": "2026-11-18"
+  },
+  "TZ": {
+   "fiche": "tanzania",
+   "nom": "Tanzania",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_parts"
+   ],
+   "maj": "2026-10-30"
+  },
+  "UA": {
+   "fiche": "ukraine",
+   "nom": "Ukraine",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_parts",
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-12-03"
+  },
+  "UG": {
+   "fiche": "uganda",
+   "nom": "Uganda",
+   "alertes": [],
+   "maj": "2026-11-06"
+  },
+  "US": {
+   "fiche": "usa",
+   "nom": "USA",
+   "alertes": [],
+   "maj": "2026-11-20"
+  },
+  "UY": {
+   "fiche": "uruguay",
+   "nom": "Uruguay",
+   "alertes": [],
+   "maj": "2025-12-10"
+  },
+  "UZ": {
+   "fiche": "uzbekistan",
+   "nom": "Uzbekistan",
+   "alertes": [],
+   "maj": "2026-03-19"
+  },
+  "VC": {
+   "fiche": "st-vincent-and-the-grenadines",
+   "nom": "St Vincent and the Grenadines",
+   "alertes": [],
+   "maj": "2026-04-23"
+  },
+  "VE": {
+   "fiche": "venezuela",
+   "nom": "Venezuela",
+   "alertes": [
+    "avoid_all_but_essential_travel_to_parts",
+    "avoid_all_travel_to_parts"
+   ],
+   "maj": "2026-11-18"
+  },
+  "VG": {
+   "fiche": "british-virgin-islands",
+   "nom": "British Virgin Islands",
+   "alertes": [],
+   "maj": "2025-11-03"
+  },
+  "VN": {
+   "fiche": "vietnam",
+   "nom": "Vietnam",
+   "alertes": [],
+   "maj": "2026-12-11"
+  },
+  "VU": {
+   "fiche": "vanuatu",
+   "nom": "Vanuatu",
+   "alertes": [],
+   "maj": "2026-12-02"
+  },
+  "WF": {
+   "fiche": "wallis-and-futuna",
+   "nom": "Wallis and Futuna",
+   "alertes": [],
+   "maj": "2025-12-10"
+  },
+  "WS": {
+   "fiche": "samoa",
+   "nom": "Samoa",
+   "alertes": [],
+   "maj": "2026-12-02"
+  },
+  "XK": {
+   "fiche": "kosovo",
+   "nom": "Kosovo",
+   "alertes": [],
+   "maj": "2026-12-01"
+  },
+  "YE": {
+   "fiche": "yemen",
+   "nom": "Yemen",
+   "alertes": [
+    "avoid_all_travel_to_whole_country"
+   ],
+   "maj": "2026-12-10"
+  },
+  "YT": {
+   "fiche": "mayotte",
+   "nom": "Mayotte",
+   "alertes": [],
+   "maj": "2025-12-10"
+  },
+  "ZA": {
+   "fiche": "south-africa",
+   "nom": "South Africa",
+   "alertes": [],
+   "maj": "2026-11-05"
+  },
+  "ZM": {
+   "fiche": "zambia",
+   "nom": "Zambia",
+   "alertes": [],
+   "maj": "2026-06-01"
+  },
+  "ZW": {
+   "fiche": "zimbabwe",
+   "nom": "Zimbabwe",
+   "alertes": [],
+   "maj": "2026-07-15"
+  }
+ }
+}

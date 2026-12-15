@@ -738,7 +738,7 @@ def gen_annual(cfg, fn, dest, months, dest_cards, all_dests, similarities, compa
     _qf_bi   = max(1, min(5, _ci_data.get(_qf_pays, {}).get('budget_index', 3)))
     _qf_lang = C.get('lang', 'fr')
     _secu_icons = {1:'🟢',2:'🟡',3:'🟠',4:'🔴'}
-    _secu_lbls  = {'fr':{1:'Mesures de sécurité normales',2:'Grande prudence',3:'Éviter tout voyage non essentiel',4:'Éviter tout voyage'},'en':{1:'Normal security precautions',2:'High degree of caution',3:'Avoid non-essential travel',4:'Avoid all travel'},'es':{1:'Precauciones normales',2:'Mucha precaución',3:'Evitar viajes no esenciales',4:'Evitar todo viaje'},'de':{1:'Normale Vorsicht',2:'Erhöhte Vorsicht',3:'Nicht notwendige Reisen vermeiden',4:'Alle Reisen vermeiden'}}
+    _secu_lbls  = {'fr':{1:'Aucun avis défavorable',2:'Certaines zones déconseillées',3:'Voyages non essentiels déconseillés',4:'Tout voyage déconseillé'},'en':{1:'No travel warning',2:'Some areas advised against',3:'Non-essential travel advised against',4:'All travel advised against'},'es':{1:'Sin advertencias',2:'Algunas zonas desaconsejadas',3:'Viajes no esenciales desaconsejados',4:'Todo viaje desaconsejado'},'de':{1:'Keine Reisewarnung',2:'Teilreisewarnung',3:'Von nicht notwendigen Reisen wird abgeraten',4:'Von allen Reisen wird abgeraten'}}
     _budget_icons= {1:'💚',2:'💛',3:'🟡',4:'🟠',5:'🔴'}
     _budget_lbls = {'fr':{1:'Économique',2:'Abordable',3:'Modéré',4:'Coûteux',5:'Très coûteux'},'en':{1:'Economy',2:'Affordable',3:'Moderate',4:'Expensive',5:'Very expensive'},'es':{1:'Económico',2:'Asequible',3:'Moderado',4:'Caro',5:'Muy caro'},'de':{1:'Günstig',2:'Erschwinglich',3:'Mittelklasse',4:'Teuer',5:'Sehr teuer'}}
     _qf_secu_icon = _secu_icons[_qf_rl]
@@ -1487,7 +1487,7 @@ def gen_annual(cfg, fn, dest, months, dest_cards, all_dests, similarities, compa
 <script>
 if(window.initDestSearch) window.initDestSearch({{suffix:'{C['annual_suffix']}',prefix:'{C['annual_prefix']}',assetPrefix:'{C['asset_prefix']}',lang:'{C['lang']}'}});
 </script>
-<script src="{pfx}js/advisory.min.js?v=1" defer></script>
+<script src="{pfx}js/advisory.min.js?v=4" defer></script>
 <script src="{pfx}js/dest-map.min.js?v=1" defer></script>
 </body>
 </html>'''
@@ -2815,7 +2815,7 @@ def gen_monthly(cfg, fn, dest, months, mi, all_dests, similarities, all_climate,
 <script>
 if(window.initDestSearch) window.initDestSearch({{suffix:'{C['monthly_sep']}{C['month_url'][mi]}.html',prefix:'',lang:'{C['lang']}'}});
 </script>
-<script src="{pfx}js/advisory.min.js?v=1" defer></script>
+<script src="{pfx}js/advisory.min.js?v=4" defer></script>
 <script src="{pfx}js/dest-map.min.js?v=1" defer></script>
 {footer_html(cfg, dest)}
 </body>

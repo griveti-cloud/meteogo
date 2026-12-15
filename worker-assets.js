@@ -59,20 +59,27 @@ let _advisoryCache = null;
 let _advisoryCacheAt = 0;
 const ADVISORY_TTL = 6 * 3600 * 1000; // 6h
 
-// ISO2 → niveau MeteoGo 1-4 depuis les conseils aux voyageurs du gouvernement du Canada
-// (même correspondance que lib/securite.py : état canadien + 1).
-function parseAdvisories(data) {
-  const resp = data.data || {};
-  const result = { _updated: new Date().toISOString().slice(0,10), _source: 'Gouvernement du Canada' };
-  for (const cc of Object.keys(resp)) {
-    const v = resp[cc];
-    if (!v || typeof v !== 'object' || v['advisory-state'] == null) continue;
-    result[cc.toUpperCase()] = Number(v['advisory-state']) + 1;
+// Niveau MeteoGo 1-4 = le plus sévère de l'avis britannique (FCDO) et de l'avis canadien, ce dernier
+// seulement quand il déconseille les voyages (états 2 et 3). Même règle que lib/securite.py.
+// donnees/securite.json (écrit à la construction) donne, par code ISO2, le niveau britannique et le niveau
+// canadien retenu ce jour-là ; le Canada, relu ici en direct, peut seulement durcir ou lever son propre avis.
+function combine(base, caLive) {
+  const result = { _updated: new Date().toISOString().slice(0,10), _source: 'Royaume-Uni (FCDO) et Canada' };
+  for (const cc of Object.keys(base)) {
+    if (cc.startsWith('_')) continue;
+    const b = base[cc];
+    const src = caLive && (caLive[cc] || (b.souv && caLive[b.souv]));
+    let ca = b.ca;
+    if (src && src['advisory-state'] != null) {
+      const etat = Number(src['advisory-state']);
+      ca = etat >= 2 ? etat + 1 : 1;
+    }
+    result[cc] = Math.max(b.uk || 1, ca || 1);
   }
   return result;
 }
 
-async function handleAdvisories(request) {
+async function handleAdvisories(request, env) {
   const headers = {
     'Access-Control-Allow-Origin': '*',
     'Content-Type': 'application/json',
@@ -83,17 +90,21 @@ async function handleAdvisories(request) {
     return new Response(JSON.stringify(_advisoryCache), { headers });
   }
   try {
-    const r = await fetch('https://data.international.gc.ca/travel-voyage/index-alpha-fra.json', {
-      headers: { 'User-Agent': 'MeteoGo/1.0', 'Accept': 'application/json' },
-      cf: { cacheTtl: 21600, cacheEverything: true },
-    });
-    if (!r.ok) throw new Error('upstream ' + r.status);
-    const data = await r.json();
-    _advisoryCache = parseAdvisories(data);
+    const rb = await env.ASSETS.fetch(new Request(new URL('/donnees/securite.json', request.url)));
+    if (!rb.ok) throw new Error('base ' + rb.status);
+    const base = await rb.json();
+    let caLive = null;
+    try {
+      const r = await fetch('https://data.international.gc.ca/travel-voyage/index-alpha-fra.json', {
+        headers: { 'User-Agent': 'MeteoGo/1.0', 'Accept': 'application/json' },
+        cf: { cacheTtl: 21600, cacheEverything: true },
+      });
+      if (r.ok) { const j = await r.json(); caLive = {}; for (const k of Object.keys(j.data || {})) caLive[k.toUpperCase()] = j.data[k]; }
+    } catch (e) { /* Canada indisponible : niveaux de la construction */ }
+    _advisoryCache = combine(base, caLive);
     _advisoryCacheAt = now;
     return new Response(JSON.stringify(_advisoryCache), { headers });
   } catch(e) {
-    // Return stale cache if available, otherwise error
     if (_advisoryCache) return new Response(JSON.stringify(_advisoryCache), { headers });
     return new Response(JSON.stringify({ error: e.message }), { status: 502, headers });
   }
@@ -197,7 +208,7 @@ Sitemap: ${url.origin}/sitemap-index.xml`;
     }
 
     // ── Travel advisories endpoint ──
-    if (path === '/api/advisories') return handleAdvisories(request);
+    if (path === '/api/advisories') return handleAdvisories(request, env);
 
 
     // ── Geo IP endpoint — retourne ville+coords depuis Cloudflare sans permission ──
