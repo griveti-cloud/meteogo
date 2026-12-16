@@ -1,6 +1,6 @@
 {
  "_source": "Foreign, Commonwealth & Development Office (gov.uk), Open Government Licence v3.0",
- "_genere": "2026-12-15",
+ "_genere": "2026-12-16",
  "pays": {
   "AD": {
    "fiche": "andorra",
@@ -394,7 +394,7 @@
    "alertes": [
     "avoid_all_but_essential_travel_to_parts"
    ],
-   "maj": "2026-11-20"
+   "maj": "2026-12-15"
   },
   "EE": {
    "fiche": "estonia",
@@ -773,7 +773,7 @@
     "avoid_all_but_essential_travel_to_parts",
     "avoid_all_travel_to_parts"
    ],
-   "maj": "2026-12-08"
+   "maj": "2026-12-15"
   },
   "LC": {
    "fiche": "st-lucia",
@@ -1194,7 +1194,7 @@
     "avoid_all_but_essential_travel_to_parts",
     "avoid_all_travel_to_parts"
    ],
-   "maj": "2026-11-18"
+   "maj": "2026-12-15"
   },
   "SB": {
    "fiche": "solomon-islands",
