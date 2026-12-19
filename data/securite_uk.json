@@ -1,6 +1,6 @@
 {
  "_source": "Foreign, Commonwealth & Development Office (gov.uk), Open Government Licence v3.0",
- "_genere": "2026-12-18",
+ "_genere": "2026-12-19",
  "pays": {
   "AD": {
    "fiche": "andorra",
@@ -72,7 +72,7 @@
    "fiche": "austria",
    "nom": "Austria",
    "alertes": [],
-   "maj": "2026-12-01"
+   "maj": "2026-12-18"
   },
   "AU": {
    "fiche": "australia",
@@ -119,7 +119,7 @@
    "fiche": "belgium",
    "nom": "Belgium",
    "alertes": [],
-   "maj": "2026-12-01"
+   "maj": "2026-12-18"
   },
   "BF": {
    "fiche": "burkina-faso",
@@ -133,7 +133,7 @@
    "fiche": "bulgaria",
    "nom": "Bulgaria",
    "alertes": [],
-   "maj": "2026-12-01"
+   "maj": "2026-12-18"
   },
   "BH": {
    "fiche": "bahrain",
@@ -265,7 +265,7 @@
    "fiche": "switzerland",
    "nom": "Switzerland",
    "alertes": [],
-   "maj": "2026-12-01"
+   "maj": "2026-12-18"
   },
   "CI": {
    "fiche": "cote-d-ivoire",
@@ -306,9 +306,10 @@
    "fiche": "colombia",
    "nom": "Colombia",
    "alertes": [
-    "avoid_all_but_essential_travel_to_parts"
+    "avoid_all_but_essential_travel_to_parts",
+    "avoid_all_travel_to_parts"
    ],
-   "maj": "2026-11-23"
+   "maj": "2026-12-18"
   },
   "CR": {
    "fiche": "costa-rica",
@@ -346,13 +347,13 @@
    "fiche": "czechia",
    "nom": "Czechia",
    "alertes": [],
-   "maj": "2026-12-01"
+   "maj": "2026-12-18"
   },
   "DE": {
    "fiche": "germany",
    "nom": "Germany",
    "alertes": [],
-   "maj": "2026-12-01"
+   "maj": "2026-12-18"
   },
   "DJ": {
    "fiche": "djibouti",
@@ -366,7 +367,7 @@
    "fiche": "denmark",
    "nom": "Denmark",
    "alertes": [],
-   "maj": "2026-12-01"
+   "maj": "2026-12-18"
   },
   "DM": {
    "fiche": "dominica",
@@ -400,7 +401,7 @@
    "fiche": "estonia",
    "nom": "Estonia",
    "alertes": [],
-   "maj": "2026-12-01"
+   "maj": "2026-12-18"
   },
   "EG": {
    "fiche": "egypt",
@@ -432,7 +433,7 @@
    "fiche": "spain",
    "nom": "Spain",
    "alertes": [],
-   "maj": "2026-12-01"
+   "maj": "2026-12-18"
   },
   "ET": {
    "fiche": "ethiopia",
@@ -447,7 +448,7 @@
    "fiche": "finland",
    "nom": "Finland",
    "alertes": [],
-   "maj": "2026-12-02"
+   "maj": "2026-12-18"
   },
   "FJ": {
    "fiche": "fiji",
@@ -471,7 +472,7 @@
    "fiche": "france",
    "nom": "France",
    "alertes": [],
-   "maj": "2026-12-01"
+   "maj": "2026-12-18"
   },
   "GA": {
    "fiche": "gabon",
@@ -541,7 +542,7 @@
    "fiche": "greece",
    "nom": "Greece",
    "alertes": [],
-   "maj": "2026-12-01"
+   "maj": "2026-12-18"
   },
   "GS": {
    "fiche": "south-georgia-and-south-sandwich-islands",
@@ -555,7 +556,7 @@
    "alertes": [
     "avoid_all_but_essential_travel_to_parts"
    ],
-   "maj": "2026-12-06"
+   "maj": "2026-12-18"
   },
   "GW": {
    "fiche": "guinea-bissau",
@@ -585,7 +586,7 @@
    "fiche": "croatia",
    "nom": "Croatia",
    "alertes": [],
-   "maj": "2026-12-01"
+   "maj": "2026-12-18"
   },
   "HT": {
    "fiche": "haiti",
@@ -599,7 +600,7 @@
    "fiche": "hungary",
    "nom": "Hungary",
    "alertes": [],
-   "maj": "2026-12-01"
+   "maj": "2026-12-18"
   },
   "ID": {
    "fiche": "indonesia",
@@ -657,13 +658,13 @@
    "fiche": "iceland",
    "nom": "Iceland",
    "alertes": [],
-   "maj": "2026-12-01"
+   "maj": "2026-12-18"
   },
   "IT": {
    "fiche": "italy",
    "nom": "Italy",
    "alertes": [],
-   "maj": "2026-12-01"
+   "maj": "2026-12-18"
   },
   "JM": {
    "fiche": "jamaica",
@@ -683,7 +684,7 @@
    "fiche": "japan",
    "nom": "Japan",
    "alertes": [],
-   "maj": "2026-12-17"
+   "maj": "2026-12-19"
   },
   "KE": {
    "fiche": "kenya",
@@ -785,7 +786,7 @@
    "fiche": "liechtenstein",
    "nom": "Liechtenstein",
    "alertes": [],
-   "maj": "2026-08-11"
+   "maj": "2026-12-18"
   },
   "LK": {
    "fiche": "sri-lanka",
@@ -809,19 +810,19 @@
    "fiche": "lithuania",
    "nom": "Lithuania",
    "alertes": [],
-   "maj": "2026-12-02"
+   "maj": "2026-12-18"
   },
   "LU": {
    "fiche": "luxembourg",
    "nom": "Luxembourg",
    "alertes": [],
-   "maj": "2026-12-01"
+   "maj": "2026-12-18"
   },
   "LV": {
    "fiche": "latvia",
    "nom": "Latvia",
    "alertes": [],
-   "maj": "2026-12-02"
+   "maj": "2026-12-18"
   },
   "LY": {
    "fiche": "libya",
@@ -935,7 +936,7 @@
    "fiche": "malta",
    "nom": "Malta",
    "alertes": [],
-   "maj": "2026-12-01"
+   "maj": "2026-12-18"
   },
   "MU": {
    "fiche": "mauritius",
@@ -1019,13 +1020,13 @@
    "fiche": "netherlands",
    "nom": "Netherlands",
    "alertes": [],
-   "maj": "2026-12-01"
+   "maj": "2026-12-18"
   },
   "NO": {
    "fiche": "norway",
    "nom": "Norway",
    "alertes": [],
-   "maj": "2026-12-01"
+   "maj": "2026-12-18"
   },
   "NP": {
    "fiche": "nepal",
@@ -1106,7 +1107,7 @@
    "fiche": "poland",
    "nom": "Poland",
    "alertes": [],
-   "maj": "2026-12-01"
+   "maj": "2026-12-18"
   },
   "PM": {
    "fiche": "st-pierre-and-miquelon",
@@ -1133,7 +1134,7 @@
    "fiche": "portugal",
    "nom": "Portugal",
    "alertes": [],
-   "maj": "2026-12-01"
+   "maj": "2026-12-18"
   },
   "PW": {
    "fiche": "palau",
@@ -1163,7 +1164,7 @@
    "fiche": "romania",
    "nom": "Romania",
    "alertes": [],
-   "maj": "2026-12-01"
+   "maj": "2026-12-18"
   },
   "RS": {
    "fiche": "serbia",
@@ -1220,7 +1221,7 @@
    "fiche": "sweden",
    "nom": "Sweden",
    "alertes": [],
-   "maj": "2026-12-01"
+   "maj": "2026-12-18"
   },
   "SG": {
    "fiche": "singapore",
@@ -1238,13 +1239,13 @@
    "fiche": "slovenia",
    "nom": "Slovenia",
    "alertes": [],
-   "maj": "2026-12-01"
+   "maj": "2026-12-18"
   },
   "SK": {
    "fiche": "slovakia",
    "nom": "Slovakia",
    "alertes": [],
-   "maj": "2026-12-01"
+   "maj": "2026-12-18"
   },
   "SL": {
    "fiche": "sierra-leone",
