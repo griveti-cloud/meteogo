@@ -84,12 +84,12 @@
     return ['élevé', 'rs-eleve'];
   }
 
-  function rendu(dest, D, d, N) {
+  function rendu(dest, D, d, N, debut) {
     var R = calcul(D, d, N);
     if (!R) return '<p>Pas assez d’années complètes pour ces dates.</p>';
     var nv = niveau(R.moy / N), croise = d + N - 1 >= 365;
     var h = '<div class="rs-verdict ' + nv[1] + '"><p class="rs-niveau">Risque de pluie : <strong>' + nv[0] + '</strong> <small>(' + arr(R.moy / N * 100) + ' % des jours)</small></p>'
-      + '<p>Du ' + libelle(d) + ' au ' + libelle(d + N - 1) + ' ' + esc(dest.a) + ' ' + esc(dest.n) + ', on a compté en moyenne <strong>'
+      + '<p>Du ' + (debut || libelle(d)) + ' au ' + libelle(d + N - 1) + ' ' + esc(dest.a) + ' ' + esc(dest.n) + ', on a compté en moyenne <strong>'
       + f1(R.moy) + ' jour' + (R.moy >= 2 ? 's' : '') + ' de pluie sur ' + N + '</strong> au cours des ' + R.n + ' dernières années'
       + (R.mn === R.mx ? '' : ' (de ' + R.mn + ' à ' + R.mx + ' selon les années)') + '.</p></div>'
       + '<ul class="rs-chiffres">'
@@ -165,13 +165,13 @@
     return h + '</div>';
   }
 
-  function comparer(dests, Ds, d, N) {
+  function comparer(dests, Ds, d, N, debut) {
     var L = [];
     dests.forEach(function (x, k) { var R = calcul(Ds[k], d, N); if (R) L.push({ x: x, R: R, note: notePeriode(Ds[k], d, N), plage: moyPeriode(Ds[k].b, d, N), mer: moyPeriode(Ds[k].m, d, N) }); });
     if (!L.length) return '<p>Pas assez d’années complètes pour ces dates.</p>';
     L.sort(function (p, q) { return cmp([-r10(p.note), p.R.moy, p.x.s], [-r10(q.note), q.R.moy, q.x.s]); });
     var croise = d + N - 1 >= 365;
-    var h = '<p class="rc-periode">Du ' + libelle(d) + ' au ' + libelle(d + N - 1) + ', ' + N + ' jours, années ' + (croise ? '2016-17 à 2024-25' : '2016 à 2025') + '.</p>' + verdict(L, N)
+    var h = '<p class="rc-periode">Du ' + (debut || libelle(d)) + ' au ' + libelle(d + N - 1) + ', ' + N + ' jours, années ' + (croise ? '2016-17 à 2024-25' : '2016 à 2025') + '.</p>' + verdict(L, N)
       + '<div class="rc-defil"><table class="rc-table"><thead><tr><th>Destination</th><th>Note MeteoGo</th><th>Note plage</th>'
       + '<th>Après-midi</th><th>Mer</th><th>Jours de pluie</th><th>Séjours plutôt secs</th><th>Séjours favorables</th><th>Au moins une forte pluie</th>'
       + '<th>Vol depuis Paris</th><th><span class="rc-cache">Détail</span></th></tr></thead><tbody>';
@@ -208,10 +208,11 @@
   L.forEach(function (x) { parCle[x.l.toLowerCase()] = x; parCle[x.n.toLowerCase()] = parCle[x.n.toLowerCase()] || x; parSlug[x.s] = x; });
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
-  function dateIso(mmdd) {  // prochaine occurrence de ce jour
+  function dateIso(mmdd) {  // prochaine occurrence de ce jour qui existe (29 février : prochaine année bissextile)
     var t = new Date(), m = +mmdd.slice(0, 2), j = +mmdd.slice(3, 5), y = t.getFullYear();
     if (m - 1 < t.getMonth() || (m - 1 === t.getMonth() && j < t.getDate())) y++;
-    return y + '-' + mmdd;
+    for (var k = 0; k < 8; k++, y++) { var x = new Date(Date.UTC(y, m - 1, j)); if (x.getUTCMonth() === m - 1 && x.getUTCDate() === j) return y + '-' + mmdd; }
+    return '';
   }
   function charger(slug) {
     if (cache[slug]) return Promise.resolve(cache[slug]);
@@ -220,7 +221,9 @@
   }
   function dates() {
     var dv = $('rs-date').value.split('-');
-    return dv.length < 3 ? null : { d: doy(+dv[1] - 1, +dv[2]), a: dv[1] + '-' + dv[2], n: +$('rs-duree').value };
+    // 29 février : données du 28 (calendrier climatique de 365 jours), mais le séjour affiché commence bien le 29
+    return dv.length < 3 ? null : { d: doy(+dv[1] - 1, +dv[2]), a: dv[1] + '-' + dv[2], n: +$('rs-duree').value,
+      debut: (+dv[1] === 2 && +dv[2] === 29) ? '29 février' : null };
   }
   function adresse(q) { try { history.replaceState(null, '', q); } catch (e) { /* adresse inchangée */ } }
   var COMP = !!$('rc-form');
@@ -242,7 +245,7 @@
       if (compter && navigator.sendBeacon) navigator.sendBeacon('/api/clic?p=comparer&d=' + encodeURIComponent(ds.map(function (x) { return x.s; }).join('_')) + '&t=' + t.n);
       $('rs-resultat').innerHTML = '<p>Calcul…</p>';
       Promise.all(ds.map(function (x) { return charger(x.s); }))
-        .then(function (Ds) { $('rs-resultat').innerHTML = comparer(ds, Ds, t.d, t.n); })
+        .then(function (Ds) { $('rs-resultat').innerHTML = comparer(ds, Ds, t.d, t.n, t.debut); })
         .catch(function () { $('rs-resultat').innerHTML = '<p>Données introuvables pour une des destinations.</p>'; });
       return;
     }
@@ -252,7 +255,7 @@
     $('rs-comparer').setAttribute('href', '/comparer-destinations-meteo?c=' + dest.s + '&a=' + t.a + '&n=' + t.n);
     if (compter && navigator.sendBeacon) navigator.sendBeacon('/api/clic?p=risque&d=' + encodeURIComponent(dest.s) + '&t=' + t.n);
     $('rs-resultat').innerHTML = '<p>Calcul…</p>';
-    charger(dest.s).then(function (D) { $('rs-resultat').innerHTML = rendu(dest, D, t.d, t.n); })
+    charger(dest.s).then(function (D) { $('rs-resultat').innerHTML = rendu(dest, D, t.d, t.n, t.debut); })
       .catch(function () { $('rs-resultat').innerHTML = '<p>Données introuvables pour cette destination.</p>'; });
   }
   $(COMP ? 'rc-form' : 'rs-form').addEventListener('submit', function (e) { e.preventDefault(); lancer(true); });

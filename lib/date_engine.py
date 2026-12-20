@@ -201,7 +201,9 @@ def _daily(slug):
     w = json.load(open(f, encoding='utf-8'))
     start = dt.date.fromisoformat(w['precip_daily']['start'])
     vals = w['precip_daily']['values']
-    thr = {int(k): (float(v) if v is not None else 1.0) for k, v in w['rain_threshold_mm'].items()}
+    # Seuil vide = seuil infini écrit par fetch_weekly_history : la station ne compte aucun jour de pluie ce mois-là
+    # (Tenerife en juin, Asmara en février). Le relire comme 1 mm faisait réapparaître les petites pluies d'ERA5.
+    thr = {int(k): (float(v) if v is not None else float('inf')) for k, v in w['rain_threshold_mm'].items()}
     years = []
     for y in YEARS:
         line, day, ok = [], dt.date(y, 1, 1), True
