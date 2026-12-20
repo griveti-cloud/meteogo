@@ -5,6 +5,7 @@ Appelée par lib/v6_adapter.gen_annual_v6 pour le français : titre, description
 adresse canonique, données structurées et questions viennent de la fiche V6
 (référencement inchangé) ; le corps de page est celui de la charte.
 """
+from lib import avertissements
 import json
 import math
 from pathlib import Path
@@ -356,7 +357,7 @@ def page(dest, clim, ci, head, faq_items=None):
 <div>
 <h1 class="mg-titre mg-penche fi-titre">Quand partir {prep} {esc(nom)} ?</h1>
 <p class="fi-lieu">{esc(pays)} · climat {esc(climat.lower())}</p>
-<div class="fi-verdict"><p>{v1}</p><p>{v2} {v3}</p>
+<div class="fi-verdict"><p>{v1}</p><p>{v2} {v3}</p>{avertissements.annee(slug)}
 {bande}
 <div class="fi-legende"><span><i class="n-bon"></i>bon mois (7,6 et plus)</span><span><i class="n-moyen"></i>moyen</span><span><i class="n-faible"></i>défavorable</span><span>Touchez un mois pour sa fiche détaillée</span></div>
 </div>

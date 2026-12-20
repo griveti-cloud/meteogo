@@ -122,3 +122,9 @@
 }
 
 .fm-bande-titre{margin:14px 0 6px;font-size:13px;font-weight:700;color:var(--marine,#011A48)}
+
+/* Avertissements saisonniers hors météo (lib/avertissements.py) */
+.mg-alerte{margin:14px 0 0;padding:12px 14px;background:#fff4e5;border-left:4px solid #c2410c;border-radius:12px;font-size:15px;line-height:1.5}
+.fi-verdict .mg-alerte{margin-top:10px}
+.mg-alerte-src{display:block;margin-top:6px;font-size:13px}
+.mg-alerte-src a{margin-right:10px}
