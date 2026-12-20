@@ -5,6 +5,7 @@ visiteur : les deux rendus doivent être identiques au caractère près (exécut
 """
 import datetime as dt
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -166,3 +167,21 @@ def test_donnee_absente_jamais_zero():
     h = R.comparer([sans_mer, par['phuket']], [cache[sans_mer['s']], cache['phuket']], R.doy(6, 1), 7)
     assert '<td data-l="Note plage">–</td>' in h and '<td data-l="Mer">–</td>' in h
     assert '<td data-l="Mer">0 °C</td>' not in h
+
+
+def test_29_fevrier_lien_et_libelle():
+    """Audit du 15/12/2026 : un lien avec a=02-29 ne doit plus retomber sur l'exemple (Lisbonne en mai), et un
+    séjour qui commence le 29 février s'affiche « Du 29 février » (données du 28)."""
+    import shutil
+    if not shutil.which('node'):
+        pytest.skip('node absent')
+    js = (ROOT / 'js' / 'risque-sejour.js').read_text(encoding='utf-8')
+    corps = re.search(r'  function dateIso\(mmdd\) \{.*?\n  \}\n', js, re.S).group(0)
+    prog = corps + ("var r = dateIso('02-29'); var y = +r.slice(0, 4);"
+                    "console.log(JSON.stringify([r.slice(5), (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0]));")
+    out = subprocess.run(['node', '-e', prog], capture_output=True, text=True, check=True).stdout
+    assert json.loads(out) == ['02-29', True]
+    liste, cache = R.ecrire_donnees()
+    par = {x['s']: x for x in liste}
+    h = R.rendu(par['bali'], cache['bali'], R.doy(1, 29), 7, '29 février')
+    assert 'Du 29 février au 6 mars' in h

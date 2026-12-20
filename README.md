@@ -14,7 +14,11 @@ Lancement prévu : meteogo.fr, en français uniquement.
 
 ## État du déploiement
 
-Désactivé tant que meteogo.fr n'est pas configuré dans Cloudflare : les flux GitHub Actions de déploiement et les tâches planifiées ne se lancent qu'à la main. Le Worker s'appelle `meteogo-prod` et n'a encore aucun domaine.
+En production depuis décembre 2026 sur meteogo.fr (Worker `meteogo-prod`).
+
+- Production : branche `main`, publiée seulement à la main (`deploy.yml`, lancement manuel), après les tests.
+- Site de test : branche `preprod`, publiée automatiquement à chaque envoi (`deploy-staging.yml`), en `noindex`.
+- Tâches planifiées : conseils aux voyageurs (`securite.yml`, chaque jour) et historique hebdomadaire ERA5 (`fetch-weekly-history.yml`, chaque nuit) ; elles commitent sur `preprod`.
 
 ## Ne jamais committer
 

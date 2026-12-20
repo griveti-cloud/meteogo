@@ -3,8 +3,8 @@
 Calibration des jours de pluie (rain_pct) sur des normales de stations.
 
 Problème (octobre 2026) : ERA5 compte trop de jours avec au moins 1 mm dans
-les climats à averses brèves (Bali juillet 59 % contre 11 % mesurés à
-Denpasar ; Aruba avril 21 % contre 5 % ; Barcelone juillet 17 % contre 7 %).
+les climats à averses brèves (Tahiti septembre : 78 % contre 17 % à la station de
+Papeete ; Aruba avril 21 % contre 5 % ; Barcelone juillet 17 % contre 7 %).
 
 Méthode (même logique que l'ensoleillement en août 2026) :
 1. Normales publiées (data/station_normals.json, unité >= 1 mm uniquement),

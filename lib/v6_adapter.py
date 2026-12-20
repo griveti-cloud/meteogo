@@ -10,6 +10,7 @@ Ce module ne touche pas à V5 et n'est appelé que si le flag --v6 est passé.
 """
 
 from __future__ import annotations
+import re
 import json
 import os
 from lib.sites import BRAND_NAME as _S_BRAND, brand_logo_html as _s_logo, is_active as _s_is_active
@@ -1150,9 +1151,19 @@ def _build_related_v6(cfg: dict, dest: dict, similarities: dict | None,
 # Helpers Phase 3 : FAQ + JSON-LD
 # ─────────────────────────────────────────────────────────────────────────────
 
+def _typo_fr(t):
+    """Typographie française des réponses de FAQ : 10.4h -> 10,4 h ; 17.0% -> 17 % ; 19.0°C -> 19 °C ;
+    mois en minuscule après « c'est »."""
+    t = re.sub(r'(\d+)\.0(?!\d)', r'\1', t)
+    t = re.sub(r'(\d)\.(\d)', r'\1,\2', t)
+    t = re.sub(r'(\d)\s?(%|°C|h)(?![\w])', lambda m: m.group(1) + '\u202f' + m.group(2), t)
+    mois = 'Janvier|Février|Mars|Avril|Mai|Juin|Juillet|Août|Septembre|Octobre|Novembre|Décembre'
+    return re.sub(r"([Cc]'est |en |reste )(" + mois + r")\b", lambda m: m.group(1) + m.group(2).lower(), t)
+
+
 def _build_faq_items(cfg: dict, dest: dict, months: list, scores: list,
                      is_mountain: bool, slug_fr: str,
-                     prep: str, nom: str, nom_bare: str) -> list[dict]:
+                     prep: str, nom: str, nom_bare: str, mois_idx=None) -> list[dict]:
     """Génère la liste des FAQ items {q, a} en réutilisant les templates V5.
 
     Templates dans cfg['annual_faq_mountain'] / cfg['annual_faq_standard'].
@@ -1256,12 +1267,35 @@ def _build_faq_items(cfg: dict, dest: dict, months: list, scores: list,
         )
         templates = cfg.get('annual_faq_standard', [])
 
+    # Page d'un mois (audit du 15/12/2026) : les questions posées « en {best_month_lc} » portent sur le
+    # mois de la page, pas sur le meilleur mois de l'année (la page de juin posait deux questions sur juillet).
+    # Les phrases qui parlent du meilleur mois ({best_score}) sont retirées de ces réponses.
+    vars_mois = None
+    if mois_idx is not None and 'best_sun' in faq_vars:
+        from lib.common import c_to_f
+        _cv = (lambda x: c_to_f(x)) if cfg.get('imperial') else (lambda x: x)
+        vars_mois = dict(faq_vars,
+                         best_month=MONTHS[mois_idx], best_month_lc=month_lc(cfg, MONTHS[mois_idx]),
+                         best_tmax=_cv(_safe_float(months[mois_idx]['tmax'])),
+                         best_tmin=_cv(_safe_float(months[mois_idx]['tmin'])),
+                         best_sun=round(_safe_float(months[mois_idx]['sun_h']), 1),
+                         best_rain=_safe_float(months[mois_idx]['rain_pct']))
+
     # Apply templates
     faq_items = []
     for tpl in templates:
         try:
+            if vars_mois is not None and '{best_month_lc}' in tpl['q']:
+                a_tpl = ' '.join(p for p in re.split(r'(?<=\.)\s+', tpl['a']) if '{best_score}' not in p)
+                q, a = fill_tpl(tpl['q'], cfg, **vars_mois), fill_tpl(a_tpl, cfg, **vars_mois)
+                if cfg.get('lang') == 'fr':
+                    q, a = _typo_fr(q), _typo_fr(a)
+                faq_items.append({'q': q, 'a': a})
+                continue
             q = fill_tpl(tpl['q'], cfg, **faq_vars)
             a = fill_tpl(tpl['a'], cfg, **faq_vars)
+            if cfg.get('lang') == 'fr':
+                q, a = _typo_fr(q), _typo_fr(a)
             faq_items.append({'q': q, 'a': a})
         except (KeyError, IndexError) as e:
             # Skip items with missing variables (defensive)
@@ -1711,7 +1745,7 @@ def gen_monthly_v6(cfg, fn, dest, months, mi, all_dests=None,
     nom_bare = dest.get('nom_bare', nom)
     prep = dest.get(f'prep_{lang[:2]}', dest.get('prep_fr', 'à'))
     faq_items = _build_faq_items(cfg, dest, months, scores,
-                                 is_mountain, slug_fr, prep, nom, nom_bare)
+                                 is_mountain, slug_fr, prep, nom, nom_bare, mois_idx=mi)
     # + 1-2 questions spécifiques AU MOIS (baignade/UV, réponses chiffrées) —
     # contenu distinctif inter-mois + JSON-LD FAQPage enrichi
     try:

@@ -104,6 +104,12 @@ def page(titre, fichier, chapo, corps, maj=''):
 def methode():
     nd, npays = nb_destinations()
     st_pluie, st_soleil, st_temp = stats_sources()
+    # Destinations publiées qui ont un historique jour par jour (audit du 15/12/2026 : les nombres affichés
+    # par le moteur et l'outil de risque différaient sans explication).
+    import csv
+    with open(ROOT / 'data' / 'destinations.csv', encoding='utf-8-sig') as f:
+        _pub = {r['slug_fr'] for r in csv.DictReader(f)}   # même univers que lib/risque_page.ecrire_donnees
+    n_jour = len(_pub & {p.stem for p in (ROOT / 'data' / 'weekly').glob('*.json')})
     cal_pluie = json.loads((ROOT / 'data' / 'rain_calibration.json').read_text(encoding='utf-8'))
     cal_soleil = json.loads((ROOT / 'data' / 'sun_calibration.json').read_text(encoding='utf-8'))
     p_modele = f"{cal_pluie['cv_mae_pts']:.1f}".replace('.', ',')
@@ -155,7 +161,7 @@ def methode():
 </table>
 <p>Une réanalyse reconstitue le temps qu’il a fait, heure par heure, sur une grille d’environ 30 km, à partir de toutes les observations disponibles : satellites, ballons-sondes, stations au sol. C’est la seule source qui couvre toutes nos destinations de la même façon. Elle a deux défauts connus, que nous corrigeons avec les stations météo.</p>
 <h3>Correction des jours de pluie</h3>
-<p>Un jour de pluie, c’est un jour avec au moins 1 mm d’eau, la définition des services météo. Brute, une réanalyse en compte beaucoup trop dans les climats à averses brèves : à Bali en juillet, 59 % des jours contre 11 % mesurés à la station de Denpasar. Nous la corrigeons ainsi :</p>
+<p>Un jour de pluie, c’est un jour avec au moins 1 mm d’eau, la définition des services météo. Brute, une réanalyse en compte beaucoup trop dans les climats à averses brèves : à Tahiti en septembre, 78 % des jours contre 17 % à la station de Papeete (normales 1981-2010). Nous la corrigeons ainsi :</p>
 <ul>
 <li>quand une station se trouve à moins de 120 km et publie ses normales (Météo-France, AEMET, NOAA et autres services nationaux, relevées dans les tableaux climatiques de Wikipédia qui les citent), sa valeur est utilisée telle quelle. Pour quelques destinations sans normale publiée, les jours de pluie sont comptés directement sur les relevés quotidiens d’une station de la NOAA située à moins de 15 km. En tout, {st_pluie} destinations ;</li>
 <li>ailleurs, un modèle ajusté sur ces stations corrige la valeur d’ERA5 selon sa fréquence, la quantité de pluie, la latitude et le climat tropical ou non. Testé sur des villes qu’il n’avait pas vues, il se trompe en moyenne de {p_modele} points de pourcentage, contre {p_era5} pour ERA5 brut.</li>
@@ -269,7 +275,7 @@ def methode():
 <p>Le seuil de 7,6 retient un peu plus d’un mois sur trois dans notre catalogue : un bon mois est un mois sans compromis marqué, pas un mois simplement acceptable. Sur chaque fiche, la rubrique « Ce qui retient la note » indique les facteurs qui coûtent le plus de points ; elle compare le soleil à 10 heures, le niveau des 5 % de mois les plus ensoleillés, pour ne pas le citer comme un défaut presque partout.</p>
 
 <h2 class="mg-titre mg-penche" id="sejour">Séjours et dates</h2>
-<p>Les fiches, le moteur « Où partir à mes dates », l’<a href="/risque-meteo-sejour">outil de risque météo</a> et le <a href="/comparer-destinations-meteo">comparateur</a> regardent aussi les dix années une par une, jour par jour.</p>
+<p>Les fiches, le moteur « Où partir à mes dates », l’<a href="/risque-meteo-sejour">outil de risque météo</a> et le <a href="/comparer-destinations-meteo">comparateur</a> regardent aussi les dix années une par une, jour par jour. Cet historique quotidien existe pour {n_jour} destinations, celles que propose l’outil de risque ; pour les autres, le moteur se contente des moyennes du mois.</p>
 <ul>
 <li><strong>Jour de pluie</strong> : la pluie quotidienne d’ERA5 compte trop de petits jours de pluie, comme sa moyenne. Le seuil d’un jour de pluie est donc relevé mois par mois (au moins 1 mm) jusqu’à retrouver la fréquence corrigée par les stations. Plus rarement, quand la station est plus pluvieuse qu’ERA5, il descend sous 1 mm, sans passer sous 0,1 mm.</li>
 <li><strong>Semaine ou séjour « plutôt sec »</strong> : au plus 2 jours de pluie sur 7 (pour une autre durée, la même proportion, arrondie, et au moins 1). Une ou deux averses n’empêchent pas de profiter d’une semaine ; avec un seul jour toléré, à peine plus d’une semaine sur deux de notre historique passerait le critère (55 %, contre 71 % avec deux jours).</li>

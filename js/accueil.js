@@ -68,12 +68,17 @@
   function reponse() {
     var mi = Number(fMois.value), e = envie(), dep = depart(), rangs = (D.top[e[1]] || [])[mi] || [];
     $('mg-reponse-tete').textContent = 'Réponse immédiate · ' + D.mois[mi] + ' · ' + e[2].toLowerCase() + ' · climat 2016-2025, pas une prévision';
+    // rang à égalité de note affichée (1, 1, 3), comme generate_accueil.rang_egal
+    var egal = false;
     $('mg-top').innerHTML = rangs.map(function (r, i) {
-      var d = D.d[r[0]];
-      return '<li><span class="mg-top-rang">' + (i + 1) + '</span><span class="mg-top-nom"><a href="' + (mi === 12 || d[4] ? '/meilleure-periode-' + r[0] : '/' + r[0] + '-meteo-' + D.url[mi] + (e[1] === 'plage' ? '?envie=plage' : '')) + '">' + esc(d[0]) +
+      var d = D.d[r[0]], rg = 1, n = 0;
+      rangs.forEach(function (x) { if (x[1] > r[1]) rg++; if (x[1] === r[1]) n++; });
+      if (n > 1) egal = true;
+      return '<li><span class="mg-top-rang"' + (n > 1 ? ' title="ex æquo"' : '') + '>' + rg + '</span><span class="mg-top-nom"><a href="' + (mi === 12 || d[4] ? '/meilleure-periode-' + r[0] : '/' + r[0] + '-meteo-' + D.url[mi] + (e[1] === 'plage' ? '?envie=plage' : '')) + '">' + esc(d[0]) +
         '</a><span class="mg-top-sous">' + esc(d[1]) + ' · ' + r[2] + ' °C · ≈ ' + vol(dep, d[2], d[3]) + ' de vol</span></span><span class="mg-note">' + note10(r[1]) + '</span></li>';
     }).join('');
     $('mg-hors-saison').hidden = !(rangs.length === 0 || rangs[0][1] < D.bon);
+    $('mg-egalite').hidden = !egal;
     $('mg-depart-nom').textContent = dep[0];
     form.action = pilier(mi);
   }
