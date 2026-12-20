@@ -13,6 +13,11 @@
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function arr(x) { return Math.floor(x + 0.5 + 1e-9); }
+  function wilson(k, n) {  // comme lib/risque_page.wilson
+    var z = 1.96, p = k / n, c = (p + z * z / (2 * n)) / (1 + z * z / n),
+      e = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n);
+    return [arr(Math.max(0, c - e) * 100), arr(Math.min(1, c + e) * 100)];
+  }
   function f1(x) { var v = Math.floor(x * 10 + 0.5 + 1e-9) / 10; return (v === Math.floor(v) ? String(v) : v.toFixed(1)).replace('.', ','); }
   function doy(m, j) { var n = 0; for (var i = 0; i < m; i++) n += JM[i]; return n + Math.min(j, JM[m]) - 1; }
   function libelle(n) { var m = 0; n = ((n % 365) + 365) % 365; while (n >= JM[m]) { n -= JM[m]; m++; } return (n + 1) + ' ' + MOIS[m]; }
@@ -101,7 +106,10 @@
           + 'en moyenne (sans pluie, entre ' + AGR[0] + ' et ' + AGR[1] + ' °C l’après-midi)</li>'
           + '<li><strong>' + annees(R.fav) + ' sur ' + R.n + '</strong> : séjour favorable (au moins ' + R.favMin + ' journées agréables sur ' + N + ')</li>'
           + (R.chaud > 0 ? '<li>Fortes chaleurs (' + CHAUD + ' °C ou plus) : <strong>' + f1(R.chaud) + ' jour' + (R.chaud >= 2 ? 's' : '') + '</strong> en moyenne</li>' : '') : '')
-      + '</ul>'
+      + '</ul>' + (function (w) {
+        return '<p class="rs-precision">Sur ' + R.n + ' années seulement, ces proportions restent indicatives : « ' + annees(R.secs) + ' sur ' + R.n
+          + ' » correspond à une chance de séjour plutôt sec comprise à peu près entre ' + w[0] + ' et ' + w[1] + ' % (intervalle de confiance à 95 %).</p>';
+      })(wilson(R.secs, R.n))
       + '<h2 class="rs-h2">Année par année</h2><div class="rs-grille">';
     R.B.forEach(function (b) {
       h += '<div class="rs-ligne"><span class="rs-an">' + an(b.annee, croise) + '</span><span class="rs-cases">';
@@ -230,7 +238,13 @@
 
   function lancer(compter) {
     var t = dates();
-    if (!t) return;
+    if (!t) {   // date absente ou impossible : on n'affiche plus l'ancien résultat (audit du 15/12/2026)
+      $('rs-resultat').innerHTML = '<p role="alert">Date d’arrivée manquante ou impossible : choisissez une date valide.</p>';
+      $('rs-date').setAttribute('aria-invalid', 'true');
+      $('rs-date').focus();
+      return;
+    }
+    $('rs-date').removeAttribute('aria-invalid');
     if (COMP) {
       var ds = [], vus = {};
       for (var i = 0; i < 4; i++) {

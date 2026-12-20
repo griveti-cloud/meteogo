@@ -74,7 +74,7 @@ def month_thresholds(times, precip, targets):
     """Seuil de pluie par mois, calé sur la fréquence calibrée (climate.csv).
 
     ERA5 compte trop de jours >= 1 mm dans les climats à averses brèves
-    (Bali juillet : 59 % contre 11 % à la station de Denpasar). Pour chaque
+    (Tahiti septembre : 78 % contre 17 % à la station de Papeete). Pour chaque
     mois, on relève le seuil jusqu'à ce que la fréquence ERA5 des jours de
     pluie égale la fréquence calibrée sur les stations (ajustement par
     quantiles). Dans le cas inverse, plus rare (station plus pluvieuse

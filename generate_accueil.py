@@ -146,12 +146,20 @@ def vol(x):
     return RR.fmt_h(x['h'])
 
 
+def rang_egal(rangs, i):
+    """(rang, ex æquo) : rang du classement à égalité de note affichée (1, 1, 3) ; même règle que js/accueil.js.
+    Audit du 15/12/2026 : Alicante, Ibiza et Minorque à 9,4 apparaissaient 1, 2, 3."""
+    t = rangs[i][1]
+    return 1 + sum(1 for r in rangs if r[1] > t), sum(1 for r in rangs if r[1] == t) > 1
+
+
 def items_top(rangs, infos, mi, dep):
     out = []
     for i, (slug, t, tmax) in enumerate(rangs):
         nom, pays, la, lo = infos[slug][:4]
         h = E.flight_h(E._hav(dep[1], dep[2], la, lo))
-        out.append(f'<li><span class="mg-top-rang">{i + 1}</span><span class="mg-top-nom">'
+        rg, eq = rang_egal(rangs, i)
+        out.append(f'<li><span class="mg-top-rang"{" title=\"ex æquo\"" if eq else ""}>{rg}</span><span class="mg-top-nom">'
                    f'<a href="{fiche_mois(slug, mi)}">{esc(nom)}</a>'
                    f'<span class="mg-top-sous">{esc(pays)} · {tmax} °C · ≈ {esc(RR.fmt_h(h))} de vol</span></span>'
                    f'<span class="mg-note">{note10(t)}</span></li>')
@@ -245,6 +253,7 @@ def page_accueil(ds, fm, css, vers):
     # Réponse immédiate (mois mis en avant, soleil, Paris)
     rangs = tops['gen'][fm]
     hors_saison = not rangs or rangs[0][1] < BON
+    egalite = any(rang_egal(rangs, i)[1] for i in range(len(rangs)))
 
     # Onglet « Quand partir ? »
     q = next(r for r in cal if r[0] == QUAND_DEFAUT)
@@ -303,7 +312,8 @@ def page_accueil(ds, fm, css, vers):
         'OPT_VOL': options(VOLS), 'OPT_TEMP': options(temp), 'OPT_BUDGET': options(budget), 'OPT_SECU': options(secu),
         'REPONSE_TETE': f'Réponse immédiate · {MOIS[fm]} · {ENVIES[0][3].lower()} · climat 2016-2025, pas une prévision',
         'REPONSE_TOP': items_top(rangs, infos, fm, deps[0]),
-        'HORS_SAISON_HIDDEN': '' if hors_saison else ' hidden', 'DEPART_NOM': esc(deps[0][0]),
+        'HORS_SAISON_HIDDEN': '' if hors_saison else ' hidden',
+        'EGALITE_HIDDEN': '' if egalite else ' hidden', 'DEPART_NOM': esc(deps[0][0]),
         'OPT_DESTS': options([(s, n) for s, n, _ in sorted(cal, key=lambda r: r[1])] + [('autre', 'une autre destination…')], QUAND_DEFAUT),
         'QUAND_HREF': fiche_annuelle(QUAND_DEFAUT), 'QUAND_NOM': esc(q[1]),
         'QUAND_MEILLEUR': esc(q_meilleur), 'QUAND_BONS': esc(q_bons), 'QUAND_BANDE': bande(q[2], q[1]),

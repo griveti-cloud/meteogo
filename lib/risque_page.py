@@ -68,6 +68,22 @@ def paragraphe(slug, mois=None):
 
 # ── Calcul (identique à js/risque-sejour.js) ────────────────────────────────
 
+def wilson(k, n, z=1.96):
+    """Intervalle de Wilson à 95 % de k succès sur n, en % arrondis (même calcul que js/risque-sejour.js).
+    Audit du 15/12/2026 : 6 saisons sur 10 couvrent en réalité de 31 à 83 %."""
+    p = k / n
+    c = (p + z * z / (2 * n)) / (1 + z * z / n)
+    e = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / (1 + z * z / n)
+    return _arr(max(0.0, c - e) * 100), _arr(min(1.0, c + e) * 100)
+
+
+def _precision(R):
+    a, b = wilson(R['secs'], R['n'])
+    return (f'<p class="rs-precision">Sur {R["n"]} années seulement, ces proportions restent indicatives : '
+            f'« {_annees(R["secs"])} sur {R["n"]} » correspond à une chance de séjour plutôt sec comprise à peu près '
+            f'entre {a} et {b} % (intervalle de confiance à 95 %).</p>')
+
+
 def _arr(x):
     return math.floor(x + 0.5 + 1e-9)
 
@@ -192,7 +208,7 @@ def rendu(dest, D, d, n, debut=None):
             f'<li><strong>{_annees(R["fav"])} sur {R["n"]}</strong> : séjour favorable (au moins {R["fav_min"]} journées agréables sur {n})</li>'
             + (f'<li>Fortes chaleurs ({CHAUD} °C ou plus) : <strong>{f1(R["chaud"])} jour{"s" if R["chaud"] >= 2 else ""}</strong> en moyenne</li>'
                if R['chaud'] > 0 else '') if R['temp'] else '')
-         + '</ul>'
+         + '</ul>' + _precision(R) +
          '<h2 class="rs-h2">Année par année</h2><div class="rs-grille">')
     for b in R['B']:
         h += f'<div class="rs-ligne"><span class="rs-an">{_an(b["annee"], croise)}</span><span class="rs-cases">'
@@ -462,6 +478,7 @@ CSS = '''
 .rs-form input,.rs-form select{width:100%;font:inherit;padding:8px 10px;border:1.5px solid #9aa3b5;border-radius:10px;box-sizing:border-box;background:#fff}
 .rs-form button{font:inherit;font-weight:700;padding:9px 18px;border:0;border-radius:999px;background:var(--marine,#011A48);color:#fff;cursor:pointer}
 #rs-resultat{margin-top:18px}
+.rs-precision{font-size:14px;color:var(--gris);margin:4px 0 14px}
 .rs-verdict{border-radius:18px;padding:14px 18px;margin-bottom:12px}
 .rs-verdict p{margin:0 0 6px}.rs-niveau{font-size:20px}.rs-niveau small{font-size:14px}
 .rs-faible{background:#dff5e4}.rs-modere{background:#fff1cc}.rs-eleve{background:#fde0dc}

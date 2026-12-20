@@ -701,7 +701,7 @@
     },
     {
       "q": "Combien d'heures de soleil {prep} {nom_bare} en {best_month_lc} ?",
-      "a": "En {best_month_lc}, on compte en moyenne {best_sun}h de soleil par jour. C'est le mois le plus ensoleillé avec un score climatique de {best_score}/10."
+      "a": "En {best_month_lc}, on compte en moyenne {best_sun}h de soleil par jour. C'est le mois le mieux noté de l'année, avec un score climatique de {best_score}/10."
     },
     {
       "q": "Quel est le mois le plus pluvieux {prep} {nom_bare} ?",
