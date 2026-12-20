@@ -44,15 +44,18 @@ def main():
     commit = os.environ.get('GITHUB_SHA') or subprocess.run(
         ['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     secu = json.loads((ROOT / 'data' / 'securite_ca.json').read_text(encoding='utf-8'))
+    # Depuis le 15/12/2026 les avis combinent le Royaume-Uni et le Canada : la date publiée est celle de la plus
+    # récente des deux sources (avant, seule la date canadienne était lue : 9/12 alors que le FCDO datait du 19/12).
+    secu_uk = json.loads((ROOT / 'data' / 'securite_uk.json').read_text(encoding='utf-8'))
     dv = json.loads((ROOT / 'data' / 'data_version.json').read_text(encoding='utf-8'))
     v = {
         'commit': commit,
         'construit': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
-        'donnees': empreinte('data/climate.csv', 'data/destinations.csv', 'data/securite_ca.json'),
+        'donnees': empreinte('data/climate.csv', 'data/destinations.csv', 'data/securite_ca.json', 'data/securite_uk.json'),
         'donnees_mises_a_jour': dv.get('donnees_mises_a_jour'),
         'periode': dv.get('periode_donnees'),
         'moteur': moteur(),
-        'securite': max(secu.get('_genere', ''), secu.get('_derniere_modification', '')),
+        'securite': max(secu.get('_genere', ''), secu.get('_derniere_modification', ''), secu_uk.get('_genere', '')),
     }
     (ROOT / 'version.json').write_text(json.dumps(v, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(f"version.json : {v['commit'][:8]} · données {v['donnees']} · {v['moteur']}")
