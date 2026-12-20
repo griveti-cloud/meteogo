@@ -1,0 +1,16 @@
+{
+ "_note": "Avertissements saisonniers hors météo, affichés sur les fiches annuelles et mensuelles (lib/avertissements.py). Ils ne changent pas les notes. Chaque entrée cite ses sources ; à revoir chaque année.",
+ "fumees-nord-thailande": {
+  "slugs": ["chiang-mai", "chiang-rai"],
+  "mois": [2, 3, 4],
+  "titre": "Saison des fumées",
+  "texte_mois": "De février à avril, les brûlis agricoles et les feux de forêt chargent l’air du nord de la Thaïlande en particules fines, avec un pic en mars. En 2026, la norme thaïlandaise a été dépassée de nombreux jours dans tout le Nord, Chiang Mai et Chiang Rai comprises. Notre note ne reflète cette pollution qu’en partie : personnes sensibles, évitez cette période ou suivez l’indice officiel Air4Thai.",
+  "texte_annee": "De février à avril, saison des fumées (brûlis et feux de forêt, pic en mars) : la qualité de l’air peut être très mauvaise, ce que la note ne reflète qu’en partie.",
+  "sources": [
+   {"titre": "Pollution Control Department, prévisions du 30/03/2026 (The Nation)", "url": "https://www.nationthailand.com/health-wellness/40064417"},
+   {"titre": "Dépassements dans neuf provinces du Nord le 27/03/2026 (Thairath)", "url": "https://en.thairath.co.th/news/local/2922906"},
+   {"titre": "Air4Thai, indice officiel de qualité de l’air", "url": "http://air4thai.pcd.go.th/"}
+  ],
+  "verifie": "2026-12-20"
+ }
+}

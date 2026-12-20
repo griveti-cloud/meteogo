@@ -15,6 +15,7 @@ from lib.engine_render import esc
 from lib.explication_m4 import facteurs_mois as facteurs_m4
 from lib.ski_data import SKI_PROXIMITE
 from lib.risque_page import paragraphe as paragraphe_risque
+from lib import avertissements
 from lib.fiche_page import (INI, MOIS, MS, ROOT, _dataset, _f, bon_a_savoir, f1, hav, record, reserver,
                             section_carte, section_reserver, ton)
 from lib.moteur_page import css_page
@@ -235,7 +236,7 @@ def page(dest, clim, mi, ci, head, faq_items=None):
 <div>
 <h1 class="mg-titre mg-penche fi-titre">{esc(nom)} en {m_nom} : partir ou pas ?</h1>
 <nav class="fm-nav" aria-label="Mois voisins"><a href="{fiche_mois(slug, prec)}">‹ {esc(maj(MOIS[prec]))}</a><a href="{fiche_mois(slug, suiv)}">{esc(maj(MOIS[suiv]))} ›</a></nav>
-<div class="fi-verdict">
+{avertissements.mois(slug, mi)}<div class="fi-verdict">
 <div data-usage="s">
 <div class="fm-tete"><span class="mg-note fm-note">{f1(note)}<span class="mg-sur10">/10</span></span>
 <p><strong>{verdict(note)}{pour}.</strong> {maj(m_nom)} est {rang_txt(vals, mi)}{pour}.{conseil}</p></div>
