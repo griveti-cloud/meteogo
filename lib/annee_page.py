@@ -60,7 +60,7 @@ class RenduA:
         bi = max(1, min(5, d['bi']))
         return (f'<li class="mo-ligne"><a class="mo-lien" href="{fiche_annuelle(d["s"])}">'
                 f'<span class="mo-rang">{i + 1}</span>{img}'
-                f'<span class="mo-nom"><strong>{esc(nom)}</strong><span>{esc(d["p"][0])} · {esc(fmt(TXA["flight"], h=r.fmt_h(x["h"])))}</span></span>'
+                f'<span class="mo-nom"><strong>{esc(nom)}</strong><span>{esc(d["p"][0])} · {esc(r.trajet(x) if x.get("proche") else fmt(TXA["flight"], h=r.fmt_h(x["h"])))}</span></span>'
                 f'<span class="mo-infos"><span>{fmt(TXA["temps"], a=r.t0(x["t1"]), b=r.t0(x["t2"]))}</span>'
                 f'<span>{fmt(TXA["good"], g=x["good"])} {self.frise(x)}</span>'
                 f'<span title="{esc(fmt(TXA["budget_t"], b=sans_emoji(L["budget"][str(bi)])))}">{EUROS[bi]}{alerte}</span></span>'

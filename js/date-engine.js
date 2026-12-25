@@ -23,9 +23,53 @@
   function t1(x) { return IMP ? r0(tc(x)) : f1(x); }
   function t0(x) { return r0(tc(x)); }
   function fmtH(h) { var t = Math.round(h * 12) * 5; return fmt(NF.h, { h: Math.floor(t / 60), mm: pad(t % 60) }); }
-  // « ≈ 560 km » sous 800 km (train ou voiture), sinon « ≈ 5 h 35 de vol » : lib/engine_render.trajet
-  var NEAR_KM = 800, VOL_PROCHE = 1.7;
-  function trajet(x, tpl) { return x.km < NEAR_KM ? '≈ ' + fmtKm(x.km) : fmt(tpl || T.flight, { h: fmtH(x.h) }); }
+  // Trajet proche (distance en km) ou lointain (temps de vol) : même règle que lib/trajet.py.
+  // Moins de 800 km, même terre ferme que le départ (carte terre et mer de 0,25°) et pas plus de 150 km
+  // de mer en ligne droite. Hors de la carte, seul le seuil de 800 km compte.
+  var TERRE = null, TERRE_COMP = {};
+  function terreCharger(t) { if (!t || TERRE) return; var b = atob(t.bits), u = new Uint8Array(b.length); for (var k = 0; k < b.length; k++) u[k] = b.charCodeAt(k); TERRE = { lon0: t.lon0, lat0: t.lat0, pas: t.pas, w: t.largeur, h: t.hauteur, u: u }; }
+  function tCase(la, lo) { return [Math.floor((la - TERRE.lat0) / TERRE.pas), Math.floor((lo - TERRE.lon0) / TERRE.pas)]; }
+  function tDedans(j, i) { return j >= 0 && j < TERRE.h && i >= 0 && i < TERRE.w; }
+  function tTerreC(j, i) { var k = j * TERRE.w + i; return !!(TERRE.u[k >> 3] & (0x80 >> (k & 7))); }
+  function tTerre(la, lo) { var c = tCase(la, lo); return !tDedans(c[0], c[1]) || tTerreC(c[0], c[1]); }
+  function tCaseTerre(la, lo) {
+    var c = tCase(la, lo);
+    if (!tDedans(c[0], c[1])) return null;
+    for (var r = 0; r < 3; r++) for (var dj = -r; dj <= r; dj++) for (var di = -r; di <= r; di++) {
+      var j = c[0] + dj, i = c[1] + di;
+      if (Math.max(Math.abs(dj), Math.abs(di)) === r && tDedans(j, i) && tTerreC(j, i)) return j * TERRE.w + i;
+    }
+    return null;
+  }
+  function tComposante(k0) {
+    if (TERRE_COMP[k0]) return TERRE_COMP[k0];
+    var vu = {}, pile = [k0]; vu[k0] = true;
+    while (pile.length) {
+      var k = pile.pop(), j = Math.floor(k / TERRE.w), i = k % TERRE.w;
+      for (var dj = -1; dj <= 1; dj++) for (var di = -1; di <= 1; di++) {
+        var a = j + dj, b = i + di;
+        if (tDedans(a, b) && tTerreC(a, b)) { var n = a * TERRE.w + b; if (!vu[n]) { vu[n] = true; pile.push(n); } }
+      }
+    }
+    Object.keys(vu).forEach(function (k) { TERRE_COMP[k] = vu; });
+    return vu;
+  }
+  function tMerDroite(la1, lo1, la2, lo2, km) {
+    var n = Math.max(1, Math.ceil(km / 5)), pas = km / n, eau = 0, pire = 0;
+    for (var s = 0; s <= n; s++) { var t = s / n; if (tTerre(la1 + (la2 - la1) * t, lo1 + (lo2 - lo1) * t)) eau = 0; else { eau += pas; if (eau > pire) pire = eau; } }
+    return pire;
+  }
+  function trajetProche(la1, lo1, la2, lo2, km) {
+    if (km >= 800) return false;
+    if (!TERRE) return true;
+    var a = tCaseTerre(la1, lo1), b = tCaseTerre(la2, lo2);
+    if (a === null || b === null) return true;
+    if (!tComposante(a)[b]) return false;
+    return tMerDroite(la1, lo1, la2, lo2, km) <= 150;
+  }
+  // « ≈ 560 km » pour un trajet proche (train ou voiture), sinon « ≈ 5 h 35 de vol » : lib/engine_render.trajet
+  var VOL_PROCHE = 1.7;
+  function trajet(x, tpl) { return x.proche ? '≈ ' + fmtKm(x.km) : fmt(tpl || T.flight, { h: fmtH(x.h) }); }
   function fmtKm(km) { var n = String(Math.round(IMP ? km / 1.609344 : km)), sep = NF.th, out = ''; while (n.length > 3) { out = sep + n.slice(-3) + out; n = n.slice(0, -3); } return n + out + (IMP ? ' mi' : ' km'); }
   function D(iso) { var p = iso.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); }
   function valide(iso) { var p = String(iso).split('-'), d = D(iso); return p.length === 3 && d.getUTCFullYear() === +p[0] && d.getUTCMonth() === +p[1] - 1 && d.getUTCDate() === +p[2]; }
@@ -86,7 +130,7 @@
         o.dry = seasons.filter(function (x) { return x.rd <= w.limit; }).length; o.ns = seasons.length;
       }
     }
-    o.km = hav(dep[1], dep[2], d.la, d.lo); o.h = 0.75 + o.km / 850;
+    o.km = hav(dep[1], dep[2], d.la, d.lo); o.h = 0.75 + o.km / 850; o.proche = trajetProche(dep[1], dep[2], d.la, d.lo, o.km);
     var best = -1, bi = 0; M.s.forEach(function (x, ix) { if (x != null && x > best) { best = x; bi = ix; } });
     o.bestSc = best; o.best = bi; o.rl = rl(d);
     return o;
@@ -288,7 +332,7 @@
   function ensureData() {
     if (DATA) return Promise.resolve(DATA);
     if (!pending) {
-      pending = fetch(C.data).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) { DATA = d; return d; });
+      pending = fetch(C.data).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) { DATA = d; terreCharger(d.terre); return d; });
       fetch('/api/advisories').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (a) { if (a && !a.error) { ADV = a; if (DATA && C.touched) render(); } });
     }
     return pending;

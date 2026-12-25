@@ -22,6 +22,52 @@
   function fmtH(h) { var t = Math.round(h * 12) * 5; return fmt(NF.h, { h: Math.floor(t / 60), mm: pad(t % 60) }); }
   function fmtKm(km) { var n = String(Math.round(IMP ? km / 1.609344 : km)), sep = NF.th, out = ''; while (n.length > 3) { out = sep + n.slice(-3) + out; n = n.slice(0, -3); } return n + out + (IMP ? ' mi' : ' km'); }
   function hav(a, b, c, d) { var r = Math.PI / 180, p1 = a * r, p2 = c * r, dp = p2 - p1, dl = (d - b) * r; return 2 * 6371 * Math.asin(Math.sqrt(Math.pow(Math.sin(dp / 2), 2) + Math.cos(p1) * Math.cos(p2) * Math.pow(Math.sin(dl / 2), 2))); }
+  // Trajet proche (distance en km) ou lointain (temps de vol) : même règle que lib/trajet.py.
+  // Moins de 800 km, même terre ferme que le départ (carte terre et mer de 0,25°) et pas plus de 150 km
+  // de mer en ligne droite. Hors de la carte, seul le seuil de 800 km compte.
+  var TERRE = null, TERRE_COMP = {};
+  function terreCharger(t) { if (!t || TERRE) return; var b = atob(t.bits), u = new Uint8Array(b.length); for (var k = 0; k < b.length; k++) u[k] = b.charCodeAt(k); TERRE = { lon0: t.lon0, lat0: t.lat0, pas: t.pas, w: t.largeur, h: t.hauteur, u: u }; }
+  function tCase(la, lo) { return [Math.floor((la - TERRE.lat0) / TERRE.pas), Math.floor((lo - TERRE.lon0) / TERRE.pas)]; }
+  function tDedans(j, i) { return j >= 0 && j < TERRE.h && i >= 0 && i < TERRE.w; }
+  function tTerreC(j, i) { var k = j * TERRE.w + i; return !!(TERRE.u[k >> 3] & (0x80 >> (k & 7))); }
+  function tTerre(la, lo) { var c = tCase(la, lo); return !tDedans(c[0], c[1]) || tTerreC(c[0], c[1]); }
+  function tCaseTerre(la, lo) {
+    var c = tCase(la, lo);
+    if (!tDedans(c[0], c[1])) return null;
+    for (var r = 0; r < 3; r++) for (var dj = -r; dj <= r; dj++) for (var di = -r; di <= r; di++) {
+      var j = c[0] + dj, i = c[1] + di;
+      if (Math.max(Math.abs(dj), Math.abs(di)) === r && tDedans(j, i) && tTerreC(j, i)) return j * TERRE.w + i;
+    }
+    return null;
+  }
+  function tComposante(k0) {
+    if (TERRE_COMP[k0]) return TERRE_COMP[k0];
+    var vu = {}, pile = [k0]; vu[k0] = true;
+    while (pile.length) {
+      var k = pile.pop(), j = Math.floor(k / TERRE.w), i = k % TERRE.w;
+      for (var dj = -1; dj <= 1; dj++) for (var di = -1; di <= 1; di++) {
+        var a = j + dj, b = i + di;
+        if (tDedans(a, b) && tTerreC(a, b)) { var n = a * TERRE.w + b; if (!vu[n]) { vu[n] = true; pile.push(n); } }
+      }
+    }
+    Object.keys(vu).forEach(function (k) { TERRE_COMP[k] = vu; });
+    return vu;
+  }
+  function tMerDroite(la1, lo1, la2, lo2, km) {
+    var n = Math.max(1, Math.ceil(km / 5)), pas = km / n, eau = 0, pire = 0;
+    for (var s = 0; s <= n; s++) { var t = s / n; if (tTerre(la1 + (la2 - la1) * t, lo1 + (lo2 - lo1) * t)) eau = 0; else { eau += pas; if (eau > pire) pire = eau; } }
+    return pire;
+  }
+  function trajetProche(la1, lo1, la2, lo2, km) {
+    if (km >= 800) return false;
+    if (!TERRE) return true;
+    var a = tCaseTerre(la1, lo1), b = tCaseTerre(la2, lo2);
+    if (a === null || b === null) return true;
+    if (!tComposante(a)[b]) return false;
+    return tMerDroite(la1, lo1, la2, lo2, km) <= 150;
+  }
+  var VOL_PROCHE = 1.7;
+  function trajet(x, tpl) { return x.proche ? '≈ ' + fmtKm(x.km) : fmt(tpl || T.flight, { h: fmtH(x.h) }); }
   function depOf() { return st.dep >= 0 ? L.deps[st.dep] : [st.depName, st.depLat, st.depLon]; }
   function cellCls(v) { return v == null ? 'n' : v >= 8.6 ? 'e' : v >= 7.6 ? 't' : v >= 6.3 ? 'b' : v >= 5 ? 'p' : v >= 3.5 ? 'm' : 'x'; }
 
@@ -36,7 +82,7 @@
     order.sort(function (a, b) { return (vals[b] - vals[a]) || (a - b); });
     var rl = d.rl; if (ADV && d.cc && ADV[d.cc] != null && (!d.rz || ADV[d.cc] >= 3)) rl = ADV[d.cc];
     var o = { d: d, uc: uc, score: mtn ? mx : sum / 12, good: good, vals: vals, best3: order.slice(0, 3).sort(function (a, b) { return a - b; }), best: order[0], t1: t1, t2: t2, rain: rain / 12, rl: rl };
-    o.km = hav(dep[1], dep[2], d.la, d.lo); o.h = 0.75 + o.km / 850;
+    o.km = hav(dep[1], dep[2], d.la, d.lo); o.h = 0.75 + o.km / 850; o.proche = trajetProche(dep[1], dep[2], d.la, d.lo, o.km);
     return o;
   }
   function cmpKeys(ka, kb) { for (var i = 0; i < ka.length; i++) { if (ka[i] < kb[i]) return -1; if (ka[i] > kb[i]) return 1; } return 0; }
@@ -85,7 +131,7 @@
   function sansEmoji(s) { return s.replace(EMO, '').trim(); }
   function nm(x) { return esc(x.d.n[NI]); }
   function href(x) { return fmt(C.annual, { s: x.d.s }); }
-  function factText(f) { var x = f.x; return fmt(T[f.fn], { g: x.good, s: f1(x.score), h: fmtH(x.h), dep: depOf()[0], b: sansEmoji(L.budget[String(x.d.bi)]).toLowerCase(), t1: t0(x.t1), t2: t0(x.t2), bm: L.months[x.best] }); }
+  function factText(f) { var x = f.x; return fmt(T[f.fn], { g: x.good, s: f1(x.score), h: trajet(x), dep: depOf()[0], b: sansEmoji(L.budget[String(x.d.bi)]).toLowerCase(), t1: t0(x.t1), t2: t0(x.t2), bm: L.months[x.best] }); }
   function ton(v) { return v >= C.bon ? 'n-bon' : (v >= 5 ? 'n-moyen' : 'n-faible'); }
   function frise(x) { return '<span class="mo-frise">' + x.vals.map(function (v, i) { return '<i class="' + ton(v) + '" title="' + esc(fmt(X.cell, { m: L.months[i], s: f1(v) })) + '">' + C.ini[i] + '</i>'; }).join('') + '</span>'; }
   function ligne(x, i) {
@@ -95,7 +141,7 @@
     var alerte = x.rl >= 2 ? ' · <span class="mo-alerte">' + esc(sansEmoji(L.secu[String(x.rl)])) + '</span>' : '';
     var bi = Math.max(1, Math.min(5, d.bi));
     return '<li class="mo-ligne"><a class="mo-lien" href="' + href(x) + '"><span class="mo-rang">' + (i + 1) + '</span>' + img +
-      '<span class="mo-nom"><strong>' + esc(nom) + '</strong><span>' + esc(d.p[NI]) + ' · ' + esc(fmt(X.flight, { h: fmtH(x.h) })) + '</span></span>' +
+      '<span class="mo-nom"><strong>' + esc(nom) + '</strong><span>' + esc(d.p[NI]) + ' · ' + esc(trajet(x, X.flight)) + '</span></span>' +
       '<span class="mo-infos"><span>' + fmt(X.temps, { a: t0(x.t1), b: t0(x.t2) }) + '</span><span>' + fmt(X.good, { g: x.good }) + ' ' + frise(x) + '</span>' +
       '<span title="' + esc(fmt(X.budget_t, { b: sansEmoji(L.budget[String(bi)]) })) + '">' + EUROS[bi] + alerte + '</span></span>' +
       '<span class="mg-note">' + f1(x.score) + '<span class="mg-sur10">/10</span></span></a></li>';
@@ -112,7 +158,7 @@
   }
   function renderControls() {
     $('me-uc').value = st.uc;
-    setSelect('me-fly', st.fly, st.fly >= 16 ? '' : 'Moins de ' + (st.fly % 1 === 0 ? fmt(NF.h0, { h: st.fly }) : fmtH(st.fly)));
+    setSelect('me-fly', st.fly, st.fly >= 16 ? '' : st.fly === VOL_PROCHE ? 'Moins de 800 km' : 'Moins de ' + (st.fly % 1 === 0 ? fmt(NF.h0, { h: st.fly }) : fmtH(st.fly)) + ' de vol');
     setSelect('me-good', st.good); setSelect('me-budget', st.budget); setSelect('me-secu', st.rl);
     $('me-reg').value = st.reg; $('me-sort').value = st.sort;
     var sel = $('me-dep'), cust = sel.querySelector('option[value="custom"]');
@@ -140,7 +186,7 @@
   function ensureData() {
     if (DATA) return Promise.resolve(DATA);
     if (!pending) {
-      pending = fetch(C.data).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) { DATA = d; return d; });
+      pending = fetch(C.data).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) { DATA = d; terreCharger(d.terre); return d; });
       fetch('/api/advisories').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (a) { if (a && !a.error) { ADV = a; if (DATA && C.touched) render(); } });
     }
     return pending;

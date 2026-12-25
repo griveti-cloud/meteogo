@@ -287,7 +287,8 @@ def build_dataset(dests, climate, country_info):
 def write_dataset(dataset, path=None):
     path = Path(path or (ROOT / 'engine' / f'data-{DATA_VERSION}.json'))
     path.parent.mkdir(parents=True, exist_ok=True)
-    json.dump({'years': YEARS, 'dests': dataset}, open(path, 'w', encoding='utf-8'),
+    from lib import trajet as TR
+    json.dump({'years': YEARS, 'dests': dataset, 'terre': TR.carte()}, open(path, 'w', encoding='utf-8'),
               ensure_ascii=False, separators=(',', ':'))
     return path
 
@@ -348,8 +349,8 @@ def flight_h(km):
 
 
 # En deçà, on affiche la distance et non une durée de vol : en France et chez les voisins, on part
-# surtout en train ou en voiture (demande de Gilles du 25/12/2026). Même valeur dans js/date-engine.js
-# (DATA.near_km) et js/accueil.js. Filtre « Éloignement » : 1,7 h de vol estimé = 800 km.
+# surtout en train ou en voiture (demande de Gilles du 25/12/2026), sauf traversée de mer (lib/trajet.py).
+# Filtre « Éloignement » : 1,7 h de vol estimé = 800 km.
 PROCHE_KM = 800
 VOL_PROCHE = 1.7
 
@@ -412,6 +413,8 @@ def evaluate(rec, w, uc, dep):
             o['ns'] = len(seasons)
     o['km'] = _hav(dep[1], dep[2], rec['la'], rec['lo'])
     o['h'] = flight_h(o['km'])
+    from lib import trajet as TR
+    o['proche'] = TR.proche(dep[1], dep[2], rec['la'], rec['lo'], o['km'])
     s_all = [x for x in M['s'] if x is not None]
     o['bestSc'] = max(s_all)
     o['rl'] = rec['rl']

@@ -69,7 +69,52 @@
   var dep = { n: D.deps[0][0], la: D.deps[0][1], lo: D.deps[0][2], i: 0 }, geo = null;
   function envie() { var v = fEnvie.value || 'soleil'; for (var i = 0; i < D.env.length; i++) if (D.env[i][0] === v) return D.env[i]; return D.env[0]; }
   function depart() { return [dep.n, dep.la, dep.lo]; }
-  function trajet(d, la, lo) { var km = hav(d[1], d[2], la, lo); return km < 800 ? '≈ ' + Math.round(km).toLocaleString('fr-FR') + ' km' : '≈ ' + vol(d, la, lo) + ' de vol'; }
+  // Trajet proche (distance en km) ou lointain (temps de vol) : même règle que lib/trajet.py.
+  // Moins de 800 km, même terre ferme que le départ (carte terre et mer de 0,25°) et pas plus de 150 km
+  // de mer en ligne droite. Hors de la carte, seul le seuil de 800 km compte.
+  var TERRE = null, TERRE_COMP = {};
+  function terreCharger(t) { if (!t || TERRE) return; var b = atob(t.bits), u = new Uint8Array(b.length); for (var k = 0; k < b.length; k++) u[k] = b.charCodeAt(k); TERRE = { lon0: t.lon0, lat0: t.lat0, pas: t.pas, w: t.largeur, h: t.hauteur, u: u }; }
+  function tCase(la, lo) { return [Math.floor((la - TERRE.lat0) / TERRE.pas), Math.floor((lo - TERRE.lon0) / TERRE.pas)]; }
+  function tDedans(j, i) { return j >= 0 && j < TERRE.h && i >= 0 && i < TERRE.w; }
+  function tTerreC(j, i) { var k = j * TERRE.w + i; return !!(TERRE.u[k >> 3] & (0x80 >> (k & 7))); }
+  function tTerre(la, lo) { var c = tCase(la, lo); return !tDedans(c[0], c[1]) || tTerreC(c[0], c[1]); }
+  function tCaseTerre(la, lo) {
+    var c = tCase(la, lo);
+    if (!tDedans(c[0], c[1])) return null;
+    for (var r = 0; r < 3; r++) for (var dj = -r; dj <= r; dj++) for (var di = -r; di <= r; di++) {
+      var j = c[0] + dj, i = c[1] + di;
+      if (Math.max(Math.abs(dj), Math.abs(di)) === r && tDedans(j, i) && tTerreC(j, i)) return j * TERRE.w + i;
+    }
+    return null;
+  }
+  function tComposante(k0) {
+    if (TERRE_COMP[k0]) return TERRE_COMP[k0];
+    var vu = {}, pile = [k0]; vu[k0] = true;
+    while (pile.length) {
+      var k = pile.pop(), j = Math.floor(k / TERRE.w), i = k % TERRE.w;
+      for (var dj = -1; dj <= 1; dj++) for (var di = -1; di <= 1; di++) {
+        var a = j + dj, b = i + di;
+        if (tDedans(a, b) && tTerreC(a, b)) { var n = a * TERRE.w + b; if (!vu[n]) { vu[n] = true; pile.push(n); } }
+      }
+    }
+    Object.keys(vu).forEach(function (k) { TERRE_COMP[k] = vu; });
+    return vu;
+  }
+  function tMerDroite(la1, lo1, la2, lo2, km) {
+    var n = Math.max(1, Math.ceil(km / 5)), pas = km / n, eau = 0, pire = 0;
+    for (var s = 0; s <= n; s++) { var t = s / n; if (tTerre(la1 + (la2 - la1) * t, lo1 + (lo2 - lo1) * t)) eau = 0; else { eau += pas; if (eau > pire) pire = eau; } }
+    return pire;
+  }
+  function trajetProche(la1, lo1, la2, lo2, km) {
+    if (km >= 800) return false;
+    if (!TERRE) return true;
+    var a = tCaseTerre(la1, lo1), b = tCaseTerre(la2, lo2);
+    if (a === null || b === null) return true;
+    if (!tComposante(a)[b]) return false;
+    return tMerDroite(la1, lo1, la2, lo2, km) <= 150;
+  }
+  terreCharger(D.terre);
+  function trajet(d, la, lo) { var km = hav(d[1], d[2], la, lo); return trajetProche(d[1], d[2], la, lo, km) ? '≈ ' + Math.round(km).toLocaleString('fr-FR') + ' km' : '≈ ' + vol(d, la, lo) + ' de vol'; }
   function drapeau(cc) { cc = String(cc || '').toUpperCase(); return /^[A-Z]{2}$/.test(cc) ? String.fromCodePoint(0x1F1E6 + cc.charCodeAt(0) - 65, 0x1F1E6 + cc.charCodeAt(1) - 65) + ' ' : ''; }
   function reponse() {
     var mi = Number(fMois.value), e = envie(), d0 = depart(), rangs = (D.top[e[1]] || [])[mi] || [];

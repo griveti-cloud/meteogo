@@ -172,8 +172,7 @@ class R:
 
     def trajet(self, x):
         """« ≈ 560 km » sous date_engine.PROCHE_KM, sinon « ≈ 5 h 35 de vol » (même règle que trajet() du JS)."""
-        from lib.date_engine import PROCHE_KM
-        if x['km'] < PROCHE_KM:
+        if x.get('proche'):
             return '≈ ' + self.fmt_km(x['km'])
         return fmt(self.T['flight'], h=self.fmt_h(x['h']))
 

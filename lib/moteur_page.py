@@ -13,7 +13,6 @@ from lib import seuils as _S  # noqa: E402
 from urllib.parse import urlsplit
 
 from lib import date_engine as E
-from lib.date_engine import PROCHE_KM
 from lib.charte import encart_carte, entete, fiche_mois, lire, maj, photo, pied, pilier, tete, ROOT, loc
 from lib.engine_render import R, esc, fmt
 from lib.sites import site_url
@@ -134,7 +133,7 @@ class Rendu:
         bi = max(1, min(5, d['bi']))
         return (f'<li class="mo-ligne"><a class="mo-lien" href="{self.href(x, st)}">'
                 f'<span class="mo-rang">{i + 1}</span>{img}'
-                f'<span class="mo-nom"><strong>{esc(nom)}</strong><span>{esc(d["p"][0])} · {esc(r.trajet(x) if x["km"] < PROCHE_KM else fmt(TX["flight"], h=r.fmt_h(x["h"])))}</span></span>'
+                f'<span class="mo-nom"><strong>{esc(nom)}</strong><span>{esc(d["p"][0])} · {esc(r.trajet(x) if x.get("proche") else fmt(TX["flight"], h=r.fmt_h(x["h"])))}</span></span>'
                 f'<span class="mo-infos"><span>{temp}{mer}</span><span>{self.pluie(x, w)}</span>'
                 f'<span title="{esc(fmt(TX["budget_t"], b=sans_emoji(L["budget"][str(bi)])))}">{EUROS[bi]}{alerte}</span></span>'
                 f'<span class="mg-note">{r.f1(x["score"])}<span class="mg-sur10">/10</span></span></a></li>')

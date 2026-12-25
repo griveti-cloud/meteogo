@@ -34,6 +34,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
+from lib import trajet as TR  # noqa: E402
 import generate_index_hub as HUB  # noqa: E402  (build_hub, JS_TEMPLATE, load_locale)
 from generate_piliers import load_climate, load_country_info, load_destinations  # noqa: E402
 from lib import date_engine as E  # noqa: E402
@@ -159,7 +160,7 @@ def items_top(rangs, infos, mi, dep):
     for i, (slug, t, tmax) in enumerate(rangs):
         nom, pays, la, lo = infos[slug][:4]
         km = E._hav(dep[1], dep[2], la, lo)
-        trajet = f'≈ {RR.fmt_km(km)}' if km < E.PROCHE_KM else f'≈ {RR.fmt_h(E.flight_h(km))} de vol'
+        trajet = f'≈ {RR.fmt_km(km)}' if TR.proche(dep[1], dep[2], la, lo, km) else f'≈ {RR.fmt_h(E.flight_h(km))} de vol'
         rg, eq = rang_egal(rangs, i)
         out.append(f'<li><span class="mg-top-rang"{" title=\"ex æquo\"" if eq else ""}>{rg}</span><span class="mg-top-nom">'
                    f'<a href="{fiche_mois(slug, mi)}">{esc(nom)}</a>'
@@ -185,7 +186,7 @@ def cartes(rows, mi, credits, eager=False):
             f'<div class="mg-carte-pays">{esc(d["p"][0])}</div>'
             f'<dl class="mg-chiffres"><div><dt>max.</dt><dd>{RR.t0(x["tmax"])} °C</dd></div>'
             f'<div><dt>jours de pluie</dt><dd>{RR.r0(x["share"] * 100)} %</dd></div>'
-            + (f'<div><dt>de Paris</dt><dd>≈ {esc(RR.fmt_km(x["km"]))}</dd></div>' if x['km'] < E.PROCHE_KM
+            + (f'<div><dt>de Paris</dt><dd>≈ {esc(RR.fmt_km(x["km"]))}</dd></div>' if x.get('proche')
                else f'<div><dt>de vol</dt><dd>{esc(vol(x))}</dd></div>')
             + '</dl></div></a></li>')
     return ''.join(out)
@@ -290,7 +291,7 @@ def page_accueil(ds, fm, css, vers):
         'm': fm, 'mois': MOIS + ['toute l’année'], 'url': loc()['month_url'], 'bon': BON,
         'annee': '/' + loc()['pilier']['all_year_url'][:-5],
         'env': [[e, uc, titre] for e, uc, _, titre in ENVIES],   # paramètre d'adresse, usage, titre
-        'deps': deps, 'top': tops, 'd': infos, 'cal': cal, 'vac': vac_mois,
+        'deps': deps, 'top': tops, 'd': infos, 'cal': cal, 'vac': vac_mois, 'terre': TR.carte(),
     }
 
     nb = len(ds)
