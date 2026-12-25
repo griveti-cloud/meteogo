@@ -87,11 +87,32 @@
     var i = D.deps.indexOf(depart());
     try { localStorage.setItem('bdw_dep_fr', JSON.stringify({ i: i })); } catch (e) {}
   });
+  // Mois par défaut : le mois en cours au moment de l'ouverture (la page est générée à la publication,
+  // son mois peut donc être périmé). Demande de Gilles du 25/12/2026.
+  var moisCourant = new Date().getMonth();
+  if (Number(fMois.value) !== moisCourant && fMois.querySelector('option[value="' + moisCourant + '"]')) {
+    fMois.value = moisCourant; largeur(fMois); reponse();
+  }
+
   // ville de départ déjà choisie sur une page « Où partir en [mois] »
+  var choisie = false;
   try {
     var sd = JSON.parse(localStorage.getItem('bdw_dep_fr') || 'null');
-    if (sd && sd.i > 0 && D.deps[sd.i]) { fDep.value = D.deps[sd.i][0].toLowerCase(); reponse(); }
+    if (sd && sd.i >= 0 && D.deps[sd.i]) { choisie = true; if (sd.i > 0) { fDep.value = D.deps[sd.i][0].toLowerCase(); reponse(); } }
   } catch (e) {}
+
+  // Sinon, ville de départ la plus proche du visiteur, d'après la position approximative que Cloudflare
+  // déduit de l'adresse IP (/api/geo, worker-assets.js) : aucune demande d'autorisation, rien n'est enregistré.
+  // Au-delà de 300 km de toute ville de la liste (visiteur à l'étranger), Paris reste le départ.
+  if (!choisie && window.fetch) {
+    fetch('/api/geo').then(function (r) { return r.ok ? r.json() : null; }).then(function (g) {
+      if (!g || typeof g.lat !== 'number' || typeof g.lon !== 'number') return;
+      var best = 0, dmin = Infinity;
+      D.deps.forEach(function (d, i) { var k = hav(g.lat, g.lon, d[1], d[2]); if (k < dmin) { dmin = k; best = i; } });
+      if (dmin > 300 || best === 0) return;
+      fDep.value = D.deps[best][0].toLowerCase(); largeur(fDep); reponse();
+    }).catch(function () {});
+  }
 
   // Envoi : page du mois (ou des dates, ou des vacances), réglages non par défaut dans l'adresse
   form.addEventListener('submit', function (ev) {

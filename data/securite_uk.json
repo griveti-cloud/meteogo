@@ -1,6 +1,6 @@
 {
  "_source": "Foreign, Commonwealth & Development Office (gov.uk), Open Government Licence v3.0",
- "_genere": "2026-12-19",
+ "_genere": "2026-12-25",
  "pays": {
   "AD": {
    "fiche": "andorra",
@@ -78,7 +78,7 @@
    "fiche": "australia",
    "nom": "Australia",
    "alertes": [],
-   "maj": "2026-12-04"
+   "maj": "2026-12-21"
   },
   "AW": {
    "fiche": "aruba",
@@ -93,7 +93,7 @@
     "avoid_all_but_essential_travel_to_parts",
     "avoid_all_travel_to_parts"
    ],
-   "maj": "2026-10-23"
+   "maj": "2026-12-22"
   },
   "BA": {
    "fiche": "bosnia-and-herzegovina",
@@ -442,7 +442,7 @@
     "avoid_all_but_essential_travel_to_parts",
     "avoid_all_travel_to_parts"
    ],
-   "maj": "2026-11-30"
+   "maj": "2026-12-23"
   },
   "FI": {
    "fiche": "finland",
@@ -492,7 +492,7 @@
    "alertes": [
     "avoid_all_travel_to_parts"
    ],
-   "maj": "2026-12-12"
+   "maj": "2026-12-21"
   },
   "GF": {
    "fiche": "french-guiana",
@@ -644,7 +644,7 @@
     "avoid_all_but_essential_travel_to_parts",
     "avoid_all_travel_to_parts"
    ],
-   "maj": "2026-11-18"
+   "maj": "2026-12-22"
   },
   "IR": {
    "fiche": "iran",
@@ -693,7 +693,7 @@
     "avoid_all_but_essential_travel_to_parts",
     "avoid_all_travel_to_parts"
    ],
-   "maj": "2026-11-06"
+   "maj": "2026-12-24"
   },
   "KG": {
    "fiche": "kyrgyzstan",
@@ -792,7 +792,7 @@
    "fiche": "sri-lanka",
    "nom": "Sri Lanka",
    "alertes": [],
-   "maj": "2026-09-21"
+   "maj": "2026-12-23"
   },
   "LR": {
    "fiche": "liberia",
@@ -948,7 +948,7 @@
    "fiche": "maldives",
    "nom": "Maldives",
    "alertes": [],
-   "maj": "2026-12-14"
+   "maj": "2026-12-23"
   },
   "MW": {
    "fiche": "malawi",
@@ -979,7 +979,7 @@
     "avoid_all_but_essential_travel_to_parts",
     "avoid_all_travel_to_parts"
    ],
-   "maj": "2026-08-20"
+   "maj": "2026-12-24"
   },
   "NA": {
    "fiche": "namibia",
@@ -1084,7 +1084,7 @@
    "alertes": [
     "avoid_all_but_essential_travel_to_parts"
    ],
-   "maj": "2026-12-02"
+   "maj": "2026-12-21"
   },
   "PH": {
    "fiche": "philippines",
@@ -1092,7 +1092,7 @@
    "alertes": [
     "avoid_all_travel_to_parts"
    ],
-   "maj": "2026-07-15"
+   "maj": "2026-12-21"
   },
   "PK": {
    "fiche": "pakistan",
@@ -1101,7 +1101,7 @@
     "avoid_all_but_essential_travel_to_parts",
     "avoid_all_travel_to_parts"
    ],
-   "maj": "2026-12-10"
+   "maj": "2026-12-23"
   },
   "PL": {
    "fiche": "poland",
@@ -1170,7 +1170,7 @@
    "fiche": "serbia",
    "nom": "Serbia",
    "alertes": [],
-   "maj": "2026-12-12"
+   "maj": "2026-12-22"
   },
   "RU": {
    "fiche": "russia",
@@ -1245,7 +1245,7 @@
    "fiche": "slovakia",
    "nom": "Slovakia",
    "alertes": [],
-   "maj": "2026-12-18"
+   "maj": "2026-12-23"
   },
   "SL": {
    "fiche": "sierra-leone",
@@ -1271,7 +1271,7 @@
    "alertes": [
     "avoid_all_travel_to_parts"
    ],
-   "maj": "2026-06-04"
+   "maj": "2026-12-24"
   },
   "SR": {
    "fiche": "suriname",
@@ -1349,7 +1349,7 @@
    "alertes": [
     "avoid_all_but_essential_travel_to_parts"
    ],
-   "maj": "2026-10-12"
+   "maj": "2026-12-22"
   },
   "TJ": {
    "fiche": "tajikistan",
@@ -1436,7 +1436,7 @@
    "fiche": "uganda",
    "nom": "Uganda",
    "alertes": [],
-   "maj": "2026-11-06"
+   "maj": "2026-12-23"
   },
   "US": {
    "fiche": "usa",
