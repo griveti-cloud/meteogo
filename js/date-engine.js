@@ -23,6 +23,9 @@
   function t1(x) { return IMP ? r0(tc(x)) : f1(x); }
   function t0(x) { return r0(tc(x)); }
   function fmtH(h) { var t = Math.round(h * 12) * 5; return fmt(NF.h, { h: Math.floor(t / 60), mm: pad(t % 60) }); }
+  // « ≈ 560 km » sous 800 km (train ou voiture), sinon « ≈ 5 h 35 de vol » : lib/engine_render.trajet
+  var NEAR_KM = 800, VOL_PROCHE = 1.7;
+  function trajet(x, tpl) { return x.km < NEAR_KM ? '≈ ' + fmtKm(x.km) : fmt(tpl || T.flight, { h: fmtH(x.h) }); }
   function fmtKm(km) { var n = String(Math.round(IMP ? km / 1.609344 : km)), sep = NF.th, out = ''; while (n.length > 3) { out = sep + n.slice(-3) + out; n = n.slice(0, -3); } return n + out + (IMP ? ' mi' : ' km'); }
   function D(iso) { var p = iso.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); }
   function valide(iso) { var p = String(iso).split('-'), d = D(iso); return p.length === 3 && d.getUTCFullYear() === +p[0] && d.getUTCMonth() === +p[1] - 1 && d.getUTCDate() === +p[2]; }
@@ -154,7 +157,7 @@
   function dryTxt(x, w) { return x.daily ? fmt(T.dry_years, { k: x.dry, n: x.ns }) : (x.mean < 0.5 ? fmt(T.lt1, { n: w.n }) : fmt(T.approx_days, { x: f1(x.mean), n: w.n })); }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   function factText(f, w) {
-    var x = f.x, o = { t: t0(x.tmax), h: fmtH(x.h), dep: depOf()[0], b: sansEmoji(L.budget[String(x.d.bi)]).toLowerCase(), dry: dryTxt(x, w), bm: L.months[x.best], bs: f1(x.bestSc), x: f1(x.mean), n: w.n, s: f1(x.score), tn: t0(x.tmin), tx: t0(x.tmax) };
+    var x = f.x, o = { t: t0(x.tmax), h: trajet(x), dep: depOf()[0], b: sansEmoji(L.budget[String(x.d.bi)]).toLowerCase(), dry: dryTxt(x, w), bm: L.months[x.best], bs: f1(x.bestSc), x: f1(x.mean), n: w.n, s: f1(x.score), tn: t0(x.tmin), tx: t0(x.tmax) };
     var s = fmt(T[f.fn], o);
     return f.fn === 'fd_safe' ? cap(s) : s;
   }
@@ -187,7 +190,7 @@
     $('me-uc').value = st.uc;
     var mtn = st.uc === 'ski' || st.uc === 'rando';
     $('me-heat-row').hidden = mtn;
-    setSelect('me-fly', st.fly, st.fly >= 16 ? '' : 'Moins de ' + (st.fly % 1 === 0 ? fmt(NF.h0, { h: st.fly }) : fmtH(st.fly)));
+    setSelect('me-fly', st.fly, st.fly >= 16 ? '' : st.fly === VOL_PROCHE ? 'Moins de 800 km' : 'Moins de ' + (st.fly % 1 === 0 ? fmt(NF.h0, { h: st.fly }) : fmtH(st.fly)) + ' de vol');
     setSelect('me-heat', st.heat); setSelect('me-chaud', st.chaud == null ? 99 : st.chaud); setSelect('me-moite', st.moite || 0); setSelect('me-budget', st.budget); setSelect('me-secu', st.rl);
     if ($('me-chaud-row')) { $('me-chaud-row').hidden = mtn; $('me-moite-row').hidden = mtn; }
     var allowed = mtn ? ['score', 'meteo', 'near', 'cheap'] : ['score', 'meteo', 'dry', 'hot', 'near', 'cheap'];
@@ -219,7 +222,7 @@
     var alerte = x.rl >= 2 ? ' · <span class="mo-alerte">' + esc(sansEmoji(L.secu[String(x.rl)])) + '</span>' : '';
     var bi = Math.max(1, Math.min(5, d.bi));
     return '<li class="mo-ligne"><a class="mo-lien" href="' + href(x) + '"><span class="mo-rang">' + (i + 1) + '</span>' + img +
-      '<span class="mo-nom"><strong>' + esc(nom) + '</strong><span>' + esc(d.p[NI]) + ' · ' + esc(fmt(X.flight, { h: fmtH(x.h) })) + '</span></span>' +
+      '<span class="mo-nom"><strong>' + esc(nom) + '</strong><span>' + esc(d.p[NI]) + ' · ' + esc(trajet(x, X.flight)) + '</span></span>' +
       '<span class="mo-infos"><span>' + temp + mer + '</span><span>' + pluie(x, w) + '</span>' +
       '<span title="' + esc(fmt(X.budget_t, { b: sansEmoji(L.budget[String(bi)]) })) + '">' + EUROS[bi] + alerte + '</span></span>' +
       '<span class="mg-note">' + f1(x.score) + '<span class="mg-sur10">/10</span></span></a></li>';
@@ -329,6 +332,8 @@
     if (v === 'custom') return;
     C.touched = true; st.dep = Number(v); saveDep(); render(); ensureData().then(render, fail);
   });
+  // drapeau du pays à partir du code ISO à deux lettres (lettres régionales Unicode)
+  function drapeau(cc) { cc = String(cc || '').toUpperCase(); return /^[A-Z]{2}$/.test(cc) ? String.fromCodePoint(0x1F1E6 + cc.charCodeAt(0) - 65, 0x1F1E6 + cc.charCodeAt(1) - 65) + ' ' : ''; }
   var cityTimer = null, cityReq = 0;
   $('me-city-q').addEventListener('input', function (e) {
     var q = e.target.value.trim(), box = $('me-city-sug');
@@ -339,7 +344,7 @@
       fetch('https://geocoding-api.open-meteo.com/v1/search?count=6&language=' + LANG.slice(0, 2) + '&name=' + encodeURIComponent(q)).then(function (r) { return r.json(); }).then(function (d) {
         if (id !== cityReq) return;
         var res = (d && d.results) || [];
-        box.innerHTML = res.length ? res.map(function (x, i) { var lab = x.name + ' (' + [x.admin1, x.country].filter(Boolean).join(', ') + ')'; return '<button type="button" role="option" data-i="' + i + '">' + esc(lab) + '</button>'; }).join('') : '<p>' + esc(T.city_none) + '</p>';
+        box.innerHTML = res.length ? res.map(function (x, i) { var lab = x.name + ' (' + [x.admin1, x.country].filter(Boolean).join(', ') + ')'; return '<button type="button" role="option" data-i="' + i + '">' + drapeau(x.country_code) + esc(lab) + '</button>'; }).join('') : '<p>' + esc(T.city_none) + '</p>';
         box.__res = res;
       }).catch(function () { if (id === cityReq) box.innerHTML = '<p>' + esc(T.city_err) + '</p>'; });
     }, 300);
@@ -377,18 +382,32 @@
     function chipVals(id) { return Array.prototype.map.call($(id).options, function (o) { return o.value; }); }
     var uc = { soleil: 'gen', gen: 'gen', plage: 'plage', rando: 'rando', randonnee: 'rando', ski: 'ski' }[q.envie];
     if (uc) { st.uc = uc; any = true; }
-    if (q.depart) { for (var i = 0; i < L.deps.length; i++) if (norm(L.deps[i][0]) === norm(q.depart)) { st.dep = i; saveDep(); any = true; } }
+    if (q.depart) { for (var i = 0; i < L.deps.length; i++) if (norm(L.deps[i][0]) === norm(q.depart)) { st.dep = i; saveDep(); any = true; depUrl = true; } }
+    // lieu quelconque transmis par l'accueil : ?depart=Dijon&dlat=47.32&dlon=5.04 (non enregistré : position du moment)
+    var la = Number(q.dlat), lo = Number(q.dlon);
+    if (!depUrl && q.depart && q.dlat && q.dlon && isFinite(la) && isFinite(lo) && Math.abs(la) <= 90 && Math.abs(lo) <= 180) {
+      st.dep = -1; st.depName = String(q.depart).slice(0, 60); st.depLat = la; st.depLon = lo; any = true; depUrl = true;
+    }
     var iso = /^\d{4}-\d{2}-\d{2}$/;
     if (iso.test(q.du || '') && iso.test(q.au || '') && !isNaN(D(q.du)) && !isNaN(D(q.au))) { st.from = q.du; st.to = q.au < q.du ? q.du : q.au; matchDates(); any = true; }
     if (q.region && Object.prototype.hasOwnProperty.call(L.regions, q.region)) { st.reg = q.region; any = true; }
-    var v = Number(q.vol); if (q.vol && v >= 1 && v <= 16) { st.fly = Math.round(v * 2) / 2; any = true; }
+    var v = Number(q.vol); if (q.vol && v >= 1 && v <= 16) { st.fly = v === VOL_PROCHE ? v : Math.round(v * 2) / 2; any = true; }
     [['temp', 'heat', 'me-heat'], ['plafond', 'chaud', 'me-chaud'], ['moite', 'moite', 'me-moite'], ['budget', 'budget', 'me-budget'], ['securite', 'rl', 'me-secu']].forEach(function (f) { if (q[f[0]] && chipVals(f[2]).indexOf(q[f[0]]) >= 0) { st[f[1]] = Number(q[f[0]]); any = true; } });
     if (q.vacances) { var m = q.vacances.match(/^([a-z]+)(?:-([abc]))?$/), hs = holidays(); if (m) for (var k = 0; k < hs.length; k++) if (hs[k].id === m[1]) { st.preset = hs[k].id; if (m[2]) st.zone = m[2].toUpperCase(); var r = rangeOf(hs[k]); st.from = r[0]; st.to = r[1]; any = true; } }
     if (any) st.shown = C.page;
     return any;
   }
-  var fromAddr = fromQuery();
+  var depUrl = false, fromAddr = fromQuery();
   if (fromHash() || fromAddr || fromStore) { C.touched = true; render(); ensureData().then(render, fail); }
+  // Sans départ choisi ni transmis : position approximative du visiteur (/api/geo, adresse IP via Cloudflare,
+  // aucune demande d'autorisation, rien n'est enregistré). Demande de Gilles du 25/12/2026.
+  if (!fromStore && !depUrl && window.fetch) {
+    fetch('/api/geo').then(function (r) { return r.ok ? r.json() : null; }).then(function (g) {
+      if (!g || !g.city || typeof g.lat !== 'number' || typeof g.lon !== 'number') return;
+      st.dep = -1; st.depName = g.city; st.depLat = g.lat; st.depLon = g.lon;
+      C.touched = true; render(); ensureData().then(render, fail);
+    }).catch(function () {});
+  }
   // préchargement discret pour que la première action soit instantanée
   var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 1500); };
   idle(function () { ensureData().catch(function () {}); });

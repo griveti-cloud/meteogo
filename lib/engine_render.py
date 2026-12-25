@@ -170,6 +170,13 @@ class R:
         t = js_round(h * 12) * 5
         return fmt(self.nf['h'], h=t // 60, mm=f'{t % 60:02d}')
 
+    def trajet(self, x):
+        """« ≈ 560 km » sous date_engine.PROCHE_KM, sinon « ≈ 5 h 35 de vol » (même règle que trajet() du JS)."""
+        from lib.date_engine import PROCHE_KM
+        if x['km'] < PROCHE_KM:
+            return '≈ ' + self.fmt_km(x['km'])
+        return fmt(self.T['flight'], h=self.fmt_h(x['h']))
+
     def fmt_km(self, km):
         v = km / 1.609344 if self.imp else km
         n, sep, out = str(js_round(v)), self.nf['th'], ''
@@ -210,7 +217,7 @@ class R:
     def fact_text(self, f, w, st):
         x, L = f['x'], self.L
         # température arrondie et budget sans pictogramme (charte MeteoGo, 8/12/2026)
-        s = fmt(self.T[f['fn']], t=self.t0(x['tmax']), h=self.fmt_h(x['h']), dep=L['deps'][st['dep']][0] if st['dep'] >= 0 else st.get('depName', ''),
+        s = fmt(self.T[f['fn']], t=self.t0(x['tmax']), h=self.trajet(x), dep=L['deps'][st['dep']][0] if st['dep'] >= 0 else st.get('depName', ''),
                 b=_EMOJI.sub('', L['budget'][str(x['d']['bi'])]).strip().lower(), dry=self.dry_txt(x, w), bm=L['months'][x['best']],
                 bs=self.f1(x['bestSc']), x=self.f1(x['mean']), n=w['n'], s=self.f1(x['score']),
                 tn=self.t0(x['tmin']), tx=self.t0(x['tmax']))
@@ -249,7 +256,7 @@ def item_html(r, x, i, w):
     badges = ('<span class="me-badge v' + str(x['rl']) + '">' + esc(L['secu'][str(x['rl'])]) + '</span>'
               '<span class="me-badge">' + esc(L['budget'][str(max(1, min(5, x['d']['bi'])))]) + '</span>')
     temp = (r.t0(x['tmin']) + ' / ' + r.t0(x['tmax']) + r.U) if x['uc'] == 'ski' else (r.t1(x['tmax']) + r.U)
-    sub = (fmt(T['sea'], t=r.t1(x['sea'])) + ' · ' if (x['sea'] is not None and x['uc'] != 'ski') else '') + fmt(T['flight'], h=r.fmt_h(x['h']))
+    sub = (fmt(T['sea'], t=r.t1(x['sea'])) + ' · ' if (x['sea'] is not None and x['uc'] != 'ski') else '') + r.trajet(x)
     return ('<article class="me-item"><div class="me-rank">' + str(i + 1) + '</div>'
             '<div class="me-name"><a href="' + r.href(x) + '">' + r.nm(x) + '</a><span>' + esc(x['d']['p'][r.ni]) + ' · ' + r.fmt_km(x['km']) + '</span><div class="me-badges">' + badges + '</div></div>'
             '<div class="me-metrics"><span class="me-t">' + temp + '</span><span>' + esc(sub) + '</span></div>'

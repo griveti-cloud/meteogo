@@ -73,7 +73,8 @@ REGIONS = {  # identifiant de generate_index_hub.MEGAS : (nom affiché, destinat
     'ameriques-s': ('Amérique du Sud', 'bariloche'), 'oceanie': ('Océanie', 'fidji'),
 }
 BANDES_MOBILE = 8
-VOLS = [('', 'Indifférent'), ('3', 'Moins de 3 h'), ('4', 'Moins de 4 h'), ('6', 'Moins de 6 h'), ('9', 'Moins de 9 h')]
+VOLS = [('', 'Indifférent'), ('1.7', 'Moins de 800 km'), ('3', 'Moins de 3 h de vol'), ('4', 'Moins de 4 h de vol'),
+        ('6', 'Moins de 6 h de vol'), ('9', 'Moins de 9 h de vol')]
 CHEVRON = ('<svg viewBox="0 0 24 24" fill="none" stroke="#011A48" stroke-width="3" stroke-linecap="round" '
            'aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>')
 INITIALES = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D']
@@ -157,11 +158,12 @@ def items_top(rangs, infos, mi, dep):
     out = []
     for i, (slug, t, tmax) in enumerate(rangs):
         nom, pays, la, lo = infos[slug][:4]
-        h = E.flight_h(E._hav(dep[1], dep[2], la, lo))
+        km = E._hav(dep[1], dep[2], la, lo)
+        trajet = f'≈ {RR.fmt_km(km)}' if km < E.PROCHE_KM else f'≈ {RR.fmt_h(E.flight_h(km))} de vol'
         rg, eq = rang_egal(rangs, i)
         out.append(f'<li><span class="mg-top-rang"{" title=\"ex æquo\"" if eq else ""}>{rg}</span><span class="mg-top-nom">'
                    f'<a href="{fiche_mois(slug, mi)}">{esc(nom)}</a>'
-                   f'<span class="mg-top-sous">{esc(pays)} · {tmax} °C · ≈ {esc(RR.fmt_h(h))} de vol</span></span>'
+                   f'<span class="mg-top-sous">{esc(pays)} · {tmax} °C · {esc(trajet)}</span></span>'
                    f'<span class="mg-note">{note10(t)}</span></li>')
     return ''.join(out)
 
@@ -183,7 +185,9 @@ def cartes(rows, mi, credits, eager=False):
             f'<div class="mg-carte-pays">{esc(d["p"][0])}</div>'
             f'<dl class="mg-chiffres"><div><dt>max.</dt><dd>{RR.t0(x["tmax"])} °C</dd></div>'
             f'<div><dt>jours de pluie</dt><dd>{RR.r0(x["share"] * 100)} %</dd></div>'
-            f'<div><dt>de vol</dt><dd>{esc(vol(x))}</dd></div></dl></div></a></li>')
+            + (f'<div><dt>de Paris</dt><dd>≈ {esc(RR.fmt_km(x["km"]))}</dd></div>' if x['km'] < E.PROCHE_KM
+               else f'<div><dt>de vol</dt><dd>{esc(vol(x))}</dd></div>')
+            + '</dl></div></a></li>')
     return ''.join(out)
 
 

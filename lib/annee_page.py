@@ -129,7 +129,7 @@ def page(view, st, tete_args, config_js, js_src):
 <div class="mo-ville" id="me-city" hidden><input type="search" id="me-city-q" autocomplete="off" placeholder="{esc(L['t']['city_ph'])}" aria-label="{esc(L['t']['city_ph'])}"><div class="mo-ville-sug" id="me-city-sug" role="listbox"></div></div>
 <div class="mo-reglages">
 <details><summary>Filtres</summary><div class="mo-panneau">
-<label>Temps de vol<select id="me-fly">{options(VOLS, st['fly'])}</select></label>
+<label>Éloignement<select id="me-fly">{options(VOLS, st['fly'])}</select></label>
 <label>Bons mois dans l’année<select id="me-good">{options(BONS, st['good'])}</select></label>
 <label>Budget sur place<select id="me-budget">{options([(v, sans_emoji(t)) for v, t in L['budget_opts']], st['budget'])}</select></label>
 <label>Sécurité<select id="me-secu">{options([(v, SECU_TXT[v]) for v, _ in L['secu_opts']], st['rl'])}</select></label>
