@@ -23,7 +23,7 @@ CHEVRON = ('<svg viewBox="0 0 24 24" fill="none" stroke="#011A48" stroke-width="
 ENVIES = [('gen', 'le soleil'), ('plage', 'la plage'), ('rando', 'la randonnée'), ('ski', 'le ski')]
 EUROS = ['', '€', '€€', '€€€', '€€€€', '€€€€€']
 PROJETS = {'plage': 'Plage et baignade', 'rando': 'Nature et randonnée', 'ski': 'Ski et neige'}
-VOLS = [(16, 'Indifférent'), (3, 'Moins de 3 h'), (4, 'Moins de 4 h'), (6, 'Moins de 6 h'), (9, 'Moins de 9 h'), (12, 'Moins de 12 h')]
+VOLS = [(16, 'Indifférent'), (1.7, 'Moins de 800 km'), (3, 'Moins de 3 h de vol'), (4, 'Moins de 4 h de vol'), (6, 'Moins de 6 h de vol'), (9, 'Moins de 9 h de vol'), (12, 'Moins de 12 h de vol')]
 SECU_TXT = {4: 'Toutes, y compris déconseillées', 2: 'Sauf voyages à éviter', 1: 'Mesures normales seulement'}
 _EMOJI = re.compile('[\U0001F000-\U0001FAFF☀-➿]️?\\s?')
 
@@ -133,7 +133,7 @@ class Rendu:
         bi = max(1, min(5, d['bi']))
         return (f'<li class="mo-ligne"><a class="mo-lien" href="{self.href(x, st)}">'
                 f'<span class="mo-rang">{i + 1}</span>{img}'
-                f'<span class="mo-nom"><strong>{esc(nom)}</strong><span>{esc(d["p"][0])} · {esc(fmt(TX["flight"], h=r.fmt_h(x["h"])))}</span></span>'
+                f'<span class="mo-nom"><strong>{esc(nom)}</strong><span>{esc(d["p"][0])} · {esc(r.trajet(x) if x.get("proche") else fmt(TX["flight"], h=r.fmt_h(x["h"])))}</span></span>'
                 f'<span class="mo-infos"><span>{temp}{mer}</span><span>{self.pluie(x, w)}</span>'
                 f'<span title="{esc(fmt(TX["budget_t"], b=sans_emoji(L["budget"][str(bi)])))}">{EUROS[bi]}{alerte}</span></span>'
                 f'<span class="mg-note">{r.f1(x["score"])}<span class="mg-sur10">/10</span></span></a></li>')
@@ -347,7 +347,7 @@ def page(ds, mi, view, st, meilleurs, tete_args, config_js, js_src):
 <label>Raccourci<select id="me-presets">{options(presets, st['preset'])}</select></label>
 <label id="me-zone-row" hidden>Zone scolaire<select id="me-zone">{zone_opts}</select></label></div></details>
 <details><summary>Filtres</summary><div class="mo-panneau">
-<label>Temps de vol<select id="me-fly">{options(VOLS, st['fly'])}</select></label>
+<label>Éloignement<select id="me-fly">{options(VOLS, st['fly'])}</select></label>
 <label id="me-heat-row">Chaleur l’après-midi<select id="me-heat">{options(L['heat_opts'], st['heat'])}</select></label>
 <label id="me-chaud-row">Chaleur maximale<select id="me-chaud">{options(L['chaud_opts'], st['chaud'])}</select></label>
 <label id="me-moite-row">Humidité<select id="me-moite">{options(L['moite_opts'], st['moite'])}</select></label>
@@ -386,7 +386,7 @@ def page(ds, mi, view, st, meilleurs, tete_args, config_js, js_src):
 <li>Dates de vacances : calendrier scolaire officiel du ministère de l’Éducation nationale.</li></ul></div>
 <div><h3>Ce qu’il faut savoir</h3><ul>
 <li>Dix saisons, c’est un historique court : « 8 ans sur 10 » veut dire « le plus souvent », pas « garanti ».</li>
-<li>Temps de vol estimé d’après la distance (45 min plus la distance à 850 km/h), pour un vol direct.</li>
+<li>Éloignement : distance à vol d’oiseau depuis votre ville de départ, affichée telle quelle jusqu’à 800 km (on y va souvent en train ou en voiture), puis convertie en temps de vol direct estimé (45 min plus la distance à 850 km/h).</li>
 <li>Pays où le Royaume-Uni ou le Canada déconseillent les voyages (tous, ou non essentiels) exclus par défaut ; les pays dont seules certaines zones sont déconseillées restent affichés, avec la mention.</li>
 <li>Températures de la réanalyse ERA5, en moyenne un peu sous les relevés des stations ; recalées sur la station la plus proche quand l’écart propre au lieu dépasse 1,5 °C (îles montagneuses, côtes).</li></ul></div>
 </div>

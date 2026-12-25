@@ -85,7 +85,7 @@ I18N = {
             'top': 'Top {n} · {uc}{reg} · {where}', 'your_dates_where': 'vos dates',
             'count': '{k} destinations sur {n} analysées correspondent à vos critères.',
             'count1': '{k} destination sur {n} analysées correspond à vos critères.',
-            'empty': 'Aucune destination ne correspond. Allongez le temps de vol, élargissez la région ou baissez la chaleur demandée.',
+            'empty': 'Aucune destination ne correspond. Élargissez l’éloignement, élargissez la région ou baissez la chaleur demandée.',
             'err_missing': 'Indiquez une date de départ et une date de retour.', 'err_order': 'La date de retour doit suivre la date de départ.',
             'err_long': 'Choisissez un séjour de deux mois au plus.',
             'err_invalid': 'Cette date n’existe pas : vérifiez le jour et le mois.',
@@ -93,9 +93,9 @@ I18N = {
             'f_trap': 'Bonne destination, mauvaises dates', 'f_trap_far': 'Plus loin, le piège',
             'f_best_ski': 'Le meilleur score ski', 'f_best_rando': 'Le meilleur score randonnée', 'f_near_m': 'La plus proche', 'f_cheap_m': 'La moins chère',
             'dry_years': 'plutôt sèche {k} années sur {n}', 'lt1': 'moins d’un jour de pluie sur {n}', 'approx_days': '≈ {x} j de pluie sur {n}',
-            'fd_safe': '{dry}, {t} °C, ≈ {h} de vol.', 'fd_near': '≈ {h} de vol depuis {dep}, {t} °C, {dry}.',
+            'fd_safe': '{dry}, {t} °C, {h}.', 'fd_near': '{h} depuis {dep}, {t} °C, {dry}.',
             'fd_cheap': 'Budget {b}, {t} °C, {dry}.', 'fd_trap': 'Excellente en {bm} ({bs}/10), mais {x} jours de pluie sur {n} à ces dates.',
-            'fd_best_m': '{s}/10, {tn} à {tx} °C, ≈ {h} de vol.', 'fd_near_m': '≈ {h} de vol depuis {dep}, score {s}/10.', 'fd_cheap_m': 'Budget {b}, score {s}/10.',
+            'fd_best_m': '{s}/10, {tn} à {tx} °C, {h}.', 'fd_near_m': '{h} depuis {dep}, score {s}/10.', 'fd_cheap_m': 'Budget {b}, score {s}/10.',
             'flight': '≈ {h} de vol', 'sea': 'Mer {t} °C', 'card': 'Fiche',
             'dry_line': 'Presque sec <b>{k} années sur {n}</b> · {x} j de pluie sur {d}', 'approx_line': '{x} (moyenne du mois)',
             'approx_lt1': 'Moins d’un jour de pluie sur {n}', 'approx_n': '≈ {x} j de pluie sur {n}',
@@ -153,9 +153,9 @@ I18N = {
             'f_trap': 'Great place, wrong dates', 'f_trap_far': 'Further away, the trap',
             'f_best_ski': 'Best skiing score', 'f_best_rando': 'Best hiking score', 'f_near_m': 'Closest', 'f_cheap_m': 'Cheapest',
             'dry_years': 'mostly dry {k} years out of {n}', 'lt1': 'less than one rainy day out of {n}', 'approx_days': '≈ {x} rainy days out of {n}',
-            'fd_safe': '{dry}, {t} °C, ≈ {h} flight.', 'fd_near': '≈ {h} flight from {dep}, {t} °C, {dry}.',
+            'fd_safe': '{dry}, {t} °C, {h}.', 'fd_near': '{h} from {dep}, {t} °C, {dry}.',
             'fd_cheap': 'Cost of living: {b}, {t} °C, {dry}.', 'fd_trap': 'Excellent in {bm} ({bs}/10), but {x} rainy days out of {n} on these dates.',
-            'fd_best_m': '{s}/10, {tn} to {tx} °C, ≈ {h} flight.', 'fd_near_m': '≈ {h} flight from {dep}, score {s}/10.', 'fd_cheap_m': 'Cost of living: {b}, score {s}/10.',
+            'fd_best_m': '{s}/10, {tn} to {tx} °C, {h}.', 'fd_near_m': '{h} from {dep}, score {s}/10.', 'fd_cheap_m': 'Cost of living: {b}, score {s}/10.',
             'flight': '≈ {h} flight', 'sea': 'Sea {t} °C', 'card': 'Guide',
             'dry_line': 'Nearly dry <b>{k} years out of {n}</b> · {x} rainy days out of {d}', 'approx_line': '{x} (monthly average)',
             'approx_lt1': 'Less than one rainy day out of {n}', 'approx_n': '≈ {x} rainy days out of {n}',
@@ -287,7 +287,8 @@ def build_dataset(dests, climate, country_info):
 def write_dataset(dataset, path=None):
     path = Path(path or (ROOT / 'engine' / f'data-{DATA_VERSION}.json'))
     path.parent.mkdir(parents=True, exist_ok=True)
-    json.dump({'years': YEARS, 'dests': dataset}, open(path, 'w', encoding='utf-8'),
+    from lib import trajet as TR
+    json.dump({'years': YEARS, 'dests': dataset, 'terre': TR.carte()}, open(path, 'w', encoding='utf-8'),
               ensure_ascii=False, separators=(',', ':'))
     return path
 
@@ -345,6 +346,13 @@ def _hav(a, b, c, d):
 
 def flight_h(km):
     return 0.75 + km / 850
+
+
+# En deçà, on affiche la distance et non une durée de vol : en France et chez les voisins, on part
+# surtout en train ou en voiture (demande de Gilles du 25/12/2026), sauf traversée de mer (lib/trajet.py).
+# Filtre « Éloignement » : 1,7 h de vol estimé = 800 km.
+PROCHE_KM = 800
+VOL_PROCHE = 1.7
 
 
 def _bit(b64, i, _cache={}):
@@ -405,6 +413,8 @@ def evaluate(rec, w, uc, dep):
             o['ns'] = len(seasons)
     o['km'] = _hav(dep[1], dep[2], rec['la'], rec['lo'])
     o['h'] = flight_h(o['km'])
+    from lib import trajet as TR
+    o['proche'] = TR.proche(dep[1], dep[2], rec['la'], rec['lo'], o['km'])
     s_all = [x for x in M['s'] if x is not None]
     o['bestSc'] = max(s_all)
     o['rl'] = rec['rl']

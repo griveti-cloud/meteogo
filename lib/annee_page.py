@@ -60,7 +60,7 @@ class RenduA:
         bi = max(1, min(5, d['bi']))
         return (f'<li class="mo-ligne"><a class="mo-lien" href="{fiche_annuelle(d["s"])}">'
                 f'<span class="mo-rang">{i + 1}</span>{img}'
-                f'<span class="mo-nom"><strong>{esc(nom)}</strong><span>{esc(d["p"][0])} · {esc(fmt(TXA["flight"], h=r.fmt_h(x["h"])))}</span></span>'
+                f'<span class="mo-nom"><strong>{esc(nom)}</strong><span>{esc(d["p"][0])} · {esc(r.trajet(x) if x.get("proche") else fmt(TXA["flight"], h=r.fmt_h(x["h"])))}</span></span>'
                 f'<span class="mo-infos"><span>{fmt(TXA["temps"], a=r.t0(x["t1"]), b=r.t0(x["t2"]))}</span>'
                 f'<span>{fmt(TXA["good"], g=x["good"])} {self.frise(x)}</span>'
                 f'<span title="{esc(fmt(TXA["budget_t"], b=sans_emoji(L["budget"][str(bi)])))}">{EUROS[bi]}{alerte}</span></span>'
@@ -129,7 +129,7 @@ def page(view, st, tete_args, config_js, js_src):
 <div class="mo-ville" id="me-city" hidden><input type="search" id="me-city-q" autocomplete="off" placeholder="{esc(L['t']['city_ph'])}" aria-label="{esc(L['t']['city_ph'])}"><div class="mo-ville-sug" id="me-city-sug" role="listbox"></div></div>
 <div class="mo-reglages">
 <details><summary>Filtres</summary><div class="mo-panneau">
-<label>Temps de vol<select id="me-fly">{options(VOLS, st['fly'])}</select></label>
+<label>Éloignement<select id="me-fly">{options(VOLS, st['fly'])}</select></label>
 <label>Bons mois dans l’année<select id="me-good">{options(BONS, st['good'])}</select></label>
 <label>Budget sur place<select id="me-budget">{options([(v, sans_emoji(t)) for v, t in L['budget_opts']], st['budget'])}</select></label>
 <label>Sécurité<select id="me-secu">{options([(v, SECU_TXT[v]) for v, _ in L['secu_opts']], st['rl'])}</select></label>

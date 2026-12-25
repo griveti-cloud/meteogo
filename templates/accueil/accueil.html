@@ -12,15 +12,19 @@
 
 <div class="mg-hero" id="panneau-ou" role="tabpanel" aria-labelledby="onglet-ou">
 <form class="mg-hero-texte" id="mg-form-ou" action="{{FORM_ACTION}}" method="get">
-<p class="mg-phrase mg-penche">Je pars <span class="mg-choix"><select id="mg-mois" aria-label="Mois">{{OPT_MOIS}}</select>{{CHEVRON}}</span>, pour <span class="mg-choix"><select id="mg-envie" name="envie" aria-label="Envie">{{OPT_ENVIES}}</select>{{CHEVRON}}</span>, depuis <span class="mg-choix"><select id="mg-depart" name="depart" aria-label="Ville de départ">{{OPT_DEPARTS}}</select>{{CHEVRON}}</span>.</p>
+<p class="mg-phrase mg-penche">Je pars <span class="mg-choix"><select id="mg-mois" aria-label="Mois">{{OPT_MOIS}}</select>{{CHEVRON}}</span>, pour <span class="mg-choix"><select id="mg-envie" name="envie" aria-label="Envie">{{OPT_ENVIES}}</select>{{CHEVRON}}</span>, depuis <button type="button" class="mg-lieu" id="mg-lieu" aria-controls="mg-lieu-q" title="Changer la ville de départ">{{DEPART_NOM}}</button>.<input type="hidden" name="depart" id="mg-depart" value=""><input type="hidden" name="dlat" id="mg-dlat" value="" disabled><input type="hidden" name="dlon" id="mg-dlon" value="" disabled></p>
 <details class="mg-filtres">
 <summary>+ Dates précises et filtres</summary>
 <div class="mg-filtres-grille">
 <label>Du<input type="date" name="du" id="mg-du" min="{{DATE_MIN}}" max="{{DATE_MAX}}"></label>
 <label>Au<input type="date" name="au" id="mg-au" min="{{DATE_MIN}}" max="{{DATE_MAX}}"></label>
 <label>Vacances scolaires<select name="vacances" id="mg-vacances">{{OPT_VACANCES}}</select></label>
+<div class="mg-lieu-champ"><label for="mg-lieu-q">Ville de départ</label>
+<input type="search" id="mg-lieu-q" autocomplete="off" placeholder="Une ville, un village, partout dans le monde" aria-describedby="mg-lieu-actuel" aria-controls="mg-lieu-sug">
+<p class="mg-lieu-actuel" id="mg-lieu-actuel">Départ actuel : <strong id="mg-lieu-nom">{{DEPART_NOM}}</strong> <button type="button" class="mg-lieu-pos" id="mg-lieu-pos" hidden>Revenir à ma position</button></p>
+<div class="mg-lieu-sug" id="mg-lieu-sug" role="listbox" aria-label="Lieux trouvés"></div></div>
 <label>Région<select name="region">{{OPT_REGIONS}}</select></label>
-<label>Temps de vol<select name="vol">{{OPT_VOL}}</select></label>
+<label>Éloignement<select name="vol">{{OPT_VOL}}</select></label>
 <label>Température<select name="temp">{{OPT_TEMP}}</select></label>
 <label>Budget sur place<select name="budget">{{OPT_BUDGET}}</select></label>
 <label>Sécurité<select name="securite">{{OPT_SECU}}</select></label>
@@ -34,7 +38,7 @@
 <ol class="mg-top" id="mg-top" aria-live="polite">{{REPONSE_TOP}}</ol>
 <p class="mg-hors-saison" id="mg-hors-saison"{{HORS_SAISON_HIDDEN}}>Hors saison : aucune destination n'atteint 7,6 ce mois-ci pour cette envie.</p>
 <p class="mg-egalite" id="mg-egalite"{{EGALITE_HIDDEN}}>Même rang = même note au dixième près. L’ordre suit alors la note avant arrondi ; un écart de quelques dixièmes ne fait pas de vraie différence sur place.</p>
-<p class="mg-reponse-pied">MeteoScore sur 10, climat observé de 2016 à 2025, pays déconseillés exclus. Vol direct estimé depuis <span id="mg-depart-nom">{{DEPART_NOM}}</span>. Changez le mois ou l'envie : la réponse suit.</p>
+<p class="mg-reponse-pied">MeteoScore sur 10, climat observé de 2016 à 2025, pays déconseillés exclus. Distance à vol d’oiseau jusqu’à 800 km, temps de vol direct estimé au-delà, depuis <span id="mg-depart-nom">{{DEPART_NOM}}</span>. Changez le mois ou l'envie : la réponse suit.</p>
 </section>
 </div>
 

@@ -62,11 +62,62 @@
   window.addEventListener('hashchange', depuisAncre);
 
   // ── « Où partir ? » : réponse immédiate ──
-  var fMois = $('mg-mois'), fEnvie = $('mg-envie'), fDep = $('mg-depart'), form = $('mg-form-ou');
+  var fMois = $('mg-mois'), fEnvie = $('mg-envie'), form = $('mg-form-ou');
+  // Lieu de départ (demande de Gilles du 25/12/2026) : la phrase montre le lieu réel (« depuis Dijon »), sans menu ;
+  // il se change dans les filtres, où l'on peut chercher n'importe quel lieu du monde. Ordre de priorité :
+  // choix enregistré (bdw_dep_fr, partagé avec le moteur), position approximative (/api/geo), Paris.
+  var dep = { n: D.deps[0][0], la: D.deps[0][1], lo: D.deps[0][2], i: 0 }, geo = null;
   function envie() { var v = fEnvie.value || 'soleil'; for (var i = 0; i < D.env.length; i++) if (D.env[i][0] === v) return D.env[i]; return D.env[0]; }
-  function depart() { var v = fDep.value; for (var i = 0; i < D.deps.length; i++) if ((i === 0 ? '' : D.deps[i][0].toLowerCase()) === v) return D.deps[i]; return D.deps[0]; }
+  function depart() { return [dep.n, dep.la, dep.lo]; }
+  // Trajet proche (distance en km) ou lointain (temps de vol) : même règle que lib/trajet.py.
+  // Moins de 800 km, même terre ferme que le départ (carte terre et mer de 0,25°) et pas plus de 150 km
+  // de mer en ligne droite. Hors de la carte, seul le seuil de 800 km compte.
+  var TERRE = null, TERRE_COMP = {};
+  function terreCharger(t) { if (!t || TERRE) return; var b = atob(t.bits), u = new Uint8Array(b.length); for (var k = 0; k < b.length; k++) u[k] = b.charCodeAt(k); TERRE = { lon0: t.lon0, lat0: t.lat0, pas: t.pas, w: t.largeur, h: t.hauteur, u: u }; }
+  function tCase(la, lo) { return [Math.floor((la - TERRE.lat0) / TERRE.pas), Math.floor((lo - TERRE.lon0) / TERRE.pas)]; }
+  function tDedans(j, i) { return j >= 0 && j < TERRE.h && i >= 0 && i < TERRE.w; }
+  function tTerreC(j, i) { var k = j * TERRE.w + i; return !!(TERRE.u[k >> 3] & (0x80 >> (k & 7))); }
+  function tTerre(la, lo) { var c = tCase(la, lo); return !tDedans(c[0], c[1]) || tTerreC(c[0], c[1]); }
+  function tCaseTerre(la, lo) {
+    var c = tCase(la, lo);
+    if (!tDedans(c[0], c[1])) return null;
+    for (var r = 0; r < 3; r++) for (var dj = -r; dj <= r; dj++) for (var di = -r; di <= r; di++) {
+      var j = c[0] + dj, i = c[1] + di;
+      if (Math.max(Math.abs(dj), Math.abs(di)) === r && tDedans(j, i) && tTerreC(j, i)) return j * TERRE.w + i;
+    }
+    return null;
+  }
+  function tComposante(k0) {
+    if (TERRE_COMP[k0]) return TERRE_COMP[k0];
+    var vu = {}, pile = [k0]; vu[k0] = true;
+    while (pile.length) {
+      var k = pile.pop(), j = Math.floor(k / TERRE.w), i = k % TERRE.w;
+      for (var dj = -1; dj <= 1; dj++) for (var di = -1; di <= 1; di++) {
+        var a = j + dj, b = i + di;
+        if (tDedans(a, b) && tTerreC(a, b)) { var n = a * TERRE.w + b; if (!vu[n]) { vu[n] = true; pile.push(n); } }
+      }
+    }
+    Object.keys(vu).forEach(function (k) { TERRE_COMP[k] = vu; });
+    return vu;
+  }
+  function tMerDroite(la1, lo1, la2, lo2, km) {
+    var n = Math.max(1, Math.ceil(km / 5)), pas = km / n, eau = 0, pire = 0;
+    for (var s = 0; s <= n; s++) { var t = s / n; if (tTerre(la1 + (la2 - la1) * t, lo1 + (lo2 - lo1) * t)) eau = 0; else { eau += pas; if (eau > pire) pire = eau; } }
+    return pire;
+  }
+  function trajetProche(la1, lo1, la2, lo2, km) {
+    if (km >= 800) return false;
+    if (!TERRE) return true;
+    var a = tCaseTerre(la1, lo1), b = tCaseTerre(la2, lo2);
+    if (a === null || b === null) return true;
+    if (!tComposante(a)[b]) return false;
+    return tMerDroite(la1, lo1, la2, lo2, km) <= 150;
+  }
+  terreCharger(D.terre);
+  function trajet(d, la, lo) { var km = hav(d[1], d[2], la, lo); return trajetProche(d[1], d[2], la, lo, km) ? '≈ ' + Math.round(km).toLocaleString('fr-FR') + ' km' : '≈ ' + vol(d, la, lo) + ' de vol'; }
+  function drapeau(cc) { cc = String(cc || '').toUpperCase(); return /^[A-Z]{2}$/.test(cc) ? String.fromCodePoint(0x1F1E6 + cc.charCodeAt(0) - 65, 0x1F1E6 + cc.charCodeAt(1) - 65) + ' ' : ''; }
   function reponse() {
-    var mi = Number(fMois.value), e = envie(), dep = depart(), rangs = (D.top[e[1]] || [])[mi] || [];
+    var mi = Number(fMois.value), e = envie(), d0 = depart(), rangs = (D.top[e[1]] || [])[mi] || [];
     $('mg-reponse-tete').textContent = 'Réponse immédiate · ' + D.mois[mi] + ' · ' + e[2].toLowerCase() + ' · climat 2016-2025, pas une prévision';
     // rang à égalité de note affichée (1, 1, 3), comme generate_accueil.rang_egal
     var egal = false;
@@ -75,18 +126,30 @@
       rangs.forEach(function (x) { if (x[1] > r[1]) rg++; if (x[1] === r[1]) n++; });
       if (n > 1) egal = true;
       return '<li><span class="mg-top-rang"' + (n > 1 ? ' title="ex æquo"' : '') + '>' + rg + '</span><span class="mg-top-nom"><a href="' + (mi === 12 || d[4] ? '/meilleure-periode-' + r[0] : '/' + r[0] + '-meteo-' + D.url[mi] + (e[1] === 'plage' ? '?envie=plage' : '')) + '">' + esc(d[0]) +
-        '</a><span class="mg-top-sous">' + esc(d[1]) + ' · ' + r[2] + ' °C · ≈ ' + vol(dep, d[2], d[3]) + ' de vol</span></span><span class="mg-note">' + note10(r[1]) + '</span></li>';
+        '</a><span class="mg-top-sous">' + esc(d[1]) + ' · ' + r[2] + ' °C · ' + trajet(d0, d[2], d[3]) + '</span></span><span class="mg-note">' + note10(r[1]) + '</span></li>';
     }).join('');
     $('mg-hors-saison').hidden = !(rangs.length === 0 || rangs[0][1] < D.bon);
     $('mg-egalite').hidden = !egal;
-    $('mg-depart-nom').textContent = dep[0];
     form.action = pilier(mi);
   }
-  [fMois, fEnvie, fDep].forEach(function (s) { s.addEventListener('change', function () { largeur(s); reponse(); }); });
-  fDep.addEventListener('change', function () {
-    var i = D.deps.indexOf(depart());
-    try { localStorage.setItem('bdw_dep_fr', JSON.stringify({ i: i })); } catch (e) {}
-  });
+  function majDepart() {
+    ['mg-lieu', 'mg-lieu-nom', 'mg-depart-nom'].forEach(function (id) { $(id).textContent = dep.n; });
+    var libre = dep.i < 0;
+    $('mg-depart').value = libre ? dep.n : (dep.i === 0 ? '' : dep.n.toLowerCase());
+    $('mg-dlat').disabled = $('mg-dlon').disabled = !libre;
+    $('mg-dlat').value = libre ? dep.la.toFixed(3) : ''; $('mg-dlon').value = libre ? dep.lo.toFixed(3) : '';
+    $('mg-lieu-pos').hidden = !(geo && !dep.geo);
+    reponse();
+  }
+  function choisir(n, la, lo, enregistrer) {
+    var i = -1;
+    D.deps.forEach(function (d, k) { if (d[0] === n && Math.abs(d[1] - la) < 0.2 && Math.abs(d[2] - lo) < 0.2) i = k; });
+    dep = { n: n, la: la, lo: lo, i: i, geo: !enregistrer };
+    if (enregistrer) { try { localStorage.setItem('bdw_dep_fr', JSON.stringify(i >= 0 ? { i: i } : { n: n, la: la, lo: lo })); } catch (e) {} }
+    majDepart();
+  }
+  [fMois, fEnvie].forEach(function (s) { s.addEventListener('change', function () { largeur(s); reponse(); }); });
+
   // Mois par défaut : le mois en cours au moment de l'ouverture (la page est générée à la publication,
   // son mois peut donc être périmé). Demande de Gilles du 25/12/2026.
   var moisCourant = new Date().getMonth();
@@ -94,32 +157,65 @@
     fMois.value = moisCourant; largeur(fMois); reponse();
   }
 
-  // ville de départ déjà choisie sur une page « Où partir en [mois] »
+  // 1. choix déjà enregistré (ici ou dans le moteur)
   var choisie = false;
   try {
     var sd = JSON.parse(localStorage.getItem('bdw_dep_fr') || 'null');
-    if (sd && sd.i >= 0 && D.deps[sd.i]) { choisie = true; if (sd.i > 0) { fDep.value = D.deps[sd.i][0].toLowerCase(); reponse(); } }
+    if (sd && sd.i >= 0 && D.deps[sd.i]) { choisie = true; choisir(D.deps[sd.i][0], D.deps[sd.i][1], D.deps[sd.i][2], false); dep.geo = false; }
+    else if (sd && sd.n && typeof sd.la === 'number' && typeof sd.lo === 'number') { choisie = true; choisir(String(sd.n), sd.la, sd.lo, false); dep.geo = false; }
   } catch (e) {}
-
-  // Sinon, ville de départ la plus proche du visiteur, d'après la position approximative que Cloudflare
-  // déduit de l'adresse IP (/api/geo, worker-assets.js) : aucune demande d'autorisation, rien n'est enregistré.
-  // Au-delà de 300 km de toute ville de la liste (visiteur à l'étranger), Paris reste le départ.
-  if (!choisie && window.fetch) {
+  // 2. position approximative déduite de l'adresse IP par Cloudflare : aucune demande d'autorisation,
+  //    rien n'est enregistré. Sans ville connue : Paris.
+  if (window.fetch) {
     fetch('/api/geo').then(function (r) { return r.ok ? r.json() : null; }).then(function (g) {
-      if (!g || typeof g.lat !== 'number' || typeof g.lon !== 'number') return;
-      var best = 0, dmin = Infinity;
-      D.deps.forEach(function (d, i) { var k = hav(g.lat, g.lon, d[1], d[2]); if (k < dmin) { dmin = k; best = i; } });
-      if (dmin > 300 || best === 0) return;
-      fDep.value = D.deps[best][0].toLowerCase(); largeur(fDep); reponse();
+      if (!g || !g.city || typeof g.lat !== 'number' || typeof g.lon !== 'number') return;
+      geo = { n: g.city, la: g.lat, lo: g.lon };
+      if (!choisie) choisir(geo.n, geo.la, geo.lo, false); else majDepart();
     }).catch(function () {});
   }
+  majDepart();
+
+  // Dans la phrase, le lieu ouvre les filtres sur la recherche de lieu
+  $('mg-lieu').addEventListener('click', function () {
+    var det = document.querySelector('.mg-filtres'); if (det) det.open = true;
+    $('mg-lieu-q').focus();
+  });
+  $('mg-lieu-pos').addEventListener('click', function () {
+    try { localStorage.removeItem('bdw_dep_fr'); } catch (e) {}
+    if (geo) choisir(geo.n, geo.la, geo.lo, false);
+  });
+  // Recherche de n'importe quel lieu : service de recherche de lieux d'Open-Meteo (déjà utilisé par le moteur)
+  var lieuMinuteur = null, lieuReq = 0, sug = $('mg-lieu-sug');
+  $('mg-lieu-q').addEventListener('input', function (e) {
+    var q = e.target.value.trim();
+    clearTimeout(lieuMinuteur);
+    if (q.length < 2) { sug.innerHTML = ''; return; }
+    lieuMinuteur = setTimeout(function () {
+      var id = ++lieuReq;
+      fetch('https://geocoding-api.open-meteo.com/v1/search?count=8&language=fr&name=' + encodeURIComponent(q)).then(function (r) { return r.json(); }).then(function (d) {
+        if (id !== lieuReq) return;
+        var res = (d && d.results) || [];
+        sug.__res = res;
+        sug.innerHTML = res.length ? res.map(function (x, i) {
+          return '<button type="button" role="option" data-i="' + i + '"><span class="mg-lieu-drapeau" aria-hidden="true">' + drapeau(x.country_code) + '</span>' +
+            '<strong>' + esc(x.name) + '</strong> <span>' + esc([x.admin1, x.country].filter(Boolean).join(', ')) + '</span></button>';
+        }).join('') : '<p>Aucun lieu trouvé.</p>';
+      }).catch(function () { if (id === lieuReq) sug.innerHTML = '<p>Recherche indisponible pour le moment.</p>'; });
+    }, 300);
+  });
+  sug.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || !sug.__res) return;
+    var x = sug.__res[Number(b.dataset.i)];
+    choisir(x.name, x.latitude, x.longitude, true);
+    sug.innerHTML = ''; $('mg-lieu-q').value = '';
+  });
 
   // Envoi : page du mois (ou des dates, ou des vacances), réglages non par défaut dans l'adresse
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var mi = Number(fMois.value), q = [], hash = '';
     Array.prototype.forEach.call(form.elements, function (c) {
-      if (!c.name || !c.value || c.name === 'vacances') return;
+      if (!c.name || !c.value || c.disabled || c.name === 'vacances') return;
       if ((c.name === 'du' || c.name === 'au') && !(form.elements.du.value && form.elements.au.value)) return;
       q.push(encodeURIComponent(c.name) + '=' + encodeURIComponent(c.value));
     });

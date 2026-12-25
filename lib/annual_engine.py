@@ -21,14 +21,14 @@ A18N = {
             'top': 'Top {n} · {uc}{reg} · toute l’année',
             'count': '{k} destinations sur {n} analysées correspondent à vos critères.',
             'count1': '{k} destination sur {n} analysées correspond à vos critères.',
-            'empty': 'Aucune destination ne correspond. Allongez le temps de vol, élargissez la région ou baissez le nombre de bons mois demandé.',
+            'empty': 'Aucune destination ne correspond. Élargissez l’éloignement, élargissez la région ou baissez le nombre de bons mois demandé.',
             'f_regular': 'La plus régulière', 'f_near': 'La plus proche toute l’année', 'f_cheap': 'La moins chère toute l’année',
             'f_europe': 'La meilleure en Europe (îles comprises)', 'f_best': 'Le meilleur score', 'f_near_m': 'La plus proche', 'f_cheap_m': 'La moins chère',
-            'fd_regular': '{g} bons mois sur 12, score annuel {s}/10, ≈ {h} de vol.',
-            'fd_near': '≈ {h} de vol depuis {dep}, {g} bons mois sur 12.',
+            'fd_regular': '{g} bons mois sur 12, score annuel {s}/10, {h}.',
+            'fd_near': '{h} depuis {dep}, {g} bons mois sur 12.',
             'fd_cheap': 'Budget {b}, {g} bons mois sur 12.',
             'fd_europe': '{g} bons mois sur 12, maximales de {t1} à {t2} °C.',
-            'fd_best': 'Meilleur mois : {bm} ({s}/10), ≈ {h} de vol.',
+            'fd_best': 'Meilleur mois : {bm} ({s}/10), {h}.',
             'good_line': '<b>{g} bons mois sur 12</b> · meilleurs : {bm}',
             'temps': 'Maximales de {t1} à {t2} °C', 'rain': '≈ {r} % de jours de pluie sur l’année',
             'score_year': '{s}/10', 'score_best': '{s}/10 au meilleur mois',
@@ -51,11 +51,11 @@ A18N = {
             'empty': 'No destination matches. Allow a longer flight, widen the region or ask for fewer good months.',
             'f_regular': 'Most consistent', 'f_near': 'Closest all year', 'f_cheap': 'Cheapest all year',
             'f_europe': 'Best in Europe (islands included)', 'f_best': 'Best score', 'f_near_m': 'Closest', 'f_cheap_m': 'Cheapest',
-            'fd_regular': '{g} good months out of 12, annual score {s}/10, ≈ {h} flight.',
-            'fd_near': '≈ {h} flight from {dep}, {g} good months out of 12.',
+            'fd_regular': '{g} good months out of 12, annual score {s}/10, {h}.',
+            'fd_near': '{h} from {dep}, {g} good months out of 12.',
             'fd_cheap': 'Cost of living: {b}, {g} good months out of 12.',
             'fd_europe': '{g} good months out of 12, highs of {t1} to {t2} °C.',
-            'fd_best': 'Best month: {bm} ({s}/10), ≈ {h} flight.',
+            'fd_best': 'Best month: {bm} ({s}/10), {h}.',
             'good_line': '<b>{g} good months out of 12</b> · best: {bm}',
             'temps': 'Highs of {t1} to {t2} °C', 'rain': '≈ {r}% rainy days over the year',
             'score_year': '{s}/10', 'score_best': '{s}/10 in the best month',
@@ -116,6 +116,8 @@ def evaluate(rec, uc, dep):
          't1': min(M['tx']), 't2': max(M['tx']), 'rain': rain / 12, 'rl': rec['rl']}
     o['km'] = _hav(dep[1], dep[2], rec['la'], rec['lo'])
     o['h'] = flight_h(o['km'])
+    from lib import trajet as TR
+    o['proche'] = TR.proche(dep[1], dep[2], rec['la'], rec['lo'], o['km'])
     return o
 
 
@@ -186,6 +188,6 @@ class RA(R):
 
     def fact_text(self, f, st):
         x, L = f['x'], self.L
-        return fmt(self.TA[f['fn']], g=x['good'], s=self.f1(x['score']), h=self.fmt_h(x['h']), dep=L['deps'][st['dep']][0],
+        return fmt(self.TA[f['fn']], g=x['good'], s=self.f1(x['score']), h=self.trajet(x), dep=L['deps'][st['dep']][0],
                    b=_EMOJI.sub('', L['budget'][str(x['d']['bi'])]).strip().lower(), t1=self.t0(x['t1']), t2=self.t0(x['t2']),
                    bm=L['months'][x['best']])
