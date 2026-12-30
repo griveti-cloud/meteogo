@@ -53,11 +53,23 @@ I18N = {
         'budget': {'1': '💚 Économique', '2': '💛 Abordable', '3': '🟡 Modéré', '4': '🟠 Coûteux', '5': '🔴 Très coûteux'},
         'budget_opts': [[5, 'Tous budgets'], [2, 'Jusqu’à 💛 Abordable'], [3, 'Jusqu’à 🟡 Modéré'], [4, 'Jusqu’à 🟠 Coûteux']],
         'secu_opts': [[4, 'Toutes destinations'], [2, 'Sauf voyages à éviter'], [1, 'Mesures normales seulement']],
-        'heat_opts': [[-99, 'Peu importe'], [16, '16 °C et plus'], [20, '20 °C et plus'], [24, '24 °C et plus']],
-        'chaud_opts': [[99, 'Peu importe'], [33, '33 °C au plus'], [30, '30 °C au plus'], [27, '27 °C au plus']],
-        'moite_opts': [[0, 'Peu importe'], [1, 'Éviter l’air moite']],
+        # « Mon climat » (demande de Gilles du 30/12/2026) : des mots, chacun une plage de températures ;
+        # on peut en cocher plusieurs à la suite (Doux + Chaud = 20 à 30 °C), puis affiner. Filtres seulement :
+        # la note ne change pas. Même définition dans js/date-engine.js (lu dans ces tables).
+        'jour_bandes': [['Frais', 15, 20], ['Doux', 20, 25], ['Chaud', 25, 30], ['Très chaud', 30, 99]],
+        'nuit_bandes': [['Froide', -99, 10], ['Fraîche', 10, 15], ['Douce', 15, 20], ['Chaude', 20, 99]],
+        'air_opts': [[99, 'Peu importe'], [18, 'Pas d’air lourd'], [10, 'Air sec']],
+        'pluie_opts': [[100, 'Peu importe'], [29, 'Rare (2 jours sur 7 au plus)'], [15, 'Presque jamais (1 jour sur 7 au plus)']],
+        'soleil_opts': [[0, 'Peu importe'], [6, 'Ensoleillé (6 h par jour et plus)'], [8, 'Très ensoleillé (8 h et plus)']],
+        'eau_opts': [[-99, 'Peu importe'], [20, 'Bonne (20 °C et plus)'], [24, 'Chaude (24 °C et plus)']],
+        'pollu_opts': [[0, 'Peu importe'], [1, 'L’éviter']],
+        'climat_raccourcis': [
+            ['douce', 'Chaleur douce', {'heat': 20, 'chaud': 30, 'nmax': 20, 'rosee': 18}],
+            ['frais', 'Fuir la chaleur', {'heat': 15, 'chaud': 25, 'nmin': 10, 'nmax': 20}],
+            ['soleil', 'Grand soleil', {'soleil': 8, 'pluie': 15}],
+            ['baignade', 'Baignade', {'uc': 'plage', 'heat': 25, 'eau': 24}]],
         'sorts': {'score': 'Score ' + _S_BRAND, 'meteo': 'Note météo seule',
-                  'dry': 'Les plus sûres (moins de pluie)', 'hot': 'Les plus chaudes',
+                  'dry': 'Les plus sûres (moins de pluie)', 'hot': 'Les plus chaudes', 'cool': 'Les plus fraîches',
                   'near': 'Les plus proches', 'cheap': 'Les moins chères sur place'},
         'deps': [['Paris', 48.86, 2.35], ['Lyon', 45.76, 4.84], ['Marseille', 43.30, 5.37], ['Nice', 43.70, 7.27],
                  ['Toulouse', 43.60, 1.44], ['Bordeaux', 44.84, -0.58], ['Nantes', 47.22, -1.55], ['Lille', 50.63, 3.06],
@@ -123,10 +135,19 @@ I18N = {
         'budget': {'1': '💚 Budget', '2': '💛 Affordable', '3': '🟡 Moderate', '4': '🟠 Expensive', '5': '🔴 Very expensive'},
         'budget_opts': [[5, 'All budgets'], [2, 'Up to 💛 Affordable'], [3, 'Up to 🟡 Moderate'], [4, 'Up to 🟠 Expensive']],
         'secu_opts': [[4, 'All destinations'], [2, 'Except travel to avoid'], [1, 'Normal precautions only']],
-        'heat_opts': [[-99, 'Any'], [16, '16 °C and above'], [20, '20 °C and above'], [24, '24 °C and above']],
-        'chaud_opts': [[99, 'Any'], [33, '33 °C at most'], [30, '30 °C at most'], [27, '27 °C at most']],
-        'moite_opts': [[0, 'Any'], [1, 'Avoid muggy air']],
-        'sorts': {'score': _S_BRAND + ' score', 'meteo': 'Weather score only', 'dry': 'Safest (least rain)', 'hot': 'Warmest',
+        'jour_bandes': [['Cool', 15, 20], ['Mild', 20, 25], ['Warm', 25, 30], ['Hot', 30, 99]],
+        'nuit_bandes': [['Cold', -99, 10], ['Cool', 10, 15], ['Mild', 15, 20], ['Warm', 20, 99]],
+        'air_opts': [[99, 'Any'], [18, 'Not muggy'], [10, 'Dry air']],
+        'pluie_opts': [[100, 'Any'], [29, 'Rare (2 days in 7 at most)'], [15, 'Almost never (1 day in 7 at most)']],
+        'soleil_opts': [[0, 'Any'], [6, 'Sunny (6 h a day or more)'], [8, 'Very sunny (8 h or more)']],
+        'eau_opts': [[-99, 'Any'], [20, 'Good (20 °C and above)'], [24, 'Warm (24 °C and above)']],
+        'pollu_opts': [[0, 'Any'], [1, 'Avoid it']],
+        'climat_raccourcis': [
+            ['douce', 'Pleasant warmth', {'heat': 20, 'chaud': 30, 'nmax': 20, 'rosee': 18}],
+            ['frais', 'Escape the heat', {'heat': 15, 'chaud': 25, 'nmin': 10, 'nmax': 20}],
+            ['soleil', 'Lots of sun', {'soleil': 8, 'pluie': 15}],
+            ['baignade', 'Swimming', {'uc': 'plage', 'heat': 25, 'eau': 24}]],
+        'sorts': {'score': _S_BRAND + ' score', 'meteo': 'Weather score only', 'dry': 'Safest (least rain)', 'hot': 'Warmest', 'cool': 'Coolest',
                   'near': 'Closest', 'cheap': 'Cheapest on the ground'},
         'deps': [['London', 51.51, -0.13], ['Manchester', 53.48, -2.24], ['Dublin', 53.35, -6.26], ['Amsterdam', 52.37, 4.90],
                  ['Frankfurt', 50.11, 8.68], ['New York', 40.71, -74.01], ['Chicago', 41.88, -87.63], ['Los Angeles', 34.05, -118.24],
@@ -238,7 +259,7 @@ def build_dataset(dests, climate, country_info):
             continue
         mtn = str(d.get('mountain', '')).strip().lower() in ('true', '1', 'yes')
         coastal = str(d.get('coastal', '')).strip().lower() in ('true', '1', 'yes')
-        M = {k: [None] * 12 for k in ('s', 'b', 'k', 'hk', 'r', 'tx', 'tn', 'sun', 'dw')}
+        M = {k: [None] * 12 for k in ('s', 'b', 'k', 'hk', 'r', 'tx', 'tn', 'sun', 'dw', 'aq')}
         for m in range(1, 13):
             c = climate[slug].get(m)
             if not c:
@@ -256,6 +277,7 @@ def build_dataset(dests, climate, country_info):
             M['tn'][i] = round(c['tmin'], 1)
             M['sun'][i] = round(c['sun_h'], 1)
             M['dw'][i] = round(c['dew_point'], 1) if c.get('dew_point') is not None else None
+            M['aq'][i] = round(c['aqi']) if c.get('aqi') is not None else None
         M['sea'] = sea.get(slug, [None] * 12)
         ci = (country_info or {}).get(d.get('pays', ''), {})
         nom_fr = d.get('nom_bare') or slug
@@ -367,8 +389,8 @@ def evaluate(rec, w, uc, dep):
         return None
     k = UC_KEY[uc]
     M = rec['M']
-    sc = tx = tn = sun = rr = sea = dw = 0.0
-    sea_ok = dw_ok = True
+    sc = tx = tn = sun = rr = sea = dw = aq = 0.0
+    sea_ok = dw_ok = aq_ok = True
     for i, _ in w['days']:
         m = _month_of(i)
         v = M[k][m]
@@ -387,9 +409,13 @@ def evaluate(rec, w, uc, dep):
             dw_ok = False
         else:
             dw += M['dw'][m]
+        if M.get('aq', [None] * 12)[m] is None:
+            aq_ok = False
+        else:
+            aq += M['aq'][m]
     n = w['n']
     o = {'d': rec, 'uc': uc, 'score': sc / n, 'tmax': tx / n, 'tmin': tn / n, 'sun': sun / n,
-         'sea': sea / n if sea_ok else None, 'dew': dw / n if dw_ok else None, 'mean': rr, 'share': rr / n, 'daily': False}
+         'sea': sea / n if sea_ok else None, 'dew': dw / n if dw_ok else None, 'aq': aq / n if aq_ok else None, 'mean': rr, 'share': rr / n, 'daily': False}
     if 'r' in rec:
         n_s = len(YEARS) - 1 if w['cross'] else len(YEARS)
         seasons = []
@@ -429,6 +455,7 @@ SORTERS = {
     'meteo': lambda x: (-x['score'], x['d']['s']),
     'dry': lambda x: (x['d'].get('pt', 0), x['share'], -((x.get('dry') or 0) / (x.get('ns') or 1)), -x['score'], x['d']['s']),
     'hot': lambda x: (x['d'].get('pt', 0), -x['tmax'], x['d']['s']),
+    'cool': lambda x: (x['d'].get('pt', 0), x['tmax'], x['d']['s']),
     'near': lambda x: (x['d'].get('pt', 0), x['h'], x['d']['s']),
     'cheap': lambda x: (x['d'].get('pt', 0), x['d']['bi'], -x['score'], x['d']['s']),
 }
@@ -452,7 +479,8 @@ def default_state(month_idx, lang):
     y = 2026 if month_idx >= 9 else 2027
     return {'month': month_idx, 'preset': 'month', 'zone': 'C',
             'from': f'{y}-{month_idx + 1:02d}-01', 'to': f'{y}-{month_idx + 1:02d}-{LEN[month_idx]:02d}',
-            'uc': 'gen', 'reg': 'all', 'dep': 0, 'fly': 16, 'heat': -99, 'chaud': 99, 'moite': 0, 'budget': 5, 'rl': 2, 'sort': 'score', 'shown': PAGE}
+            'uc': 'gen', 'reg': 'all', 'dep': 0, 'fly': 16, 'heat': -99, 'chaud': 99,
+            'nmin': -99, 'nmax': 99, 'rosee': 99, 'pluie': 100, 'soleil': 0, 'eau': -99, 'air': 0, 'budget': 5, 'rl': 2, 'sort': 'score', 'shown': PAGE}
 
 
 def compute_view(dataset, st, lang):
@@ -474,11 +502,23 @@ def compute_view(dataset, st, lang):
     # ou plus quand il fait 26 °C ou plus, le seuil de la retenue « chaleur humide » de la note). Sans préférence,
     # le classement est inchangé. Même calcul dans js/date-engine.js.
     def ok_pref(x):
+        """« Mon climat » : plafond de chaleur, nuits, air, pluie, soleil, mer, pollution (js/date-engine.js okPref).
+        Les bornes sont incluses. Ski et randonnée : critères de climat ignorés (la montagne a sa propre note)."""
         if mtn:
             return True
         if x['tmax'] > st.get('chaud', 99):
             return False
-        return not (st.get('moite', 0) and x['dew'] is not None and x['dew'] >= 20 and x['tmax'] >= 26)
+        if x['tmin'] < st.get('nmin', -99) or x['tmin'] > st.get('nmax', 99):
+            return False
+        if st.get('rosee', 99) < 99 and x['dew'] is not None and x['dew'] > st['rosee']:
+            return False
+        if x['share'] * 100 > st.get('pluie', 100):
+            return False
+        if x['sun'] < st.get('soleil', 0):
+            return False
+        if st.get('eau', -99) > -99 and st['uc'] == 'plage' and (x['sea'] is None or x['sea'] < st['eau']):
+            return False
+        return not (st.get('air', 0) and x['aq'] is not None and x['aq'] > 60)
 
     pre = [x for x in ev[st['uc']] if ok_base(x) and ok_fly(x) and ok_heat(x) and ok_reg(x) and ok_pref(x)]
     rows = drop_parents(pre)

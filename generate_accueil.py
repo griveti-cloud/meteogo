@@ -252,7 +252,24 @@ def page_accueil(ds, fm, css, vers):
     for v, l in L['budget_opts']:   # « Jusqu’à 💛 Abordable » → « Jusqu’à abordable »
         l = re.sub(r'(Jusqu’à )(\w)', lambda m: m.group(1) + m.group(2).lower(), EMOJI.sub('', l).strip())
         budget.append(('' if v == 5 else str(v), l))
-    temp = [('' if v == -99 else str(v), l) for v, l in L['heat_opts']]
+    # « Mon climat » (30/12/2026) : mêmes mots et mêmes plages que le moteur (lib/moteur_page.panneau_climat)
+    from lib.moteur_page import puces, plage_texte
+    rac = ''.join(f'<button type="button" class="mc-raccourci" data-r="{esc(r[0])}">{esc(r[1])}</button>' for r in L['climat_raccourcis'])
+    sel = lambda nom, paires, defaut: ''.join(f'<option value="{"" if v == defaut else v}">{esc(t)}</option>' for v, t in paires)
+    climat = (f'<div class="mc mg-climat" id="mg-climat"><p class="mc-titre">Mon climat</p>'
+              f'<div class="mc-raccourcis" role="group" aria-label="Raccourcis">{rac}</div>'
+              f'<div class="mc-ligne"><span class="mc-lib" id="mg-jour-lib">L’après-midi</span><div class="mc-puces" role="group" aria-labelledby="mg-jour-lib">{puces(L["jour_bandes"], -99, 99, "jour")}</div>'
+              f'<p class="mc-plage" id="mg-jour-txt">{plage_texte(-99, 99)}</p></div>'
+              f'<div class="mc-ligne"><span class="mc-lib" id="mg-nuit-lib">La nuit</span><div class="mc-puces" role="group" aria-labelledby="mg-nuit-lib">{puces(L["nuit_bandes"], -99, 99, "nuit")}</div>'
+              f'<p class="mc-plage" id="mg-nuit-txt">{plage_texte(-99, 99)}</p></div>'
+              '<input type="hidden" name="jmin" id="mg-jmin" value=""><input type="hidden" name="jmax" id="mg-jmax" value="">'
+              '<input type="hidden" name="nmin" id="mg-nmin" value=""><input type="hidden" name="nmax" id="mg-nmax" value="">'
+              f'<label>L’air<select name="air" id="mg-air">{sel("air", L["air_opts"], 99)}</select></label>'
+              f'<label>La pluie<select name="pluie" id="mg-pluie">{sel("pluie", L["pluie_opts"], 100)}</select></label>'
+              f'<label>Le soleil<select name="soleil" id="mg-soleil">{sel("soleil", L["soleil_opts"], 0)}</select></label>'
+              f'<label id="mg-eau-row" hidden>La mer<select name="eau" id="mg-eau">{sel("eau", L["eau_opts"], -99)}</select></label>'
+              f'<label>La pollution<select name="pollution" id="mg-pollution">{sel("pollution", L["pollu_opts"], 0)}</select></label>'
+              '</div>')
     aujourd_hui = dt.date.today()
 
     # Réponse immédiate (mois mis en avant, soleil, Paris)
@@ -291,6 +308,7 @@ def page_accueil(ds, fm, css, vers):
         'm': fm, 'mois': MOIS + ['toute l’année'], 'url': loc()['month_url'], 'bon': BON,
         'annee': '/' + loc()['pilier']['all_year_url'][:-5],
         'env': [[e, uc, titre] for e, uc, _, titre in ENVIES],   # paramètre d'adresse, usage, titre
+        'jb': L['jour_bandes'], 'nb': L['nuit_bandes'], 'rac': L['climat_raccourcis'],
         'deps': deps, 'top': tops, 'd': infos, 'cal': cal, 'vac': vac_mois, 'terre': TR.carte(),
     }
 
@@ -314,7 +332,7 @@ def page_accueil(ds, fm, css, vers):
         'OPT_DEPARTS': options([('' if i == 0 else d[0].lower(), d[0]) for i, d in enumerate(deps)], ''),
         'DATE_MIN': aujourd_hui.isoformat(), 'DATE_MAX': (aujourd_hui + dt.timedelta(days=730)).isoformat(),
         'OPT_VACANCES': options(opt_vac), 'OPT_REGIONS': options([('', 'Monde entier')] + list(L['regions'].items())),
-        'OPT_VOL': options(VOLS), 'OPT_TEMP': options(temp), 'OPT_BUDGET': options(budget), 'OPT_SECU': options(secu),
+        'OPT_VOL': options(VOLS), 'CLIMAT': climat, 'OPT_BUDGET': options(budget), 'OPT_SECU': options(secu),
         'REPONSE_TETE': f'Réponse immédiate · {MOIS[fm]} · {ENVIES[0][3].lower()} · climat 2016-2025, pas une prévision',
         'REPONSE_TOP': items_top(rangs, infos, fm, deps[0]),
         'HORS_SAISON_HIDDEN': '' if hors_saison else ' hidden',

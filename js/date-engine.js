@@ -108,15 +108,16 @@
   function rl(d) { var v = d.rl; if (ADV && d.cc && ADV[d.cc] != null && (!d.rz || ADV[d.cc] >= 3)) v = ADV[d.cc]; return v; } // avis du pays relu en direct ; une destination vérifiée (rz) garde son niveau sauf si le pays entier est déconseillé
   function evaluate(d, w, uc, dep) {
     if ((uc === 'ski' || uc === 'rando') && !d.m) return null;
-    var k = UC_KEY[uc], M = d.M, sc = 0, tx = 0, tn = 0, sun = 0, rr = 0, sea = 0, seaOk = true, dw = 0, dwOk = true;
+    var k = UC_KEY[uc], M = d.M, sc = 0, tx = 0, tn = 0, sun = 0, rr = 0, sea = 0, seaOk = true, dw = 0, dwOk = true, aq = 0, aqOk = true;
     for (var j = 0; j < w.days.length; j++) {
       var i = w.days[j][0], m = monthOf(i), v = M[k][m];
       if (v == null || M.tx[m] == null) return null;
       sc += v; tx += d.tw ? d.tw[Math.min(51, Math.floor(i / 7))] : M.tx[m]; tn += M.tn[m]; sun += M.sun[m]; rr += M.r[m] / 100;
       if (M.sea[m] == null) seaOk = false; else sea += M.sea[m];
       if (!M.dw || M.dw[m] == null) dwOk = false; else dw += M.dw[m];
+      if (!M.aq || M.aq[m] == null) aqOk = false; else aq += M.aq[m];
     }
-    var n = w.n, o = { d: d, uc: uc, score: sc / n, tmax: tx / n, tmin: tn / n, sun: sun / n, sea: seaOk ? sea / n : null, dew: dwOk ? dw / n : null, mean: rr, share: rr / n, daily: false };
+    var n = w.n, o = { d: d, uc: uc, score: sc / n, tmax: tx / n, tmin: tn / n, sun: sun / n, sea: seaOk ? sea / n : null, dew: dwOk ? dw / n : null, aq: aqOk ? aq / n : null, mean: rr, share: rr / n, daily: false };
     if (d.r) {
       var Y = DATA.years, nS = w.cross ? Y.length - 1 : Y.length, seasons = [];
       for (var kk = 0; kk < nS; kk++) {
@@ -142,6 +143,7 @@
     meteo: function (x) { return [-x.score, x.d.s]; },
     dry: function (x) { return [x.d.pt || 0, x.share, -((x.dry || 0) / (x.ns || 1)), -x.score, x.d.s]; },
     hot: function (x) { return [x.d.pt || 0, -x.tmax, x.d.s]; },
+    cool: function (x) { return [x.d.pt || 0, x.tmax, x.d.s]; },
     near: function (x) { return [x.d.pt || 0, x.h, x.d.s]; },
     cheap: function (x) { return [x.d.pt || 0, x.d.bi, -x.score, x.d.s]; }
   };
@@ -157,8 +159,17 @@
     function okFly(x) { return st.fly >= 16 || x.h <= st.fly; }
     function okHeat(x) { return mtn || x.tmax >= st.heat; }
     function okReg(x) { return st.reg === 'all' || x.d.reg === st.reg; }
-    // préférences du visiteur : plafond de chaleur et air moite (voir lib/date_engine.compute_view)
-    function okPref(x) { if (mtn) return true; if (x.tmax > (st.chaud == null ? 99 : st.chaud)) return false; return !(st.moite && x.dew !== null && x.dew >= 20 && x.tmax >= 26); }
+    // « Mon climat » : mêmes règles que lib/date_engine.compute_view.ok_pref (bornes incluses ; montagne : ignoré)
+    function okPref(x) {
+      if (mtn) return true;
+      if (x.tmax > cv('chaud', 99)) return false;
+      if (x.tmin < cv('nmin', -99) || x.tmin > cv('nmax', 99)) return false;
+      if (cv('rosee', 99) < 99 && x.dew !== null && x.dew > st.rosee) return false;
+      if (x.share * 100 > cv('pluie', 100)) return false;
+      if (x.sun < cv('soleil', 0)) return false;
+      if (cv('eau', -99) > -99 && st.uc === 'plage' && (x.sea === null || x.sea < st.eau)) return false;
+      return !(st.air && x.aq !== null && x.aq > 60);
+    }
     var pre = ev[st.uc].filter(function (x) { return okBase(x) && okFly(x) && okHeat(x) && okReg(x) && okPref(x); });
     var rows = sortBy(dropParents(pre), st.sort);
     // Ce qui explique l'écart entre « analysées » et « compatibles » (même calcul que lib/date_engine.py)
@@ -217,6 +228,30 @@
     $('me-dates-lbl').textContent = w.error ? cap(T.your_dates) : dateCourte(st.from, st.to);
   }
   function opt(v, l, cur) { return '<option value="' + esc(String(v)) + '"' + (String(v) === String(cur) ? ' selected' : '') + '>' + esc(l) + '</option>'; }
+  // « Mon climat » : valeur d'un critère, ou sa valeur « peu importe »
+  function cv(k, def) { return st[k] == null ? def : st[k]; }
+  function plageTexte(lo, hi) { if (lo <= -99 && hi >= 99) return 'Peu importe'; if (lo <= -99) return hi + ' °C au plus'; if (hi >= 99) return lo + ' °C et plus'; return 'Entre ' + lo + ' et ' + hi + ' °C'; }
+  var CLIMAT = ['heat', 'chaud', 'nmin', 'nmax', 'rosee', 'pluie', 'soleil', 'eau', 'air'];
+  var CLIMAT_DEF = { heat: -99, chaud: 99, nmin: -99, nmax: 99, rosee: 99, pluie: 100, soleil: 0, eau: -99, air: 0 };
+  function nClimat() { return CLIMAT.filter(function (k) { return cv(k, CLIMAT_DEF[k]) !== CLIMAT_DEF[k]; }).length; }
+  function majClimat(mtn) {
+    if (!$('me-climat')) return;
+    [['jour', 'heat', 'chaud', L.jour_bandes], ['nuit', 'nmin', 'nmax', L.nuit_bandes]].forEach(function (g) {
+      var lo = cv(g[1], -99), hi = cv(g[2], 99), tout = lo <= -99 && hi >= 99;
+      document.querySelectorAll('.mc-puce[data-k="' + g[0] + '"]').forEach(function (b) {
+        var bd = g[3][Number(b.dataset.i)]; b.setAttribute('aria-pressed', String(!tout && bd[1] >= lo && bd[2] <= hi));
+      });
+      $('mc-' + g[0] + '-txt').textContent = plageTexte(lo, hi);
+    });
+    [['mc-jmin', 'heat', -99], ['mc-jmax', 'chaud', 99], ['mc-nmin', 'nmin', -99], ['mc-nmax', 'nmax', 99]].forEach(function (f) {
+      var v = cv(f[1], f[2]), el = $(f[0]); if (document.activeElement !== el) el.value = Math.abs(v) >= 99 ? '' : v;
+    });
+    setSelect('me-rosee', cv('rosee', 99)); setSelect('me-pluie', cv('pluie', 100)); setSelect('me-soleil', cv('soleil', 0));
+    setSelect('me-eau', cv('eau', -99)); setSelect('me-air', cv('air', 0));
+    $('me-eau-row').hidden = st.uc !== 'plage';
+    var n = nClimat(); $('me-climat-lbl').textContent = mtn ? 'Mon climat (sans effet en montagne)' : n ? 'Mon climat (' + n + ')' : 'Mon climat';
+    document.querySelectorAll('.mc-raccourci').forEach(function (b) { b.setAttribute('aria-pressed', String(st.climatR === b.dataset.r)); });
+  }
   function setSelect(id, v, label) {
     var sel = $(id); if (!sel) return;
     var has = Array.prototype.some.call(sel.options, function (o) { return o.value === String(v); });
@@ -233,11 +268,10 @@
     $('me-from').value = st.from; $('me-to').value = st.to;
     $('me-uc').value = st.uc;
     var mtn = st.uc === 'ski' || st.uc === 'rando';
-    $('me-heat-row').hidden = mtn;
+    majClimat(mtn);
     setSelect('me-fly', st.fly, st.fly >= 16 ? '' : st.fly === VOL_PROCHE ? 'Moins de 800 km' : 'Moins de ' + (st.fly % 1 === 0 ? fmt(NF.h0, { h: st.fly }) : fmtH(st.fly)) + ' de vol');
-    setSelect('me-heat', st.heat); setSelect('me-chaud', st.chaud == null ? 99 : st.chaud); setSelect('me-moite', st.moite || 0); setSelect('me-budget', st.budget); setSelect('me-secu', st.rl);
-    if ($('me-chaud-row')) { $('me-chaud-row').hidden = mtn; $('me-moite-row').hidden = mtn; }
-    var allowed = mtn ? ['score', 'meteo', 'near', 'cheap'] : ['score', 'meteo', 'dry', 'hot', 'near', 'cheap'];
+    setSelect('me-budget', st.budget); setSelect('me-secu', st.rl);
+    var allowed = mtn ? ['score', 'meteo', 'near', 'cheap'] : ['score', 'meteo', 'dry', 'hot', 'cool', 'near', 'cheap'];
     if (allowed.indexOf(st.sort) < 0) st.sort = 'score';
     $('me-sort').innerHTML = allowed.map(function (k) { return opt(k, L.sorts[k], st.sort); }).join('');
     $('me-reg').value = st.reg;
@@ -261,7 +295,7 @@
     var d = x.d, nom = d.n[NI], ph = d.ph;
     var img = ph ? '<img class="mo-img" src="' + esc(ph[0]) + '" alt="" width="72" height="72" loading="lazy" decoding="async" title="' + esc(fmt(X.photo_t, { n: ph[1] })) + '">'
       : '<span class="mo-img mo-sans" aria-hidden="true">' + esc(nom.charAt(0)) + '</span>';
-    var temp = x.uc === 'ski' ? fmt(X.temp_ski, { a: t0(x.tmin), b: t0(x.tmax) }) : fmt(X.temp, { t: t0(x.tmax) });
+    var temp = x.uc === 'ski' ? fmt(X.temp_ski, { a: t0(x.tmin), b: t0(x.tmax) }) : fmt(X.temp, { t: t0(x.tmax), n: t0(x.tmin) });
     var mer = x.sea != null && x.uc !== 'ski' ? fmt(X.sea, { t: t0(x.sea) }) : '';
     var alerte = x.rl >= 2 ? ' · <span class="mo-alerte">' + esc(sansEmoji(L.secu[String(x.rl)])) + '</span>' : '';
     var bi = Math.max(1, Math.min(5, d.bi));
@@ -352,13 +386,50 @@
     }
     st.preset = null;
   }
-  onSelect('me-uc', 'uc', false); onSelect('me-heat', 'heat', true); onSelect('me-chaud', 'chaud', true); onSelect('me-moite', 'moite', true);
-  // préférences gardées sur cet appareil seulement (jamais envoyées)
-  function savePref() { try { if ((st.chaud == null || st.chaud >= 99) && !st.moite) localStorage.removeItem('mg_pref'); else localStorage.setItem('mg_pref', JSON.stringify({ c: st.chaud, m: st.moite })); } catch (e) {} }
-  ['me-chaud', 'me-moite'].forEach(function (id) { $(id).addEventListener('change', savePref); }); onSelect('me-budget', 'budget', true); onSelect('me-secu', 'rl', true); onSelect('me-fly', 'fly', true);
+  onSelect('me-uc', 'uc', false);
+  // « Mon climat » gardé sur cet appareil seulement (jamais envoyé) : c'est un goût, pas une position
+  function savePref() {
+    try {
+      var o = {}; CLIMAT.forEach(function (k) { if (cv(k, CLIMAT_DEF[k]) !== CLIMAT_DEF[k]) o[k] = st[k]; });
+      if (Object.keys(o).length) localStorage.setItem('mg_climat', JSON.stringify(o)); else localStorage.removeItem('mg_climat');
+      localStorage.removeItem('mg_pref');
+    } catch (e) {}
+  }
+  function climatAct(fn) { return act(function (e) { var r = fn(e); if (r === false) return false; st.climatR = st.climatR && r === 'raccourci' ? st.climatR : null; st.shown = C.page; savePref(); }); }
+  // mots : un clic ajoute ou retire une plage ; on garde toujours une fourchette continue (Doux + Très chaud = 20 °C et plus)
+  document.querySelectorAll('.mc-puce').forEach(function (b) {
+    b.addEventListener('click', climatAct(function () {
+      var jour = b.dataset.k === 'jour', bandes = jour ? L.jour_bandes : L.nuit_bandes, kLo = jour ? 'heat' : 'nmin', kHi = jour ? 'chaud' : 'nmax';
+      var lo = cv(kLo, -99), hi = cv(kHi, 99), tout = lo <= -99 && hi >= 99, sel = [];
+      bandes.forEach(function (bd, i) { if (!tout && bd[1] >= lo && bd[2] <= hi) sel.push(i); });
+      var i = Number(b.dataset.i), p = sel.indexOf(i);
+      if (p >= 0) sel.splice(p, 1); else sel.push(i);
+      if (!sel.length) { st[kLo] = -99; st[kHi] = 99; return; }
+      var a = Math.min.apply(null, sel), z = Math.max.apply(null, sel);
+      st[kLo] = bandes[a][1]; st[kHi] = bandes[z][2];
+    }));
+  });
+  document.querySelectorAll('.mc-raccourci').forEach(function (b) {
+    b.addEventListener('click', climatAct(function () {
+      var r = L.climat_raccourcis.filter(function (x) { return x[0] === b.dataset.r; })[0];
+      if (!r) return false;
+      if (st.climatR === r[0]) { CLIMAT.forEach(function (k) { st[k] = CLIMAT_DEF[k]; }); st.climatR = null; return 'retire'; }
+      CLIMAT.forEach(function (k) { st[k] = CLIMAT_DEF[k]; });
+      Object.keys(r[2]).forEach(function (k) { st[k] = r[2][k]; });
+      st.climatR = r[0];
+      return 'raccourci';
+    }));
+  });
+  [['mc-jmin', 'heat', -99], ['mc-jmax', 'chaud', 99], ['mc-nmin', 'nmin', -99], ['mc-nmax', 'nmax', 99]].forEach(function (f) {
+    $(f[0]).addEventListener('change', climatAct(function (e) { var v = e.target.value.trim(); st[f[1]] = v === '' || isNaN(Number(v)) ? f[2] : Math.round(Number(v)); }));
+  });
+  [['me-rosee', 'rosee'], ['me-pluie', 'pluie'], ['me-soleil', 'soleil'], ['me-eau', 'eau'], ['me-air', 'air']].forEach(function (f) {
+    $(f[0]).addEventListener('change', climatAct(function (e) { st[f[1]] = Number(e.target.value); }));
+  });
+  onSelect('me-budget', 'budget', true); onSelect('me-secu', 'rl', true); onSelect('me-fly', 'fly', true);
   $('me-mois').addEventListener('change', function (e) { location.href = e.target.value; });
   // Remise à zéro des filtres (audit Excellence, ST3) : valeurs par défaut de la page, classement de référence
-  if ($('me-reinit')) $('me-reinit').addEventListener('click', act(function () { st.fly = 16; st.heat = -99; st.chaud = 99; st.moite = 0; st.budget = 5; st.rl = 2; st.reg = 'all'; st.shown = C.page; savePref(); }));
+  if ($('me-reinit')) $('me-reinit').addEventListener('click', act(function () { st.fly = 16; CLIMAT.forEach(function (k) { st[k] = CLIMAT_DEF[k]; }); st.climatR = null; st.budget = 5; st.rl = 2; st.reg = 'all'; st.shown = C.page; savePref(); }));
   $('me-presets').addEventListener('change', act(function (e) {
     var p = e.target.value;
     if (p === 'month') { st.preset = 'month'; var r = monthRange(); st.from = r[0]; st.to = r[1]; }
@@ -415,7 +486,11 @@
   }
   window.addEventListener('hashchange', function () { if (fromHash()) { C.touched = true; render(); ensureData().then(function () { render(); goList(); }, fail); } });
   var fromStore = false;
-  try { var sp = JSON.parse(localStorage.getItem('mg_pref') || 'null'); if (sp && ((sp.c && sp.c < 99) || sp.m)) { st.chaud = Number(sp.c) || 99; st.moite = sp.m ? 1 : 0; fromStore = true; } } catch (e) {}
+  try {
+    var sc = JSON.parse(localStorage.getItem('mg_climat') || 'null'), sp = JSON.parse(localStorage.getItem('mg_pref') || 'null');
+    if (!sc && sp) { sc = {}; if (sp.c && sp.c < 99) sc.chaud = Number(sp.c); if (sp.m) sc.rosee = 18; }   // anciennes préférences (lot 2)
+    if (sc) CLIMAT.forEach(function (k) { if (typeof sc[k] === 'number' && isFinite(sc[k])) { st[k] = sc[k]; fromStore = true; } });
+  } catch (e) {}
   // départ choisi pendant la visite seulement (sessionStorage) ; l'ancien choix durable est effacé (30/12/2026)
   var depStore = false;
   try { localStorage.removeItem('bdw_dep_' + LANG); } catch (e) {}
@@ -439,7 +514,12 @@
     if (iso.test(q.du || '') && iso.test(q.au || '') && !isNaN(D(q.du)) && !isNaN(D(q.au))) { st.from = q.du; st.to = q.au < q.du ? q.du : q.au; matchDates(); any = true; }
     if (q.region && Object.prototype.hasOwnProperty.call(L.regions, q.region)) { st.reg = q.region; any = true; }
     var v = Number(q.vol); if (q.vol && v >= 1 && v <= 16) { st.fly = v === VOL_PROCHE ? v : Math.round(v * 2) / 2; any = true; }
-    [['temp', 'heat', 'me-heat'], ['plafond', 'chaud', 'me-chaud'], ['moite', 'moite', 'me-moite'], ['budget', 'budget', 'me-budget'], ['securite', 'rl', 'me-secu']].forEach(function (f) { if (q[f[0]] && chipVals(f[2]).indexOf(q[f[0]]) >= 0) { st[f[1]] = Number(q[f[0]]); any = true; } });
+    [['budget', 'budget', 'me-budget'], ['securite', 'rl', 'me-secu'], ['air', 'rosee', 'me-rosee'], ['pluie', 'pluie', 'me-pluie'], ['soleil', 'soleil', 'me-soleil'], ['eau', 'eau', 'me-eau'], ['pollution', 'air', 'me-air']].forEach(function (f) { if (q[f[0]] && chipVals(f[2]).indexOf(q[f[0]]) >= 0) { st[f[1]] = Number(q[f[0]]); any = true; } });
+    // températures en clair (« Mon climat ») ; anciens paramètres temp, plafond et moite encore compris
+    [['jmin', 'heat'], ['temp', 'heat'], ['jmax', 'chaud'], ['plafond', 'chaud'], ['nmin', 'nmin'], ['nmax', 'nmax']].forEach(function (f) {
+      var v = Number(q[f[0]]); if (q[f[0]] && isFinite(v) && v >= -30 && v <= 50) { st[f[1]] = Math.round(v); any = true; }
+    });
+    if (q.moite === '1' && !q.air) { st.rosee = 18; any = true; }
     if (q.vacances) { var m = q.vacances.match(/^([a-z]+)(?:-([abc]))?$/), hs = holidays(); if (m) for (var k = 0; k < hs.length; k++) if (hs[k].id === m[1]) { st.preset = hs[k].id; if (m[2]) st.zone = m[2].toUpperCase(); var r = rangeOf(hs[k]); st.from = r[0]; st.to = r[1]; any = true; } }
     if (any) st.shown = C.page;
     return any;
