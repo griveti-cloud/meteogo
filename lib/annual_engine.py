@@ -138,7 +138,9 @@ def compute_view(dataset, st, lang):
     def ok_base(x): return x['rl'] <= st['rl'] and x['d']['bi'] <= st['budget']
     def ok_fly(x): return st['fly'] >= 16 or x['h'] <= st['fly']
     def ok_good(x): return x['good'] >= st['good']
-    def ok_reg(x): return st['reg'] == 'all' or x['d']['reg'] == st['reg']
+    regs = set(str(st['reg']).split(',')) if st['reg'] and st['reg'] != 'all' else None   # une ou plusieurs régions (31/12/2026)
+
+    def ok_reg(x): return regs is None or x['d']['reg'] in regs
 
     rows = drop_parents([x for x in ev[st['uc']] if ok_base(x) and ok_fly(x) and ok_good(x) and ok_reg(x)])
     rows.sort(key=SORTERS[st['sort']])

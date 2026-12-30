@@ -62,7 +62,55 @@ TX = {
 REGIONS_PHRASE = {'all': 'le monde entier', 'eu': 'l’Europe', 'af-nord': 'l’Afrique du Nord',
                   'af': 'l’Afrique et l’océan Indien', 'atl': 'les îles atlantiques',
                   'am-n': 'l’Amérique du Nord', 'car': 'les Caraïbes', 'am-s': 'l’Amérique du Sud',
-                  'as': 'l’Asie', 'me': 'le Moyen-Orient', 'oc': 'l’Océanie', 'other': 'les autres pays'}
+                  'as': 'l’Asie', 'me': 'le Moyen-Orient', 'oc': 'l’Australie et la Nouvelle-Zélande',
+                  'pac': 'les îles du Pacifique'}
+REG_ORDRE = [k for k in REGIONS_PHRASE if k != 'all']
+
+
+def regs_de(reg):
+    """« eu,as » → ['eu', 'as'] dans l'ordre des régions ; « all » ou vide → [] (choix multiple, 31/12/2026)."""
+    if not reg or reg == 'all':
+        return []
+    s = set(str(reg).split(','))
+    return [k for k in REG_ORDRE if k in s]
+
+
+def reg_texte(reg):
+    """Texte du bouton de la phrase (miroir de regTexte dans js/date-engine.js et js/annual-engine.js)."""
+    rs, P = regs_de(reg), REGIONS_PHRASE
+    if not rs or len(rs) == len(REG_ORDRE):
+        return 'vers ' + P['all']
+    if len(rs) == 1:
+        return 'vers ' + P[rs[0]]
+    if len(rs) == 2:
+        return f'vers {P[rs[0]]} ou {P[rs[1]]}'
+    ex = [k for k in REG_ORDRE if k not in rs]
+    if len(ex) == 1:
+        return 'partout sauf ' + P[ex[0]]
+    if len(ex) == 2:
+        lien = ' et sauf ' if ' et ' in P[ex[0]] + P[ex[1]] else ' et '   # « sauf l’Europe et sauf l’Afrique et l’océan Indien »
+        return f'partout sauf {P[ex[0]]}{lien}{P[ex[1]]}'
+    return f'vers {len(rs)} régions'
+
+
+def choix_regions(st):
+    # élément en ligne (et non <button>) pour que le texte, parfois long, revienne à la ligne dans la phrase
+    return (f'<span class="mr-btn" id="me-reg" role="button" tabindex="0" aria-expanded="false" aria-controls="me-reg-pan">'
+            f'<span id="me-reg-txt">{esc(reg_texte(st["reg"]))}</span>{CHEVRON}</span>')
+
+
+def panneau_regions(L, st):
+    """Régions à cocher (une ou plusieurs) ; comportement dans js/date-engine.js et js/annual-engine.js."""
+    rs = set(regs_de(st['reg']))
+    puces = ''.join(f'<button type="button" class="mr-puce" data-r="{k}" aria-pressed="{"true" if k in rs else "false"}">'
+                    f'{esc(L["regions"][k])}</button>' for k in REG_ORDRE)
+    return (f'<div class="mr" id="me-reg-pan" role="group" aria-labelledby="me-reg-titre" hidden>'
+            f'<p class="mr-titre" id="me-reg-titre">Où aller ? Une ou plusieurs régions.</p>'
+            f'<div class="mr-puces">{puces}</div>'
+            f'<p class="mr-aide">Rien de coché : le monde entier. Pour exclure une région, cochez tout puis décochez-la.</p>'
+            f'<div class="mr-actions"><button type="button" class="mr-tout" id="me-reg-tout">Tout cocher</button>'
+            f'<button type="button" class="mr-tout" id="me-reg-rien">Tout décocher</button>'
+            f'<button type="button" class="mr-ok" id="me-reg-ok">Valider</button></div></div>')
 
 
 def compte(view):
@@ -358,7 +406,6 @@ def page(ds, mi, view, st, meilleurs, tete_args, config_js, js_src):
     presets = [('month', fmt(T['all_month'], m=m))] + [(h['id'], h['chip']) for h in hs]
     mois_choix = ''.join(f'<option value="{pilier(i)}"' + (' selected' if i == mi else '') + f'>en {esc(L["months"][i])}</option>' for i in range(12)) \
         + f'<option value="/{lo["pilier"]["all_year_url"][:-5]}">n’importe quand</option>'
-    regions_opts = list(REGIONS_PHRASE.items())
     dep_opts = options([(i, d[0]) for i, d in enumerate(L['deps'])], st['dep']) + f'<option value="other">{esc(T["other_city"])}</option>'
     sorts = options([(k, L['sorts'][k]) for k in ('score', 'meteo', 'dry', 'hot', 'cool', 'near', 'cheap')], st['sort'])
     vac = vacances(ds, mi, rd)
@@ -398,7 +445,8 @@ def page(ds, mi, view, st, meilleurs, tete_args, config_js, js_src):
 <main id="contenu">
 <h1 class="mg-titre mg-penche mo-titre" id="me-h1">Où partir en {esc(m)} ?</h1>
 <form class="mo-outil" id="me-tool" action="" method="get" aria-label="Critères">
-<p class="mo-phrase mg-penche">Pour {choix('envie', 'Envie', options(ENVIES, st['uc']), 'me-uc')}, <span class="mg-choix"><select id="me-mois" aria-label="Mois">{mois_choix}</select>{CHEVRON}</span>, depuis {choix('depart', 'Ville de départ', dep_opts, 'me-dep')}, vers {choix('region', 'Région', options(regions_opts, st['reg']), 'me-reg')}.</p>
+<p class="mo-phrase mg-penche">Pour {choix('envie', 'Envie', options(ENVIES, st['uc']), 'me-uc')}, <span class="mg-choix"><select id="me-mois" aria-label="Mois">{mois_choix}</select>{CHEVRON}</span>, depuis {choix('depart', 'Ville de départ', dep_opts, 'me-dep')}, {choix_regions(st)}.</p>
+{panneau_regions(L, st)}
 <div class="mo-ville" id="me-city" hidden><input type="search" id="me-city-q" autocomplete="off" placeholder="{esc(T['city_ph'])}" aria-label="{esc(T['city_ph'])}"><div class="mo-ville-sug" id="me-city-sug" role="listbox"></div></div>
 <div class="mo-reglages">
 <details><summary id="me-dates-lbl">{esc(date_courte(L, r, st['from'], st['to']))}</summary><div class="mo-panneau">
@@ -467,4 +515,4 @@ def config_client(st, data_url, mi):
     lo = loc()
     return json.dumps({'lang': 'fr', 'state': st, 'data': data_url, 'annual': '/meilleure-periode-{s}', 'page': E.PAGE, 'i18n': keep,
                        'tx': TX, 'proj': PROJETS, 'fm': '/{s}' + lo['url']['monthly_sep'] + '{m}', 'fa': '/meilleure-periode-{s}', 'mu': lo['month_url'],
-                       'vols': VOLS}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+                       'vols': VOLS, 'regp': REGIONS_PHRASE}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')

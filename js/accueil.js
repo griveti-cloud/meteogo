@@ -271,6 +271,17 @@
     sug.innerHTML = ''; $('mg-lieu-q').value = '';
   });
 
+  // Régions : une ou plusieurs (31/12/2026), envoyées au moteur sous la forme region=eu,as
+  var regPuces = document.querySelectorAll('#mg-regions .mr-puce');
+  Array.prototype.forEach.call(regPuces, function (b) {
+    b.addEventListener('click', function () {
+      b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+      var rs = Array.prototype.filter.call(regPuces, function (x) { return x.getAttribute('aria-pressed') === 'true'; }).map(function (x) { return x.dataset.r; });
+      $('mg-region').value = rs.length && rs.length < regPuces.length ? rs.join(',') : '';
+      $('mg-regions-txt').textContent = !rs.length || rs.length === regPuces.length ? '(monde entier)' : '(' + rs.length + ' sur ' + regPuces.length + ')';
+    });
+  });
+
   // Envoi : page du mois (ou des dates, ou des vacances), réglages non par défaut dans l'adresse
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();

@@ -200,3 +200,22 @@ def test_mon_climat_comptes():
     v = E.compute_view(ds, dict(st, heat=20, chaud=30, nmax=20, pluie=29), 'fr')
     e = v['ecarts']
     assert max(e['jour'], e['nuit'], e['pluie']) <= v['n_pref'] <= e['jour'] + e['nuit'] + e['pluie']
+
+
+def test_regions_multiples():
+    """Régions (31/12/2026) : plus de destination « Autres pays » ; choix de plusieurs régions = union des régions."""
+    from generate_piliers import load_climate, load_country_info, load_destinations
+    from lib.moteur_page import reg_texte
+    ds = E.build_dataset(load_destinations(), load_climate(), load_country_info())
+    assert not [d['s'] for d in ds if d['reg'] == 'other']
+    assert {d['s'] for d in ds if d['reg'] == 'pac'} >= {'tahiti', 'bora-bora', 'samoa'}
+    st = E.default_state(6, 'fr')
+    n = lambda r: {x['d']['s'] for x in E.compute_view(ds, dict(st, reg=r), 'fr')['rows']}
+    af, ams = n('af'), n('am-s')
+    assert af and ams and n('af,am-s') == af | ams
+    assert n('all') == n(','.join(E.I18N['fr']['regions']))
+    assert reg_texte('all') == 'vers le monde entier'
+    assert reg_texte('af,am-s') == 'vers l’Afrique et l’océan Indien ou l’Amérique du Sud'
+    assert reg_texte(','.join(k for k in E.I18N['fr']['regions'] if k not in ('eu', 'oc'))) == 'partout sauf l’Europe et sauf l’Australie et la Nouvelle-Zélande'
+    assert reg_texte(','.join(k for k in E.I18N['fr']['regions'] if k not in ('eu', 'as'))) == 'partout sauf l’Europe et l’Asie'
+    assert reg_texte('eu,as,me') == 'vers 3 régions'

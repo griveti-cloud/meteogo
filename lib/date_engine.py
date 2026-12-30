@@ -48,7 +48,7 @@ I18N = {
         'uc_t': {'gen': 'Météo générale', 'plage': 'Plage et baignade', 'ski': 'Montagne et ski', 'rando': 'Randonnée'},
         'regions': {'eu': 'Europe', 'af-nord': 'Afrique du Nord', 'af': 'Afrique et océan Indien', 'atl': 'Îles atlantiques',
                     'am-n': 'Amérique du Nord', 'car': 'Caraïbes', 'am-s': 'Amérique du Sud', 'as': 'Asie',
-                    'me': 'Moyen-Orient', 'oc': 'Océanie', 'other': 'Autres pays'},
+                    'me': 'Moyen-Orient', 'oc': 'Australie et Nouvelle-Zélande', 'pac': 'Îles du Pacifique'},
         'secu': {'1': '🟢 Aucun avis défavorable', '2': '🟡 Certaines zones déconseillées', '3': '🟠 Voyages non essentiels déconseillés', '4': '🔴 Tout voyage déconseillé'},
         'budget': {'1': '💚 Économique', '2': '💛 Abordable', '3': '🟡 Modéré', '4': '🟠 Coûteux', '5': '🔴 Très coûteux'},
         'budget_opts': [[5, 'Tous budgets'], [2, 'Jusqu’à 💛 Abordable'], [3, 'Jusqu’à 🟡 Modéré'], [4, 'Jusqu’à 🟠 Coûteux']],
@@ -130,7 +130,7 @@ I18N = {
         'uc_t': {'gen': 'General weather', 'plage': 'Beach and swimming', 'ski': 'Mountain and skiing', 'rando': 'Hiking'},
         'regions': {'eu': 'Europe', 'af-nord': 'North Africa', 'af': 'Africa and Indian Ocean', 'atl': 'Atlantic islands',
                     'am-n': 'North America', 'car': 'Caribbean', 'am-s': 'South America', 'as': 'Asia',
-                    'me': 'Middle East', 'oc': 'Oceania', 'other': 'Other countries'},
+                    'me': 'Middle East', 'oc': 'Australia and New Zealand', 'pac': 'Pacific Islands'},
         'secu': {'1': '🟢 No travel warning', '2': '🟡 Some areas advised against', '3': '🟠 Non-essential travel advised against', '4': '🔴 All travel advised against'},
         'budget': {'1': '💚 Budget', '2': '💛 Affordable', '3': '🟡 Moderate', '4': '🟠 Expensive', '5': '🔴 Very expensive'},
         'budget_opts': [[5, 'All budgets'], [2, 'Up to 💛 Affordable'], [3, 'Up to 🟡 Moderate'], [4, 'Up to 🟠 Expensive']],
@@ -511,7 +511,9 @@ def compute_view(dataset, st, lang):
 
     def ok_base(x): return x['rl'] <= st['rl'] and x['d']['bi'] <= st['budget']
     def ok_fly(x): return st['fly'] >= 16 or x['h'] <= st['fly']
-    def ok_reg(x): return st['reg'] == 'all' or x['d']['reg'] == st['reg']
+    regs = set(str(st['reg']).split(',')) if st['reg'] and st['reg'] != 'all' else None   # une ou plusieurs régions (31/12/2026)
+
+    def ok_reg(x): return regs is None or x['d']['reg'] in regs
 
     # Préférences du visiteur (audit Excellence, ST3) : plafond de chaleur et air moite (point de rosée de 20 °C
     # ou plus quand il fait 26 °C ou plus, le seuil de la retenue « chaleur humide » de la note). Sans préférence,
