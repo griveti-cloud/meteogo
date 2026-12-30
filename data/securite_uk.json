@@ -1,6 +1,6 @@
 {
  "_source": "Foreign, Commonwealth & Development Office (gov.uk), Open Government Licence v3.0",
- "_genere": "2026-12-25",
+ "_genere": "2026-12-29",
  "pays": {
   "AD": {
    "fiche": "andorra",
@@ -113,7 +113,7 @@
    "alertes": [
     "avoid_all_but_essential_travel_to_parts"
    ],
-   "maj": "2026-12-14"
+   "maj": "2026-12-28"
   },
   "BE": {
    "fiche": "belgium",
@@ -321,9 +321,9 @@
    "fiche": "cuba",
    "nom": "Cuba",
    "alertes": [
-    "avoid_all_but_essential_travel_to_whole_country"
+    "avoid_all_travel_to_whole_country"
    ],
-   "maj": "2026-09-25"
+   "maj": "2026-12-28"
   },
   "CV": {
    "fiche": "cape-verde",
@@ -684,7 +684,7 @@
    "fiche": "japan",
    "nom": "Japan",
    "alertes": [],
-   "maj": "2026-12-19"
+   "maj": "2026-12-29"
   },
   "KE": {
    "fiche": "kenya",
@@ -774,7 +774,7 @@
     "avoid_all_but_essential_travel_to_parts",
     "avoid_all_travel_to_parts"
    ],
-   "maj": "2026-12-15"
+   "maj": "2026-12-27"
   },
   "LC": {
    "fiche": "st-lucia",
