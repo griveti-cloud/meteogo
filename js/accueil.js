@@ -65,7 +65,9 @@
   var fMois = $('mg-mois'), fEnvie = $('mg-envie'), form = $('mg-form-ou');
   // Lieu de départ (demande de Gilles du 25/12/2026) : la phrase montre le lieu réel (« depuis Dijon »), sans menu ;
   // il se change dans les filtres, où l'on peut chercher n'importe quel lieu du monde. Ordre de priorité :
-  // choix enregistré (bdw_dep_fr, partagé avec le moteur), position approximative (/api/geo), Paris.
+  // choix fait pendant la visite (sessionStorage bdw_dep_fr, partagé avec le moteur), sinon position
+  // approximative (/api/geo), sinon Paris. Le choix ne survit pas à la fermeture de l'application : à chaque
+  // ouverture, le départ redevient la position du moment (demande de Gilles du 30/12/2026).
   var dep = { n: D.deps[0][0], la: D.deps[0][1], lo: D.deps[0][2], i: 0 }, geo = null;
   function envie() { var v = fEnvie.value || 'soleil'; for (var i = 0; i < D.env.length; i++) if (D.env[i][0] === v) return D.env[i]; return D.env[0]; }
   function depart() { return [dep.n, dep.la, dep.lo]; }
@@ -145,35 +147,50 @@
     var i = -1;
     D.deps.forEach(function (d, k) { if (d[0] === n && Math.abs(d[1] - la) < 0.2 && Math.abs(d[2] - lo) < 0.2) i = k; });
     dep = { n: n, la: la, lo: lo, i: i, geo: !enregistrer };
-    if (enregistrer) { try { localStorage.setItem('bdw_dep_fr', JSON.stringify(i >= 0 ? { i: i } : { n: n, la: la, lo: lo })); } catch (e) {} }
+    if (enregistrer) { try { sessionStorage.setItem('bdw_dep_fr', JSON.stringify(i >= 0 ? { i: i } : { n: n, la: la, lo: lo })); } catch (e) {} }
     majDepart();
   }
-  [fMois, fEnvie].forEach(function (s) { s.addEventListener('change', function () { largeur(s); reponse(); }); });
+  var moisTouche = false;
+  [fMois, fEnvie].forEach(function (s) { s.addEventListener('change', function () { if (s === fMois) moisTouche = true; largeur(s); reponse(); }); });
 
   // Mois par défaut : le mois en cours au moment de l'ouverture (la page est générée à la publication,
   // son mois peut donc être périmé). Demande de Gilles du 25/12/2026.
-  var moisCourant = new Date().getMonth();
-  if (Number(fMois.value) !== moisCourant && fMois.querySelector('option[value="' + moisCourant + '"]')) {
-    fMois.value = moisCourant; largeur(fMois); reponse();
+  function moisDuJour() {
+    var m = new Date().getMonth();
+    if (!moisTouche && Number(fMois.value) !== m && fMois.querySelector('option[value="' + m + '"]')) { fMois.value = m; largeur(fMois); reponse(); }
   }
+  moisDuJour();
 
-  // 1. choix déjà enregistré (ici ou dans le moteur)
+  // Ancien choix durable (versions du 25/12) : effacé, le départ suit désormais la position à chaque ouverture
+  try { localStorage.removeItem('bdw_dep_fr'); } catch (e) {}
+  // 1. choix fait pendant cette visite (ici ou dans le moteur)
   var choisie = false;
   try {
-    var sd = JSON.parse(localStorage.getItem('bdw_dep_fr') || 'null');
+    var sd = JSON.parse(sessionStorage.getItem('bdw_dep_fr') || 'null');
     if (sd && sd.i >= 0 && D.deps[sd.i]) { choisie = true; choisir(D.deps[sd.i][0], D.deps[sd.i][1], D.deps[sd.i][2], false); dep.geo = false; }
     else if (sd && sd.n && typeof sd.la === 'number' && typeof sd.lo === 'number') { choisie = true; choisir(String(sd.n), sd.la, sd.lo, false); dep.geo = false; }
   } catch (e) {}
   // 2. position approximative déduite de l'adresse IP par Cloudflare : aucune demande d'autorisation,
   //    rien n'est enregistré. Sans ville connue : Paris.
-  if (window.fetch) {
-    fetch('/api/geo').then(function (r) { return r.ok ? r.json() : null; }).then(function (g) {
+  function position() {
+    if (!window.fetch) return;
+    fetch('/api/geo', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (g) {
       if (!g || !g.city || typeof g.lat !== 'number' || typeof g.lon !== 'number') return;
       geo = { n: g.city, la: g.lat, lo: g.lon };
       if (!choisie) choisir(geo.n, geo.la, geo.lo, false); else majDepart();
     }).catch(function () {});
   }
+  position();
   majDepart();
+  // Application rouverte depuis l'arrière-plan : le téléphone reprend la page sans la recharger. On recalcule
+  // alors le mois et la position (retour de page en cache, ou page restée cachée plus de 5 minutes).
+  function reprise() { moisDuJour(); if (!choisie) position(); }
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { moisTouche = false; reprise(); } });
+  var cacheeDepuis = 0;
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { cacheeDepuis = Date.now(); return; }
+    if (cacheeDepuis && Date.now() - cacheeDepuis > 5 * 60 * 1000) { moisTouche = false; reprise(); }
+  });
 
   // Dans la phrase, le lieu ouvre les filtres sur la recherche de lieu
   $('mg-lieu').addEventListener('click', function () {
@@ -181,7 +198,8 @@
     $('mg-lieu-q').focus();
   });
   $('mg-lieu-pos').addEventListener('click', function () {
-    try { localStorage.removeItem('bdw_dep_fr'); } catch (e) {}
+    try { sessionStorage.removeItem('bdw_dep_fr'); } catch (e) {}
+    choisie = false;
     if (geo) choisir(geo.n, geo.la, geo.lo, false);
   });
   // Recherche de n'importe quel lieu : service de recherche de lieux d'Open-Meteo (déjà utilisé par le moteur)
@@ -206,7 +224,7 @@
   sug.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b || !sug.__res) return;
     var x = sug.__res[Number(b.dataset.i)];
-    choisir(x.name, x.latitude, x.longitude, true);
+    choisie = true; choisir(x.name, x.latitude, x.longitude, true);
     sug.innerHTML = ''; $('mg-lieu-q').value = '';
   });
 

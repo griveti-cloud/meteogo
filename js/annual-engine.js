@@ -203,7 +203,7 @@
   $('me-regions').addEventListener('click', function (e) { var b = e.target.closest('[data-reg]'); if (!b) return; e.preventDefault(); C.touched = true; st.reg = b.dataset.reg; st.uc = 'gen'; st.shown = C.page; render(); ensureData().then(function () { render(); goList(); }, fail); });
   $('me-tool').addEventListener('submit', function (e) { e.preventDefault(); });
   // ville de départ (mêmes règles et même mémorisation que les pages mensuelles)
-  function saveDep() { try { localStorage.setItem('bdw_dep_' + LANG, JSON.stringify(st.dep >= 0 ? { i: st.dep } : { n: st.depName, la: st.depLat, lo: st.depLon })); } catch (e) {} }
+  function saveDep() { try { sessionStorage.setItem('bdw_dep_' + LANG, JSON.stringify(st.dep >= 0 ? { i: st.dep } : { n: st.depName, la: st.depLat, lo: st.depLon })); } catch (e) {} }
   $('me-dep').addEventListener('change', function (e) {
     var v = e.target.value;
     if (v === 'other') { $('me-city').hidden = false; $('me-city-q').value = ''; $('me-city-sug').innerHTML = ''; $('me-city-q').focus(); return; }
@@ -233,7 +233,10 @@
     $('me-city').hidden = true; C.touched = true; render(); ensureData().then(render, fail);
   });
   var fromStore = false;
-  try { var sd = JSON.parse(localStorage.getItem('bdw_dep_' + LANG) || 'null'); if (sd) { if (sd.i != null && sd.i !== st.dep && L.deps[sd.i]) { st.dep = sd.i; fromStore = true; } else if (sd.n && typeof sd.la === 'number') { st.dep = -1; st.depName = sd.n; st.depLat = sd.la; st.depLon = sd.lo; fromStore = true; } } } catch (e) {}
+  // départ choisi pendant la visite seulement (sessionStorage) ; l'ancien choix durable est effacé (30/12/2026)
+  var depStore = false;
+  try { localStorage.removeItem('bdw_dep_' + LANG); } catch (e) {}
+  try { var sd = JSON.parse(sessionStorage.getItem('bdw_dep_' + LANG) || 'null'); if (sd) { if (sd.i != null && sd.i !== st.dep && L.deps[sd.i]) { st.dep = sd.i; fromStore = depStore = true; } else if (sd.n && typeof sd.la === 'number') { st.dep = -1; st.depName = sd.n; st.depLat = sd.la; st.depLon = sd.lo; fromStore = depStore = true; } } } catch (e) {}
   // paramètres d'adresse envoyés par l'accueil (« n'importe quand ») : ?envie=plage&depart=lyon&region=eu&vol=4&budget=3&securite=1
   function fromQuery() {
     var q = {}, any = false;

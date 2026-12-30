@@ -368,7 +368,7 @@
   $('me-zone').addEventListener('change', act(function (e) { st.zone = e.target.value; var h = holiday(); if (h) { var r = rangeOf(h); st.from = r[0]; st.to = r[1]; } st.shown = C.page; }));
   $('me-reg').addEventListener('change', act(function (e) { st.reg = e.target.value; st.shown = C.page; }));
   // ville de départ : liste courte + recherche libre (géocodage Open-Meteo, déjà utilisé par l'application)
-  function saveDep() { try { localStorage.setItem('bdw_dep_' + LANG, JSON.stringify(st.dep >= 0 ? { i: st.dep } : { n: st.depName, la: st.depLat, lo: st.depLon })); } catch (e) {} }
+  function saveDep() { try { sessionStorage.setItem('bdw_dep_' + LANG, JSON.stringify(st.dep >= 0 ? { i: st.dep } : { n: st.depName, la: st.depLat, lo: st.depLon })); } catch (e) {} }
   $('me-dep').addEventListener('change', function (e) {
     var v = e.target.value;
     if (v === 'other') { $('me-city').hidden = false; $('me-city-q').value = ''; $('me-city-sug').innerHTML = ''; $('me-city-q').focus(); return; }
@@ -416,7 +416,10 @@
   window.addEventListener('hashchange', function () { if (fromHash()) { C.touched = true; render(); ensureData().then(function () { render(); goList(); }, fail); } });
   var fromStore = false;
   try { var sp = JSON.parse(localStorage.getItem('mg_pref') || 'null'); if (sp && ((sp.c && sp.c < 99) || sp.m)) { st.chaud = Number(sp.c) || 99; st.moite = sp.m ? 1 : 0; fromStore = true; } } catch (e) {}
-  try { var sd = JSON.parse(localStorage.getItem('bdw_dep_' + LANG) || 'null'); if (sd) { if (sd.i != null && sd.i !== st.dep && L.deps[sd.i]) { st.dep = sd.i; fromStore = true; } else if (sd.n && typeof sd.la === 'number') { st.dep = -1; st.depName = sd.n; st.depLat = sd.la; st.depLon = sd.lo; fromStore = true; } } } catch (e) {}
+  // départ choisi pendant la visite seulement (sessionStorage) ; l'ancien choix durable est effacé (30/12/2026)
+  var depStore = false;
+  try { localStorage.removeItem('bdw_dep_' + LANG); } catch (e) {}
+  try { var sd = JSON.parse(sessionStorage.getItem('bdw_dep_' + LANG) || 'null'); if (sd) { if (sd.i != null && sd.i !== st.dep && L.deps[sd.i]) { st.dep = sd.i; fromStore = depStore = true; } else if (sd.n && typeof sd.la === 'number') { st.dep = -1; st.depName = sd.n; st.depLat = sd.la; st.depLon = sd.lo; fromStore = depStore = true; } } } catch (e) {}
   // paramètres d'adresse envoyés par le formulaire de l'accueil (generate_accueil.py) :
   // ?envie=plage&depart=lyon&du=2027-02-06&au=2027-02-21&region=eu&vol=4&temp=20&budget=3&securite=1&vacances=hiver-c
   function fromQuery() {
@@ -445,13 +448,23 @@
   if (fromHash() || fromAddr || fromStore) { C.touched = true; render(); ensureData().then(render, fail); }
   // Sans départ choisi ni transmis : position approximative du visiteur (/api/geo, adresse IP via Cloudflare,
   // aucune demande d'autorisation, rien n'est enregistré). Demande de Gilles du 25/12/2026.
-  if (!fromStore && !depUrl && window.fetch) {
-    fetch('/api/geo').then(function (r) { return r.ok ? r.json() : null; }).then(function (g) {
+  function position() {
+    if (depStore || depUrl || !window.fetch) return;
+    fetch('/api/geo', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (g) {
       if (!g || !g.city || typeof g.lat !== 'number' || typeof g.lon !== 'number') return;
+      if (sessionStorage.getItem('bdw_dep_' + LANG)) return;   // choix fait entre-temps
       st.dep = -1; st.depName = g.city; st.depLat = g.lat; st.depLon = g.lon;
       C.touched = true; render(); ensureData().then(render, fail);
     }).catch(function () {});
   }
+  position();
+  // Application rouverte depuis l'arrière-plan : position recalculée (comme js/accueil.js)
+  window.addEventListener('pageshow', function (e) { if (e.persisted) position(); });
+  var cacheeDepuis = 0;
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { cacheeDepuis = Date.now(); return; }
+    if (cacheeDepuis && Date.now() - cacheeDepuis > 5 * 60 * 1000) position();
+  });
   // préchargement discret pour que la première action soit instantanée
   var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 1500); };
   idle(function () { ensureData().catch(function () {}); });
