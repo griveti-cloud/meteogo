@@ -38,13 +38,13 @@ TX = {
     'count_secu1': ' Une écartée pour la sécurité (modifiable dans Filtres).',
     'count_par': ' {p} régions regroupées avec leurs villes.',
     'count_par1': ' Une région regroupée avec ses villes.',
-    'count_pref': ' {q} écartées par vos préférences de chaleur ou d’humidité.',
-    'count_pref1': ' Une écartée par vos préférences de chaleur ou d’humidité.',
+    'count_pref': ' {q} écartées par « Mon climat ».',
+    'count_pref1': ' Une écartée par « Mon climat ».',
     'count_autres': ' {f} hors de vos autres critères.',
     'count_autres1': ' Une hors de vos autres critères.',
     'hors_saison': ' Hors saison : aucune n’atteint 7,6 sur 10 avec ces critères.',
     'dry': 'Plutôt sec <b>{k} {u} sur {n}</b>', 'lt1': '<b>Moins d’un jour</b> de pluie sur {n}',
-    'approx': '<b>≈ {x} j</b> de pluie sur {n}', 'temp': '<b>{t} °C</b> max.', 'temp_ski': '<b>{a} / {b} °C</b>',
+    'approx': '<b>≈ {x} j</b> de pluie sur {n}', 'temp': '<b>{t} °C</b> max. · nuit {n} °C', 'temp_ski': '<b>{a} / {b} °C</b>',
     'sea': ' · mer {t} °C', 'flight': '≈ {h} de vol direct (estimé)', 'budget_t': 'Coût de la vie sur place : {b}',
     'photo_t': 'Photo : {n}',
     'lg_dry': 'Une case par {u} : plutôt sec (au plus {l} j de pluie)', 'lg_mid': '{a} à {b} j', 'lg_wet': 'plus de {b} j',
@@ -82,6 +82,61 @@ def compte(view):
 
 def sans_emoji(s):
     return _EMOJI.sub('', s).strip()
+
+
+def plage_texte(lo, hi):
+    """« Entre 20 et 30 °C », « 20 °C et plus », « 30 °C au plus », « Peu importe » (js/date-engine.js plageTexte)."""
+    if lo <= -99 and hi >= 99:
+        return 'Peu importe'
+    if lo <= -99:
+        return f'{hi} °C au plus'
+    if hi >= 99:
+        return f'{lo} °C et plus'
+    return f'Entre {lo} et {hi} °C'
+
+
+def plage_courte(lo, hi):
+    """Texte sous chaque mot : « 15 à 20 °C », « moins de 10 °C », « plus de 30 °C »."""
+    if lo <= -99:
+        return f'moins de {hi} °C'
+    if hi >= 99:
+        return f'plus de {lo} °C'
+    return f'{lo} à {hi} °C'
+
+
+def puces(bandes, lo, hi, cle):
+    """Boutons en mots ; un bouton est enfoncé quand sa plage est dans la fourchette choisie."""
+    tout = lo <= -99 and hi >= 99
+    return ''.join(f'<button type="button" class="mc-puce" data-k="{cle}" data-i="{i}" aria-pressed="'
+                   f'{"true" if not tout and b[1] >= lo and b[2] <= hi else "false"}">{esc(b[0])}'
+                   f'<small>{esc(plage_courte(b[1], b[2]))}</small></button>' for i, b in enumerate(bandes))
+
+
+def panneau_climat(L, st):
+    """Panneau « Mon climat » (demande de Gilles du 30/12/2026) : des mots, des plages, un réglage fin facultatif.
+    Filtres seulement, la note ne change pas. Comportement dans js/date-engine.js (section « Mon climat »)."""
+    rac = ''.join(f'<button type="button" class="mc-raccourci" data-r="{esc(r[0])}">{esc(r[1])}</button>' for r in L['climat_raccourcis'])
+    j_lo, j_hi, n_lo, n_hi = st['heat'], st['chaud'], st['nmin'], st['nmax']
+    return (f'<div class="mc" id="me-climat">'
+            f'<div class="mc-raccourcis" role="group" aria-label="Raccourcis">{rac}</div>'
+            f'<div class="mc-ligne"><span class="mc-lib" id="mc-jour-lib">L’après-midi</span>'
+            f'<div class="mc-puces" role="group" aria-labelledby="mc-jour-lib">{puces(L["jour_bandes"], j_lo, j_hi, "jour")}</div>'
+            f'<p class="mc-plage" id="mc-jour-txt">{esc(plage_texte(j_lo, j_hi))}</p></div>'
+            f'<div class="mc-ligne"><span class="mc-lib" id="mc-nuit-lib">La nuit</span>'
+            f'<div class="mc-puces" role="group" aria-labelledby="mc-nuit-lib">{puces(L["nuit_bandes"], n_lo, n_hi, "nuit")}</div>'
+            f'<p class="mc-plage" id="mc-nuit-txt">{esc(plage_texte(n_lo, n_hi))}</p></div>'
+            f'<details class="mc-affiner"><summary>Affiner les températures</summary><div class="mc-fin">'
+            f'<label>Après-midi, au moins<input type="number" id="mc-jmin" min="-10" max="45" step="1" inputmode="numeric" value="{"" if j_lo <= -99 else j_lo}" placeholder="peu importe"></label>'
+            f'<label>au plus<input type="number" id="mc-jmax" min="-10" max="45" step="1" inputmode="numeric" value="{"" if j_hi >= 99 else j_hi}" placeholder="peu importe"></label>'
+            f'<label>Nuit, au moins<input type="number" id="mc-nmin" min="-20" max="35" step="1" inputmode="numeric" value="{"" if n_lo <= -99 else n_lo}" placeholder="peu importe"></label>'
+            f'<label>au plus<input type="number" id="mc-nmax" min="-20" max="35" step="1" inputmode="numeric" value="{"" if n_hi >= 99 else n_hi}" placeholder="peu importe"></label>'
+            f'</div></details>'
+            f'<label>L’air<select id="me-rosee">{options(L["air_opts"], st["rosee"])}</select></label>'
+            f'<label>La pluie<select id="me-pluie">{options(L["pluie_opts"], st["pluie"])}</select></label>'
+            f'<label>Le soleil<select id="me-soleil">{options(L["soleil_opts"], st["soleil"])}</select></label>'
+            f'<label id="me-eau-row"{"" if st["uc"] == "plage" else " hidden"}>La mer<select id="me-eau">{options(L["eau_opts"], st["eau"])}</select></label>'
+            f'<label>La pollution<select id="me-air">{options(L["pollu_opts"], st["air"])}</select></label>'
+            f'</div>')
 
 
 def options(paires, choisi=None):
@@ -127,7 +182,7 @@ class Rendu:
         ph = d.get('ph')
         img = (f'<img class="mo-img" src="{esc(ph[0])}" alt="" width="72" height="72" loading="lazy" decoding="async" title="{esc(fmt(TX["photo_t"], n=ph[1]))}">'
                if ph else f'<span class="mo-img mo-sans" aria-hidden="true">{esc(nom[:1])}</span>')
-        temp = fmt(TX['temp_ski'], a=r.t0(x['tmin']), b=r.t0(x['tmax'])) if x['uc'] == 'ski' else fmt(TX['temp'], t=r.t0(x['tmax']))
+        temp = fmt(TX['temp_ski'], a=r.t0(x['tmin']), b=r.t0(x['tmax'])) if x['uc'] == 'ski' else fmt(TX['temp'], t=r.t0(x['tmax']), n=r.t0(x['tmin']))
         mer = fmt(TX['sea'], t=r.t0(x['sea'])) if (x['sea'] is not None and x['uc'] != 'ski') else ''
         alerte = f' · <span class="mo-alerte">{esc(sans_emoji(L["secu"][str(x["rl"])]))}</span>' if x['rl'] >= 2 else ''
         bi = max(1, min(5, d['bi']))
@@ -301,7 +356,7 @@ def page(ds, mi, view, st, meilleurs, tete_args, config_js, js_src):
         + f'<option value="/{lo["pilier"]["all_year_url"][:-5]}">n’importe quand</option>'
     regions_opts = list(REGIONS_PHRASE.items())
     dep_opts = options([(i, d[0]) for i, d in enumerate(L['deps'])], st['dep']) + f'<option value="other">{esc(T["other_city"])}</option>'
-    sorts = options([(k, L['sorts'][k]) for k in ('score', 'meteo', 'dry', 'hot', 'near', 'cheap')], st['sort'])
+    sorts = options([(k, L['sorts'][k]) for k in ('score', 'meteo', 'dry', 'hot', 'cool', 'near', 'cheap')], st['sort'])
     vac = vacances(ds, mi, rd)
     faq = None
     sections = []
@@ -346,11 +401,11 @@ def page(ds, mi, view, st, meilleurs, tete_args, config_js, js_src):
 <label>Départ<input type="date" id="me-from" value="{st['from']}"></label><label>Retour<input type="date" id="me-to" value="{st['to']}"></label>
 <label>Raccourci<select id="me-presets">{options(presets, st['preset'])}</select></label>
 <label id="me-zone-row" hidden>Zone scolaire<select id="me-zone">{zone_opts}</select></label></div></details>
+<details class="mo-climat" id="me-climat-det"><summary id="me-climat-lbl">Mon climat</summary><div class="mo-panneau">
+{panneau_climat(L, st)}
+</div></details>
 <details><summary>Filtres</summary><div class="mo-panneau">
 <label>Éloignement<select id="me-fly">{options(VOLS, st['fly'])}</select></label>
-<label id="me-heat-row">Chaleur l’après-midi<select id="me-heat">{options(L['heat_opts'], st['heat'])}</select></label>
-<label id="me-chaud-row">Chaleur maximale<select id="me-chaud">{options(L['chaud_opts'], st['chaud'])}</select></label>
-<label id="me-moite-row">Humidité<select id="me-moite">{options(L['moite_opts'], st['moite'])}</select></label>
 <label>Budget sur place<select id="me-budget">{options([(v, sans_emoji(t)) for v, t in L['budget_opts']], st['budget'])}</select></label>
 <label>Sécurité<select id="me-secu">{options([(v, SECU_TXT[v]) for v, _ in L['secu_opts']], st['rl'])}</select></label>
 <button type="button" class="mo-reinit" id="me-reinit">Réinitialiser les filtres</button>
@@ -403,7 +458,8 @@ def page(ds, mi, view, st, meilleurs, tete_args, config_js, js_src):
 def config_client(st, data_url, mi):
     """Configuration lue par js/date-engine.js."""
     L = E.I18N['fr']
-    keep = {k: L[k] for k in ('months', 'ms', 'wd', 'uc', 'uc_t', 'regions', 'secu', 'budget', 'sorts', 'deps', 'holidays', 'zones', 't', 'nf')}
+    keep = {k: L[k] for k in ('months', 'ms', 'wd', 'uc', 'uc_t', 'regions', 'secu', 'budget', 'sorts', 'deps', 'holidays', 'zones', 't', 'nf',
+                                'jour_bandes', 'nuit_bandes', 'climat_raccourcis')}
     lo = loc()
     return json.dumps({'lang': 'fr', 'state': st, 'data': data_url, 'annual': '/meilleure-periode-{s}', 'page': E.PAGE, 'i18n': keep,
                        'tx': TX, 'proj': PROJETS, 'fm': '/{s}' + lo['url']['monthly_sep'] + '{m}', 'fa': '/meilleure-periode-{s}', 'mu': lo['month_url'],

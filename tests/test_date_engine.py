@@ -163,15 +163,25 @@ def test_plutot_sec_deux_jours_sur_sept():
         assert E.window('2027-03-01', fin)['limit'] == attendu, n
 
 
-def test_preferences_chaleur_et_humidite():
-    """Audit Excellence, ST3 : sans préférence, classement inchangé ; plafond et air moite excluent et sont comptés."""
+def test_mon_climat():
+    """« Mon climat » (30/12/2026, remplace les préférences chaleur et air moite du lot 2) : sans critère,
+    classement inchangé ; chaque critère exclut ce qui est hors plage et le compte dans n_pref."""
     from generate_piliers import load_climate, load_country_info, load_destinations
     ds = E.build_dataset(load_destinations(), load_climate(), load_country_info())
     st = E.default_state(6, 'fr')
     base = E.compute_view(ds, st, 'fr')
-    st2 = dict(st, chaud=99, moite=0)
-    assert [x['d']['s'] for x in E.compute_view(ds, st2, 'fr')['rows']] == [x['d']['s'] for x in base['rows']]
+    assert base['n_pref'] == 0
     v = E.compute_view(ds, dict(st, chaud=30), 'fr')
     assert v['rows'] and all(x['tmax'] <= 30 for x in v['rows']) and v['n_pref'] > 0
-    v = E.compute_view(ds, dict(st, moite=1), 'fr')
-    assert not any(x['dew'] is not None and x['dew'] >= 20 and x['tmax'] >= 26 for x in v['rows']) and v['n_pref'] > 0
+    v = E.compute_view(ds, dict(st, nmin=10, nmax=20), 'fr')
+    assert v['rows'] and all(10 <= x['tmin'] <= 20 for x in v['rows']) and v['n_pref'] > 0
+    v = E.compute_view(ds, dict(st, rosee=18), 'fr')
+    assert v['rows'] and not any(x['dew'] is not None and x['dew'] > 18 for x in v['rows']) and v['n_pref'] > 0
+    v = E.compute_view(ds, dict(st, pluie=15, soleil=8), 'fr')
+    assert v['rows'] and all(x['share'] * 100 <= 15 and x['sun'] >= 8 for x in v['rows'])
+    v = E.compute_view(ds, dict(st, uc='plage', eau=24), 'fr')
+    assert v['rows'] and all(x['sea'] is not None and x['sea'] >= 24 for x in v['rows'])
+    # Bretagne en juillet passe « Fuir la chaleur », Marseille non
+    v = E.compute_view(ds, dict(st, heat=15, chaud=25, nmin=10, nmax=20), 'fr')
+    slugs = {x['d']['s'] for x in v['rows']}
+    assert 'bretagne' in slugs and 'marseille' not in slugs

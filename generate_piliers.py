@@ -65,6 +65,7 @@ def load_climate():
                 'sun_h': float(r['sun_h']),
                 'beach_score': float(r['beach_score']) if r.get('beach_score') else None,
                 'dew_point': float(r['dew_point_mean']) if r.get('dew_point_mean') else None,
+                'aqi': float(r['aqi_mean']) if r.get('aqi_mean') else None,
             }
     return data
 

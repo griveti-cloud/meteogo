@@ -192,6 +192,49 @@
     if (cacheeDepuis && Date.now() - cacheeDepuis > 5 * 60 * 1000) { moisTouche = false; reprise(); }
   });
 
+  // « Mon climat » : mêmes mots, plages et raccourcis que le moteur (js/date-engine.js) ; envoyé au moteur
+  // par des champs cachés. Les choix enregistrés sur l'appareil (mg_climat) sont repris.
+  var CDEF = { heat: -99, chaud: 99, nmin: -99, nmax: 99, rosee: 99, pluie: 100, soleil: 0, eau: -99, air: 0 }, cl = {}, clR = null;
+  Object.keys(CDEF).forEach(function (k) { cl[k] = CDEF[k]; });
+  try { var sc = JSON.parse(localStorage.getItem('mg_climat') || 'null'); if (sc) Object.keys(CDEF).forEach(function (k) { if (typeof sc[k] === 'number') cl[k] = sc[k]; }); } catch (e) {}
+  function plageTexte(lo, hi) { if (lo <= -99 && hi >= 99) return 'Peu importe'; if (lo <= -99) return hi + ' °C au plus'; if (hi >= 99) return lo + ' °C et plus'; return 'Entre ' + lo + ' et ' + hi + ' °C'; }
+  function majClimat() {
+    [['jour', 'heat', 'chaud', D.jb, 'mg-jmin', 'mg-jmax'], ['nuit', 'nmin', 'nmax', D.nb, 'mg-nmin', 'mg-nmax']].forEach(function (g) {
+      var lo = cl[g[1]], hi = cl[g[2]], tout = lo <= -99 && hi >= 99;
+      document.querySelectorAll('#mg-climat .mc-puce[data-k="' + g[0] + '"]').forEach(function (b) { var bd = g[3][Number(b.dataset.i)]; b.setAttribute('aria-pressed', String(!tout && bd[1] >= lo && bd[2] <= hi)); });
+      $('mg-' + g[0] + '-txt').textContent = plageTexte(lo, hi);
+      $(g[4]).value = lo <= -99 ? '' : lo; $(g[5]).value = hi >= 99 ? '' : hi;
+    });
+    [['mg-air', 'rosee'], ['mg-pluie', 'pluie'], ['mg-soleil', 'soleil'], ['mg-eau', 'eau'], ['mg-pollution', 'air']].forEach(function (f) { $(f[0]).value = cl[f[1]] === CDEF[f[1]] ? '' : String(cl[f[1]]); });
+    $('mg-eau-row').hidden = envie()[1] !== 'plage';
+    document.querySelectorAll('#mg-climat .mc-raccourci').forEach(function (b) { b.setAttribute('aria-pressed', String(clR === b.dataset.r)); });
+  }
+  document.querySelectorAll('#mg-climat .mc-puce').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var jour = b.dataset.k === 'jour', bandes = jour ? D.jb : D.nb, kLo = jour ? 'heat' : 'nmin', kHi = jour ? 'chaud' : 'nmax';
+      var lo = cl[kLo], hi = cl[kHi], tout = lo <= -99 && hi >= 99, sel = [], i = Number(b.dataset.i);
+      bandes.forEach(function (bd, k) { if (!tout && bd[1] >= lo && bd[2] <= hi) sel.push(k); });
+      var p = sel.indexOf(i); if (p >= 0) sel.splice(p, 1); else sel.push(i);
+      if (!sel.length) { cl[kLo] = -99; cl[kHi] = 99; }
+      else { cl[kLo] = bandes[Math.min.apply(null, sel)][1]; cl[kHi] = bandes[Math.max.apply(null, sel)][2]; }
+      clR = null; majClimat();
+    });
+  });
+  document.querySelectorAll('#mg-climat .mc-raccourci').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var r = D.rac.filter(function (x) { return x[0] === b.dataset.r; })[0]; if (!r) return;
+      Object.keys(CDEF).forEach(function (k) { cl[k] = CDEF[k]; });
+      if (clR === r[0]) clR = null;
+      else { clR = r[0]; Object.keys(r[2]).forEach(function (k) { if (k === 'uc') { fEnvie.value = 'plage'; largeur(fEnvie); reponse(); } else cl[k] = r[2][k]; }); }
+      majClimat();
+    });
+  });
+  [['mg-air', 'rosee'], ['mg-pluie', 'pluie'], ['mg-soleil', 'soleil'], ['mg-eau', 'eau'], ['mg-pollution', 'air']].forEach(function (f) {
+    $(f[0]).addEventListener('change', function (e) { cl[f[1]] = e.target.value === '' ? CDEF[f[1]] : Number(e.target.value); clR = null; majClimat(); });
+  });
+  fEnvie.addEventListener('change', majClimat);
+  majClimat();
+
   // Dans la phrase, le lieu ouvre les filtres sur la recherche de lieu
   $('mg-lieu').addEventListener('click', function () {
     var det = document.querySelector('.mg-filtres'); if (det) det.open = true;

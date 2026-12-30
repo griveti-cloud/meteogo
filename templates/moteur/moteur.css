@@ -120,3 +120,20 @@
  .mo-lien{grid-template-columns:30px 72px minmax(180px,1.3fr) minmax(0,2fr) auto;grid-template-areas:"rang img nom infos note";padding:12px 8px}
  .mo-infos{display:grid;grid-template-columns:12em minmax(0,1fr) 11.5em;gap:4px 16px}
 }
+/* « Mon climat » (lib/moteur_page.panneau_climat) */
+.mo-climat[open]{flex-basis:100%}
+.mc{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mc-raccourcis,.mc-ligne,.mc-affiner{grid-column:1/-1}
+.mc-raccourcis{display:flex;flex-wrap:wrap;gap:6px}
+.mc-raccourci{min-height:40px;padding:0 14px;border:2px dashed var(--marine);border-radius:999px;background:#fff;font:700 14px/1 Inter,system-ui,sans-serif;color:var(--marine);cursor:pointer}
+.mc-raccourci[aria-pressed="true"]{border-style:solid;background:var(--jaune,#ffc800)}
+.mc-lib{display:block;font-weight:700;font-size:13px;margin-bottom:4px}
+.mc-puces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.mc-puce{min-height:52px;padding:6px 4px;border:2px solid var(--marine);border-radius:12px;background:#fff;font:700 14px/1.2 Inter,system-ui,sans-serif;color:var(--marine);cursor:pointer}
+.mc-puce small{display:block;font-weight:400;font-size:11px;margin-top:2px;color:#4a556b}
+.mc-puce[aria-pressed="true"]{background:var(--marine);color:#fff}
+.mc-puce[aria-pressed="true"] small{color:#dfe5f0}
+.mc-plage{margin:4px 0 0;font-size:13px}
+.mc-affiner summary{font-size:13px;text-decoration:underline;cursor:pointer;list-style:revert;border:0;padding:0;min-height:0;display:list-item;background:none!important;color:inherit!important}
+.mc-fin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+@media (max-width:420px){.mc-puce{font-size:13px}.mc-puce small{font-size:10px}}
