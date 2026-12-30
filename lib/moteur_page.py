@@ -117,25 +117,29 @@ def panneau_climat(L, st):
     Filtres seulement, la note ne change pas. Comportement dans js/date-engine.js (section « Mon climat »)."""
     rac = ''.join(f'<button type="button" class="mc-raccourci" data-r="{esc(r[0])}">{esc(r[1])}</button>' for r in L['climat_raccourcis'])
     j_lo, j_hi, n_lo, n_hi = st['heat'], st['chaud'], st['nmin'], st['nmax']
+    def ec(k):
+        return f'<small class="mc-ecart" id="mc-e-{k}" hidden></small>'
     return (f'<div class="mc" id="me-climat">'
+            f'<p class="mc-bilan" id="mc-bilan" aria-live="polite" hidden><span id="mc-bilan-txt"></span> '
+            f'<button type="button" class="mc-effacer" id="mc-effacer">Tout effacer</button></p>'
             f'<div class="mc-raccourcis" role="group" aria-label="Raccourcis">{rac}</div>'
             f'<div class="mc-ligne"><span class="mc-lib" id="mc-jour-lib">L’après-midi</span>'
             f'<div class="mc-puces" role="group" aria-labelledby="mc-jour-lib">{puces(L["jour_bandes"], j_lo, j_hi, "jour")}</div>'
-            f'<p class="mc-plage" id="mc-jour-txt">{esc(plage_texte(j_lo, j_hi))}</p></div>'
+            f'<p class="mc-plage"><span id="mc-jour-txt">{esc(plage_texte(j_lo, j_hi))}</span> {ec("jour")}</p></div>'
             f'<div class="mc-ligne"><span class="mc-lib" id="mc-nuit-lib">La nuit</span>'
             f'<div class="mc-puces" role="group" aria-labelledby="mc-nuit-lib">{puces(L["nuit_bandes"], n_lo, n_hi, "nuit")}</div>'
-            f'<p class="mc-plage" id="mc-nuit-txt">{esc(plage_texte(n_lo, n_hi))}</p></div>'
+            f'<p class="mc-plage"><span id="mc-nuit-txt">{esc(plage_texte(n_lo, n_hi))}</span> {ec("nuit")}</p></div>'
             f'<details class="mc-affiner"><summary>Affiner les températures</summary><div class="mc-fin">'
             f'<label>Après-midi, au moins<input type="number" id="mc-jmin" min="-10" max="45" step="1" inputmode="numeric" value="{"" if j_lo <= -99 else j_lo}" placeholder="peu importe"></label>'
             f'<label>au plus<input type="number" id="mc-jmax" min="-10" max="45" step="1" inputmode="numeric" value="{"" if j_hi >= 99 else j_hi}" placeholder="peu importe"></label>'
             f'<label>Nuit, au moins<input type="number" id="mc-nmin" min="-20" max="35" step="1" inputmode="numeric" value="{"" if n_lo <= -99 else n_lo}" placeholder="peu importe"></label>'
             f'<label>au plus<input type="number" id="mc-nmax" min="-20" max="35" step="1" inputmode="numeric" value="{"" if n_hi >= 99 else n_hi}" placeholder="peu importe"></label>'
             f'</div></details>'
-            f'<label>L’air<select id="me-rosee">{options(L["air_opts"], st["rosee"])}</select></label>'
-            f'<label>La pluie<select id="me-pluie">{options(L["pluie_opts"], st["pluie"])}</select></label>'
-            f'<label>Le soleil<select id="me-soleil">{options(L["soleil_opts"], st["soleil"])}</select></label>'
-            f'<label id="me-eau-row"{"" if st["uc"] == "plage" else " hidden"}>La mer<select id="me-eau">{options(L["eau_opts"], st["eau"])}</select></label>'
-            f'<label>La pollution<select id="me-air">{options(L["pollu_opts"], st["air"])}</select></label>'
+            f'<label><span>L’air {ec("rosee")}</span><select id="me-rosee">{options(L["air_opts"], st["rosee"])}</select></label>'
+            f'<label><span>La pluie {ec("pluie")}</span><select id="me-pluie">{options(L["pluie_opts"], st["pluie"])}</select></label>'
+            f'<label><span>Le soleil {ec("soleil")}</span><select id="me-soleil">{options(L["soleil_opts"], st["soleil"])}</select></label>'
+            f'<label id="me-eau-row"{"" if st["uc"] == "plage" else " hidden"}><span>La mer {ec("eau")}</span><select id="me-eau">{options(L["eau_opts"], st["eau"])}</select></label>'
+            f'<label><span>La pollution {ec("air")}</span><select id="me-air">{options(L["pollu_opts"], st["air"])}</select></label>'
             f'</div>')
 
 

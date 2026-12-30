@@ -134,6 +134,10 @@
 .mc-puce[aria-pressed="true"]{background:var(--marine);color:#fff}
 .mc-puce[aria-pressed="true"] small{color:#dfe5f0}
 .mc-plage{margin:4px 0 0;font-size:13px}
+.mc-ecart{font-weight:600;color:#9a3412;font-size:12px;white-space:nowrap}
+.mc-ecart::before{content:"· "}
+.mc-bilan{grid-column:1/-1;margin:0;padding:10px 12px;border-radius:10px;background:#fff7ed;font-size:14px;line-height:1.4}
+.mc-effacer{margin-left:4px;padding:0;border:0;background:none;font:inherit;font-weight:700;text-decoration:underline;color:inherit;cursor:pointer}
 .mc-affiner summary{font-size:13px;text-decoration:underline;cursor:pointer;list-style:revert;border:0;padding:0;min-height:0;display:list-item;background:none!important;color:inherit!important}
 .mc-fin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
 @media (max-width:420px){.mc-puce{font-size:13px}.mc-puce small{font-size:10px}}

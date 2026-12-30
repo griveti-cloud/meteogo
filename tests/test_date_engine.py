@@ -185,3 +185,18 @@ def test_mon_climat():
     v = E.compute_view(ds, dict(st, heat=15, chaud=25, nmin=10, nmax=20), 'fr')
     slugs = {x['d']['s'] for x in v['rows']}
     assert 'bretagne' in slugs and 'marseille' not in slugs
+
+
+def test_mon_climat_comptes():
+    """Écartées par « Mon climat » (31/12/2026) : le minimum d'après-midi compte avec Mon climat, pas avec les
+    autres critères ; chaque critère actif a son propre décompte ; aucun critère, aucune écartée."""
+    from generate_piliers import load_climate, load_country_info, load_destinations
+    ds = E.build_dataset(load_destinations(), load_climate(), load_country_info())
+    st = E.default_state(11, "fr")
+    base = E.compute_view(ds, st, 'fr')
+    assert base['n_pref'] == 0 and not any(base['ecarts'].values())
+    v = E.compute_view(ds, dict(st, heat=25), 'fr')
+    assert v['n_pref'] == v['ecarts']['jour'] > 0 and v['n_autres'] == base['n_autres']
+    v = E.compute_view(ds, dict(st, heat=20, chaud=30, nmax=20, pluie=29), 'fr')
+    e = v['ecarts']
+    assert max(e['jour'], e['nuit'], e['pluie']) <= v['n_pref'] <= e['jour'] + e['nuit'] + e['pluie']

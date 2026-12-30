@@ -157,12 +157,11 @@
     Object.keys(UC_KEY).forEach(function (k) { ev[k] = DATA.dests.map(function (d) { return evaluate(d, w, k, dep); }).filter(Boolean); });
     function okBase(x) { return x.rl <= st.rl && x.d.bi <= st.budget; }
     function okFly(x) { return st.fly >= 16 || x.h <= st.fly; }
-    function okHeat(x) { return mtn || x.tmax >= st.heat; }
     function okReg(x) { return st.reg === 'all' || x.d.reg === st.reg; }
     // « Mon climat » : mêmes règles que lib/date_engine.compute_view.ok_pref (bornes incluses ; montagne : ignoré)
     function okPref(x) {
       if (mtn) return true;
-      if (x.tmax > cv('chaud', 99)) return false;
+      if (x.tmax < st.heat || x.tmax > cv('chaud', 99)) return false;
       if (x.tmin < cv('nmin', -99) || x.tmin > cv('nmax', 99)) return false;
       if (cv('rosee', 99) < 99 && x.dew !== null && x.dew > st.rosee) return false;
       if (x.share * 100 > cv('pluie', 100)) return false;
@@ -170,11 +169,24 @@
       if (cv('eau', -99) > -99 && st.uc === 'plage' && (x.sea === null || x.sea < st.eau)) return false;
       return !(st.air && x.aq !== null && x.aq > 60);
     }
-    var pre = ev[st.uc].filter(function (x) { return okBase(x) && okFly(x) && okHeat(x) && okReg(x) && okPref(x); });
+    // le minimum d'après-midi (heat) fait partie de « Mon climat » et est compté avec lui (31/12/2026)
+    var pre = ev[st.uc].filter(function (x) { return okBase(x) && okFly(x) && okReg(x) && okPref(x); });
     var rows = sortBy(dropParents(pre), st.sort);
     // Ce qui explique l'écart entre « analysées » et « compatibles » (même calcul que lib/date_engine.py)
-    var n_secu = ev[st.uc].filter(function (x) { return x.rl > st.rl && x.d.bi <= st.budget && okFly(x) && okHeat(x) && okReg(x) && okPref(x); }).length;
-    var n_pref = ev[st.uc].filter(function (x) { return okBase(x) && okFly(x) && okHeat(x) && okReg(x) && !okPref(x); }).length;
+    var n_secu = ev[st.uc].filter(function (x) { return x.rl > st.rl && x.d.bi <= st.budget && okFly(x) && okReg(x) && okPref(x); }).length;
+    var autres = ev[st.uc].filter(function (x) { return okBase(x) && okFly(x) && okReg(x); });
+    var n_pref = autres.filter(function (x) { return !okPref(x); }).length;
+    // écartées par chaque critère, parmi celles qui passent les autres filtres (lib/date_engine.ecarts_climat)
+    var T_EC = {
+      jour: function (x) { return x.tmax < st.heat || x.tmax > cv('chaud', 99); },
+      nuit: function (x) { return x.tmin < cv('nmin', -99) || x.tmin > cv('nmax', 99); },
+      rosee: function (x) { return cv('rosee', 99) < 99 && x.dew !== null && x.dew > st.rosee; },
+      pluie: function (x) { return x.share * 100 > cv('pluie', 100); },
+      soleil: function (x) { return x.sun < cv('soleil', 0); },
+      eau: function (x) { return cv('eau', -99) > -99 && st.uc === 'plage' && (x.sea === null || x.sea < st.eau); },
+      air: function (x) { return !!st.air && x.aq !== null && x.aq > 60; }
+    }, ecarts = {};
+    Object.keys(T_EC).forEach(function (k) { ecarts[k] = mtn ? 0 : autres.filter(T_EC[k]).length; });
     var n_par = pre.length - rows.length;
     var facts = [], used = {};
     function pick(arr, key, fn, cls) { for (var i = 0; i < arr.length; i++) { if (!used[arr[i].d.s]) { used[arr[i].d.s] = 1; facts.push({ k: key, x: arr[i], cls: cls || '', fn: fn }); return; } } }
@@ -198,7 +210,7 @@
     var g = dropParents(ev.gen.filter(okBase)), regions = {};
     Object.keys(L.regions).forEach(function (r) { if (r === 'other') return; var top = sortBy(g.filter(function (x) { return x.d.reg === r; }), 'score').slice(0, 4); if (top.length) regions[r] = top; });
     var avoid = dropParents(ev.gen.filter(function (x) { return !x.d.m; })).sort(function (a, b) { return cmpKeys([a.score, a.d.s], [b.score, b.d.s]); }).slice(0, 8);
-    return { w: w, rows: rows, n_uc: ev[st.uc].length, n_gen: ev.gen.length, n_secu: n_secu, n_par: n_par, n_pref: n_pref, facts: facts, projects: projects, regions: regions, avoid: avoid };
+    return { w: w, rows: rows, n_uc: ev[st.uc].length, n_gen: ev.gen.length, n_secu: n_secu, n_par: n_par, n_pref: n_pref, n_autres: autres.length, ecarts: ecarts, facts: facts, projects: projects, regions: regions, avoid: avoid };
   }
 
   // ── rendu (miroir de lib/moteur_page.py et lib/engine_render.py) ──
@@ -251,6 +263,29 @@
     $('me-eau-row').hidden = st.uc !== 'plage';
     var n = nClimat(); $('me-climat-lbl').textContent = mtn ? 'Mon climat (sans effet en montagne)' : n ? 'Mon climat (' + n + ')' : 'Mon climat';
     document.querySelectorAll('.mc-raccourci').forEach(function (b) { b.setAttribute('aria-pressed', String(st.climatR === b.dataset.r)); });
+  }
+  // Combien chaque critère écarte, et le total (demande de Gilles du 30/12/2026)
+  var CRIT_ACTIF = {
+    jour: function () { return cv('heat', -99) > -99 || cv('chaud', 99) < 99; },
+    nuit: function () { return cv('nmin', -99) > -99 || cv('nmax', 99) < 99; },
+    rosee: function () { return cv('rosee', 99) < 99; }, pluie: function () { return cv('pluie', 100) < 100; },
+    soleil: function () { return cv('soleil', 0) > 0; }, eau: function () { return cv('eau', -99) > -99 && st.uc === 'plage'; },
+    air: function () { return !!cv('air', 0); }
+  };
+  function nb(n) { return n === 1 ? '1 destination' : n + ' destinations'; }
+  function majEcarts(v) {
+    if (!$('me-climat') || !v.ecarts) return;
+    var mtn = st.uc === 'ski' || st.uc === 'rando', n = nClimat();
+    Object.keys(CRIT_ACTIF).forEach(function (k) {
+      var el = $('mc-e-' + k); if (!el) return;
+      var on = !mtn && CRIT_ACTIF[k](); el.hidden = !on;
+      el.textContent = on ? (v.ecarts[k] ? 'écarte ' + nb(v.ecarts[k]) : 'n’écarte rien') : '';
+    });
+    var bilan = $('mc-bilan'); bilan.hidden = mtn || !n;
+    $('mc-bilan-txt').textContent = !n || mtn ? '' : v.n_pref
+      ? '« Mon climat » écarte ' + nb(v.n_pref) + ' sur les ' + v.n_autres + ' qui répondent à vos autres critères.' + (n > 1 ? ' Une destination peut être écartée par plusieurs critères.' : '')
+      : '« Mon climat » n’écarte aucune destination.';
+    if (!mtn && n) $('me-climat-lbl').textContent = 'Mon climat (' + n + ')' + (v.n_pref ? ' · ' + v.n_pref + ' écartée' + (v.n_pref > 1 ? 's' : '') : '');
   }
   function setSelect(id, v, label) {
     var sel = $(id); if (!sel) return;
@@ -341,6 +376,7 @@
     var nf = v.n_uc - v.rows.length - v.n_secu - v.n_par - v.n_pref;
     if (nf > 0) cpt += nf === 1 ? X.count_autres1 : fmt(X.count_autres, { f: nf });
     $('me-count').textContent = cpt + (v.rows.length && meilleur < 7.6 ? X.hors_saison : '');
+    majEcarts(v);
     $('me-list').innerHTML = v.rows.length ? v.rows.slice(0, st.shown).map(function (x, i) { return ligne(x, i, w); }).join('') : '<li class="mo-vide">' + esc(T.empty) + '</li>';
     $('me-more').hidden = v.rows.length <= st.shown;
     $('me-legend').innerHTML = legende(w);
@@ -409,6 +445,7 @@
       st[kLo] = bandes[a][1]; st[kHi] = bandes[z][2];
     }));
   });
+  if ($('mc-effacer')) $('mc-effacer').addEventListener('click', climatAct(function () { CLIMAT.forEach(function (k) { st[k] = CLIMAT_DEF[k]; }); return 'retire'; }));
   document.querySelectorAll('.mc-raccourci').forEach(function (b) {
     b.addEventListener('click', climatAct(function () {
       var r = L.climat_raccourcis.filter(function (x) { return x[0] === b.dataset.r; })[0];
@@ -548,5 +585,5 @@
   // préchargement discret pour que la première action soit instantanée
   var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 1500); };
   idle(function () { ensureData().catch(function () {}); });
-  window.BDW_ENGINE_TEST = { compute: function (s) { st = JSON.parse(JSON.stringify(s)); return ensureData().then(function () { var v = computeView(); return v.error ? v : { rows: v.rows.map(function (x) { return [x.d.s, f1(x.score), x.daily ? x.dry : null]; }), facts: v.facts.map(function (f) { return [f.k, f.x.d.s]; }), avoid: v.avoid.map(function (x) { return x.d.s; }) }; }); } };
+  window.BDW_ENGINE_TEST = { compute: function (s) { st = JSON.parse(JSON.stringify(s)); return ensureData().then(function () { var v = computeView(); return v.error ? v : { rows: v.rows.map(function (x) { return [x.d.s, f1(x.score), x.daily ? x.dry : null]; }), facts: v.facts.map(function (f) { return [f.k, f.x.d.s]; }), avoid: v.avoid.map(function (x) { return x.d.s; }), n_pref: v.n_pref, n_autres: v.n_autres, ecarts: v.ecarts }; }); } };
 })();
