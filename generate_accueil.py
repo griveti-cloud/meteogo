@@ -331,7 +331,7 @@ def page_accueil(ds, fm, css, vers):
         'OPT_ENVIES': options([('' if e == 'soleil' else e, p) for e, _, p, _ in ENVIES], ''),
         'OPT_DEPARTS': options([('' if i == 0 else d[0].lower(), d[0]) for i, d in enumerate(deps)], ''),
         'DATE_MIN': aujourd_hui.isoformat(), 'DATE_MAX': (aujourd_hui + dt.timedelta(days=730)).isoformat(),
-        'OPT_VACANCES': options(opt_vac), 'OPT_REGIONS': options([('', 'Monde entier')] + list(L['regions'].items())),
+        'OPT_VACANCES': options(opt_vac), 'REGIONS_CHOIX': ''.join(f'<button type="button" class="mr-puce" data-r="{k}" aria-pressed="false">{esc(v)}</button>' for k, v in L['regions'].items()),
         'OPT_VOL': options(VOLS), 'CLIMAT': climat, 'OPT_BUDGET': options(budget), 'OPT_SECU': options(secu),
         'REPONSE_TETE': f'Réponse immédiate · {MOIS[fm]} · {ENVIES[0][3].lower()} · climat 2016-2025, pas une prévision',
         'REPONSE_TOP': items_top(rangs, infos, fm, deps[0]),

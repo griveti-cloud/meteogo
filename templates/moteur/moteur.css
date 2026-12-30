@@ -141,3 +141,19 @@
 .mc-affiner summary{font-size:13px;text-decoration:underline;cursor:pointer;list-style:revert;border:0;padding:0;min-height:0;display:list-item;background:none!important;color:inherit!important}
 .mc-fin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
 @media (max-width:420px){.mc-puce{font-size:13px}.mc-puce small{font-size:10px}}
+
+/* Régions à cocher (31/12/2026) */
+.mr-btn{color:var(--marine);background:var(--surface);border-radius:10px;padding:0 8px 0 10px;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.mr-btn svg{display:inline-block;vertical-align:middle;width:16px;height:16px;margin-left:4px}
+.mr-btn:focus-visible{outline:3px solid var(--marine);outline-offset:2px}
+.mr{margin:4px 0 14px;padding:14px;border:1px solid var(--bord);border-radius:14px;background:#fff}
+.mr-titre{margin:0 0 10px;font-weight:700;font-size:15px}
+.mr-puces{display:flex;flex-wrap:wrap;gap:8px}
+.mr-puce{font:600 14px/1.2 Inter,system-ui,sans-serif;color:var(--marine);background:#fff;border:2px solid var(--marine);border-radius:999px;padding:8px 12px;cursor:pointer}
+.mr-puce[aria-pressed="true"]{background:var(--marine);color:#fff}
+.mr-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.mr-tout,.mr-ok{font:700 14px/1.2 Inter,system-ui,sans-serif;border-radius:999px;padding:10px 16px;cursor:pointer}
+.mr-tout{background:none;border:2px dashed var(--marine);color:var(--marine)}
+.mr-ok{background:var(--marine);border:2px solid var(--marine);color:#fff;margin-left:auto;white-space:nowrap}
+.mr-aide{margin:10px 0 0;font-size:13px;color:#4b5563}
+.mr-tout{padding:8px 12px}

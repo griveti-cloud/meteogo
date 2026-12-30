@@ -159,3 +159,11 @@
 .mg-climat{grid-column:1/-1;padding-bottom:10px;border-bottom:1px solid #e3e6ec}
 .mc-titre{grid-column:1/-1;margin:0;font-weight:800;font-size:15px}
 @media (min-width:900px){.mg-climat{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Régions à cocher (31/12/2026) */
+.mg-regions{grid-column:1/-1}
+.mg-regions .mr-puces{display:flex;flex-wrap:wrap;gap:8px}
+.mg-regions .mr-puce{font:600 14px/1.2 Inter,system-ui,sans-serif;color:var(--marine);background:#fff;border:2px solid var(--marine);border-radius:999px;padding:8px 12px;cursor:pointer}
+.mg-regions .mr-puce[aria-pressed="true"]{background:var(--marine);color:#fff}
+#mg-regions-txt{font-weight:400}
+.mg-regions .mc-titre{margin-bottom:8px}

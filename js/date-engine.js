@@ -157,7 +157,8 @@
     Object.keys(UC_KEY).forEach(function (k) { ev[k] = DATA.dests.map(function (d) { return evaluate(d, w, k, dep); }).filter(Boolean); });
     function okBase(x) { return x.rl <= st.rl && x.d.bi <= st.budget; }
     function okFly(x) { return st.fly >= 16 || x.h <= st.fly; }
-    function okReg(x) { return st.reg === 'all' || x.d.reg === st.reg; }
+    var regs = regsDe(st.reg);
+    function okReg(x) { return !regs.length || regs.indexOf(x.d.reg) >= 0; }
     // « Mon climat » : mêmes règles que lib/date_engine.compute_view.ok_pref (bornes incluses ; montagne : ignoré)
     function okPref(x) {
       if (mtn) return true;
@@ -309,7 +310,7 @@
     var allowed = mtn ? ['score', 'meteo', 'near', 'cheap'] : ['score', 'meteo', 'dry', 'hot', 'cool', 'near', 'cheap'];
     if (allowed.indexOf(st.sort) < 0) st.sort = 'score';
     $('me-sort').innerHTML = allowed.map(function (k) { return opt(k, L.sorts[k], st.sort); }).join('');
-    $('me-reg').value = st.reg;
+    majRegions();
     var sel = $('me-dep'), cust = sel.querySelector('option[value="custom"]');
     if (st.dep < 0) { if (!cust) { cust = document.createElement('option'); cust.value = 'custom'; sel.insertBefore(cust, sel.querySelector('option[value="other"]')); } cust.textContent = st.depName; sel.value = 'custom'; }
     else { if (cust) cust.remove(); sel.value = String(st.dep); }
@@ -408,6 +409,26 @@
     return pending;
   }
   function fail() { $('me-count').textContent = T.err_load; }
+  // Régions : une ou plusieurs (demande de Gilles du 31/12/2026). Miroir de lib/moteur_page.reg_texte.
+  var REGP = C.regp || {}, REG_ORDRE = Object.keys(REGP).filter(function (k) { return k !== 'all'; });
+  function regsDe(r) { if (!r || r === 'all') return []; var s = String(r).split(','); return REG_ORDRE.filter(function (k) { return s.indexOf(k) >= 0; }); }
+  function regTexte(r) {
+    var rs = regsDe(r);
+    if (!rs.length || rs.length === REG_ORDRE.length) return 'vers ' + REGP.all;
+    if (rs.length === 1) return 'vers ' + REGP[rs[0]];
+    if (rs.length === 2) return 'vers ' + REGP[rs[0]] + ' ou ' + REGP[rs[1]];
+    var ex = REG_ORDRE.filter(function (k) { return rs.indexOf(k) < 0; });
+    if (ex.length === 1) return 'partout sauf ' + REGP[ex[0]];
+    if (ex.length === 2) return 'partout sauf ' + REGP[ex[0]] + (/ et /.test(REGP[ex[0]] + REGP[ex[1]]) ? ' et sauf ' : ' et ') + REGP[ex[1]];
+    return 'vers ' + rs.length + ' régions';
+  }
+  function majRegions() {
+    var rs = regsDe(st.reg); $('me-reg-txt').textContent = regTexte(st.reg);
+    document.querySelectorAll('.mr-puce').forEach(function (b) { b.setAttribute('aria-pressed', String(rs.indexOf(b.dataset.r) >= 0)); });
+  }
+  function regPanneau(ouvrir) { $('me-reg-pan').hidden = !ouvrir; $('me-reg').setAttribute('aria-expanded', String(ouvrir)); }
+  // tout coché reste une liste (« partout sauf… » en décochant ensuite) ; rien de coché = le monde entier
+  function regLire(v) { var rs = regsDe(v); return rs.length ? rs.join(',') : 'all'; }
   function act(fn) { return function (e) { C.touched = true; var r = fn(e); if (r === false) return; render(); ensureData().then(render, fail); }; }
   function onSelect(id, key, numeric) { $(id).addEventListener('change', act(function (e) { st[key] = numeric ? Number(e.target.value) : e.target.value; st.shown = C.page; })); }
   function goList() { var el = $('me-classement'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
@@ -474,7 +495,18 @@
     st.shown = C.page;
   }));
   $('me-zone').addEventListener('change', act(function (e) { st.zone = e.target.value; var h = holiday(); if (h) { var r = rangeOf(h); st.from = r[0]; st.to = r[1]; } st.shown = C.page; }));
-  $('me-reg').addEventListener('change', act(function (e) { st.reg = e.target.value; st.shown = C.page; }));
+  $('me-reg').addEventListener('click', function () { regPanneau($('me-reg-pan').hidden); });
+  $('me-reg').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); regPanneau($('me-reg-pan').hidden); } });
+  $('me-reg-ok').addEventListener('click', function () { regPanneau(false); $('me-reg').focus(); });
+  $('me-reg-tout').addEventListener('click', act(function () { st.reg = REG_ORDRE.join(','); st.shown = C.page; }));
+  $('me-reg-rien').addEventListener('click', act(function () { st.reg = 'all'; st.shown = C.page; }));
+  document.querySelectorAll('.mr-puce').forEach(function (b) {
+    b.addEventListener('click', act(function () {
+      var rs = regsDe(st.reg), i = rs.indexOf(b.dataset.r);
+      if (i >= 0) rs.splice(i, 1); else rs.push(b.dataset.r);
+      st.reg = regLire(rs.join(',')); st.shown = C.page;
+    }));
+  });
   // ville de départ : liste courte + recherche libre (géocodage Open-Meteo, déjà utilisé par l'application)
   function saveDep() { try { sessionStorage.setItem('bdw_dep_' + LANG, JSON.stringify(st.dep >= 0 ? { i: st.dep } : { n: st.depName, la: st.depLat, lo: st.depLon })); } catch (e) {} }
   $('me-dep').addEventListener('change', function (e) {
@@ -549,7 +581,7 @@
     }
     var iso = /^\d{4}-\d{2}-\d{2}$/;
     if (iso.test(q.du || '') && iso.test(q.au || '') && !isNaN(D(q.du)) && !isNaN(D(q.au))) { st.from = q.du; st.to = q.au < q.du ? q.du : q.au; matchDates(); any = true; }
-    if (q.region && Object.prototype.hasOwnProperty.call(L.regions, q.region)) { st.reg = q.region; any = true; }
+    if (q.region && regsDe(q.region).length) { st.reg = regLire(q.region); any = true; }
     var v = Number(q.vol); if (q.vol && v >= 1 && v <= 16) { st.fly = v === VOL_PROCHE ? v : Math.round(v * 2) / 2; any = true; }
     [['budget', 'budget', 'me-budget'], ['securite', 'rl', 'me-secu'], ['air', 'rosee', 'me-rosee'], ['pluie', 'pluie', 'me-pluie'], ['soleil', 'soleil', 'me-soleil'], ['eau', 'eau', 'me-eau'], ['pollution', 'air', 'me-air']].forEach(function (f) { if (q[f[0]] && chipVals(f[2]).indexOf(q[f[0]]) >= 0) { st[f[1]] = Number(q[f[0]]); any = true; } });
     // températures en clair (« Mon climat ») ; anciens paramètres temp, plafond et moite encore compris

@@ -24,7 +24,8 @@
 <p class="mg-lieu-actuel" id="mg-lieu-actuel">Départ actuel : <strong id="mg-lieu-nom">{{DEPART_NOM}}</strong> <button type="button" class="mg-lieu-pos" id="mg-lieu-pos" hidden>Revenir à ma position</button></p>
 <div class="mg-lieu-sug" id="mg-lieu-sug" role="listbox" aria-label="Lieux trouvés"></div></div>
 {{CLIMAT}}
-<label>Région<select name="region">{{OPT_REGIONS}}</select></label>
+<div class="mg-regions" id="mg-regions"><p class="mc-titre" id="mg-regions-lib">Régions <span id="mg-regions-txt">(monde entier)</span></p>
+<div class="mr-puces" role="group" aria-labelledby="mg-regions-lib">{{REGIONS_CHOIX}}</div><input type="hidden" name="region" id="mg-region" value=""></div>
 <label>Éloignement<select name="vol">{{OPT_VOL}}</select></label>
 <label>Budget sur place<select name="budget">{{OPT_BUDGET}}</select></label>
 <label>Sécurité<select name="securite">{{OPT_SECU}}</select></label>
