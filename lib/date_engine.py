@@ -483,6 +483,22 @@ def default_state(month_idx, lang):
             'nmin': -99, 'nmax': 99, 'rosee': 99, 'pluie': 100, 'soleil': 0, 'eau': -99, 'air': 0, 'budget': 5, 'rl': 2, 'sort': 'score', 'shown': PAGE}
 
 
+def ecarts_climat(xs, st, mtn):
+    """Nombre de destinations écartées par chaque critère de « Mon climat » (bornes incluses, montagne : aucun)."""
+    tests = {
+        'jour': lambda x: x['tmax'] < st['heat'] or x['tmax'] > st.get('chaud', 99),
+        'nuit': lambda x: x['tmin'] < st.get('nmin', -99) or x['tmin'] > st.get('nmax', 99),
+        'rosee': lambda x: st.get('rosee', 99) < 99 and x['dew'] is not None and x['dew'] > st['rosee'],
+        'pluie': lambda x: x['share'] * 100 > st.get('pluie', 100),
+        'soleil': lambda x: x['sun'] < st.get('soleil', 0),
+        'eau': lambda x: st.get('eau', -99) > -99 and st['uc'] == 'plage' and (x['sea'] is None or x['sea'] < st['eau']),
+        'air': lambda x: bool(st.get('air', 0)) and x['aq'] is not None and x['aq'] > 60,
+    }
+    if mtn:
+        return {k: 0 for k in tests}
+    return {k: sum(1 for x in xs if t(x)) for k, t in tests.items()}
+
+
 def compute_view(dataset, st, lang):
     """Tout ce que la page affiche pour un état donné (mêmes règles que le script client)."""
     L = I18N[lang]
@@ -495,7 +511,6 @@ def compute_view(dataset, st, lang):
 
     def ok_base(x): return x['rl'] <= st['rl'] and x['d']['bi'] <= st['budget']
     def ok_fly(x): return st['fly'] >= 16 or x['h'] <= st['fly']
-    def ok_heat(x): return mtn or x['tmax'] >= st['heat']
     def ok_reg(x): return st['reg'] == 'all' or x['d']['reg'] == st['reg']
 
     # Préférences du visiteur (audit Excellence, ST3) : plafond de chaleur et air moite (point de rosée de 20 °C
@@ -506,7 +521,7 @@ def compute_view(dataset, st, lang):
         Les bornes sont incluses. Ski et randonnée : critères de climat ignorés (la montagne a sa propre note)."""
         if mtn:
             return True
-        if x['tmax'] > st.get('chaud', 99):
+        if x['tmax'] < st['heat'] or x['tmax'] > st.get('chaud', 99):
             return False
         if x['tmin'] < st.get('nmin', -99) or x['tmin'] > st.get('nmax', 99):
             return False
@@ -520,12 +535,17 @@ def compute_view(dataset, st, lang):
             return False
         return not (st.get('air', 0) and x['aq'] is not None and x['aq'] > 60)
 
-    pre = [x for x in ev[st['uc']] if ok_base(x) and ok_fly(x) and ok_heat(x) and ok_reg(x) and ok_pref(x)]
+    # Le minimum d'après-midi (heat) fait partie de « Mon climat » : il est compté avec lui (31/12/2026)
+    pre = [x for x in ev[st['uc']] if ok_base(x) and ok_fly(x) and ok_reg(x) and ok_pref(x)]
     rows = drop_parents(pre)
     # Ce qui explique l'écart entre « analysées » et « compatibles » (affiché sous le titre)
     n_secu = sum(1 for x in ev[st['uc']] if x['rl'] > st['rl'] and x['d']['bi'] <= st['budget']
-                 and ok_fly(x) and ok_heat(x) and ok_reg(x) and ok_pref(x))
-    n_pref = sum(1 for x in ev[st['uc']] if ok_base(x) and ok_fly(x) and ok_heat(x) and ok_reg(x) and not ok_pref(x))
+                 and ok_fly(x) and ok_reg(x) and ok_pref(x))
+    autres = [x for x in ev[st['uc']] if ok_base(x) and ok_fly(x) and ok_reg(x)]
+    n_pref = sum(1 for x in autres if not ok_pref(x))
+    # Destinations écartées par chaque critère, parmi celles qui passent les autres filtres (une même
+    # destination peut l'être par plusieurs critères). Même calcul dans js/date-engine.js (ecartsClimat).
+    ecarts = ecarts_climat(autres, st, mtn)
     n_par = len(pre) - len(rows)
     rows.sort(key=SORTERS[st['sort']])
 
@@ -573,5 +593,5 @@ def compute_view(dataset, st, lang):
             regions[r] = top
     avoid = sorted(drop_parents([x for x in ev['gen'] if not x['d']['m']]), key=lambda x: (x['score'], x['d']['s']))[:8]
     return {'w': w, 'rows': rows, 'n_uc': len(ev[st['uc']]), 'n_gen': len(ev['gen']), 'facts': facts,
-            'n_secu': n_secu, 'n_par': n_par, 'n_pref': n_pref,
+            'n_secu': n_secu, 'n_par': n_par, 'n_pref': n_pref, 'n_autres': len(autres), 'ecarts': ecarts,
             'projects': projects, 'regions': regions, 'avoid': avoid}
