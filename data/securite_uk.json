@@ -1,6 +1,6 @@
 {
  "_source": "Foreign, Commonwealth & Development Office (gov.uk), Open Government Licence v3.0",
- "_genere": "2026-12-29",
+ "_genere": "2026-12-31",
  "pays": {
   "AD": {
    "fiche": "andorra",
@@ -113,7 +113,7 @@
    "alertes": [
     "avoid_all_but_essential_travel_to_parts"
    ],
-   "maj": "2026-12-28"
+   "maj": "2026-12-30"
   },
   "BE": {
    "fiche": "belgium",
@@ -323,7 +323,7 @@
    "alertes": [
     "avoid_all_travel_to_whole_country"
    ],
-   "maj": "2026-12-28"
+   "maj": "2026-12-30"
   },
   "CV": {
    "fiche": "cape-verde",
@@ -904,7 +904,7 @@
    "fiche": "mongolia",
    "nom": "Mongolia",
    "alertes": [],
-   "maj": "2026-08-07"
+   "maj": "2026-12-30"
   },
   "MO": {
    "fiche": "macao",
